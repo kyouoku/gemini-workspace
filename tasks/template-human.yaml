@@ -1,0 +1,37 @@
+# 人間実行タスク定義（シミュレーション・数値計算用）。運用ルールは WORKFLOW.md の「human タスク」の章を参照。
+# ファイル名: YYYYMMDD-連番-短いタイトル.yaml で tasks/ready/ に置く。
+
+title: （タスクのタイトル）
+executor: human      # human（ユーザー本人が実行環境を直接操作して実行）
+size: large
+priority: 中          # 高 | 中 | 低
+created: YYYY-MM-DD
+model: おまかせ       # 準備（実行ファイルと手順書の作成）に使うモデル
+
+purpose: |
+  （何のために計算するのか。何が分かれば成功か）
+
+simulation:
+  description: |
+    （何を計算するか。手法、パラメータの要点、条件を書く）
+  entrypoint: run.py        # 準備で outputs/<タスク名>/ に置かれる実行ファイル名
+  environment: （例: Python 3.11、追加ライブラリなし）
+  expected_runtime: （例: 約10分）
+
+output:
+  files:             # 実行して出す成果物。outputs/<タスク名>/results/ に置く
+    - results.csv
+
+notes: |
+  （注意点があれば）
+
+# ↓準備フェーズ（Claude / Gemini）が更新する
+prepared_at:         # YYYY-MM-DD HH:MM JST
+package:             # outputs/<タスク名>/ へのパス（実行ファイル＋RUNBOOK.md）
+status:              # prepared になったら prepared と書く（以降は result.yaml と揃える）
+
+# ↓実行者が更新する（着手・完了の記録）
+assignee:            # user
+started_at:          # YYYY-MM-DD HH:MM JST
+completed_at:        # YYYY-MM-DD HH:MM JST
+outputs:             # outputs/<タスク名>/ へのパス

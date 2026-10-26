@@ -1,7 +1,9 @@
 # タスク定義（契約書）。運用ルールは WORKFLOW.md を参照。
 # ファイル名: YYYYMMDD-連番-短いタイトル.yaml で tasks/ready/ に置く。
+# 人間が実行するシミュレーション・数値計算用は tasks/template-human.yaml を使う。
 
 title: （タスクのタイトル）
+executor: gemini     # gemini（ミューが Gemini チャットで実行）
 size: small          # small | large
 priority: 中          # 高 | 中 | 低
 created: YYYY-MM-DD
