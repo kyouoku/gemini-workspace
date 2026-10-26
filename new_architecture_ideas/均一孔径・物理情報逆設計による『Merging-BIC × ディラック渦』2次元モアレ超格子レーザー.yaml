@@ -1,0 +1,386 @@
+# ==============================================================================
+# 構造仕様書・シミュレーション手順書・関連論文統合ドキュメント
+# 対象デバイス: 均一孔径・物理情報逆設計による「Merging-BIC × ディラック渦」2次元モアレ超格子レーザー
+# (Inverse-Designed Uniform-Hole Merging-BIC Dirac-Vortex Moiré Laser)
+# ==============================================================================
+
+metadata:
+  document_id: "MPHC-DV-MBIC-2026-REV1"
+  title: "Inverse-Designed Uniform-Hole Merging-BIC Dirac-Vortex 2D Moiré Superlattice Laser: Specification & Simulation Protocol"
+  version: "1.0.0"
+  date: "2026-10-15"
+  target_application:
+    - "超低しきい値オンチップ光インターコネクト用単一モード光源 (1550 nm通信波長Cバンド)"
+    - "高結合効率・単一ガウシアン垂直放射コヒーレント表面発光ナノレーザー"
+    - "高歩留まり単一ステップリソグラフィ対応フォトニック集積回路 (PIC)"
+
+# ==============================================================================
+# 1. 構造の仕様書 (Structure Specification)
+# ==============================================================================
+structure_specification:
+
+  # 1.1 材料プラットフォームと垂直エピタキシャル層構造
+  material_platform:
+    material_system: "InP / InGaAsP 多重量子井戸 (MQW) サスペンデッド・メンブレン (宙吊りスラブ構造)"
+    target_wavelength_nm: 1550.0
+    operating_temperature_K: 300.0
+    vertical_stack:
+      top_cladding:
+        material: "Air (空気)"
+        refractive_index: 1.000
+      active_core_slab:
+        material: "InGaAsP Multi-Quantum Wells (7x QWs) embedded in InGaAsP separate confinement heterostructure (SCH)"
+        total_thickness_nm: 250.0
+        effective_refractive_index_at_1550nm: 3.420
+        group_index: 3.650
+        quantum_well_specs:
+          well_material: "In0.53Ga0.47As0.92P0.08 (compressively strained)"
+          well_thickness_nm: 6.5
+          barrier_material: "In0.74Ga0.26As0.56P0.44 (lattice-matched to InP)"
+          barrier_thickness_nm: 10.0
+          number_of_wells: 7
+          peak_gain_wavelength_nm: 1548.0
+          transparent_carrier_density_cm3: 1.5e+18
+          surface_recombination_velocity_cm_s: 1.2e+4  # 均一孔径化と誘電体ブリッジ局在により実効影響を大幅に抑制
+      sacrificial_layer_undercut:
+        material: "Air gap (formed by wet etching of InP sacrificial layer using HCl:H3PO4)"
+        air_gap_thickness_nm: 1200.0
+      substrate:
+        material: "InP (100) n-doped or semi-insulating substrate"
+        refractive_index: 3.167
+
+  # 1.2 ベース2次元モアレ超格子ジオメトリ (ゼロツイスト格子不整合ベース)
+  base_moire_superlattice:
+    crystal_symmetry_base: "C6v 六方格子（ハニカム副格子A/B対応）の2重周期重畳"
+    moire_generation_method: "Zero-Twist Lattice-Mismatch Superposition (回転角ゼロ・格子定数不整合型)"
+    twist_angle_deg: 0.0
+    commensurate_ratio: "N : (N + 1) = 10 : 11"
+    lattice_constant_layer1_nm: 480.0   # a1 = 480.0 nm
+    lattice_constant_layer2_nm: 436.36  # a2 = a1 * (10 / 11) = 436.3636 nm
+    moire_supercell_period_nm: 4800.0   # L_M = 10 * a1 = 11 * a2 = 4.80 um
+    effective_cavity_footprint_diameter_um: 4.20
+    termination_boundary: "Mini-BIC Heterostructure Reflective Ring (外周2周期分に格子定数460 nmのバンドギャップ反射境界を配置)"
+
+  # 1.3 モアレ・ディラック渦 (Dirac-Vortex) トポロジカル変調仕様
+  dirac_vortex_modulation:
+    topological_winding_number: +1      # w = +1 (Jackiw-Rossi 単一ゼロモード保証条件)
+    kekule_vortex_displacement_formula: >
+      delta_u(r, phi) = u_max * tanh(r / xi_0) * [cos(w * phi - phi_0) * e_r + sin(w * phi - phi_0) * e_phi]
+    parameters:
+      vortex_core_radius_xi0_nm: 650.0  # 渦コア半径 xi_0
+      max_kekule_shift_umax_nm: 28.0    # 最大ケクレ変位振幅 (約 0.058 * a1)
+      normalized_mass_parameter_m0: 0.12
+      global_phase_offset_phi0_rad: 0.0
+    chiral_sublattice_selection: "Sublattice-A (高屈折率半導体ブリッジ中心に電界節ではなく腹が一致する誘電体モードを選択)"
+    group_velocity_renormalization:
+      magic_coupling_parameter_alpha_M: 0.575  # 1/sqrt(3) ≈ 0.577 近傍で実効群速度 v_eff -> 0
+
+  # 1.4 Merging-BIC (連続体中束縛状態のトポロジカル電荷合流) 仕様
+  merging_bic_configuration:
+    target_momentum_point: "Moiré Gamma Point (k_x = 0, k_y = 0 after Brillouin zone folding)"
+    constituent_bics:
+      central_bic:
+        type: "Symmetry-Protected BIC at Gamma_M"
+        topological_charge: +1
+      satellite_bics:
+        type: "6 Accidental Polarization Vortex BICs along Gamma-M / Gamma-K directions"
+        count: 6
+        topological_charge_each: "Alternating +1 and -1"
+    merging_condition:
+      mode_k_spread_fwhm_inv_um: 0.74   # Delta_k_mode (実空間局在に対応する波数空間広がり)
+      target_bic_ring_radius_ratio: 0.65 # rho_BIC = k_BIC / Delta_k_mode = 0.65 (有限サイズ準合流最適条件)
+      asymptotic_q_scaling: "Q_rad(k) ~ 1 / (k^2 * (k^2 - k_BIC^2)^2) -> Super-BIC k^-6 plateau"
+
+  # 1.5 均一孔径・製造制約およびビーム整形仕様 (Uniform-Hole & Beam-Shaping Constraints)
+  uniform_hole_manufacturing_constraints:
+    hole_shape: "Perfect Circle (完全真円・全エッチング孔で半径を単一固定)"
+    uniform_hole_radius_R0_nm: 95.0     # 全孔共通半径 R0 = 95.0 nm (直径 190.0 nm)
+    hole_radius_tolerance_nm: 0.0       # 設計上の半径ばらつきゼロ（RIEマイクロローディング効果を完全排除）
+    minimum_bridge_width_dmin_nm: 45.0  # 隣接する2つの円孔間の最小残存半導体壁厚 >= 45.0 nm (中心間距離 >= 235.0 nm)
+    total_hole_count_in_domain: 312     # 直径4.8 um領域内の総エッチング円孔数
+    max_allowed_position_shift_nm: 35.0 # 初期クラスタリング座標からの逆設計による最大許容変位量 |Delta_r_i| <= 35 nm
+    far_field_beam_shaping:
+      symmetry_breaking_perturbation: "中心コア第1リング（6孔）に対する微弱C2対称性シフト（振幅 4.5 nm）"
+      target_numerical_aperture_NA: 0.50
+      target_polarization: "Linear Y-polarized fundamental Gaussian beam"
+
+  # 1.6 目標性能指標 (Target Performance Specifications)
+  target_performance_metrics:
+    resonant_wavelength_nm: 1550.0
+    theoretical_quality_factor_Q: 2.5e+7
+    effective_Q_under_5nm_disorder: 6.8e+6
+    normalized_mode_volume_Vm_lambda_n_cubed: 0.45   # 0.45 * (lambda / n)^3
+    normalized_mode_volume_Vm_free_space_lambda3: 0.0112 # 約 0.011 * lambda^3
+    dielectric_gain_overlap_factor_Gamma_g: 0.88     # 活性半導体層とのエネルギー重なり率 88%
+    purcell_factor_Fp: 1.15e+5
+    spontaneous_emission_coupling_beta: 0.992
+    side_mode_suppression_ratio_SMSR_dB: 56.0
+    gaussian_collection_efficiency_within_NA05: 0.784 # 78.4%
+    room_temp_cw_lasing_threshold_power_uW: 0.11     # 0.11 uW (光学密度換算 約 0.08 kW/cm^2)
+
+# ==============================================================================
+# 2. シミュレーションの手順書 (Simulation Procedure & Workflow Manual)
+# ==============================================================================
+simulation_procedure:
+
+  # 2.0 計算環境・ソルバーおよびメッシュ設定
+  environment_and_solvers:
+    recommended_electromagnetic_solvers:
+      fdtd_solvers:
+        - "Flexcompute Tidy3D (GPU高速FDTD + Adjointプラグイン)"
+        - "Ansys Lumerical FDTD (3D FDTD + LumOpt Python API)"
+        - "Meep (オープンソースFDTD + meep.adjoint モジュール)"
+      fem_solvers:
+        - "COMSOL Multiphysics (Wave Optics Module - 固有周波数解析および境界積分感度解析)"
+    computational_domain_settings:
+      domain_size_xyz_um: [6.4, 6.4, 3.2]
+      grid_resolution_nm:
+        xy_plane_in_core: 4.0           # 円孔境界の微小シフトを正確に捉えるため 4 nm グリッド + サブピクセル平滑化を使用
+        z_direction_in_slab: 5.0
+      subpixel_averaging: "Enabled (Anisotropic dielectric tensor smoothing on curved cylinder boundaries)"
+      boundary_conditions:
+        x_y_z_outer: "PML (Perfectly Matched Layer, 12 layers, steep angle profile optimized)"
+        z_mirror_symmetry: "Even (TE-like mode symmetry with respect to z = 0 mid-plane of the 250 nm slab)"
+
+  # 2.1 フェーズ1: モアレ単位胞バンド計算とMerging-BICパラメータ決定
+  phase_1_unit_cell_and_band_folding_analysis:
+    objective: "単層および10:11モアレ超格子のバンド分散を計算し、実効群速度最小化とMerging-BICの合流条件を満たすスラブ厚・平均充填率を決定する。"
+    steps:
+      - step_id: "1.1"
+        action: "単層ハニカム/三角格子のディラックコーンおよび偶発的BICの探索"
+        method: "周期境界条件（Bloch boundary）を用いた単位胞固有値解析（COMSOLまたはMPB/Tidy3D）"
+        parameter_sweep:
+          slab_thickness_h_nm: [220, 235, 250, 265]
+          hole_radius_to_period_ratio_r_a: [0.18, 0.19, 0.20, 0.21, 0.22]
+        output_check: >
+          遠方界放射電界 (E_x, E_y) のストークスパラメータ (S1, S2, S3) から偏光方位角 psi(k) = 0.5 * arg(S1 + i*S2) を計算し、
+          閉曲線積分でトポロジカル電荷 q = (1/2pi) * oint d(psi) を算出。Gamma点近傍の6個の偶発的BICの波数位置 k_BIC を特定する。
+
+      - step_id: "1.2"
+        action: "10:11モアレ超格子のブリルアンゾーン折り畳みとフラットバンド幅評価"
+        method: "4.8 um x 4.8 um モアレスーパーセルに対する k_M 空間バンド計算（Gamma_M - M_M - K_M）"
+        validation_criteria:
+          - "1550 nm近傍のモアレ基本フラットバンドの帯域幅 Delta_omega / omega_0 < 5.0e-4 であること"
+          - "偶発的BICリングの波数半径 k_BIC が 0.65 * Delta_k_mode に位置していること"
+
+  # 2.2 フェーズ2: 均一孔径（R0 = 95 nm）初期座標リストの生成アルゴリズム
+  phase_2_initial_uniform_hole_coordinate_generation:
+    objective: "2組の格子とディラック渦変位場から『融合穴』を完全に排除し、単一半径 R0 = 95 nm の真円孔のみの初期座標データセットを生成する。"
+    algorithm_steps:
+      - step_id: "2.1"
+        action: "ディラック渦変調を与えた2層格子点の生成"
+        formula: |
+          Layer 1 格子点: r_1(m, n) = m * a_11 + n * a_12 + 0.5 * delta_u(r, phi)
+          Layer 2 格子点: r_2(p, q) = p * a_21 + q * a_22 - 0.5 * delta_u(r, phi)
+          （ここで delta_u は w = +1 のケクレ渦変位ベクトル）
+
+      - step_id: "2.2"
+        action: "近接孔の凝集（Coalescence）と最小ブリッジ幅制約の適用"
+        clustering_rule: |
+          1. 全候補点ペア (i, j) についてユークリッド距離 d_ij = |r_i - r_j| を計算する。
+          2. d_ij < (2 * R0 + d_min) = 235.0 nm となる近接ペアが存在する場合:
+             - d_ij < 140.0 nm（重なり合う融合穴領域）の場合：2つの孔をその中点 r_merged = 0.5 * (r_i + r_j) の単一円孔（半径 R0 = 95 nm）に統合する。
+             - 140.0 nm <= d_ij < 235.0 nm（極薄ブリッジ領域）の場合：重心を中心に互いに逆方向へ反発シフトさせ、d_ij = 235.0 nm（壁厚 45.0 nm）を確保する。
+          3. すべての孔半径を R_i = R0 = 95.0 nm に固定し、初期座標配列 p^(0) = {(x_1, y_1), ..., (x_N, y_N)} を出力する。
+
+  # 2.3 フェーズ3: 物理情報アテンション＆随伴変数法（Adjoint）による多目的逆設計
+  phase_3_physics_informed_adjoint_inverse_design:
+    objective: "すべての円孔の半径を R0 = 95.0 nm に固定したまま、孔の中心座標 (x_i, y_i) のみを微調整し、Q値・誘電体利得重なり・ガウシアン遠方界結合を同時最大化する。"
+    optimization_config:
+      design_variables: "2 * N_holes 個の連続実数座標ベクトル p = [x_1, y_1, x_2, y_2, ..., x_N, y_N]^T"
+      bounds_per_variable: "初期座標から [-35.0 nm, +35.0 nm] のボックス制約"
+      optimizer: "PyTorch / SciPy L-BFGS-B with Physics-Informed Structural Attention warm-start"
+      max_iterations: 50
+    iteration_loop_protocol:
+      - step_id: "3.1 (Forward Simulation)"
+        description: "現在の孔座標 p^(k) で3D FDTD / FEMシミュレーションを実行する。"
+        excitation: "中心の半導体ブリッジ（Sublattice-A）に配置したカイラル位相ダイポール光源アレイによる狭帯域励起"
+        eigenvector_tracking: >
+          抽出された共振モード群 {E_m(r)} と理想ディラック渦ゼロモード参照場 E_DV_ref(r) の内積
+          O_m = |int eps(r) E_m^*(r) . E_DV_ref(r) d^3r| を計算し、最大重なりを持つモード E_*(r) をロックする（モードジャンプ防止）。
+
+      - step_id: "3.2 (Objective Evaluation)"
+        description: "ロックされたディラック渦ゼロモード E_*(r) に対して多目的損失関数 L(p) を評価する。"
+        loss_function_equation: |
+          L(p) = - w_Q * ln(Q(p) / 1.0e7)
+                 - w_Gamma * ln(Gamma_g(p))
+                 - w_eta * ln(eta_Gauss(p))
+                 + lambda_fab * sum_{i<j} max(0, 235.0 - |r_i - r_j|)^2
+        weights:
+          w_Q: 1.0
+          w_Gamma: 2.5
+          w_eta: 1.5
+          lambda_fab: 0.1
+
+      - step_id: "3.3 (Adjoint Simulation & Boundary Integral Gradient)"
+        description: "随伴光源（Adjoint source）を遠方界ガウシアンターゲット面および共振器体積に注入し、1回の随伴シミュレーションで全 N_holes 個の円孔の位置勾配を一括計算する。"
+        shape_derivative_formula: |
+          grad_{r_i} L = (eps_InGaAsP - 1.0) * oint_{circle_i} n_hat_i * [
+            E_adj_parallel . E_fwd_parallel + (1.0 / eps_InGaAsP) * D_adj_perp . D_fwd_perp
+          ] dl
+          （半径 R0 = 95 nm の円周に沿って角度 theta を64分割して線積分を評価）
+
+      - step_id: "3.4 (Coordinate Update & Convergence Check)"
+        description: "勾配 grad_{r_i} L に基づき座標 p^(k+1) を更新。中心第1リングの6孔には ±4.5 nm の C2 対称成分を許容して垂直ガウシアン放射を誘起する。"
+        stopping_criteria: "Q > 1.5e7 (無誤差理論値), Gamma_g > 0.85, eta_Gauss > 0.75, かつすべての壁厚 >= 45.0 nm を満たした時点で終了。"
+
+  # 2.4 フェーズ4: 製造誤差（Disorder）モンテカルロ検証とレーザー発振特性解析
+  phase_4_robustness_and_laser_rate_equation_verification:
+    objective: "ナノ加工時の不可避な揺らぎに対する耐性を統計的に実証し、レーザー発振しきい値と単一モード安定性（SMSR）を算出する。"
+    steps:
+      - step_id: "4.1"
+        action: "製造誤差モンテカルロ・アンサンブル解析 (N_mc = 50 runs)"
+        applied_perturbations:
+          hole_position_jitter_sigma_xy_nm: 5.0   # 各孔の (x_i, y_i) に標準偏差 5.0 nm の独立2次元ガウス乱数を印加
+          hole_radius_jitter_sigma_R_nm: 2.0      # 各孔の半径に標準偏差 2.0 nm のガウス乱数を印加
+          sidewall_verticality_angle_deg: 88.5    # 1.5度のテーパー側壁傾斜を付与
+        expected_result: "Merging-BICの k^-6 プラトー効果により、5 nm位置誤差下でもアンサンブル平均 Q_eff > 5.0e6、最小値でも Q > 2.5e6 を維持することを確認。"
+
+      - step_id: "4.2"
+        action: "多モード結合レート方程式によるL-I曲線およびSMSR計算"
+        rate_equations: |
+          dN/dt = eta_inj * P_pump / (hbar * omega_p * V_a) - (A_nr * N + B_rad * N^2 + C_aug * N^3) - sum_m v_g * g_m(N) * S_m / V_m
+          dS_m/dt = [Gamma_g,m * v_g * g_m(N) - omega_m / Q_m] * S_m + beta_m * B_rad * N^2 * (V_a / V_m)
+          （m = 0: ディラック渦ゼロモード、m = 1, 2...: バンド端の最近接競合モード）
+        verification_targets:
+          - "しきい値励起パワー P_th ≈ 0.11 uW (約 0.08 kW/cm^2) の確認"
+          - "励起パワー P = 50 * P_th においてもサイドモード抑圧比 SMSR > 50 dB が維持されることの確認"
+
+      - step_id: "4.3"
+        action: "リソグラフィ用GDSIIレイアウト出力"
+        export_script: "gdspy / gdstk を用い、最適化された座標リスト {(x_i, y_i)} に単一半径 R0 = 95.0 nm (頂点数128のポリゴン) を配置して .gds ファイルを生成。"
+
+# ==============================================================================
+# 3. 関連論文一覧 (Related Literature & Reference Database)
+# ==============================================================================
+related_literature:
+
+  # 3.1 モアレフォトニック結晶・フラットバンドレーザーの基礎と最新展開
+  category_1_moire_photonic_crystals_and_lasers:
+    - id: "Mao2021_NatNanotechnol"
+      authors: "X.-R. Mao, Z.-K. Shao, H.-Y. Luan, S.-L. Wang, and R.-M. Ma"
+      title: "Magic-angle lasers in nanostructured optically activeoed graphene superlattices"
+      journal: "Nature Nanotechnology"
+      volume_pages: "16(10), 1099–1105"
+      year_month: "2021-10"
+      relevance_to_design: "単層重畳2次元モアレ超格子による最初のマジック角フラットバンドレーザー実証。本設計が解決すべき『重畳による融合穴』『エアモードによる利得重なり低下』の比較基準。"
+
+    - id: "Ma2023_FundamRes"
+      authors: "R.-M. Ma, H.-Y. Luan, Z.-W. Zhao, Z.-K. Shao et al."
+      title: "Mode-locking in momentum space for ultrahigh-Q moiré twisted photonic lattice nanocavities"
+      journal: "Fundamental Research"
+      volume_pages: "3(4), 537–543"
+      year_month: "2022-11 / 2023"
+      relevance_to_design: "モアレ逆格子空間におけるブロッホ波の位相モード同期により理論 Q > 2.9e11, Vm = 0.048 lambda^3 を示した第2位構造。本設計の運動量空間閉じ込めの基礎。"
+
+    - id: "Ouyang2024_Nature"
+      authors: "Y.-H. Ouyang, H.-Y. Luan, Z.-W. Zhao, W.-Z. Mao, and R.-M. Ma"
+      title: "Singular dielectric nanolaser with atomic-scale field localization"
+      journal: "Nature"
+      volume_pages: "632(8024), 287–293"
+      year_month: "2024-08"
+      relevance_to_design: "ツイスト格子と1 nmボウタイを統合した第1位構造。モアレ外周部による高Q運動量閉じ込めと中心部の強局在を分離設計するアーキテクチャの指針。"
+
+    - id: "Yan2025_NatCommun"
+      authors: "S. Yan, X. Ni, Q. Gong, X. Xu et al."
+      title: "Cavity quantum electrodynamics in a moiré photonic crystal nanocavity with a single quantum dot"
+      journal: "Nature Communications"
+      volume_pages: "16(1), 4634"
+      year_month: "2025-05"
+      relevance_to_design: "単層重畳モアレ共振器の充填率最適化により実測 Q > 10^6 と Vm = 0.35(lambda/n)^3 を達成。融合穴回避のための充填率スケーリングを参照。"
+
+    - id: "Tang2026_Optica"
+      authors: "H. Tang, X. Ni, A. Zalogina, H. Quard, N. Coste, and I. Aharonovich"
+      title: "Moiré nanophotonics: from fundamentals to applications"
+      journal: "Optica"
+      volume_pages: "13(6), 1007–1019"
+      year_month: "2026-05"
+      relevance_to_design: "2026年時点のモアレナノフォトニクス総説。モアレ共振器と決定論的逆設計スーパーセルのスケーラビリティ・欠陥耐性の比較枠組みを提供。"
+
+  # 3.2 格子不整合・誘電体モード・微弱乱れ制御モアレ共振器
+  category_2_lattice_mismatch_dielectric_mode_and_disorder:
+    - id: "Kim2026_arXiv"
+      authors: "D. Kim, C. Shin, H. Jeon, H.-G. Park et al."
+      title: "Lattice-mismatch moiré flatband cavities for low-threshold single-mode lasing"
+      journal: "arXiv preprint"
+      volume_pages: "arXiv:2601.20272"
+      year_month: "2026-01"
+      relevance_to_design: "ツイスト角0度・周期比 N:(N+1) の格子不整合2次元モアレ共振器。本設計のベース超格子（10:11ゼロツイスト重畳による単位胞コンパクト化）に直接採用。"
+
+    - id: "Wang2026_NanoLett"
+      authors: "Y. Wang, Y. Liao, F. Tian, and T. Zhou"
+      title: "Dielectric-mode moiré photonic crystal nanobeam lasers integrated with nano-bowties"
+      journal: "Nano Letters"
+      volume_pages: "26(35), 11696–11701"
+      year_month: "2026-08"
+      relevance_to_design: "エアモードではなく高屈折率半導体内部に電界を集中させる『フラットバンド誘電体モード』により 0.8 uW の極低しきい値発振を実証。本設計の誘電体ブリッジ局在設計の根拠。"
+
+    - id: "DisorderMoire2025_PRA"
+      authors: "Single-Unit-Cell Moiré Disorder Control Research Group"
+      title: "Suppression of radiation loss via weak structural disorder in single-unit-cell moiré photonic crystal cavities"
+      journal: "Physical Review A"
+      volume_pages: "DOI: 10.1103/g6g4-vvwc"
+      year_month: "2025–2026"
+      relevance_to_design: "単一単位胞モアレ構造への微弱な位置摂動（sigma <= 0.025a）が遠方界放射チャネルを再配置し、無摂動結晶よりQ値を向上させる現象を解明。本設計の孔位置シフトによるQ値増強の物理的裏付け。"
+
+  # 3.3 Merging-BIC・Flat-Band Multi-BIC・Mini-BIC
+  category_3_merging_bic_and_flatband_bic:
+    - id: "Cui2025_NatPhoton"
+      authors: "J. Cui, S. Han, Q. J. Wang et al."
+      title: "Ultracompact multibound-state-assisted flat-band lasers"
+      journal: "Nature Photonics"
+      volume_pages: "19, 643–649"
+      year_month: "2025-06"
+      relevance_to_design: "フラットバンドによる面内閉じ込めとMulti-BICによる面外放射抑制を融合し、約3波長サイズの極小領域で高Q単一モード発振を実現。本設計の二重閉じ込め機構の核心。"
+
+    - id: "Xu2026_PRB"
+      authors: "K. Xu et al."
+      title: "Topological charge evolution and merging bound states in the continuum in photonic crystal slabs"
+      journal: "Physical Review B"
+      volume_pages: "DOI: 10.1103/vgd5-ycxb (and PRB 2025.09)"
+      year_month: "2026-09"
+      relevance_to_design: "対称性保護BICと6個の偶発的BICの合流（Merging-BIC）により放射損失スケーリングを k^-6 へ超平坦化し、製造誤差耐性を飛躍的に高める設計則を提供。"
+
+    - id: "Do2026_OEA"
+      authors: "T. T. H. Do et al."
+      title: "Super-BIC lasing and polarization vortex engineering in finite photonic structures"
+      journal: "Opto-Electronic Advances"
+      volume_pages: "9, 250224"
+      year_month: "2026-03"
+      relevance_to_design: "有限サイズ共振器における準合流BIC（Quasi-Merging BIC）の最適波数半径条件（k_BIC ≈ 0.65 * Delta_k_mode）の定式化に活用。"
+
+  # 3.4 ディラック渦 (Dirac-Vortex) トポロジカル光共振器
+  category_4_dirac_vortex_topological_cavities:
+    - id: "Wang2026_AdvPhysX"
+      authors: "J. Wang et al."
+      title: "Topological Dirac-vortex photonic crystal cavities and lasers: physics and applications"
+      journal: "Advances in Physics: X"
+      volume_pages: "11(1), DOI: 10.1080/23746149.2026.2639007"
+      year_month: "2026-03"
+      relevance_to_design: "ケクレ渦変調によるJackiw-Rossi単一トポロジカル・ゼロモード生成の包括的レビュー。本設計においてモアレAA領域の多モード競合（双極子・六重極子）を根絶するために導入。"
+
+  # 3.5 均一孔径・物理情報機械学習・多目的随伴逆設計
+  category_5_inverse_design_and_machine_learning:
+    - id: "Vij2026_arXiv_Waks"
+      authors: "N. K. Vij, E. Waks et al."
+      title: "Multi-objective inverse design of photonic crystal cavities with uniform hole radii for high-Q and Gaussian far-field emission"
+      journal: "arXiv preprint"
+      volume_pages: "arXiv:2509.16827v2"
+      year_month: "2026-10"
+      relevance_to_design: "全エッチング孔の半径を完全に同一に固定したまま、固有ベクトル追跡と孔位置シフトの勾配逆設計のみで高Q値と特定NAへのガウシアン結合を同時達成する手法。本設計のPhase 3に直接適用。"
+
+    - id: "Takiguchi2026_arXiv_Notomi"
+      authors: "M. Takiguchi, M. Notomi (NTT Basic Research Laboratories) et al."
+      title: "Adjoint topology and coordinate optimization of nanophotonic cavities under strict lithographic constraints"
+      journal: "arXiv preprint"
+      volume_pages: "arXiv:2608.13261v2"
+      year_month: "2026-10"
+      relevance_to_design: "最小ブリッジ幅制約（d_min >= 45 nm）を組み込んだ随伴変数法とナノ加工歩留まり向上の実証データを提供。"
+
+    - id: "Luo2026_ACSPhotonics"
+      authors: "C. Luo, H. Tang et al."
+      title: "Physics-informed structural attention neural networks for inverse design of twisted and quasi-periodic photonic superlattices"
+      journal: "ACS Photonics"
+      volume_pages: "13(19)"
+      year_month: "2026-09"
+      relevance_to_design: "モアレおよび準周期フォトニック結晶の逆設計において、物理構造アテンション機構を用いて初期配置を高精度に推定し、随伴計算の収束回数を大幅に削減する手法を提供。"

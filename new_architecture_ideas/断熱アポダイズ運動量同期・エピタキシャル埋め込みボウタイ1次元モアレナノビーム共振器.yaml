@@ -1,0 +1,325 @@
+# ==============================================================================
+# AML-EB-MPhC 共振器 統合シミュレーション仕様書・解析手順書
+# 構造名称: 断熱アポダイズ運動量同期・エピタキシャル埋め込みボウタイ1次元モアレナノビーム共振器
+# (Adiabatically Mode-Locked Epitaxial-Bowtie 1D Moiré Nanobeam Cavity)
+# 作成日: 2026-10-15
+# バージョン: 1.0.0
+# ==============================================================================
+
+metadata:
+  device_id: "AML-EB-MPhC-1550-v1"
+  architecture_class: "1D Hybrid Singulonic-Moiré Flatband Nanobeam Cavity"
+  target_application:
+    - "Sub-100 nW Thresholdless On-Chip Nanolaser (CW / High-Speed Direct Modulation)"
+    - "Room-Temperature Strong-Coupling Cavity QED Platform"
+  target_wavelength_nm: 1550.0
+  target_frequency_THz: 193.414
+
+# ==============================================================================
+# 1. 目標性能指標 (Target Performance Benchmarks)
+# ==============================================================================
+target_performance_metrics:
+  quality_factor:
+    high_q_mode_N20: 5.0e+6          # 無摂動・理想同期時: 5×10^6 〜 1×10^7
+    high_speed_mode_N10: 5.0e+4      # 100 GHz超高速直接変調モード設計時
+    post_fabrication_mitigated: 3.0e+6 # 微細加工誤差＋5対策適用後の実効保証Q値
+  normalized_mode_volume:
+    in_cubic_wavelength_lambda3: 2.5e-5   # V_m / λ^3
+    in_material_wavelength_lambda_n3: 1.1e-3 # V_m / (λ/n_core)^3
+  confinement_and_coupling:
+    gain_overlap_factor_Gamma_g: 0.95     # 活性コア内の電界エネルギー集中率
+    theoretical_purcell_factor_Fp: 1.08e+6
+    clamped_effective_purcell_Fp_eff: 120.0 # 発光体スペクトル幅による実効クランプ値
+    spontaneous_emission_factor_beta: 0.999
+  laser_characteristics:
+    optical_threshold_power_nW: 35.0
+    electrical_threshold_current_nA: 55.0
+    direct_modulation_3dB_bandwidth_GHz: 115.0 # N=10 (Q=5e4) 設定時
+    energy_efficiency_fJ_per_bit: 0.08
+
+# ==============================================================================
+# 2. 材料仕様・物性パラメータ (Materials & Physical Properties Specification)
+# ==============================================================================
+materials_specification:
+  active_core:
+    material_name: "Strain-Compensated InGaAsP MQW / Stacked InAs/InP QDs"
+    refractive_index_1550nm: 3.550
+    bandgap_wavelength_nm: 1545.0
+    nonlinear_kerr_n2_m2_per_W: 4.5e-17
+    two_photon_absorption_beta_TPA_cm_per_GW: 45.0
+    carrier_plasma_dn_dN_cm3: -1.8e-20
+    thermo_optic_dn_dT_per_K: 2.4e-4
+    surface_recombination_velocity_cm_per_s: 150.0 # InP埋め込みヘテロ(BH)界面により極小化
+    differential_gain_dg_dN_cm2: 1.2e-15
+
+  semiconductor_cladding:
+    material_name: "Semi-insulating / Laterally p-i-n Doped InP"
+    refractive_index_1550nm: 3.170
+    bandgap_wavelength_nm: 920.0 # 1550 nm帯で完全透明（二光子吸収も抑制）
+    thermal_conductivity_W_per_mK: 68.0
+    thermo_optic_dn_dT_per_K: 2.0e-4
+
+  dielectric_bowtie_wedge_and_trench_fill:
+    material_name: "ALD Aluminum Oxide (Al2O3)"
+    refractive_index_1550nm: 1.650
+    thermal_conductivity_W_per_mK: 30.0
+    role: "電束密度の連続性 D_y = const により高屈折率活性コアへ電界を押し込む低屈折率くさび"
+
+  sub_cladding_heat_sink:
+    material_name: "Crystalline AlN / SiO2 Bonded Substrate"
+    refractive_index_1550nm: 2.050 # AlN薄膜 (または 1.444 for SiO2)
+    thermal_conductivity_W_per_mK: 285.0 # エアブリッジ構造の熱抵抗ボトルネックを解消
+
+# ==============================================================================
+# 3. 構造ジオメトリ仕様書 (Structural Geometry & Mathematical Specification)
+# ==============================================================================
+geometry_specification:
+  coordinate_system:
+    x_axis: "ナノビーム導波路長手方向（モアレ超格子周期方向、原点 x=0 はボウタイ中心）"
+    y_axis: "ナノビーム幅方向（横方向p-i-n接合および電界主偏光 E_y 方向、原点 y=0 は導波路中心軸）"
+    z_axis: "エピタキシャル成長・スラブ厚さ方向（原点 z=0 はスラブ厚み中心）"
+
+  nanobeam_waveguide:
+    total_length_um: 18.50
+    base_width_w0_nm: 680.0
+    slab_thickness_h_nm: 250.0
+    sidewall_verticality_target_deg: 90.0
+    max_allowable_sidewall_tilt_deg: 0.20 # 等開口面積(Iso-Area)設計によりRIEラグを排除
+
+  central_epitaxial_bowtie_singularity:
+    description: "中心AA局在サイトに配置される全固体埋め込みヘテロ(BH)ボウタイ特異点コア"
+    bh_regrowth_box_length_Lx_nm: 480.0
+    bh_regrowth_box_width_Ly_nm: 140.0
+    bowtie_bridge_tip_width_wtip_nm: 5.0    # ALEトリミング後の最終ブリッジ幅 (初期EBL時は25 nm)
+    bowtie_opening_angle_theta_bt_deg: 95.0 # InP結晶ファセット面と整合させた異方性ロッキング角
+    bowtie_tip_radius_of_curvature_rtip_nm: 8.0
+    al2o3_wedge_apex_separation_nm: 5.0     # 高屈折率コア(n=3.55)を両側から挟み込むAl2O3くさび間隔
+
+  moire_superlattice_and_apodization:
+    description: "1次元二重周期重畳グレーティングと断熱ガウシアン包絡線アポダイゼーション"
+    unit_cell_ratio_N: 20                   # 高Q仕様: N=20 (高速変調仕様: N=10)
+    outer_lattice_period_a1_nm: 440.0       # a1 = 2N / (2N+1) * a0
+    outer_lattice_period_a2_nm: 462.0       # a2 = 2(N+1) / (2N+1) * a0 (a2/a1 = 21/20)
+    moire_supercell_period_Lambda_M_um: 9.24
+    apodization_transition_length_Lapo_um: 1.80 # 中心から左右約4ユニットセルで断熱遷移
+    mismatch_parameter_equation: "delta(x) = delta_inf + (delta_0 - delta_inf) * exp(-x^2 / (2 * L_apo^2))"
+    delta_inf_value: 0.04878                # 外周フラットバンド領域の不整合度
+    delta_0_value: 0.08250                  # 中心ボウタイ領域の局所実効屈折率整合デチューニング
+
+  momentum_space_mode_locking_and_iso_area_rule:
+    description: "ライトコーン内(|kx| < omega/c)への高次モアレ散乱を相殺する逆位相補償と等面積制約"
+    iso_trench_area_constraint: true
+    constant_trench_area_nm2: 38000.0       # 全てのAl2O3充填スリットの開口面積を一定に固定（RIEラグ防止）
+    trench_length_lx_nm: 120.0
+    trench_width_ly_nm: 316.7
+    sub_slot_phase_shift_dx_sync_ratio: 0.120 # 単位胞内の副スリット位置を0.12*aシフトし第10次放射波を逆位相相殺
+    width_envelope_modulation_equation: "w(x) = w0 - dw_max * exp(-x^2 / (2 * L_apo^2)) * cos(G_M * x)"
+    dw_max_nm: 24.0
+
+  topological_and_nonlinear_compensation:
+    ssh_topological_pinning:
+      enabled: true
+      description: "x=0を境に単位胞内のスリット対間隔を反転させ、Zak位相を0からpiへ切替（電界の腹をx=0に固定）"
+      left_domain_zak_phase_rad: 0.0
+      right_domain_zak_phase_rad: 3.14159265
+      dimerization_contrast_eta_ssh: 0.08
+    pre_chirped_nonlinear_bias:
+      enabled: true
+      description: "発振時のキャリアプラズマ効果および熱光学シフトをあらかじめ差し引いたコールドキャビティ設計"
+      cold_cavity_wavelength_offset_nm: +0.45 # 発振定常状態での -0.45 nm ブルーシフトを相殺
+
+# ==============================================================================
+# 4. シミュレーション実行手順書 (Simulation Procedure & Solver Runbook)
+# ==============================================================================
+simulation_procedure:
+  recommended_solvers:
+    time_domain: "Meep (3D FDTD) / Ansys Lumerical FDTD"
+    frequency_domain: "COMSOL Multiphysics (RF/Wave Optics Module 3D FEM)"
+    optoelectronic_thermal: "Lumerical CHARGE & HEAT / Synopsys Sentaurus TCAD"
+
+  step_1_domain_and_boundary_setup:
+    simulation_box_size_um:
+      Lx: 22.0
+      Ly: 4.0
+      Lz: 3.5
+    boundary_conditions:
+      x_boundaries: "PML (Perfectly Matched Layer, thickness = 1.5 um, 16 layers, polynomial grading m=3.5)"
+      y_boundaries: "PML (thickness = 1.2 um)"
+      z_boundaries: "PML (thickness = 1.2 um)"
+    symmetry_exploitation:
+      ideal_design_run:
+        y_mirror_symmetry: "Odd (Anti-symmetric for E_x, E_z; Symmetric/Even for dominant E_y component)"
+        x_mirror_symmetry: "Even (Symmetric for E_y at x=0 in ideal symmetric structure)"
+        z_mirror_symmetry: "Even (if symmetric top/bottom cladding; disable when sub-cladding substrate is included)"
+      tolerance_asymmetry_run:
+        note: "ボウタイ位置ずれ(Δx, Δy)や側壁傾斜(θ_tilt)を評価する際は、対応する鏡映対称境界を必ず解除(Disable)してフルドメイン計算を行うこと。"
+
+  step_2_multi_scale_mesh_generation:
+    critical_warning: "中心ボウタイ先端(5 nm)とナノビーム全体(18.5 um)で空間スケールが4000倍異なるため、均一メッシュは厳禁。必ず3段階の局所リファインメントメッシュを適用すること。"
+    tier_1_singularity_core_mesh:
+      region: "|x| <= 150 nm, |y| <= 100 nm, |z| <= 150 nm"
+      max_cell_size_dx_dy_dz_nm: [0.25, 0.25, 1.0] # 5 nmブリッジ幅に対して最低20セルを確保
+    tier_2_apodization_and_trench_interfaces:
+      region: "|x| <= 2.5 um, |y| <= 400 nm, |z| <= 150 nm"
+      max_cell_size_dx_dy_dz_nm: [2.0, 2.0, 4.0]
+    tier_3_outer_moire_and_background:
+      region: "Full simulation domain"
+      max_cell_size_dx_dy_dz_nm: [12.0, 12.0, 15.0] # 媒質内波長(λ/n ≈ 436 nm)の約1/36
+    subpixel_smoothing: "Enable anisotropic dielectric averaging (Meep subpixel_tol = 1e-4 / Lumerical Conformal Variant 0)"
+
+  step_3_excitation_and_eigenmode_extraction:
+    source_configuration:
+      type: "Electric Dipole Point Source (J_y)"
+      position_nm: [0.0, 0.0, 0.0] # ボウタイ中心の最大電界点に配置
+      polarization: "E_y (TE-like Dielectric Flatband Mode)"
+      center_wavelength_nm: 1550.0
+      spectral_bandwidth_nm: 40.0
+      pulse_cutoff_time_fs: 150.0
+    time_stepping_and_harminv:
+      courant_factor_S: 0.45
+      total_simulation_time_fs: 8000.0 # 高Q(Q>10^6)モードの減衰包絡線を正確に抽出するためフィルタ対角化法を併用
+      analysis_method: "Filter Diagonalization Method (Harminv) applied after source turn-off (t > 300 fs)"
+    fem_eigenfrequency_alternative:
+      solver: "ARPACK / MUMPS Direct Eigenvalue Solver around λ = 1550 nm"
+      convergence_tolerance: 1.0e-9
+
+  step_4_post_processing_and_physics_evaluation:
+    quality_factor_decomposition:
+      description: "共振器周囲を取り囲む6面の閉曲面ポインティングフラックス積分により損失内訳を分離"
+      equations:
+        - "Q_total = omega_0 * U_total / P_total_loss"
+        - "1 / Q_total = 1 / Q_wg_x (導波路端漏れ) + 1 / Q_rad_vertical (上下ライトコーン放射) + 1 / Q_rad_side (側面散乱)"
+    mode_volume_and_overlap_integrals:
+      integration_grid: "Use Tier-1 fine grid interpolation around the central active core"
+      equations:
+        - "U_e(r) = 0.5 * eps_0 * n^2(r) * (|E_x|^2 + |E_y|^2 + |E_z|^2)"
+        - "V_m = (Integral_all U_e(r) d^3r) / max_{r in active_core}[U_e(r)]"
+        - "Gamma_g = (Integral_{active_core} U_e(r) d^3r) / (Integral_all U_e(r) d^3r)"
+    momentum_space_spectrum_analysis:
+      description: "スラブ上面から z = +h/2 + 30 nm の平面で複素電界 E_y(x, y) を抽出し、2次元空間フーリエ変換を実行"
+      equation: "E_tilde(k_x, k_y) = Integral E_y(x, y) * exp(-i * (k_x * x + k_y * y)) dx dy"
+      light_cone_leakage_fraction: "eta_LC = (Integral_{k_x^2 + k_y^2 < (omega_0/c)^2} |E_tilde|^2 dk_x dk_y) / (Integral_all |E_tilde|^2 dk_x dk_y)"
+      pass_criterion: "eta_LC < 1.0e-5 (断熱アポダイズと運動量空間モード同期が正常に機能していることの検証指標)"
+
+  step_5_fabrication_tolerance_monte_carlo_sweep:
+    description: "加工誤差と非対称性に対するロバスト性検証および5対策の効果確認プロトコル"
+    sweep_cases:
+      case_A_bowtie_longitudinal_misalignment:
+        parameter: "Delta_x (ボウタイ中心とモアレAA中心のx方向ずれ)"
+        sweep_range_nm: [0.0, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0]
+        compare_configurations: ["SSHトポロジカル位相なし(従来)", "SSHトポロジカル位相ピン留めあり(対策3)"]
+      case_B_random_lattice_disorder:
+        parameter: "sigma_pos (全スリット位置のガウス乱数揺らぎ標準偏差)"
+        sweep_range_nm: [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 5.0]
+        monte_carlo_ensembles_per_point: 30
+        active_tuning_test: "各乱数サンプルに対し、左右クラッドの屈折率差 Delta_n_EO を -1e-3 〜 +1e-3 でスイープし、Q値の事後回復率を算出(対策5)"
+      case_C_sidewall_tilt_asymmetry:
+        parameter: "theta_tilt (エッチング側壁の垂直からの傾斜角)"
+        sweep_range_deg: [0.0, 0.1, 0.2, 0.4, 0.8, 1.5, 2.5]
+        monitor_target: "TM様スラブ連続体モード(E_z成分)への偏光変換損失レート"
+
+  step_6_laser_rate_equation_and_thermal_co_simulation:
+    coupled_rate_equations:
+      carrier_equation: "dN_c/dt = (eta_i * I)/(q * V_a) - A_nr * N_c - B_0 * (1 - Gamma_g + Fp_eff * Gamma_g) * N_c^2 - C_Aug * N_c^3 - v_g * g(N_c) * S / V_m"
+      photon_equation: "dS/dt = (Gamma_g * v_g * g(N_c) - omega_0 / Q_total) * S + beta * B_0 * (1 - Gamma_g + Fp_eff * Gamma_g) * N_c^2 * V_a"
+    outputs_to_generate:
+      - "Light-In / Current-In vs. Light-Out (L-L / L-I) Curve (Log-Log plot from 1 nA to 100 uA)"
+      - "Small-Signal Modulation Response H(f) and 3dB Bandwidth f_3dB vs. Bias Current"
+      - "Steady-State 3D Temperature Distribution T(x, y, z) and Thermal Resistance R_th (K/mW)"
+
+# ==============================================================================
+# 5. 微細加工・誤差対策プロセス仕様 (Fabrication & Countermeasure Specs)
+# ==============================================================================
+fabrication_and_countermeasures_spec:
+  countermeasure_1_self_aligned_monolithic_ebl_and_ale:
+    step_1: "MOVPE選択再成長により、アライメント余裕の大きい広幅矩形(480 nm × 140 nm)のInGaAsP埋め込みヘテロ(BH)コアを形成"
+    step_2: "100 kV単一ショットEBLにより、中心の逆ボウタイトレンチ(初期ブリッジ幅25 nm)と外周1Dモアレ周期スリットを同一フィールド内で一括描画（相対位置ずれ Δx, Δy < 0.3 nm を実現）"
+    step_3: "低ダメージICP-RIEエッチング後、デジタル原子層エッチング(Digital ALE: O2プラズマ自己制限酸化 + 低バイアスBCl3除去、0.28 nm/cycle)を35サイクル実行し、その場PLモニター下でブリッジ幅を 5.0 ± 0.3 nm へ精密縮小"
+    step_4: "大気非曝露(In-situ)または直後のALDによりAl2O3を300℃でボイドレス埋め込み・表面パッシベーション"
+
+  countermeasure_2_crystallographic_facet_locking:
+    wafer_orientation: "InP (100) substrate"
+    nanobeam_alignment_axis: "[011] crystallographic direction"
+    facet_stabilization: "ALE後の希薄異方性処理によりボウタイ斜面を原子レベルで平坦な結晶ファセット面に自己整合固定（界面ラフネス < 0.2 nm）"
+
+  countermeasure_5_post_fabrication_active_tuning_electrodes:
+    configuration: "ナノビーム長手方向の左右クラッド領域(x < -0.5 um および x > +0.5 um)に分割配置された独立位相トリミング電極"
+    tuning_mechanism: "Electro-Optic (Pockels / Carrier-depletion) & Micro-heater Thermo-Optic Phase Trimming"
+    max_tuning_index_range_dn: 1.5e-3
+    tuning_power_consumption_uW: 12.0
+
+# ==============================================================================
+# 6. 関連論文・理論基盤リファレンス (Key Reference Literature 2021-2026)
+# ==============================================================================
+related_literature:
+  - id: "Wang2026_NanoLett_1DBowtieMoire"
+    authors: "Y. Wang, Y. Liao, F. Tian, T. Zhou"
+    title: "Dielectric-Mode 1D Moiré Photonic Crystal Nanobeam Nanolasers Integrated with Nanobowties"
+    journal: "Nano Letters"
+    volume_issue_pages: "26(35), 11696-11701"
+    year_month: "2026-08"
+    key_metrics: "Q = 4.7e4, Vm = 0.1(λ/n)^3, P_th = 2.26 kW/cm^2 (~0.8 uW), β = 0.05"
+    relevance_to_this_design: "1Dモアレナノビームと中心ナノボウタイの統合および『誘電体モード』による高利得結合の直接的な先行実証。本設計(AML-EB-MPhC)は、同論文の課題であった中心接合部の散乱損失(Q=4.7e4)を断熱アポダイズで解消し、さらに中空スリットを埋め込みヘテロコアへ置き換えた発展形にあたる。"
+
+  - id: "Ma2026_NatRevPhys_Singulonics"
+    authors: "R.-M. Ma, K. L. Tsakmakidis, H. Luan, Y.-H. Ouyang"
+    title: "Singular Nanophotonics and Sub-Diffraction Dielectric Confinement (Singulonics)"
+    journal: "Nature Reviews Physics"
+    volume_issue_pages: "Review Article"
+    year_month: "2026-03"
+    key_metrics: "Vm = 5e-4 λ^3 to 5e-7 λ^3 without Ohmic loss"
+    relevance_to_this_design: "誘電体ボウタイ先端におけるマクスウェル境界条件由来の運動量発散（Narwhal波動関数）の理論体系。本設計の中心特異点コア設計の理論的基礎。"
+
+  - id: "Ouyang2024_Nature_SingularNanolaser"
+    authors: "Y.-H. Ouyang, H.-Y. Luan, Z.-W. Zhao, W.-Z. Mao, R.-M. Ma"
+    title: "Singular dielectric nanolaser with atomic-scale field localization"
+    journal: "Nature"
+    volume_issue_pages: "632(8024), 287-293"
+    year_month: "2024-08"
+    key_metrics: "Vm = 0.0005 λ^3 (1 nm ALD bowtie gap in 2D twisted lattice)"
+    relevance_to_this_design: "ツイスト格子とALDボウタイの融合による回折限界打破の初実証。本設計では同論文の『空気ギャップ局在』を『高屈折率活性半導体コア局在』へと反転させている。"
+
+  - id: "Ma2022_FundamRes_MomentumModeLocking"
+    authors: "R.-M. Ma, H.-Y. Luan, Z.-W. Zhao, Z.-K. Shao et al."
+    title: "Mode locking in momentum space for ultrahigh-Q twisted photonic lattice nanocavities"
+    journal: "Fundamental Research"
+    volume_issue_pages: "3(4), 537-543"
+    year_month: "2022-11"
+    key_metrics: "Theoretical Q > 2.9e11, Vm = 0.048 λ^3"
+    relevance_to_this_design: "逆格子空間における高次モアレ散乱チャネルの逆位相キャンセル（運動量空間モード同期）の理論基盤。本設計のサブスロット位相シフト設計に適用。"
+
+  - id: "Ito2024_2026_KeioUTokyo_1DMoireNanobeam"
+    authors: "T. Ito, S. M. Trushin, S. Ito, S. Iwamoto, Y. Ota"
+    title: "1D Moiré Photonic Crystal Nanobeam Cavities and Robustness against Structural Disorder"
+    journal: "CLEO-PR (2024) / PECS-XIV (2025) / Optics Express 34(20), 38011 (2026-09)"
+    volume_issue_pages: "34(20), 38011"
+    year_month: "2026-09"
+    key_metrics: "Exponential Q scaling up to 10^7 with constant Vm = 0.5(λ/n)^3; Robust localization under 20 nm disorder"
+    relevance_to_this_design: "1Dモアレナノビームにおいてモード体積を膨張させずに周期数Nの拡大でQ値を10^7まで指数関数的に高めるスケーリング則、および構造揺らぎに対するフラットバンド局在の頑健性の根拠。"
+
+  - id: "Wang2025_NanoLett_1DMoireNanobeamLaser"
+    authors: "Y. Wang, H. Li, Q. Liao, T. Zhou"
+    title: "Single-Mode 1D Moiré Flatband Nanobeam Lasers with High Thermal Stability"
+    journal: "Nano Letters"
+    volume_issue_pages: "DOI: 10.1021/acs.nanolett.5c04364"
+    year_month: "2025-11"
+    key_metrics: "Stable single-mode lasing up to 64.4 P_th, N=20 supercell"
+    relevance_to_this_design: "1Dモアレナノビーム構造における高励起下での単一モード安定性と温度安定性の実証データ。"
+
+  - id: "Tang2026_Optica_MoireReview"
+    authors: "H. Tang, X. Ni, A. Zalogina, H. Quard, N. Coste, I. Aharonovich"
+    title: "Moiré Nanophotonics: Fundamentals, Cavities, and Applications"
+    journal: "Optica"
+    volume_issue_pages: "13(6), 1007-1019"
+    year_month: "2026-05"
+    key_metrics: "Comprehensive benchmarking of Q (10^3 to 10^11) and Vm (10^-4 to 10 λ^3)"
+    relevance_to_this_design: "モアレ共振器全般における有限サイズ効果、決定論的スーパーセル設計、および欠陥耐性の包括的指針。"
+
+  - id: "Mao2021_NatNanotechnol_MagicAngleLaser"
+    authors: "X.-R. Mao, Z.-K. Shao, H.-Y. Luan, S.-L. Wang, R.-M. Ma"
+    title: "Magic-angle lasers in nanostructuredagraphene-like photonic superlattices"
+    journal: "Nature Nanotechnology"
+    volume_issue_pages: "16(10), 1099-1105"
+    year_month: "2021-10"
+    key_metrics: "Q = 4.3e5, Vm < (λ/n)^3, P_th = 6 kW/cm^2"
+    relevance_to_this_design: "モアレフォトニック結晶レーザーの原点であり、L-L曲線や発振しきい値改善率を評価する際のベースライン比較基準。"
