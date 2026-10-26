@@ -1,0 +1,47 @@
+# =============================================================================
+# gemini-workspace .gitignore
+# WORKFLOW.md §6.2（大きいファイルの扱い方：Tier 3 / Tier 4）に準拠
+# =============================================================================
+
+# --- Tier 4: 大容量シミュレーションダンプ・動画（Gitコミット厳禁） ---
+*.h5
+*.hdf5
+*.mp4
+*.avi
+*.mov
+
+# --- Tier 3: 中規模生データ・CADマスク・チェックポイント ---
+*.gds
+*.oas
+*.npz
+*.pkl
+*.pickle
+*checkpoint*
+outputs/**/raw_*.csv
+outputs/**/error.log
+
+# ※ error_excerpt.log（5KB以内の抜粋）や summary.csv は追跡対象とする
+!outputs/**/error_excerpt.log
+!outputs/**/summary.csv
+
+# --- Python キャッシュ・仮想環境 ---
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# --- OS・エディタ一時ファイル・秘密情報 ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+.env
+*.secret*
+*.pem
+*.key
+

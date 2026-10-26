@@ -1,32 +1,42 @@
-# タスク定義（契約書）。運用ルールは WORKFLOW.md を参照。
+# タスク定義（契約書：gemini タスク用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
 # ファイル名: YYYYMMDD-連番-短いタイトル.yaml で tasks/ready/ に置く。
-# 人間が実行するシミュレーション・数値計算用は tasks/template-human.yaml を使う。
+# ※論文・大型資料の要約（*.summary.md作成）はミューではなく Antigravity が直接行う。
+# ※ミュー停止・タイムアウト・緊急時は Antigravity が assignee: antigravity として本タスクを代行する。
 
 title: （タスクのタイトル）
-executor: gemini     # gemini（ミューが Gemini チャットで実行）
-size: small          # small | large
+executor: gemini     # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: small          # small（〜10分） | large（長文・コード生成等）
 priority: 中          # 高 | 中 | 低
 created: YYYY-MM-DD
 model: おまかせ       # 使いたいモデルがあれば（例: 3.1 Pro）
+depends_on: []       # 前提タスクのファイル名リスト（無ければ空 []）
 
 purpose: |
-  （何のためにやるのか）
+  （何のためにやるのか。research_policy.md の対応章・RQ・ロードマップ段階があれば明記）
 
 input:
   prompt: |
-    （Gemini への指示文。そのまま貼り付けて使う）
-  files: []          # 参照ファイルのリポジトリ内パス（テキスト形式のみ）。無ければ空でよい
+    （Gemini への指示文。そのまま貼り付けて使う。
+      ・背景と目的
+      ・出力ファイルごとの具体的な要件・変数名・単位系
+      ・厳守事項（省略禁止、暗算数値には [E3:未検算] を付与、1ファイル10,000字以内）
+      を明記すること）
+  files: []          # ミューが読み込む参照ファイルのリポジトリ内パス（テキスト形式のみ、合計30,000字以内）。
+                     # 25KB超の大型ファイルやPDFは指定せず、Antigravityが作成した *.summary.md や抜粋を指定すること。
 
 output:
   format: markdown   # markdown | yaml | json | csv | text | code
-  files:             # outputs/<タスク名>/ に作る成果品ファイル名。長い場合は分割して列挙
+  files:             # outputs/<タスク名>/ に作る成果品ファイル名（1ファイル10,000字以内。長い場合は分割して列挙）
     - result.md
 
 notes: |
   （注意点があれば）
 
-# ↓ここから下は実行者が更新する（着手・完了の記録）
-assignee:            # claude | antigravity | user
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status:              # running | completed | partial | error | superseded | canceled
+superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee:            # muse | claude | antigravity
 started_at:          # YYYY-MM-DD HH:MM JST
 completed_at:        # YYYY-MM-DD HH:MM JST
 outputs:             # outputs/<タスク名>/ へのパス

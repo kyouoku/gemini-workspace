@@ -277,16 +277,18 @@ flowchart TD
 
 ## 8. 資料追加・管理方針およびワークスペース運用
 
-研究の進展に伴い、新しい資料（文献、実測データ、設計データ等）が順次追加されます。以下のディレクトリ構造と `WORKFLOW.md` の運用規則に従います（★は未作成で、資料が追加された時点で作成）。
+研究の進展に伴い、新しい資料（文献、実測データ、設計データ等）が順次追加されます。以下のディレクトリ構造と `WORKFLOW.md`（ミュー実行規約）・`TASK_MANAGEMENT.md`（タスク振り分け・ファイル管理規約）に従います（★は未作成で、資料が追加された時点で作成）。
 
 ```
 gemini-workspace/
 ├── README.md                   # ワークスペース全体のインデックス
-├── WORKFLOW.md                 # タスク運用ルール（Muse / Antigravity 共通）
+├── WORKFLOW.md                 # 【軽量】ミュー実行手順・読込ファイル定義・Antigravity代行ルール
+├── TASK_MANAGEMENT.md          # 【管理】タスク振り分け詳細・起票基準・大型/旧ファイル管理ルール
 ├── research_policy.md          # 本ドキュメント（研究方針・全体統括）
 ├── pmp.md                      # 計算機・MPIシミュレーション環境仕様書
+├── .gitignore                  # 大容量ダンプ(.h5)・CAD(.gds)・生データ等のGit除外定義
 │
-├── simulation/                 # 日常研究用FDTD電磁界シミュレーションコード群
+├── simulation/                 # 日常研究用FDTD電磁界シミュレーションコード群（正本）
 │   ├── run_sim.py, my_geometry.py, my_mp_setup.py, my_calculation_setup.py, my_analysis.py
 │   └── README.md
 │
@@ -296,26 +298,25 @@ gemini-workspace/
 │
 ├── materials/                  # 入力資料
 │   ├── ボウタイ型モアレフォトニック結晶共振器.pdf   # REF-01（現状は直下に配置）
+│   ├── extracted/              # ★Antigravityが作成する構造化ダイジェスト(*.summary.md)・抽出テキスト
 │   ├── papers/                 # ★学術論文PDF
 │   ├── experimental_data/      # ★実験・測定データ（SEM像、スペクトル、L-I曲線等）
 │   └── designs/                # ★CAD、GDSIIマスクレイアウト
 │
 ├── tasks/
-│   ├── template.md             # タスク雛形
-│   ├── ready/  doing/  done/   # タスク状態
-├── outputs/                    # 各タスクの成果品・解析レポート
-└── logs/                       # 日次実行ログ
+│   ├── template.yaml           # gemini タスク雛形（ミュー主力 / Antigravity 代行可）
+│   ├── template-human.yaml     # human タスク雛形（ユーザー実行用）
+│   ├── runbook-template.md     # human タスク手順書（RUNBOOK.md）雛形
+│   ├── ready/  doing/  done/   # タスク状態（Active / Frozen）
+│   └── archive/                # ★旧フェーズ・差し替え済(superseded)・中止(canceled)タスクの退避先
+├── outputs/                    # 各タスクの成果品・実行パッケージ（run.py, RUNBOOK.md, results/summary.csv, result.yaml）
+└── logs/                       # 日次実行ログ（月次で logs/archive/ へ退避）
 ```
 
-### 8.1 資料追加・タスク進行フロー
-1. **資料の配置**: 追加された資料は `materials/` または `new_architecture_ideas/` に格納する。
-2. **方針書の改訂**: `research_policy.md` の §10 目録と該当章を更新し、版表に変更点を追記する。新しい数値には §1.1 のエビデンスタグを付ける。
-3. **タスクの起票**: `tasks/ready/` に仕様書・資料に基づく解析タスク（例: `YYYYMMDD-01-moire-waveguide-dispersion.md`）を `tasks/template.md` に従って起票し、AIエージェント（Antigravity / Muse）と連携して順次消化する。
-
-> [!WARNING]
-> **要調整事項**
-> * `WORKFLOW.md` は「大きなバイナリファイルは置かない」としていますが、本方針では論文PDF・SEM像・GDSII の追加を予定しています（REF-01 は既に 5.5 MB）。Git LFS、研究室 NAS などの外部保存（リポジトリにはパスとメタデータのみ置く）といった扱いを決めてください。
-> * 担当者名の表記が `README.md`（Muse / Antigravity）と `WORKFLOW.md`（claude / antigravity / user）で異なります。統一してください。
+### 8.1 資料追加・タスク進行・ファイル新陳代謝の概要（詳細は `TASK_MANAGEMENT.md`）
+1. **資料のダイジェスト化（Antigravity 専任：A-1）**: 論文 PDF や 25 KB 超の大型文書はミューに直接読ませず、**Antigravity が 3,000〜5,000 字の構造化ダイジェスト（`materials/extracted/*.summary.md`）を作成**してミューの入力コンテキストを節約する。
+2. **理論導出・コード作成（ミュー主力：G-1〜G-5 / 停止時は Antigravity 代行）**: 論文要約以外の理論導出、`run.py`・`RUNBOOK.md` 生成、結果 CSV 解析、エラー修正パッチ作成は `executor: gemini` タスクとしてミューが担う（ミュー停止時は Antigravity が `assignee: antigravity` として代行）。
+3. **計算実行（User 専任：H-1〜H-2）と正本への昇格（Antigravity：A-5）**: `status: prepared` になった計算パッケージをユーザーが実行し、§7.2 の収束確認を満たした計算値を `[E2]` として本方針書および `simulation/*.py` へ昇格統合する。
 
 ---
 
@@ -350,7 +351,7 @@ flowchart LR
 | **SPEC-02** | 仕様書 | *断熱アポダイズ運動量同期・エピタキシャル埋め込みボウタイ1次元モアレナノビーム共振器* | `new_architecture_ideas/断熱アポダイズ運動量同期・エピタキシャル埋め込みボウタイ1次元モアレナノビーム共振器.yaml` | 1Dモアレナノビーム・BHボウタイ・AlN放熱による電気駆動共振器構想 [E3] |
 | **ENV-01** | 環境書 | *シミュレーション実行環境ドキュメント* | `pmp.md` | HP Z840（128 GB RAM）、Conda `pmp`、PyMeep 1.24.0、MPB 1.11.1、MPICH |
 | **CODE-01** | コード | *電磁界シミュレーションモジュール群* | `simulation/` | 日常研究で使用するFDTD・Harminv・モード解析スクリプト一式 |
-| **OPS-01** | 運用 | *運用ルール* | `WORKFLOW.md` | タスクの起票・着手・完了の手順 |
+| **OPS-01** | 運用 | *コア運用ルール・タスク管理規約* | `WORKFLOW.md`, `TASK_MANAGEMENT.md` | ミュー実行手順、3者のタスク振り分け、フォールバック、ファイル管理 |
 
 *(※ 今後、新たな資料・論文・測定データが追加され次第、本テーブルに順次追記されます)*
 
