@@ -27,18 +27,18 @@
 ## 手順
 
 1. Conda環境 `pmp` をアクティベートし、リポジトリルートへ移動する。
-   ~~~bash
+   ```bash
    conda activate pmp
    cd /path/to/gemini-workspace
-   ~~~
+   ```
 
 2. **一括実行する場合（推奨）**：20プロセスMPI並列で3軸すべてのスイープを実行し、標準出力を `run.log` に保存する。
-   ~~~bash
+   ```bash
    mpirun -np 20 python outputs/20261027-02-p0-cavity-global-convergence/run.py --sweep all 2>&1 | tee outputs/20261027-02-p0-cavity-global-convergence/run.log
-   ~~~
+   ```
 
 3. **軸ごとに分割実行する場合（段階的確認・メモリ節約時）**：`--sweep {res,nring,pml}` を個別に指定して実行できる。`run.py` は既存の `results/summary.csv` を自動マージして `convergence_3panels.png` を更新する設計になっている。
-   ~~~bash
+   ```bash
    # ① 解像度スイープ (res = 55, 70, 85)
    mpirun -np 20 python outputs/20261027-02-p0-cavity-global-convergence/run.py --sweep res 2>&1 | tee -a outputs/20261027-02-p0-cavity-global-convergence/run.log
 
@@ -47,7 +47,7 @@
 
    # ③ PML距離スイープ (dist_to_pml = (0.35,0.55), (0.55,0.75), (0.75,0.95))
    mpirun -np 20 python outputs/20261027-02-p0-cavity-global-convergence/run.py --sweep pml 2>&1 | tee -a outputs/20261027-02-p0-cavity-global-convergence/run.log
-   ~~~
+   ```
    （※ツイスト角を現行ベースライン `3.50 deg` や REF-01 条件 `3.89 deg` に変更して比較する場合は `--twist 3.50` または `--twist 3.89` を付与する。）
 
 ## 出す必要がある成果物
