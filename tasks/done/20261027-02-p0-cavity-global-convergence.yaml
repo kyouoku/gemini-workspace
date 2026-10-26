@@ -1,0 +1,78 @@
+# タスク定義（契約書：gemini タスク用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+
+title: "P0-②: 2Dツイスト格子ナノ共振器の解像度・リング数 N_ring・PML距離 3点収束確認ドライバ作成"
+executor: gemini     # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: large          # small（〜10分） | large（長文・コード生成等）
+priority: 高          # 高 | 中 | 低
+created: 2026-10-27
+model: おまかせ
+depends_on: []
+
+purpose: |
+  【分類 G-3 / ロードマップ P0-② / RQ1（research_policy.md §4.1, §7.2-2, §7.2-5）】
+  ベースライン共振器（singular_bowtie_phc）の共振周波数 f と品質係数 Q を [E2]（数値収束確認済み）へ昇格させるため、
+  research_policy.md §7.2-2 が定める「解像度・格子領域サイズ（N_ring）・PML距離のそれぞれ最低3点での収束確認」を
+  一括または選択実行し、Harminv 誤差評価と収束グラフを出力する MPI 対応パッケージ（run.py + RUNBOOK.md）を作成する。
+
+input:
+  prompt: |
+    ## 1. 背景と目的
+    `research_policy.md` §4.1 および §7.2-2, §7.2-5（ロードマップ P0-②、RQ1）に対応するタスクです。
+    本研究方針書では、報告する共振周波数 `f`・品質係数 `Q`・モード体積 `V_m` を `[E2]`（収束確認済み）として扱う条件として、
+    **①解像度（resolution）、②格子領域サイズ（`N_ring`）、③PML距離（`dist_to_pml`）のそれぞれについて少なくとも3水準で収束を確認すること**を義務付けています。
+    特に現行モデルでは `N_ring = 8`（半径 `3.6 um`、モアレ周期 `L_M ≈ 6.6〜7.4 um` の半分程度）であり、外周への面内漏れによる放射 `Q` の変化を確認する必要があります。
+    そこで、基準条件の周囲で各パラメータを3点スイープし、`results/summary.csv` と3種類の収束プロットを自動生成する `run.py` と `RUNBOOK.md` を作成してください。
+
+    ## 2. 具体的な出力ファイル仕様（`outputs/20261027-02-p0-cavity-global-convergence/` 配下）
+    ### (1) `run.py`
+    - **単位系・定数定義**:
+      - ファイル先頭にパラメータを大文字定数で集約し、単位（`[um]`, `[nm]`, `[deg]`）をコメントで明記すること。
+      - 基準構造パラメータ: `A_PERIOD = 0.45` (`[um]`), `N_SLAB = 3.40`, `SLAB_RATIO = 0.50` (`t = 0.225 um`), `R_RATIO = 0.26`, `TWIST_DEG = 3.48`（整合角 `m=9`、`3.5` や `3.89` にも変更可）, `CORE_R_RATIO = 0.55`, `GAP_RATIO = 0.02`, `BOWTIE_ANGLE_DEG = 60.0`。
+      - **3軸×3水準の収束スイープ定義**（コマンドライン引数 `--sweep {all,res,nring,pml}` で個別または一括実行可能にすること）:
+        1. `SWEEP_RES = [55, 70, 85]` （固定: `N_ring = 8`, `dist_xy = 0.35`, `dist_z = 0.55`）
+        2. `SWEEP_NRING = [6, 8, 10]` （固定: `res = 65`, `dist_xy = 0.35`, `dist_z = 0.55`）
+        3. `SWEEP_PML_DIST = [(0.35, 0.55), (0.55, 0.75), (0.75, 0.95)]` （`(dist_xy, dist_z) [um]`、固定: `res = 65`, `N_ring = 8`）
+    - **計算・解析仕様**:
+      - リポジトリの `simulation/my_geometry.py` を `sys.path` 経由で import して `singular_bowtie_phc` を呼び出すか、等価なジオメトリ生成関数を内蔵すること。
+      - `eps_averaging = True`（`subpixel_tol=1e-2, subpixel_maxeval=1000`）、鏡映対称 `mp.Mirror(mp.Z, phase=+1)`（TE様偶対称モード）を設定。
+      - ガウシアン波源（`fcen = 0.65`, `df = 0.15`, `TMAX = 300`）で励起し、複数モニタ点で `mp.Harminv` を実行して基本共振モード（最も `Q` が高く `|error| < 1e-3` を満たすモード）を自動抽出する。
+      - 3点間の相対変動率 $\delta_f = |f_3 - f_2| / f_3$ および $\delta_Q = |Q_3 - Q_2| / Q_3$ を計算し、収束判定フラグ（例: $\delta_f < 5\times 10^{-3}$, $\delta_Q < 0.15$）を出力する。
+    - **出力ファイル（`RESULTS_DIR = Path(__file__).resolve().parent / "results"`）**:
+      - `results/summary.csv`: 列 `sweep_type, param_name, param_value, res, N_ring, dist_xy_um, dist_z_um, freq_um_inv, wavelength_nm, Q, harminv_error, rel_diff_freq, rel_diff_Q, runtime_sec`。
+      - `results/convergence_3panels.png`: 3パネル横並び（① vs `resolution`, ② vs `N_ring`, ③ vs `dist_to_pml`）で共振波長 $\lambda$ `[nm]`（左軸）と $\log_{10} Q$（右軸）をプロットした図。
+
+    ### (2) `RUNBOOK.md`
+    - `tasks/runbook-template.md` の構成に従い、HP Z840（`conda activate pmp`, `mpirun -np 20 python ...`）での実行手順、スイープ別の実行コマンド、想定実行時間、簡易チェック基準を記載すること。
+
+    ## 3. 厳守事項
+    - **省略禁止**: コードは `# ...` 等で中略せず、完全な全文を出力すること。
+    - **未検算数値の明示**: 文中の予想値・概算値には必ず **`[E3:未検算]`** を付けること。
+    - **サイズ上限**: 1ファイル **10,000 字（Python 約 250〜300 行）以内**。
+    - **シミュレーション実装規約**: スレッド数 `"1"` 固定、`RESULTS_DIR` 相対パス出力、`mp.am_master()` ガード、10%刻み等の進捗表示、`plt.savefig(..., dpi=180, bbox_inches="tight")`（`plt.show()` 禁止）、一時 `.h5` ファイルの自動削除を徹底すること。
+
+    ## 4. 出力フォーマット
+    `run.py` と `RUNBOOK.md` を、ファイル名を明示したコードブロック（```` ```python:run.py ```` および ```` ```markdown:RUNBOOK.md ````）で分けて出力してください。
+  files:
+    - materials/extracted/research_policy.summary.md
+    - materials/extracted/run_sim_interface.summary.md
+    - simulation/README.md
+    - tasks/runbook-template.md
+
+output:
+  format: code
+  files:
+    - run.py
+    - RUNBOOK.md
+
+notes: |
+  P0-② 収束検証タスク。完了後、人間が HP Z840 で実行し、収束した f, Q を research_policy.md に [E2] として昇格する。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status: completed
+superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee:            # muse | claude | antigravity
+started_at:          # YYYY-MM-DD HH:MM JST
+completed_at: 2026-10-27 08:52 JST
+outputs: outputs/20261027-02-p0-cavity-global-convergence/
+
