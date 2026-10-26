@@ -1,0 +1,89 @@
+# タスク定義（契約書：gemini タスク用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+
+title: "P2-②: 案2（SPEC-02）の埋め込みボウタイにおける誘電率コントラスト別特異性指数 l 導出と電界集中機構（Slot vs Anti-Slot）の再設計"
+executor: gemini     # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: large          # small（〜10分） | large（長文・コード生成等）
+priority: 中          # 高 | 中 | 低
+created: 2026-10-27
+model: おまかせ
+depends_on: []
+
+purpose: |
+  【分類 G-1 / ロードマップ P2 / RQ2（research_policy.md §3.2, §5.2, §5.3, §9）】
+  新アーキテクチャ案2（SPEC-02: AML-EB-MPhC-1550-v1）の主要リスクおよび物理記述の誤り
+  （①「電束密度 D_y の連続性により高屈折率コアへ電界を押し込む」という仕様書記述が物理的に逆であり、法線 D 連続は低屈折率くさび側で電界を増強する点、
+  ②埋め込み構造による誘電率コントラスト低下が特異性指数 l とモード体積 V_m をどこまで弱めるか）を解決する。
+  一般化特異点固有値方程式の理論導出書（theory_derivation.md）と、くさび角・屈折率比・偏光配置（Slot vs Anti-Slot）に対する
+  特異性指数 l・活性コアエネルギー重なり率 Γ_core・実効モード体積 V_m を数値計算するパッケージ（run.py + RUNBOOK.md）を作成する。
+
+input:
+  prompt: |
+    ## 1. 背景と目的
+    `research_policy.md` §3.2, §5.2, §5.3 および §9（ロードマップ P2、RQ2）に対応する理論導出＋数値解析コード生成タスク（G-1）です。
+    `REF-01_Ouyang2024_Nature.summary.md` および `SPEC-02_AML-EB-MPhC.summary.md` に示されている通り、案2の埋め込みヘテロ（BH）ボウタイ設計には以下の2つの核心的課題があります：
+
+    1. **【課題1】電界集中機構の物理的向きの修正（Slot 効果 vs Anti-Slot 効果）**:
+       - SPEC-02 では「$y$ 方向に対向する低屈折率 $\text{Al}_2\text{O}_3$ くさび（$n_{\text{wedge}}=1.65$）が、$E_y$ 主偏光の電束密度連続性 $D_y = \text{const}$ により高屈折率 InGaAsP 活性コア（$n_{\text{core}}=3.55$）へ電界を押し込む」と記述されていますが、界面法線が $y$ 軸に近い場合、法線成分の連続条件 $\varepsilon_{\text{core}} E_{\perp,\text{core}} = \varepsilon_{\text{wedge}} E_{\perp,\text{wedge}}$ によって電界強度 $|E_\perp|^2$ は**低屈折率の $\text{Al}_2\text{O}_3$ くさび側で $(\varepsilon_{\text{core}}/\varepsilon_{\text{wedge}})^2 \approx 21.4$ 倍（エネルギー密度 $\varepsilon|E_\perp|^2$ でも $\varepsilon_{\text{core}}/\varepsilon_{\text{wedge}} \approx 4.63$ 倍）に増強**され、活性コアからエネルギーが逃げてしまいます（Slot モード）。
+       - **高屈折率 InGaAsP ブリッジ（活性コア）内部に電界エネルギー密度 $\varepsilon(\mathbf{r})|\mathbf{E}(\mathbf{r})|^2$ の最大値と高重なり率 $\Gamma_{\text{core}}$ を持たせる（Anti-Slot / 誘電体ボウタイモード）**ためには、**主偏光電界 $\mathbf{E}$ とくさび先端の対向方向・界面接線／法線方向の関係**をどのように設定すべきかをマクスウェル境界条件から厳密に整理する必要があります。
+    2. **【課題2】誘電率コントラスト $n_{\text{core}} / n_{\text{clad}}$ による特異性指数 $l$ と $V_m$ のスケーリング評価**:
+       - REF-01 Eq.(5) を一般のコア屈折率 $n_1 = n_{\text{core}}$・クラッド（くさび）屈折率 $n_2 = n_{\text{clad}}$ に拡張した固有値方程式：
+         $$\text{Mode I (Symmetric } E_x \text{ / Slot-like)}:\quad \tan\left[(1-l)\frac{\pi-\theta_{\text{bt}}}{2}\right] \tan\left[(1-l)\frac{\theta_{\text{bt}}}{2}\right] = \left(\frac{n_2}{n_1}\right)^2$$
+         $$\text{Mode II (Symmetric } E_y \text{ / Anti-Slot-like)}:\quad \tan\left[(1-l)\frac{\pi-\theta_{\text{bt}}}{2}\right] \tan\left[(1-l)\frac{\theta_{\text{bt}}}{2}\right] = \left(\frac{n_1}{n_2}\right)^2 \quad (\text{または双対境界条件})$$
+         を円筒座標 $(\rho, \phi)$ の静電／準静電波動方程式から厳密に導出し、以下の4つの材料組み合わせで特異性指数 $l(\theta_{\text{bt}})$ と先端幅 $w_{\text{tip}} = 1\text{〜}10\ \text{nm}$ における実効モード体積 $V_m$・コア内エネルギー集中率を定量比較する必要があります：
+         - Case A: InGaAsP ($n_1=3.43$) / Air ($n_2=1.00$) 【REF-01 基準】
+         - Case B: InGaAsP ($n_1=3.55$) / $\text{Al}_2\text{O}_3$ ($n_2=1.65$) 【SPEC-02 酸化物くさび】
+         - Case C: InGaAsP ($n_1=3.43$) / $\text{TiO}_2$ ($n_2=2.28$) 【REF-01 ALD充填】
+         - Case D: InGaAsP ($n_1=3.55$) / InP ($n_2=3.17$) 【全半導体エピタキシャル埋め込み】
+
+    ## 2. 具体的な出力ファイル仕様（`outputs/20261027-10-p2-spec02-bowtie-singularity-contrast/` 配下）
+    ### (1) `theory_derivation.md`
+    - **導出すべき内容**:
+      1. 任意屈折率対 $(n_1, n_2)$・くさび角 $\theta_{\text{bt}}$ に対する2つの直交偏光固有モード（TE $x$-偏光偶対称 vs TE $y$-偏光偶対称）の角度固有関数 $E_\rho(\phi), E_\phi(\phi)$ と特異性指数 $l$ の超越固有値方程式の完全導出。
+      2. コア領域（$n_1$）とクラッド領域（$n_2$）のそれぞれにおける局所エネルギー密度比 $\frac{\varepsilon_1 |\mathbf{E}_1|^2}{\varepsilon_2 |\mathbf{E}_2|^2}$ の解析式と、「高屈折率半導体ブリッジ内に最大エネルギー密度と高利得重なり $\Gamma_{\text{core}}$ を両立するための正しいくさび配置・偏光選択則（Anti-Slot / 誘電体ブリッジ特異点設計）」の定式化。
+      3. 先端幅（またはギャップ幅）$g \in [1\ \text{nm}, 10\ \text{nm}]$ と特異性指数 $l$ から決まるモード体積スケーリング $V_m(g, l) \propto V_0 (g / R_{\text{core}})^{2l}$ の評価と、SPEC-02 の目標値 $V_m = 2.5\times 10^{-5}\lambda^3$ に対する現実的な到達可能値（`[E3:未検算]` 付き）の提示。
+
+    ### (2) `run.py`
+    - Pure Python（`numpy`, `scipy`, `matplotlib`, `pandas`）で動作する特異点固有値ソルバー＆2D準静電（ラプラス／ヘルムホルツ差分またはモード展開）局所電界分布解析スクリプト。
+    - 1. 上記 Case A〜D の4材料系について、くさび角 $\theta_{\text{bt}} \in [15^\circ, 165^\circ]$ に対する特異性指数 $l(\theta_{\text{bt}})$ を `scipy.optimize.brentq` で高精度に解く。
+    - 2. 先端幅 $w_{\text{tip}} \in \{1.0, 2.0, 5.0, 10.0\}\ \text{nm}$、くさび角 $\theta_{\text{bt}} \in \{60^\circ, 95^\circ\}$、および **Slot 偏光（くさび対向軸に平行な電界）vs Anti-Slot 偏光（くさび対向軸に垂直・半導体ブリッジに沿う電界）** の両方について、2D 断面内の電界 $|\mathbf{E}(x,y)|^2$ とエネルギー密度 $U_e(x,y) = \frac{1}{2}\varepsilon_0 n^2(x,y)|\mathbf{E}(x,y)|^2$ を計算し、**半導体コア内エネルギー重なり率 $\Gamma_{\text{core}}$** と **コア内最大値基準の規格化モード体積 $V_{m,\text{core}} / \lambda^3$** を算出する。
+    - **出力ファイル（`RESULTS_DIR = Path(__file__).resolve().parent / "results"`）**:
+      - `results/summary.csv`: 各 `(material_case, n1, n2, theta_bt_deg, polarization_mode, w_tip_nm)` に対する `singularity_l, alpha_coeff, max_Ue_in_core_ratio, gamma_core_pct, Vm_core_lambda3, Vm_global_lambda3`。
+      - `results/singularity_index_l_vs_angle.png`: Case A〜D の4材料系におけるくさび角 $\theta_{\text{bt}}$ vs 特異性指数 $l$ の曲線（$\theta_{\text{bt}} = 60^\circ$ と $95^\circ$ をマーカー強調）。
+      - `results/slot_vs_antislot_energy_profiles.png`: SPEC-02（InGaAsP / $\text{Al}_2\text{O}_3$, $w_{\text{tip}}=5\ \text{nm}$）における Slot 配置 vs Anti-Slot 配置の 2D エネルギー密度分布 $\varepsilon|\mathbf{E}|^2$ と断面プロファイル比較図（仕様書の誤りと正しい再設計が一目で分かる図）。
+
+    ### (3) `RUNBOOK.md`
+    - `tasks/runbook-template.md` に準拠した実行手順書（軽量スタンドアロン計算 H-1 用）。
+
+    ## 3. 厳守事項
+    - **省略禁止**: 数式導出・コードともに `# ...` 等で中略せず全文を書くこと。
+    - **未検算数値の明示**: チャットや `theory_derivation.md` 内の算出数値には必ず **`[E3:未検算]`** を付けること。
+    - **サイズ上限**: 1ファイル **10,000 字以内**。
+    - **コード規約**: パラメータ先頭集約（単位明記）、`RESULTS_DIR` 相対パス出力、`plt.savefig(..., dpi=180, bbox_inches="tight")`（`plt.show()` 禁止）、`results/summary.csv` 出力を厳守すること。
+
+    ## 4. 出力フォーマット
+    `theory_derivation.md`, `run.py`, `RUNBOOK.md` の3ファイルを、それぞれファイル名を明示したコードブロック（```` ```markdown:theory_derivation.md ````、```` ```python:run.py ````、```` ```markdown:RUNBOOK.md ````）として順番に出力してください。
+  files:
+    - materials/extracted/REF-01_Ouyang2024_Nature.summary.md
+    - materials/extracted/SPEC-02_AML-EB-MPhC.summary.md
+    - materials/extracted/research_policy.summary.md
+    - tasks/runbook-template.md
+
+output:
+  format: code
+  files:
+    - theory_derivation.md
+    - run.py
+    - RUNBOOK.md
+
+notes: |
+  P2 案2（SPEC-02）の電界集中機構の誤り修正と特異性コントラスト評価タスク（G-1）。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status:              # running | completed | partial | error | superseded | canceled
+superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee:            # muse | claude | antigravity
+started_at:          # YYYY-MM-DD HH:MM JST
+completed_at:        # YYYY-MM-DD HH:MM JST
+outputs:             # outputs/<タスク名>/ へのパス
+

@@ -1,0 +1,87 @@
+# タスク定義（契約書：gemini タスク用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+
+title: "P1-②: 案2（SPEC-02）の小信号変調応答 H(ω)・光子寿命限界（K因子）の理論導出と高速変調ターゲット再設定"
+executor: gemini     # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: large          # small（〜10分） | large（長文・コード生成等）
+priority: 高          # 高 | 中 | 低
+created: 2026-10-27
+model: おまかせ
+depends_on: []
+
+purpose: |
+  【分類 G-1 / ロードマップ P1-③ / RQ2（research_policy.md §5.2, §5.3, §9）】
+  新アーキテクチャ案2（SPEC-02: AML-EB-MPhC-1550-v1）における「Q = 5×10^4 にて直接変調 3dB 帯域 115 GHz」
+  という目標値が光子寿命（τ_p = Q/ω_0 ≈ 41 ps、K因子による最大帯域 f_max ≈ 5.5 GHz）と物理的に矛盾する問題を解決する。
+  Purcell 増強と非線形利得圧縮を含む結合レート方程式から小信号変調応答 H(f)・緩和振動周波数 f_r・減衰率 γ・K因子限界を厳密導出し、
+  (Q, V_m, F_p,eff, I_bias) 空間で 3dB 帯域・閾値電流・エネルギー効率（fJ/bit）のトレードオフを定量化して
+  物理的に成立する動作モード目標値を再設定するパッケージ（theory_derivation.md, run.py, RUNBOOK.md）を作成する。
+
+input:
+  prompt: |
+    ## 1. 背景と目的
+    `research_policy.md` §5.2, §5.3 および §9（ロードマップ P1-③、RQ2）に対応する理論導出＋計算コード生成タスク（G-1）です。
+    `SPEC-02_AML-EB-MPhC.summary.md` にまとめられている通り、案2（1次元モアレナノビーム＋埋め込みボウタイ共振器）の仕様書では、
+    高速変調モード（$N=10$）において **$Q = 5.0 \times 10^4$ で直接変調 3dB 帯域 $f_{\text{3dB}} = 115.0\ \text{GHz}$** と記載されています。
+    しかし、`research_policy.md` §5.3 の簡易検算が示す通り、波長 $\lambda_0 = 1550\ \text{nm}$（$\omega_0 = 2\pi \times 193.414\ \text{THz}$）において $Q = 5.0 \times 10^4$ の光子寿命は $\tau_p = Q/\omega_0 \approx 41.14\ \text{ps}$ であり、共振器単独の光子減衰カットオフ周波数ですら $f_{\text{cav}} = 1/(2\pi\tau_p) \approx 3.87\ \text{GHz}$（K因子限界 $f_{\max} = \sqrt{2}/(2\pi\tau_p) \approx 5.47\ \text{GHz}$）にとどまるため、**$Q = 5\times 10^4$ のままでは $115\ \text{GHz}$ の直接変調は物理的に不成立**です。
+
+    この問題を根本から解決するため、Purcell 効果・自然放出結合・非線形利得圧縮を含むナノレーザー結合レート方程式の小信号線形化解析を行い、
+    **①高Q・超低閾値 CW モード** と **②低Q・超高速直接変調モード（100 GHz 級）** のそれぞれに対して物理的に整合した設計パラメータ領域 $(Q, V_m, F_{p,\text{eff}}, I_{\text{th}}, I_{\text{bias}}, E_{\text{bit}})$ を導出・再設定してください。
+
+    ## 2. 具体的な出力ファイル仕様（`outputs/20261027-06-p1-spec02-modulation-kfactor/` 配下）
+    ### (1) `theory_derivation.md`
+    - **導出すべき内容**:
+      1. **結合レート方程式の平衡点とヤコビ行列（小信号線形化）の導出**:
+         - SPEC-02 Step 6 のレート方程式（キャリア密度 $N_c$、光子数 $S$、利得飽和 $g(N_c, S) = \frac{g_0(N_c - N_{\text{tr}})}{1 + \varepsilon_{\text{gain}} S / V_m}$）に対し、微小変調 $\Delta I e^{i\omega t}$ に対する応答 $\Delta N_c, \Delta S$ を線形化し、伝達関数を導出する：
+           $$H(\omega) = \frac{\omega_r^2}{\omega_r^2 - \omega^2 + i\omega\gamma}$$
+         - 緩和振動角周波数 $\omega_r = 2\pi f_r$ と減衰率 $\gamma$ の明示的な表式（微分利得 $dg/dN$、光子寿命 $\tau_p = Q/\omega_0$、実効キャリア寿命 $\tau_{c,\text{eff}}(F_{p,\text{eff}})$、自然放出項 $\beta$ の寄与を含む）を導出する。
+      2. **K因子と最大 3dB 変調帯域 $f_{\text{3dB},\max}$・光子寿命律速の証明**:
+         - $\gamma = K f_r^2 + \gamma_0$ における $K = 4\pi^2 \left(\tau_p + \frac{\varepsilon_{\text{gain}}}{v_g (dg/dN)}\right)$ を導出し、無減衰極限でも $f_{\text{3dB},\max} = \frac{2\sqrt{2}\pi}{K} \le \frac{\sqrt{2}}{2\pi\tau_p}$ となることを示す。
+         - また過減衰領域（Purcell 増強が大きく $\gamma_0$ が支配的な領域）での 3dB 帯域の上限も評価し、**$f_{\text{3dB}} \ge 100\ \text{GHz}$ を達成するために必要な最大許容 $Q$ 値（$Q_{\max} \approx \frac{\sqrt{2}\omega_0}{2\pi f_{\text{3dB}}} \approx 2.4 \times 10^3$ 以下）** と必要バイアス電流・光子密度を定量的に導出する。
+      3. **熱抵抗 $R_{\text{th}}$（AlN / $\text{SiO}_2$ 接合層厚依存）と自己発熱による帯域ロールオフ評価**:
+         - `research_policy.md` §5.2 で指摘された $\text{SiO}_2$ 接合層（$\kappa \approx 1.4\ \text{W/(m}\cdot\text{K)}$）の熱抵抗寄与を1次元/準3次元熱モデルで見積もり、CW 高バイアス駆動時の温度上昇 $\Delta T$ を評価する。
+      4. **SPEC-02 目標性能表の改訂案**:
+         - 仕様書の不成立値（115 GHz @ $Q=5\times 10^4$ 等）を置き換える、物理的に整合した3つの動作レジーム（Regime I: 超低閾値 CW モード $Q\sim 10^6$, Regime II: 中速・高効率バランスモード $Q\sim 2\times 10^4$, Regime III: 超高速 100 GHz モード $Q\sim 2\times 10^3$）の諸元表（`[E3:未検算]` 付き）を提案する。
+
+    ### (2) `run.py`
+    - Pure Python（`numpy`, `scipy`, `matplotlib`, `pandas`）で動作するレート方程式・小信号周波数応答・熱解析計算スクリプト。
+    - 品質係数 $Q \in [10^3, 10^7]$、モード体積 $V_m / \lambda^3 \in [2.5\times 10^{-5}, 10^{-2}]$、バイアス電流 $I_{\text{bias}}$ をスイープし、各点での閾値電流 $I_{\text{th}}$、緩和振動周波数 $f_r$、減衰率 $\gamma$、3dB 帯域 $f_{\text{3dB}}$、エネルギー効率 $E_{\text{bit}} = P_{\text{elec}} / (2 f_{\text{3dB}})$ `[fJ/bit]` を算出する。
+    - **出力ファイル（`RESULTS_DIR = Path(__file__).resolve().parent / "results"`）**:
+      - `results/summary.csv`: 代表的な設計点（仕様書元条件 $Q=5\times 10^4$、および改訂 Regime I/II/III 等）の `regime_name, Q, tau_p_ps, Vm_lambda3, Fp_eff, beta, I_th_uA, I_bias_uA, f_r_GHz, gamma_GHz, K_factor_ps, f_3dB_GHz, f_max_K_GHz, E_bit_fJ`。
+      - `results/modulation_response_curves.png`: $Q = 2\times 10^3, 1\times 10^4, 5\times 10^4, 5\times 10^6$ における小信号変調応答 $|H(f)|^2$ `[dB]` の周波数特性比較図（$-3\ \text{dB}$ ラインと $115\ \text{GHz}$ ターゲット線を明示）。
+      - `results/Q_vs_bandwidth_threshold_tradeoff.png`: 横軸 $Q$ に対する左軸 $f_{\text{3dB},\max}$ `[GHz]` と右軸 $I_{\text{th}}$ `[uA]`・$E_{\text{bit}}$ `[fJ/bit]` のトレードオフ曲線。
+
+    ### (3) `RUNBOOK.md`
+    - `tasks/runbook-template.md` に準拠した実行手順書（軽量スタンドアロン計算 H-1 用）。
+
+    ## 3. 厳守事項
+    - **省略禁止**: 数式導出・コードともに `# ...` 等で中略せず全文を書くこと。
+    - **未検算数値の明示**: チャットや `theory_derivation.md` 内の算出数値には必ず **`[E3:未検算]`** を付けること。
+    - **サイズ上限**: 1ファイル **10,000 字以内**。
+    - **コード規約**: パラメータ先頭集約（単位コメント付き）、`RESULTS_DIR` 相対パス出力、`plt.savefig(..., dpi=180, bbox_inches="tight")`（`plt.show()` 禁止）、`results/summary.csv` 出力を厳守すること。
+
+    ## 4. 出力フォーマット
+    `theory_derivation.md`, `run.py`, `RUNBOOK.md` の3ファイルを、それぞれファイル名を明示したコードブロック（```` ```markdown:theory_derivation.md ````、```` ```python:run.py ````、```` ```markdown:RUNBOOK.md ````）として順番に出力してください。
+  files:
+    - materials/extracted/SPEC-02_AML-EB-MPhC.summary.md
+    - materials/extracted/research_policy.summary.md
+    - tasks/runbook-template.md
+
+output:
+  format: code
+  files:
+    - theory_derivation.md
+    - run.py
+    - RUNBOOK.md
+
+notes: |
+  P1 最重要タスク（G-1）。research_policy.md §5.3 で「❌ 不成立」と判定された案2の 115 GHz 変調帯域問題を解決する。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status:              # running | completed | partial | error | superseded | canceled
+superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee:            # muse | claude | antigravity
+started_at:          # YYYY-MM-DD HH:MM JST
+completed_at:        # YYYY-MM-DD HH:MM JST
+outputs:             # outputs/<タスク名>/ へのパス
+

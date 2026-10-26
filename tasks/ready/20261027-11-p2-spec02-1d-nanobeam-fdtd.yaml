@@ -1,0 +1,86 @@
+# タスク定義（契約書：gemini タスク用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+
+title: "P2-③: 案2（SPEC-02）の断熱アポダイズ1次元モアレナノビーム共振器 3D FDTD・運動量空間スペクトル解析ドライバ作成"
+executor: gemini     # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: large          # small（〜10分） | large（長文・コード生成等）
+priority: 中          # 高 | 中 | 低
+created: 2026-10-27
+model: おまかせ
+depends_on: []
+
+purpose: |
+  【分類 G-3 / ロードマップ P2 / RQ2（research_policy.md §5.2, §7.1, §9, SPEC-02 Step 1〜4）】
+  新アーキテクチャ案2（SPEC-02: AML-EB-MPhC-1550-v1）の1次元モアレナノビーム共振器について、
+  ①断熱ガウシアン包絡線アポダイゼーション、②等開口面積（Iso-Area = 38,000 nm^2）Al2O3充填スリットと副スリット位相シフト、
+  ③SSHトポロジカル位相ピン留め（x=0 での Zak 位相反転）のそれぞれの効果を分離検証する
+  PyMeep FDTD 計算＆2次元空間フーリエ変換（ライトコーン内波数漏れ率 η_LC 評価）ドライバ（run.py + RUNBOOK.md）を作成する。
+
+input:
+  prompt: |
+    ## 1. 背景と目的
+    `research_policy.md` §5.2, §7.1 および §9（ロードマップ P2、RQ2）ならびに `SPEC-02_AML-EB-MPhC.summary.md` §1.2に対応する FDTD ドライバ作成タスク（G-3）です。
+    案2（1次元モアレ超格子ナノビーム共振器）では、ナノビーム導波路（幅 $w_0 = 680\ \text{nm}$, 厚さ $h = 250\ \text{nm}$）上に二重周期グレーティング（$a_1 = 440\ \text{nm}, a_2 = 462\ \text{nm}, \Lambda_M = 9.24\ \mu\text{m}$）を形成し、中心の埋め込みヘテロ（BH）ボウタイ領域とのインピーダンス不整合によるライトコーン内散乱を抑えるために以下の機構を導入しています：
+    1. **断熱ガウシアンアポダイゼーション**: 遷移長 $L_{\text{apo}} = 1.80\ \mu\text{m}$ で不整合度 $\delta(x) = \delta_\infty + (\delta_0 - \delta_\infty)e^{-x^2/(2L_{\text{apo}}^2)}$ およびビーム幅 $w(x) = w_0 - \Delta w_{\max} e^{-x^2/(2L_{\text{apo}}^2)}\cos(G_M x)$ を滑らかに変調。
+    2. **等開口面積（Iso-Area）スリットと副スリット運動量同期シフト**: RIE ラグを防ぐためスリット面積を $A_{\text{trench}} = l_x \times l_y = 120\ \text{nm} \times 316.7\ \text{nm} = 38,000\ \text{nm}^2$ に統一し、副スリット位置を $\Delta x_{\text{sync}} = 0.120 a$ シフト。
+    3. **SSH トポロジカル位相ピン留め**: $x = 0$ を境にスリット対の二量化コントラスト $\eta_{\text{ssh}} = 0.08$ を反転させ、電界の腹を $x=0$ にピン留めする。
+
+    `research_policy.md` §9 (P2) の「各要素機構を段階的に検証する」方針に従い、アポダイゼーションの有無・周期数（$N=10$ vs $N=20$）・中心ボウタイの有無による共振周波数 $f$・品質係数 $Q$・モード体積 $V_m$・活性コア重なり率 $\Gamma_g$・および**運動量空間（$k_x, k_y$）におけるライトコーン内漏れ率 $\eta_{\text{LC}}$** を比較評価する PyMeep スクリプト `run.py` と手順書 `RUNBOOK.md` を作成してください。
+
+    ## 2. 具体的な出力ファイル仕様（`outputs/20261027-11-p2-spec02-1d-nanobeam-fdtd/` 配下）
+    ### (1) `run.py`
+    - **単位系・定数定義（先頭に大文字定数で集約、単位 `[um]`, `[nm]` 明記）**:
+      - Meep 長さ単位 $1\ \mu\text{m}$。材料屈折率: `N_CORE = 3.55` (InGaAsP), `N_CLAD_INP = 3.17` (InP), `N_WEDGE_AL2O3 = 1.65` ($\text{Al}_2\text{O}_3$), `N_SUB_SIO2 = 1.444`（対称クラッド理想計算と下部基板付き計算を切替可能にすること）。
+      - 幾何定数: `W0_UM = 0.680`, `H_SLAB_UM = 0.250`, `A1_UM = 0.440`, `A2_UM = 0.462`, `L_APO_UM = 1.80`, `DW_MAX_UM = 0.024`, `TRENCH_LX_UM = 0.120`, `TRENCH_LY_UM = 0.3167`, `ETA_SSH = 0.08`, `BH_LX_UM = 0.480`, `BH_LY_UM = 0.140`。
+      - 比較検証する4つの構成プリセット（`--config` 引数で単一または一括実行可能）:
+        1. `CFG1_UNAPODIZED_N10`: 断熱アポダイズなし（一様モアレ）、$N=10$
+        2. `CFG2_APODIZED_N10`: 断熱アポダイズ＋SSHピン留めあり、$N=10$（高速変調用短尺キャビティ）
+        3. `CFG3_APODIZED_N20`: 断熱アポダイズ＋SSHピン留めあり、$N=20$（高Qキャビティ）
+        4. `CFG4_APODIZED_N20_WITH_BH_BOWTIE`: `CFG3` に中心 BH ボウタイコアを統合した構成
+    - **計算・ポストプロセス処理**:
+      - 鏡映対称性（理想対称構造では $E_y$ 主偏光に対し `mp.Mirror(mp.X, phase=+1)`, `mp.Mirror(mp.Y, phase=-1)`, `mp.Mirror(mp.Z, phase=+1)`）を活用して 3D FDTD 計算負荷を $1/8$ に削減すること。
+      - ボウタイ中心 $(0,0,0)$ に $E_y$ ガウシアン点光源（中心波長 $1.55\ \mu\text{m} \iff f_{\text{cen}} \approx 0.6452\ \mu\text{m}^{-1}$, $\Delta f = 0.04$）を配置し、Harminv で共振周波数 `freq` と `Q_total` を抽出する。
+      - 共振周波数での狭帯域励起後に $z = 0$ 面内の複素電界（または実部）$E_y(x, y)$ とエネルギー密度 $\varepsilon(\mathbf{r})|\mathbf{E}(\mathbf{r})|^2$ を取得し、以下を計算する：
+        1. 規格化モード体積 `Vm_lambda3` および活性コア領域内のエネルギー重なり率 `Gamma_g`。
+        2. **運動量空間スペクトルとライトコーン漏れ率 $\eta_{\text{LC}}$（SPEC-02 Step 4 準拠）**:
+           - $E_y(x, y)$ にハニング窓を掛けて 2D FFT を計算し、波数空間強度 $|\tilde{E}_y(k_x, k_y)|^2$ を得る。
+           - 自由空間（または基板）ライトコーン内（$\sqrt{k_x^2 + k_y^2} < \omega_0 / c = 2\pi f_0$）のスペクトル積分エネルギーの割合 $\eta_{\text{LC}}$ を算出する。
+    - **出力ファイル（`RESULTS_DIR = Path(__file__).resolve().parent / "results"`）**:
+      - `results/summary.csv`: 各構成（`config_name, N_cells, apodized, has_bowtie`）に対する `freq_um_inv, wavelength_nm, Q_total, harminv_error, Vm_lambda3, Gamma_g_pct, eta_lightcone_fraction, runtime_sec`。
+      - `results/nanobeam_real_and_kspace_profiles.png`: アポダイズなし vs アポダイズありにおける ①実空間包絡線 $|E_y(x, 0)|^2$ と ②波数空間スペクトル $|\tilde{E}_y(k_x, k_y)|^2$（ライトコーン円 $|k| = \omega_0/c$ 明示）の比較図。
+      - `results/nanobeam_config_comparison.png`: 4構成の $Q$ 値・$\eta_{\text{LC}}$・$V_m$ の比較棒グラフ。
+
+    ### (2) `RUNBOOK.md`
+    - `tasks/runbook-template.md` に準拠した実行手順書（HP Z840 での MPI 20コア実行手順、想定時間、簡易チェック基準）。
+
+    ## 3. 厳守事項
+    - **省略禁止**: コードは `# ...` 等で中略せず全文を書くこと。
+    - **未検算数値の明示**: チャットやコメント内の予想値には必ず **`[E3:未検算]`** を付けること。
+    - **サイズ上限**: 1ファイル **10,000 字（Python 約 250〜300 行）以内**。
+    - **シミュレーション実装規約**: スレッド数 `"1"` 固定、`RESULTS_DIR` 相対パス出力、`mp.am_master()` ガード、進捗表示、`plt.savefig(..., dpi=180, bbox_inches="tight")`（`plt.show()` 禁止）、3D `.h5` 等の巨大一時ファイルの自動削除を厳守すること。
+
+    ## 4. 出力フォーマット
+    `run.py` と `RUNBOOK.md` を、ファイル名を明示したコードブロック（```` ```python:run.py ```` および ```` ```markdown:RUNBOOK.md ````）として順番に出力してください。
+  files:
+    - materials/extracted/SPEC-02_AML-EB-MPhC.summary.md
+    - materials/extracted/research_policy.summary.md
+    - simulation/README.md
+    - tasks/runbook-template.md
+
+output:
+  format: code
+  files:
+    - run.py
+    - RUNBOOK.md
+
+notes: |
+  P2 案2（SPEC-02）の1次元モアレナノビーム 3D FDTD・運動量空間検証タスク（G-3）。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status:              # running | completed | partial | error | superseded | canceled
+superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee:            # muse | claude | antigravity
+started_at:          # YYYY-MM-DD HH:MM JST
+completed_at:        # YYYY-MM-DD HH:MM JST
+outputs:             # outputs/<タスク名>/ へのパス
+
