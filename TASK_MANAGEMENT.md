@@ -124,6 +124,8 @@ Antigravity が `tasks/ready/` に `executor: gemini` タスク（雛形: `tasks
 
 雛形は `tasks/template-human.yaml`、手順書雛形は `tasks/runbook-template.md`（エラー時・中断時の具体的な手順は `runbook-template.md` に一元化している）。
 
+状態管理の原則（`status` の正はタスク YAML のみ、フォルダとの対応、`result.yaml` に `status` を書かない）は `WORKFLOW.md` §1 の「状態管理の原則」に一元化する。本書の各フローもそれに従う。
+
 | ステップ | `status` | フォルダ | 担当 | 実施内容 |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. 起票** | `draft` | `tasks/ready/` | Antigravity / User | `tasks/template-human.yaml` で起票。計算目的・パターン（`standalone` / `simulation_mpi`）・求める成果物を定義。 |
@@ -138,7 +140,7 @@ Antigravity が `tasks/ready/` に `executor: gemini` タスク（雛形: `tasks
   - [ ] 3D `.h5` 等の巨大ダンプをスクリプト内で 2D 断面・統計量に縮約し、終了前に自動削除する処理が入っているか。
 - **Post-flight（`status: completed` 後）**:
   - [ ] `outputs/<タスク名>/` に `.gitignore` 対象の巨大ファイル（`.h5`, `*checkpoint*` 等）が残っていないか。
-  - [ ] 過去タスクの再計算だった場合、旧タスクの YAML と `result.yaml` に `status: superseded` と `superseded_by: tasks/done/<新タスク>.yaml` を記録したか。
+  - [ ] 過去タスクの再計算だった場合、旧タスクの YAML に `status: superseded` と `superseded_by: tasks/done/<新タスク>.yaml` を記録したか（`result.yaml` には `superseded_by` のみ。`status` は書かない）。
   - [ ] 収束確認（`research_policy.md` §7.2）を満たした `[E2]` 数値や汎用関数を、`research_policy.md` および `simulation/` へ昇格統合したか。
 
 ---

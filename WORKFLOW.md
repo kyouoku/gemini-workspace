@@ -11,9 +11,23 @@
 
 | 区分 | 対象ファイル | ルール |
 | :--- | :--- | :--- |
-| **① ラン開始時に読む（必読）** | ・`WORKFLOW.md`（本ファイル）<br>・`tasks/ready/*.yaml`（未着手タスク一覧） | `executor: gemini` かつ前提タスク（`depends_on`）が `tasks/done/` に移動済みのものから、優先度（`高` ➔ `中` ➔ `低`）・連番順に選択する。 |
+| **① ラン開始時に読む（必読）** | ・`WORKFLOW.md`（本ファイル）<br>・`tasks/ready/*.yaml`（未着手タスク一覧） | `executor: gemini` かつ前提タスク（`depends_on`）がすべて `tasks/done/` にあり `status: completed` のものから、優先度（`高` ➔ `中` ➔ `低`）・連番順に選択する（`superseded` / `canceled` は前提充足にならない）。 |
 | **② タスク実行時に読む（指定分のみ）** | ・着手したタスク YAML の **`input.files` に明記されたファイルのみ** | 原則として合計 30,000 字（約 30〜40 KB）以内に調整済み。指定外のファイルを自律的に探索して読み込まない。 |
 | **③ 読み込み禁止（原則読まない）** | ・`TASK_MANAGEMENT.md`（管理・起票規約）<br>・`research_policy.md` 全文、`pmp.md` 全文、`simulation/run_sim.py` 等の大型文書（25 KB 超）<br>・`tasks/done/`, `tasks/archive/`, 過去ログ<br>・バイナリ（`.pdf`, `.png`, `.h5`, `.gds`） | 論文や大型仕様書の内容が必要な場合は、Antigravity が事前に作成した抜粋または構造化ダイジェスト（`materials/extracted/*.summary.md`）が `input.files` に指定される。 |
+
+### 状態管理の原則（フラグの正は1か所）
+
+- 状態の正はタスク YAML の `status` のみ。フォルダ（ready / doing / done）は `status` と必ず一致させ、状態遷移は「フォルダ移動＋`status` 更新」を同じ push で行う。
+- `result.yaml` に `status` は書かない（成果物の台帳であり、状態管理はタスク側）。`superseded_by` のポインタは `result.yaml` にも書いてよい。
+
+| フォルダ | `status` | 意味 |
+| :--- | :--- | :--- |
+| `tasks/ready/` | （空欄） | gemini：未着手 |
+| `tasks/ready/` | `draft` / `prepared` | human：起票済み・準備中 / 検収済みで実行待ち |
+| `tasks/doing/` | `running` | 実行中 |
+| `tasks/doing/` | `partial` / `error` | 未完了（途中まで進んだ / エラーで停止）。再開・修正待ち |
+| `tasks/done/` | `completed` | 完了 |
+| `tasks/done/` | `superseded` / `canceled` | 置き換え / 中止（終了扱い。`depends_on` の前提充足にはならない） |
 
 ---
 
@@ -52,10 +66,9 @@
 - **手順書（`RUNBOOK.md`）作成時**: `tasks/runbook-template.md` の構成に従い、コピペ実行できるコマンドと簡易チェック基準を記載する。
 
 ### STEP 3: 完了とマニフェスト（`result.yaml`）作成
-1. `outputs/<タスク名>/result.yaml` を以下のフォーマットで作成する。
+1. `outputs/<タスク名>/result.yaml` を以下のフォーマットで作成する（`status` は書かない。状態はタスク YAML の `status` が正）。
    ```yaml
    task: tasks/done/YYYYMMDD-XX-title.yaml
-   status: completed          # completed | partial | error | superseded
    superseded_by:
    completed_at: YYYY-MM-DD HH:MM JST
    executor: gemini
