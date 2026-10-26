@@ -1,0 +1,16 @@
+task: tasks/done/20261027-01-p0-bowtie-local-convergence.yaml
+superseded_by:
+completed_at: 2026-10-27 01:53 JST
+executor: gemini
+assignee: claude
+model: Argon
+artifacts:
+  - run.py
+  - RUNBOOK.md
+summary: |
+  試運転（手動実行）。SMS 2段階認証で Gemini にサインインし、モデル Argon で実行。
+  run.py（17,456字・469行、Python 構文チェック通過）と RUNBOOK.md を全文回収し、両方とも末尾まで完結していることを確認。
+  注意1: run.py は1ファイル上限10,000字を超過。タスク側で分割指定がなく、全文完結を優先してそのまま保存した。要否は Antigravity の A-4 Pre-flight で判断。
+  注意2: RUNBOOK.md は Gemini のダウンロード断片が不完全（冒頭のみ）だったため、画面表示の全文を採用した。一部数式・表の表示が断片化している可能性あり。
+  次工程: Antigravity の A-4 Pre-flight → human タスクの prepared 化。
+error:

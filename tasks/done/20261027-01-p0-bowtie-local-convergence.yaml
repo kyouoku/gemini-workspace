@@ -1,0 +1,83 @@
+# タスク定義（契約書：gemini タスク用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+
+title: "P0-①: ボウタイギャップ近傍の局所高解像度電界・モード体積 V_m 収束テスト用ドライバ作成"
+executor: gemini     # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: large          # small（〜10分） | large（長文・コード生成等）
+priority: 高          # 高 | 中 | 低
+created: 2026-10-27
+model: おまかせ
+depends_on: []
+
+purpose: |
+  【分類 G-3 / ロードマップ P0-① / RQ1（research_policy.md §4.2, §7.2-3, §7.2-4）】
+  現行シミュレーション（res=55/80, eps_averaging=False）ではボウタイギャップ（g = 4.5〜9.0 nm）が
+  1格子未満（12.5〜18.2 nm）で未解像となっている重大課題を解決する。
+  サブピクセル平滑化（eps_averaging=True）を有効化し、高解像度スイープ（res = 80, 120, 160, 200, 250）によって
+  ギャップ内電界増強・特異性スケーリング・モード体積 V_m の数値収束を定量評価する計算パッケージを作成する。
+
+input:
+  prompt: |
+    ## 1. 背景と目的
+    `research_policy.md` §4.2 および §7.2-3, §7.2-4（ロードマップ P0-①、RQ1）に対応するタスクです。
+    Meep の長さ単位は `1 um` であり、現行の `res=55`（格子幅 `18.2 nm`）や `res=80`（格子幅 `12.5 nm`）では、
+    ボウタイ中心ギャップ `g = 4.5〜9.0 nm`（`gap_ratio = 0.01〜0.02`, `a = 0.45 um`）が1格子未満となり、
+    先端特異点による電界集中とモード体積 `V_m` が正しく評価できていません。
+    そこで、中心ボウタイ領域の局所高解像度モデル（2D 面内 TE 計算および縮小 3D セル計算を切り替え可能にしたドライバ）を構築し、
+    解像度 `res` と `eps_averaging` の有無による電界分布・`V_m` の収束性を検証する `run.py` と `RUNBOOK.md` を作成してください。
+
+    ## 2. 具体的な出力ファイル仕様（`outputs/20261027-01-p0-bowtie-local-convergence/` 配下）
+    ### (1) `run.py`
+    - **単位系・定数定義**:
+      - ファイル先頭に物理・数値パラメータを大文字定数で集約し、コメントで単位（`[um]`, `[nm]`, `[deg]`）を明記すること。
+      - デフォルト構造パラメータ: `A_PERIOD = 0.45` (`[um]`), `N_SLAB = 3.40`, `SLAB_RATIO = 0.50` (`t = 0.225 um`), `R_RATIO = 0.26`, `CORE_R_RATIO = 0.55`, `BOWTIE_ANGLE_DEG = 60.0`, `GAP_NM_LIST = [9.0, 4.5]` (`gap_ratio = 0.02, 0.01`), `RES_LIST = [80, 120, 160, 200, 250]`（1格子あたり `12.5 nm` 〜 `4.0 nm`）。
+      - 計算モード切替定数 `SIM_DIM_MODE = "2D_TE"`（`"2D_TE"` または `"3D_LOCAL"`、デフォルトは高速に `res=250` までスイープできる `"2D_TE"` とし、`"3D_LOCAL"` では縮小領域 `N_RING = 3` で実行可能にすること）。
+    - **実装する関数と処理**:
+      - `build_local_bowtie_geometry(...)`: `simulation/my_geometry.py` の `singular_bowtie_phc` と同一の幾何定義を用い、中心ボウタイ＋周囲リングを生成する関数。
+      - `evaluate_mode_volume(sim, eval_box_um, gap_nm, res)`:
+        - `research_policy.md` §7.2-4 に従い、エネルギー密度 $U_e(\mathbf{r}) = \varepsilon(\mathbf{r}) |\mathbf{E}(\mathbf{r})|^2$ を取得し、以下の**2種類の規格化モード体積**を同時に算出すること：
+          1. **固定点評価 `Vm_center_lambda3`**: 分母をギャップ中心座標 $\mathbf{r} = (0, 0, 0)$ における $\varepsilon(0)|\mathbf{E}(0)|^2$ に固定したモード体積 $V_m^{(0)} / \lambda^3$。
+          2. **最大値評価 `Vm_max_lambda3`**: 分母を評価領域内の最大値 $\max[\varepsilon(\mathbf{r})|\mathbf{E}(\mathbf{r})|^2]$ としたモード体積 $V_m^{(\max)} / \lambda^3$、およびその最大値座標 $(x_{\max}, y_{\max})$。
+        - あわせて、中心 $x$ 軸および $y$ 軸上の 1D 電界強度プロファイル $|E_x(x,0)|^2, |E_y(0,y)|^2$ を抽出し、両対数フィッティングから実効特異性指数 $l_{\text{eff}}$（$|E(\rho)| \propto \rho^{-l_{\text{eff}}}$）を推定すること。
+      - **出力ファイル（`RESULTS_DIR = Path(__file__).resolve().parent / "results"`）**:
+        - `results/summary.csv`: 各 `(gap_nm, res, grid_dx_nm, eps_averaging)` に対する `freq_um_inv, wavelength_nm, Q_harminv, harminv_error, E_center_abs, E_max_abs, Vm_center_lambda3, Vm_max_lambda3, l_eff_est, runtime_sec` を記録した要約 CSV。
+        - `results/convergence_Vm_vs_res.png`: 解像度 `res`（および `gap_nm / dx` 格子数）に対する `Vm_center_lambda3`, `Vm_max_lambda3`, `freq` の収束プロット。
+        - `results/bowtie_field_profiles.png`: 最高解像度（`res=250`）におけるボウタイ先端近傍の 2D 電界エネルギー分布と 1D 断面プロファイル。
+
+    ### (2) `RUNBOOK.md`
+    - `tasks/runbook-template.md` の構成に完全準拠し、HP Z840（`conda activate pmp`, `mpirun -np 20 python outputs/20261027-01-p0-bowtie-local-convergence/run.py`）での実行コマンド、想定実行時間、生成される成果物一覧、簡易チェック基準（`gap_nm / dx >= 2` での `Vm_center_lambda3` の収束判定など）を記載すること。
+
+    ## 3. 厳守事項
+    - **省略禁止**: コードは `# ...` や `# 既存と同じ` などで中略せず、そのまま実行可能な全文を書くこと。
+    - **未検算数値の明示**: 説明文やコメント・`RUNBOOK.md` 内で算出した概算・予想数値には必ず **`[E3:未検算]`** タグを付けること。
+    - **サイズ上限**: 1ファイルあたり **10,000 字（Python コードで約 250〜300 行）以内** に収め、途中切れを起こさないこと。
+    - **シミュレーション実装規約**:
+      1. OpenMP 等のスレッド数環境変数を `"1"` に固定するコードを先頭に入れること。
+      2. ファイル保存・プロット出力・標準出力は必ず `if mp.am_master():` でガードし、進捗を 10% またはタスク単位で表示すること。
+      3. 図表は `plt.savefig(..., dpi=180, bbox_inches="tight")` で保存し、`plt.show()` は絶対に使わないこと。
+      4. 一時的な `.h5` ファイルを作成した場合は、スクリプト終了前に自動削除する処理を入れること。
+
+    ## 4. 出力フォーマット
+    `run.py` と `RUNBOOK.md` の2ファイルを、それぞれファイル名を明示したコードブロック（```` ```python:run.py ```` および ```` ```markdown:RUNBOOK.md ````）として順番に全文出力してください。
+  files:
+    - materials/extracted/research_policy.summary.md
+    - materials/extracted/run_sim_interface.summary.md
+    - simulation/README.md
+    - tasks/runbook-template.md
+
+output:
+  format: code
+  files:
+    - run.py
+    - RUNBOOK.md
+
+notes: |
+  P0 最優先タスク。ミュー生成後、Antigravity が Pre-flight チェック（A-4）を行って human タスクを status: prepared にする。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status: completed
+superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee: claude
+started_at: 2026-10-27 01:36 JST
+completed_at: 2026-10-27 01:53 JST  # YYYY-MM-DD HH:MM JST
+outputs: outputs/20261027-01-p0-bowtie-local-convergence/  # outputs/<タスク名>/ へのパス
