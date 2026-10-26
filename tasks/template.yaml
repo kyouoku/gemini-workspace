@@ -1,0 +1,30 @@
+# タスク定義（契約書）。運用ルールは WORKFLOW.md を参照。
+# ファイル名: YYYYMMDD-連番-短いタイトル.yaml で tasks/ready/ に置く。
+
+title: （タスクのタイトル）
+size: small          # small | large
+priority: 中          # 高 | 中 | 低
+created: YYYY-MM-DD
+model: おまかせ       # 使いたいモデルがあれば（例: 3.1 Pro）
+
+purpose: |
+  （何のためにやるのか）
+
+input:
+  prompt: |
+    （Gemini への指示文。そのまま貼り付けて使う）
+  files: []          # 参照ファイルのリポジトリ内パス（テキスト形式のみ）。無ければ空でよい
+
+output:
+  format: markdown   # markdown | yaml | json | csv | text | code
+  files:             # outputs/<タスク名>/ に作る成果品ファイル名。長い場合は分割して列挙
+    - result.md
+
+notes: |
+  （注意点があれば）
+
+# ↓ここから下は実行者が更新する（着手・完了の記録）
+assignee:            # claude | antigravity | user
+started_at:          # YYYY-MM-DD HH:MM JST
+completed_at:        # YYYY-MM-DD HH:MM JST
+outputs:             # outputs/<タスク名>/ へのパス
