@@ -159,3 +159,35 @@ mpset = mmp.my_mp_setup(p_name, prefix, resolution, xm, ym, zm, pml_w, px, py, p
    ```
 2. **単一ファイル完結（`standalone`）で `mp.Simulation` を直接組む場合**:
    - `outputs/<タスク名>/results/`（`RESULTS_DIR = Path(__file__).resolve().parent / "results"`）に `summary.csv` と `.png` を直接出力する。`simulation/` カレントディレクトリ汚染を起こさないため、新規検証タスクでは `RESULTS_DIR` に直接制御出力する構成を推奨する。
+
+---
+
+## 4. PyMeep / MPB 頻出 API トラップ（ハルシネーション厳禁リスト）と標準イディオム
+
+LLM がコード生成時に誤記しやすい PyMeep (v1.24.0) の API 仕様を以下に明記する。これらに違反すると実行時 `AttributeError` / `ValueError` で計算が停止するため厳守すること。
+
+1. **`mp.Harminv` の `Mode` オブジェクト属性名（`.error` は存在しない）**:
+   - `harminv_instance.modes` の各要素 `m` は `namedtuple('Mode', ['freq', 'decay', 'Q', 'amp', 'err'])` である。
+   - **誤**: `m.error` ➔ `AttributeError: 'Mode' object has no attribute 'error'`
+   - **正**: `m.err` （安全のため `float(abs(getattr(m, "err", getattr(m, "error", 0.0))))` と書くこと）。
+2. **総シミュレーション時間の算出（`sim.last_source_time()` は存在しない）**:
+   - Python の `mp.Simulation` インスタンスには `last_source_time()` メソッドは存在しない。
+   - **誤**: `sim.last_source_time() + tmax` ➔ `AttributeError: 'Simulation' object has no attribute 'last_source_time'`
+   - **正**: `simulation/my_mp_setup.py` L272 と同じく、ガウシアン波源の `cutoff`（デフォルト `5.0`）と周波数幅 `df` から理論パルス持続時間を計算する：
+     ```python
+     src_cutoff = 5.0
+     total_meep_t = (2.0 * src_cutoff / df) + tmax
+     ```
+3. **`mp.Harminv` の `sim.run()` への渡し方**:
+   - 波源が鳴っている最中の強制振動波形を除外するため、必ず `mp.after_sources(...)` でラップして渡すこと：
+     ```python
+     sim.run(mp.after_sources(*harminv_monitors), until_after_sources=tmax)
+     ```
+4. **`sim.get_array()` で複数成分（`Dielectric`, `Ex`, `Ey`, `Ez`）を演算する際の shape 整合**:
+   - Yee 格子のスタガード配置や対称境界により、成分間で配列サイズが 1 ピクセル異なる場合がある。要素積 `eps * (ex**2 + ...)` を計算する前に必ず最小 shape でスライスして揃えること：
+     ```python
+     nx = min(eps_arr.shape[0], ex_arr.shape[0], ey_arr.shape[0])
+     ny = min(eps_arr.shape[1], ex_arr.shape[1], ey_arr.shape[1])
+     eps_arr, ex_arr, ey_arr = eps_arr[:nx, :ny], ex_arr[:nx, :ny], ey_arr[:nx, :ny]
+     ```
+

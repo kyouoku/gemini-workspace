@@ -8,7 +8,59 @@ SPEC-01 (均一孔径 Merging-BIC × ディラック渦 2D モアレレーザー
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from scipy.optimize import brentq, root
+try:
+    from scipy.optimize import brentq, root
+except ImportError:
+    def brentq(f, a: float, b: float, xtol: float = 1e-14, rtol: float = 1e-14, maxiter: int = 200) -> float:
+        fa, fb = float(f(a)), float(f(b))
+        if fa == 0.0:
+            return a
+        if fb == 0.0:
+            return b
+        for _ in range(maxiter):
+            mid = 0.5 * (a + b)
+            fmid = float(f(mid))
+            if fmid == 0.0 or (b - a) * 0.5 <= xtol + rtol * abs(mid):
+                return mid
+            if (fa < 0.0 and fmid < 0.0) or (fa > 0.0 and fmid > 0.0):
+                a, fa = mid, fmid
+            else:
+                b, fb = mid, fmid
+        return 0.5 * (a + b)
+
+    class _RootResult:
+        def __init__(self, x: np.ndarray, success: bool):
+            self.x = x
+            self.success = success
+
+    def root(fun, x0: np.ndarray, method: str = "hybr", tol: float = 1e-12):
+        x = np.array(x0, dtype=float)
+        n = len(x)
+        for _ in range(120):
+            r = np.asarray(fun(x), dtype=float)
+            norm_r = float(np.linalg.norm(r))
+            if norm_r <= tol:
+                return _RootResult(x, True)
+            jac = np.zeros((n, n), dtype=float)
+            for j in range(n):
+                step = 1e-7 * max(1.0, abs(x[j]))
+                x_p = x.copy()
+                x_p[j] += step
+                jac[:, j] = (np.asarray(fun(x_p), dtype=float) - r) / step
+            try:
+                dx = np.linalg.solve(jac + np.eye(n) * 1e-12, -r)
+            except np.linalg.LinAlgError:
+                break
+            alpha = 1.0
+            for _ in range(10):
+                x_cand = x + alpha * dx
+                if float(np.linalg.norm(fun(x_cand))) < norm_r:
+                    x = x_cand
+                    break
+                alpha *= 0.5
+            else:
+                x = x + 0.1 * dx
+        return _RootResult(x, False)
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

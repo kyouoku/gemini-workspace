@@ -155,6 +155,9 @@ def evaluate_mode_volume(sim: mp.Simulation, eval_span_xy: float, gap_nm: float,
     eps_arr = np.real(sim.get_array(vol=vol_2d, component=mp.Dielectric))
     ex_arr = sim.get_array(vol=vol_2d, component=mp.Ex)
     ey_arr = sim.get_array(vol=vol_2d, component=mp.Ey)
+    nx = min(eps_arr.shape[0], ex_arr.shape[0], ey_arr.shape[0])
+    ny = min(eps_arr.shape[1], ex_arr.shape[1], ey_arr.shape[1])
+    eps_arr, ex_arr, ey_arr = eps_arr[:nx, :ny], ex_arr[:nx, :ny], ey_arr[:nx, :ny]
 
     e_sq = np.abs(ex_arr) ** 2 + np.abs(ey_arr) ** 2
     e_abs = np.sqrt(e_sq)
@@ -286,7 +289,7 @@ def run_single_case(gap_nm: float, res: int, eps_averaging: bool):
         best_mode = max(modes, key=lambda m: abs(m.Q))
         freq_val = float(best_mode.freq)
         q_val = float(abs(best_mode.Q))
-        err_val = float(abs(best_mode.error))
+        err_val = float(abs(getattr(best_mode, "err", getattr(best_mode, "error", 0.0))))
     else:
         freq_val = FCEN_UM_INV
         q_val = float("nan")

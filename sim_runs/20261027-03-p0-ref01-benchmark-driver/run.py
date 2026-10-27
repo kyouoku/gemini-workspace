@@ -226,7 +226,7 @@ def run_harminv_for_case(case_name: str, cfg: dict, res: int, tmax: float) -> di
             freq_val = float(m.freq)
             q_val = float(m.Q)
             amp_val = float(abs(m.amp))
-            err_val = float(abs(m.error))
+            err_val = float(abs(getattr(m, "err", getattr(m, "error", 0.0))))
             if 0.50 <= freq_val <= 0.78 and q_val > 30.0:
                 score = q_val / max(err_val, 1e-9)
                 candidates.append((score, q_val, freq_val, amp_val, err_val, comp_label))

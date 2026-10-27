@@ -348,6 +348,13 @@ def run_single_ald_simulation(
 
     sim.reset_meep()
 
+    all_arrs = (eps_3d, ex1, ey1, ez1, ex2, ey2, ez2)
+    nx = min(a.shape[0] for a in all_arrs)
+    ny = min(a.shape[1] for a in all_arrs)
+    nz = min(a.shape[2] for a in all_arrs)
+    eps_3d = eps_3d[:nx, :ny, :nz]
+    ex1, ey1, ez1 = ex1[:nx, :ny, :nz], ey1[:nx, :ny, :nz], ez1[:nx, :ny, :nz]
+    ex2, ey2, ez2 = ex2[:nx, :ny, :nz], ey2[:nx, :ny, :nz], ez2[:nx, :ny, :nz]
     e_sq_3d = (ex1 ** 2 + ex2 ** 2) + (ey1 ** 2 + ey2 ** 2) + (ez1 ** 2 + ez2 ** 2)
     u_3d = eps_3d * e_sq_3d
 
@@ -561,7 +568,7 @@ def plot_sweep_metrics(
         linewidth=2.0,
         markersize=6,
         color="#ff7f0e",
-        label="Gap+$\\mathrm{TiO_2}$ ($\phi 50\\,\\mathrm{nm}$) [%]",
+        label="Gap+$\\mathrm{TiO_2}$ ($\\phi 50\\,\\mathrm{nm}$) [%]",
     )
     ax2.invert_xaxis()
     ax2.set_xlabel("Effective Air Gap $g_{\\mathrm{eff}}$ [nm] (Decreasing $\\rightarrow$)")

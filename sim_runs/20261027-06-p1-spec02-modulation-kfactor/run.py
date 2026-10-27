@@ -7,7 +7,25 @@ SPEC-02 (AML-EB-MPhC-1550-v1) 小信号変調応答・K因子限界・熱ロー�
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from scipy.optimize import brentq
+try:
+    from scipy.optimize import brentq
+except ImportError:
+    def brentq(f, a: float, b: float, xtol: float = 1e-14, rtol: float = 1e-13, maxiter: int = 200) -> float:
+        fa, fb = float(f(a)), float(f(b))
+        if fa == 0.0:
+            return a
+        if fb == 0.0:
+            return b
+        for _ in range(maxiter):
+            mid = 0.5 * (a + b)
+            fmid = float(f(mid))
+            if fmid == 0.0 or (b - a) * 0.5 <= xtol + rtol * abs(mid):
+                return mid
+            if (fa < 0.0 and fmid < 0.0) or (fa > 0.0 and fmid > 0.0):
+                a, fa = mid, fmid
+            else:
+                b, fb = mid, fmid
+        return 0.5 * (a + b)
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

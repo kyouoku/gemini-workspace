@@ -32,14 +32,17 @@ output:
 notes: |
   A-4 Pre-flight 静的検収合格済（構文検査・相対パス・MPIガード・HDF5削除・10000字完結性OK）。
   実行手順の詳細は sim_runs/20261027-02-p0-cavity-global-convergence/RUNBOOK.md を参照。
+  【実行状況】
+  - 2026-10-27 16:30: ユーザーにより実行。シミュレーション開始直後に `sim.last_source_time()` の AttributeError により停止（outputs/run.log 格納）。
+  - 2026-10-27 16:35: Antigravity G-5 代行により `run.py` 修正済（`sim.last_source_time()` を理論パルス幅計算へ置換、`m.err` 参照へ更新）。再実行待ち。
 
 prepared_at: 2026-10-27 14:15 JST
 package: sim_runs/20261027-02-p0-cavity-global-convergence/
-status: prepared
+status: running
 superseded_by:
 
-assignee:
-started_at:
+assignee: user
+started_at: 2026-10-27 16:30 JST
 completed_at:
-outputs:
+outputs: outputs/20261027-02-human-p0-cavity-global-convergence/
 

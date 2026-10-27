@@ -119,7 +119,7 @@ def solve_moire_bands(n_super: int, mod_param: float, dim: int, res: int, n_kpts
         ms.run_zeven_yodd()
 
     freqs = np.array(ms.all_freqs, dtype=float)  # shape: (n_kpts, num_bands) [c/a1]
-    k_frac = np.linspace(0.0, 0.5, n_kpts)       # [2*pi / Lambda_M]
+    k_frac = np.linspace(0.0, 0.5, freqs.shape[0])  # [2*pi / Lambda_M]
     k_phys = k_frac / lx                         # [2*pi / a1]
 
     # Try MPB group velocity calculation and cross-check with central finite difference

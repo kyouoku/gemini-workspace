@@ -1,0 +1,26 @@
+=== Error excerpt from run.log ===
+Timestamp: 2026-10-27 16:30 JST
+Environment: HP Z840 (conda pmp, MPI 2 processes)
+Command: mpirun -np 20 python sim_runs/20261027-02-p0-cavity-global-convergence/run.py
+
+[Traceback]:
+Using MPI version 4.0, 2 processes
+Traceback (most recent call last):
+  File "/home/utlab/noguchi/sims_runs/20261027-02-p0-cavity-global-convergence/run.py", line 544, in <module>
+    main()
+  File "/home/utlab/noguchi/sims_runs/20261027-02-p0-cavity-global-convergence/run.py", line 462, in main
+    metrics = run_single_sim(
+  File "/home/utlab/noguchi/sims_runs/20261027-02-p0-cavity-global-convergence/run.py", line 251, in run_single_sim
+    total_meep_time = float(sim.last_source_time() + TMAX)
+AttributeError: 'Simulation' object has no attribute 'last_source_time'
+
+[Cause]:
+Meep's Simulation class does not have `last_source_time()`.
+Additionally, Harminv mode error attribute in lines 283 should be `err` instead of `error`.
+Fix:
+1. Line 251:
+   `src_cutoff = 5.0`
+   `total_meep_time = float((2.0 * src_cutoff / DF) + TMAX)`
+2. Line 283:
+   `err = float(abs(getattr(m, 'err', getattr(m, 'error', 0.0))))`
+

@@ -137,7 +137,7 @@ def update_todo_file(root: Path, completed_tasks: list, now_str: str) -> bool:
     if p1_match:
         p1_block = p1_match.group(1)
         p1_h_done = len(re.findall(r"-\s*\[x\]\s*`H:計算`", p1_block))
-        p1_badge = "🟩 **A4検収・配備済 ➔ H:計算実行待ち**" if p1_done == 0 else (
+        p1_badge = "🟩 **A4検収・配備済 ➔ H:計算実行待ち**" if p1_h_done == 0 else (
             "🟪 **H計算完了 ➔ A5正本昇格待ち**" if p1_h_done == 4 else f"🟦 **H:計算進行中 ({p1_h_done}/4)**"
         )
         p1_val = f"**{p1_h_done} / 4**" if p1_h_done == 4 else f"{p1_h_done} / 4"
@@ -201,7 +201,8 @@ def sync():
             tid = yf.stem
             out_dir = root / "outputs" / tid
             deliverables = get_deliverables(out_dir)
-            if deliverables:
+            # 人間タスクは summary.csv または result.yaml が存在する場合に完了とみなす
+            if deliverables and any(f in deliverables for f in ("summary.csv", "result.yaml")):
                 print(f"Deliverables found for human task '{tid}': {deliverables}")
                 new_yaml_txt = update_human_task_yaml(yf, tid, now_str)
                 dst_yf = root / "human_tasks" / "done" / yf.name

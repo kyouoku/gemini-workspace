@@ -143,6 +143,7 @@ Antigravity が `tasks/ready/` に `executor: gemini` タスク（雛形: `tasks
 
 ### Pre-flight / Post-flight チェックリスト（Antigravity 検収用）
 - **Pre-flight（`sim_runs/<タスク名>/` への移動配備と `status: prepared` 化の前）**:
+  - [ ] **`scripts/preflight_check.py` による自動監査**: 構文チェック（`py_compile`）に加え、AST 監査で PyMeep / MPB の API ハルシネーション（`m.error` ➔ 正しくは `m.err`、`sim.last_source_time()` ➔ 正しくは `(2.0 * cutoff / df) + tmax`、`mp.Harminv` の `mp.after_sources` ラップ漏れ、`get_array` 複数成分演算時の shape スライス揃え漏れ）がないことを確認したか（`materials/extracted/run_sim_interface.summary.md` §4 参照）。
   - [ ] `run.py` は `RESULTS_DIR = Path(__file__).resolve().parent / "results"` 相対パス出力、`plt.savefig()` 保存、`results/summary.csv` 出力を備えているか。
   - [ ] MPI 実行コードの場合、`mp.am_master()` ガードが入っているか。
   - [ ] 3D `.h5` 等の巨大ダンプをスクリプト内で 2D 断面・統計量に縮約し、終了前に自動削除する処理が入っているか。

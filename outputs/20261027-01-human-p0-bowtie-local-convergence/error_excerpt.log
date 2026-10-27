@@ -1,0 +1,25 @@
+=== Error excerpt from run.log ===
+Timestamp: 2026-10-27 16:24 JST
+Environment: HP Z840 (conda pmp, MPI 2 processes)
+Command: mpirun -np 20 python sim_runs/20261027-01-p0-bowtie-local-convergence/run.py
+
+[harminv0 output]:
+harminv0:, frequency, imag. freq., Q, |amp|, amplitude, error
+harminv0:, 0.7504352437848016, -0.007291874861442233, 51.45694749596785, 0.027425818034950665, -0.01237545834670298+0.024474957111203375i, 1.0381735291804754e-05+0.0i
+run 0 finished at t = 140.0 (44800 timesteps)
+
+[Traceback]:
+Traceback (most recent call last):
+  File "/home/utlab/noguchi/sims_runs/20261027-01-p0-bowtie-local-convergence/run.py", line 469, in <module>
+    main()
+  File "/home/utlab/noguchi/sims_runs/20261027-01-p0-bowtie-local-convergence/run.py", line 447, in main
+    row, prof = run_single_case(gap_nm, res, eps_avg)
+  File "/home/utlab/noguchi/sims_runs/20261027-01-p0-bowtie-local-convergence/run.py", line 289, in run_single_case
+    err_val = float(abs(best_mode.error))
+AttributeError: 'Mode' object has no attribute 'error'
+
+[Cause]:
+Meep's Harminv Mode object attribute name is `err`, not `error`.
+Line 289 should be changed to:
+`err_val = float(abs(getattr(best_mode, 'err', getattr(best_mode, 'error', 0.0))))`
+

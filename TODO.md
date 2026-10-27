@@ -1,6 +1,6 @@
 # プロジェクト進行管理 TODO リスト（TODO.md）
 
-> **最終更新**: `2026-10-27 15:15 JST` （更新担当: `antigravity`）  
+> **最終更新**: `2026-10-27 16:40 JST` （更新担当: `antigravity`）  
 > **運用ルール**: 本ファイルのフラグ更新は小型LLMエージェントが [`FLAG_MANAGEMENT.md`](./FLAG_MANAGEMENT.md) の手順に従って行う。タスク単体の実行状態の一次情報（正）は、ミュー系統が `tasks/{ready,doing,done}/*.yaml` ＋ `outputs/<タスク名>/`、人間計算系統が `human_tasks/{ready,doing,done}/*.yaml` ＋ `sim_runs/<タスク名>/` である。
 
 ---
@@ -18,7 +18,7 @@
 | フェーズ | 位置づけ・目標 | 課題数 | `G:生成` 完了 | `A4:検収` 完了 | `H:計算` 完了 | `A5:昇格` (完遂) | フェーズ状態 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **基盤 (Setup)** | 資料ダイジェスト化・ワークスペース規約整備 | 6 | — | — | — | **5 / 6** | 🟦 **概ね完了 (残り A-2 文献確認)** |
-| **P0 (直近・最優先)** | ベースライン共振器の数値的妥当性・収束確保 (RQ1) | 4 | **4 / 4** | **4 / 4** | 0 / 4 | **0 / 4** | 🟩 **A4検収・配備済 ➔ H:計算実行待ち** |
+| **P0 (直近・最優先)** | ベースライン共振器の数値的妥当性・収束確保 (RQ1) | 4 | **4 / 4** | **4 / 4** | 0 / 4 | **0 / 4** | 🟦 **H:計算進行中 (2件着手・エラー修正済➔再実行待ち)** |
 | **P1 (短期)** | 軽量解析（レート方程式・変調限界）と導波路基礎 (RQ2, RQ3) | 4 | **4 / 4** | **4 / 4** | 0 / 4 | **0 / 4** | 🟩 **A4検収・配備済 ➔ H:計算実行待ち** |
 | **P2 (中期)** | 新アーキテクチャ（案1・案2）の要素機構の個別検証 (RQ2) | 5 | **0 / 5** | 0 / 5 | 0 / 5 | **0 / 5** | 🟧 **Gタスク3件起票済 (09〜11 実行待ち)** |
 | **P3 (長期)** | 成立要素の統合設計・多目的逆設計・GDSII出力・試作 | 3 | **0 / 3** | 0 / 3 | 0 / 3 | **0 / 3** | ⬜ **未着手 (P0〜P2 完了後)** |
@@ -77,8 +77,8 @@
 <!-- TODO-LIST-P0-START -->
 | ID | 課題名・対象タスクID | 計算環境 | 4段階パイプライン進行状況 | 現在の状態・備考 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`[ID:P0-1]`** | **P0-① ボウタイギャップ近傍の局所高解像度電界・$V_m$ 収束テスト**<br>📄G: `20261027-01-p0-bowtie-local-convergence`<br>📄H: `20261027-01-human-p0-bowtie-local-convergence` | Z840 (`pmp`)<br>2D TE / 3D縮小 | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
-| **`[ID:P0-2]`** | **P0-② 2Dツイスト共振器の解像度・$N_{\text{ring}}$・PML距離 3点収束確認**<br>📄G: `20261027-02-p0-cavity-global-convergence`<br>📄H: `20261027-02-human-p0-cavity-global-convergence` | Z840 (`pmp`)<br>3D FDTD (MPI) | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
+| **`[ID:P0-1]`** | **P0-① ボウタイギャップ近傍の局所高解像度電界・$V_m$ 収束テスト**<br>📄G: `20261027-01-p0-bowtie-local-convergence`<br>📄H: `20261027-01-human-p0-bowtie-local-convergence` | Z840 (`pmp`)<br>2D TE / 3D縮小 | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [~] `H:計算` (`doing`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟦 **着手済・G-5修正完了 (再実行待ち)**<br>Meep Harminv Mode.err 参照へ修正済 (`outputs/run.log` 確認) |
+| **`[ID:P0-2]`** | **P0-② 2Dツイスト共振器の解像度・$N_{\text{ring}}$・PML距離 3点収束確認**<br>📄G: `20261027-02-p0-cavity-global-convergence`<br>📄H: `20261027-02-human-p0-cavity-global-convergence` | Z840 (`pmp`)<br>3D FDTD (MPI) | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [~] `H:計算` (`doing`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟦 **着手済・G-5修正完了 (再実行待ち)**<br>Meep last_source_time 置換完了 (`outputs/run.log` 確認) |
 | **`[ID:P0-3]`** | **P0-③ REF-01（Nature 2024）実験・FEM条件の再現ベンチマーク計算**<br>📄G: `20261027-03-p0-ref01-benchmark-driver`<br>📄H: `20261027-03-human-p0-ref01-benchmark-driver` | Z840 (`pmp`)<br>3D FDTD (MPI) | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
 | **`[ID:P0-4]`** | **P0-④ ALD $\text{TiO}_2$ 共形被覆層ジオメトリ拡張と膜厚スイープ検証**<br>📄G: `20261027-04-p0-ald-tio2-conformal-model`<br>📄H: `20261027-04-human-p0-ald-tio2-conformal-model` | Z840 (`pmp`)<br>2D / 3D FDTD | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
 <!-- TODO-LIST-P0-END -->

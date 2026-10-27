@@ -58,12 +58,17 @@ input:
     - **未検算数値の明示**: チャットやコメント内の予想値には必ず **`[E3:未検算]`** を付けること。
     - **サイズ上限**: 1ファイル **10,000 字（Python 約 250〜300 行）以内**。
     - **シミュレーション実装規約**: スレッド数 `"1"` 固定、`RESULTS_DIR` 相対パス出力、`mp.am_master()` ガード、進捗表示、`plt.savefig(..., dpi=180, bbox_inches="tight")`（`plt.show()` 禁止）、3D `.h5` 等の巨大一時ファイルの自動削除を厳守すること。
+    - **PyMeep API 厳守事項（ハルシネーション防止）**:
+      - `mp.Harminv` の `modes` 要素 `m` の誤差属性は **`m.err`** である（`m.error` は `AttributeError` になるため厳禁。`getattr(m, "err", 0.0)` を使うこと）。
+      - `mp.Simulation` に `sim.last_source_time()` メソッドは存在しない。総時間は `(2.0 * cutoff / df) + tmax` で計算すること。
+      - `mp.Harminv` は必ず `mp.after_sources(...)` でラップして `sim.run()` に渡すこと。
 
     ## 4. 出力フォーマット
     `run.py` と `RUNBOOK.md` を、ファイル名を明示したコードブロック（```` ```python:run.py ```` および ```` ```markdown:RUNBOOK.md ````）として順番に出力してください。
   files:
     - materials/extracted/SPEC-02_AML-EB-MPhC.summary.md
     - materials/extracted/research_policy.summary.md
+    - materials/extracted/run_sim_interface.summary.md
     - simulation/README.md
     - tasks/runbook-template.md
 

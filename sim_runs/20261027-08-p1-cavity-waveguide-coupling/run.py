@@ -290,7 +290,10 @@ def save_coupled_field_slice(
         size=mp.Vector3(cell_size.x - 2 * PML_THICKNESS_UM, cell_size.y - 2 * PML_THICKNESS_UM, 0.0),
     )
     eps_arr = sim.get_array(vol=slice_vol, component=mp.Dielectric)
-    ex_arr = sim.get_array(vol=slice_vol, component=mp.Ex)
+    ex_arr = np.squeeze(np.real(sim.get_array(vol=slice_vol, component=mp.Ex)))
+    eps_arr = np.squeeze(np.real(eps_arr))
+    nx, ny = min(eps_arr.shape[0], ex_arr.shape[0]), min(eps_arr.shape[1], ex_arr.shape[1])
+    eps_arr, ex_arr = eps_arr[:nx, :ny], ex_arr[:nx, :ny]
     sim.reset_meep()
 
     if mp.am_master():

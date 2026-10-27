@@ -248,7 +248,8 @@ def run_single_sim(
         mp.Harminv(mp.Hz, pt_off2, FCEN, DF),
     ]
 
-    total_meep_time = float(sim.last_source_time() + TMAX)
+    src_cutoff = 5.0  # GaussianSource default cutoff
+    total_meep_time = float((2.0 * src_cutoff / DF) + TMAX)
     step_dt = max(1.0, total_meep_time / 10.0)
     if mp.am_master():
         print(
@@ -269,7 +270,7 @@ def run_single_sim(
                 flush=True,
             )
 
-    sim.run(mp.at_every(step_dt, _progress_cb), *harminv_monitors, until_after_sources=TMAX)
+    sim.run(mp.at_every(step_dt, _progress_cb), mp.after_sources(*harminv_monitors), until_after_sources=TMAX)
     runtime_sec = time.perf_counter() - t0
 
     # 複数モニタ点から基本共振モード（帯域内・|error| < 1e-3・最大Q）を抽出
@@ -280,7 +281,7 @@ def run_single_sim(
         for m in h_mon.modes:
             freq = float(m.freq)
             q_val = float(m.Q)
-            err = float(abs(m.error))
+            err = float(abs(getattr(m, "err", getattr(m, "error", 0.0))))
             if f_min <= freq <= f_max and 50.0 < q_val < 1.0e8:
                 item = (q_val, freq, err)
                 all_candidates.append(item)

@@ -34,16 +34,19 @@ output:
 notes: |
   A-4 Pre-flight 静的検収合格済（構文検査・相対パス・MPIガード・HDF5削除・10000字完結性OK）。
   実行手順の詳細は sim_runs/20261027-01-p0-bowtie-local-convergence/RUNBOOK.md を参照。
+  【実行状況】
+  - 2026-10-27 16:24: ユーザーにより実行。1点目 (gap=9nm, res=80) 完了直後に `best_mode.error` の AttributeError により停止（outputs/run.log 格納）。
+  - 2026-10-27 16:35: Antigravity G-5 代行により `run.py` 修正済（`m.err` 参照へ更新）。再実行待ち。
 
 # ↓準備・検収フェーズ（ミュー生成 ➔ Antigravity 検収）が更新する
 prepared_at: 2026-10-27 14:15 JST
 package: sim_runs/20261027-01-p0-bowtie-local-convergence/
-status: prepared
+status: running
 superseded_by:
 
 # ↓実行者（ユーザー）が更新する（着手・完了の記録）
-assignee:
-started_at:
+assignee: user
+started_at: 2026-10-27 16:20 JST
 completed_at:
-outputs:
+outputs: outputs/20261027-01-human-p0-bowtie-local-convergence/
 
