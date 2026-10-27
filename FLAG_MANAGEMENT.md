@@ -70,12 +70,12 @@
 
 ※ `G:生成` が `[x]` の場合のみ判定する。
 
-| 条件（`human_tasks/` および `sim_runs/` の実態） | 設定するフラグ | 備考欄の表記例 |
+| 条件（`outputs/`、`human_tasks/` および `sim_runs/` の実態） | 設定するフラグ | 備考欄の表記例 |
 | :--- | :---: | :--- |
-| `sim_runs/<タスク名>/results/summary.csv` が**存在しない**（かつ実行中でもない） | `- [ ] H:計算` | （前段階の状態を維持） |
+| `outputs/<タスク名>/` に成果品がなく、`sim_runs/<タスク名>/results/summary.csv` も存在しない（かつ実行中でもない） | `- [ ] H:計算` | （前段階の状態を維持） |
 | 対応する人間タスクが `human_tasks/doing/` にあり `status: running` | `- [~] H:計算` | `🟦 H:計算実行中` |
 | `sim_runs/<タスク名>/error_excerpt.log` が存在する、または `human_tasks/doing/` で `status: error` / `partial` | `- [!] H:計算` | `🟥 H:計算エラー (G-5待ち)` |
-| `sim_runs/<タスク名>/results/summary.csv` が**存在する**（かつ `human_tasks/done/` または `sim_runs/<タスク名>/result.yaml` に計算完了が記録されている） | `- [x] H:計算` | `🟪 A5:正本昇格待ち` |
+| `outputs/<タスク名>/` に成果品（`summary.csv` 等）が存在する、または `sim_runs/<タスク名>/results/summary.csv` が存在する（かつ `human_tasks/done/` に完了記録済み） | `- [x] H:計算` | `🟪 A5:正本昇格待ち` |
 
 #### ④ 第4段階：`A5:昇格`（Antigravity による `research_policy.md` / `simulation/` への統合）
 
@@ -96,6 +96,7 @@
 1. ミュー用 `tasks/{ready,doing,done}/` および人間用 `human_tasks/{ready,doing,done}/` 内の `.yaml` ファイル一覧を取得する。
 2. 各 `.yaml` ファイルの末尾15行を読み取り、`status:`, `assignee:`, `prepared_at:`, `package:`, `completed_at:`, `outputs:` の値を確認する。
 3. `outputs/` および `sim_runs/` 配下の各タスクフォルダについて、以下を確認する：
+   - `outputs/<タスク名>/` に成果品（`.gitkeep` 以外のファイル）が存在するか（存在する場合、`python scripts/sync_task_state.py` を実行するか、タスク YAML を `done/` へ移動して `status: completed` とする）。
    - `outputs/<タスク名>/result.yaml` が存在するか（存在すれば読み取る）。
    - `sim_runs/<タスク名>/run.py` および `RUNBOOK.md` が配備されているか（存在確認のみ。中身は読まない）。
    - `sim_runs/<タスク名>/results/summary.csv` が存在するか（存在確認のみ。中身は読まない）。

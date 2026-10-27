@@ -1,6 +1,7 @@
 # タスク定義（契約書：ミュー / gemini タスク専用）。
 # 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
 # ファイル名: YYYYMMDD-連番-短いタイトル.yaml で tasks/ready/ に置く（※tasks/ は executor: gemini 専用）。
+# ※起票と同時に提出用空フォルダ outputs/<タスク名>/（.gitkeep付き）を事前作成すること。
 # ※人間が実行するシミュレーションタスクは human_tasks/ready/ に分離されている。
 # ※論文・大型資料の要約（*.summary.md作成）はミューではなく Antigravity が直接行う。
 # ※ミュー停止・タイムアウト・緊急時は Antigravity が assignee: antigravity として本タスクを代行する。

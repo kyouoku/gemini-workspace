@@ -14,5 +14,5 @@ summary: |
   theory_derivation.md 15,384字・150行、run.py 18,194字・436行、RUNBOOK.md 3,894字・66行。Python ファイルは構文チェック通過。すべてのファイルが末尾まで完結していることを確認（Python は if __name__ == "__main__": main() まで、RUNBOOK.md は「終わったら」節まで）。
   [cite: N] 参照マークの混入なし。RUNBOOK.md 内のチルダフェンス4行を ``` に復元して格納した。
   注意: theory_derivation.md, run.py は1ファイル上限10,000字を超過。タスク側で分割指定がなく、全文完結を優先してそのまま保存した。
-  次工程: A-4 Pre-flight 検収完了（2026-10-27 14:15 JST）。tasks/ready/20261027-05-human-p1-spec01-rate-eq-recalc.yaml 起票済（status: prepared）。人間 (User) による計算実行待ち。
+  次工程: A-4 Pre-flight 検収完了（2026-10-27 14:15 JST）。human_tasks/ready/20261027-05-human-p1-spec01-rate-eq-recalc.yaml 起票済（status: prepared）。人間 (User) による計算実行待ち。実行コード一式は sim_runs/20261027-05-p1-spec01-rate-eq-recalc/ へ移動配備済。
 error:

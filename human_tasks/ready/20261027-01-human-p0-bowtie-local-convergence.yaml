@@ -1,0 +1,49 @@
+# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
+# ファイル名: human_tasks/ready/20261027-01-human-p0-bowtie-local-convergence.yaml
+
+title: "P0-①: ボウタイギャップ近傍の局所高解像度電界・モード体積 V_m 収束計算の実行"
+executor: human      # human（ユーザー本人が実行環境を直接操作して実行）
+size: large
+priority: 高
+created: 2026-10-27
+model: おまかせ
+depends_on:
+  - tasks/done/20261027-01-p0-bowtie-local-convergence.yaml
+
+purpose: |
+  【分類 H-2 / ロードマップ P0-① / RQ1（research_policy.md §4.2, §7.2-3, §7.2-4）】
+  ボウタイ中心ギャップ（g = 9.0 nm, 4.5 nm）の高解像度スイープ（res = 80〜250, dx = 12.5〜4.0 nm）と
+  サブピクセル平均化（eps_averaging=True/False）を実行し、固定点モード体積 Vm_center_lambda3、
+  最大値モード体積 Vm_max_lambda3、実効特異性指数 l_eff の数値収束データを確定する。
+
+simulation:
+  pattern: simulation_mpi
+  description: |
+    sim_runs/20261027-01-p0-bowtie-local-convergence/run.py を HP Z840 の pmp 環境にて実行。
+    デフォルト SIM_DIM_MODE = "2D_TE" で全20条件のスイープを実施し、summary.csv とプロット画像を取得する。
+  entrypoint: run.py
+  environment: "HP Z840 WSL Ubuntu / conda pmp / mpirun -np 20"
+  expected_runtime: "約 3〜8 分 (2D TE モード) / 約 45〜90 分 (3D モード)"
+
+output:
+  files:
+    - summary.csv
+    - convergence_Vm_vs_res.png
+    - bowtie_field_profiles.png
+
+notes: |
+  A-4 Pre-flight 静的検収合格済（構文検査・相対パス・MPIガード・HDF5削除・10000字完結性OK）。
+  実行手順の詳細は sim_runs/20261027-01-p0-bowtie-local-convergence/RUNBOOK.md を参照。
+
+# ↓準備・検収フェーズ（ミュー生成 ➔ Antigravity 検収）が更新する
+prepared_at: 2026-10-27 14:15 JST
+package: sim_runs/20261027-01-p0-bowtie-local-convergence/
+status: prepared
+superseded_by:
+
+# ↓実行者（ユーザー）が更新する（着手・完了の記録）
+assignee:
+started_at:
+completed_at:
+outputs:
+

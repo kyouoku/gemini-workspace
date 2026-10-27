@@ -13,5 +13,5 @@ summary: |
   [cite: N] 参照マークの混入なし。RUNBOOK.md 内のコードフェンスはチルダ（~~~）で書かれていたため、フェンス行（インデント付き6行）を ``` に復元して格納した。
   注意1: run.py は1ファイル上限10,000字を超過。タスク側で分割指定がなく、全文完結を優先してそのまま保存した。
   注意2: 前回の部分結果（gemini-code-1793050684334.md、run.py 途中で切断・RUNBOOK.md なし）は、今回の全文納品に置き換わるため格納対象外とした。当該ファイルは Drive 上で既にゴミ箱入りとなっていることを確認済み。
-  次工程: A-4 Pre-flight 検収完了（2026-10-27 14:15 JST）。tasks/ready/20261027-02-human-p0-cavity-global-convergence.yaml 起票済（status: prepared）。人間 (User) による計算実行待ち。
+  次工程: A-4 Pre-flight 検収完了（2026-10-27 14:15 JST）。human_tasks/ready/20261027-02-human-p0-cavity-global-convergence.yaml 起票済（status: prepared）。人間 (User) による計算実行待ち。実行コード一式は sim_runs/20261027-02-p0-cavity-global-convergence/ へ移動配備済。
 error:

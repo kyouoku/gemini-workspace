@@ -1,6 +1,6 @@
 # プロジェクト進行管理 TODO リスト（TODO.md）
 
-> **最終更新**: `2026-10-27 14:55 JST` （更新担当: `antigravity`）  
+> **最終更新**: `2026-10-27 15:15 JST` （更新担当: `antigravity`）  
 > **運用ルール**: 本ファイルのフラグ更新は小型LLMエージェントが [`FLAG_MANAGEMENT.md`](./FLAG_MANAGEMENT.md) の手順に従って行う。タスク単体の実行状態の一次情報（正）は、ミュー系統が `tasks/{ready,doing,done}/*.yaml` ＋ `outputs/<タスク名>/`、人間計算系統が `human_tasks/{ready,doing,done}/*.yaml` ＋ `sim_runs/<タスク名>/` である。
 
 ---
@@ -18,8 +18,8 @@
 | フェーズ | 位置づけ・目標 | 課題数 | `G:生成` 完了 | `A4:検収` 完了 | `H:計算` 完了 | `A5:昇格` (完遂) | フェーズ状態 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **基盤 (Setup)** | 資料ダイジェスト化・ワークスペース規約整備 | 6 | — | — | — | **5 / 6** | 🟦 **概ね完了 (残り A-2 文献確認)** |
-| **P0 (直近・最優先)** | ベースライン共振器の数値的妥当性・収束確保 (RQ1) | 4 | **4 / 4** | **4 / 4** | 0 / 4 | **0 / 4** | 🟩 **A4検収済 ➔ フォルダ整理後 H計算実行** |
-| **P1 (短期)** | 軽量解析（レート方程式・変調限界）と導波路基礎 (RQ2, RQ3) | 4 | **4 / 4** | **4 / 4** | 0 / 4 | **0 / 4** | 🟩 **A4検収済 ➔ フォルダ整理後 H計算実行** |
+| **P0 (直近・最優先)** | ベースライン共振器の数値的妥当性・収束確保 (RQ1) | 4 | **4 / 4** | **4 / 4** | 0 / 4 | **0 / 4** | 🟩 **A4検収・配備済 ➔ H:計算実行待ち** |
+| **P1 (短期)** | 軽量解析（レート方程式・変調限界）と導波路基礎 (RQ2, RQ3) | 4 | **4 / 4** | **4 / 4** | 0 / 4 | **0 / 4** | 🟩 **A4検収・配備済 ➔ H:計算実行待ち** |
 | **P2 (中期)** | 新アーキテクチャ（案1・案2）の要素機構の個別検証 (RQ2) | 5 | **0 / 5** | 0 / 5 | 0 / 5 | **0 / 5** | 🟧 **Gタスク3件起票済 (09〜11 実行待ち)** |
 | **P3 (長期)** | 成立要素の統合設計・多目的逆設計・GDSII出力・試作 | 3 | **0 / 3** | 0 / 3 | 0 / 3 | **0 / 3** | ⬜ **未着手 (P0〜P2 完了後)** |
 <!-- TODO-SUMMARY-END -->
@@ -30,7 +30,7 @@
 
 <!-- TODO-NEXT-ACTIONS-START -->
 ### 🔄 ミュー (Muse) / 小型LLMエージェントのアクション（最優先）
-- [ ] **[フォルダ分割・ファイル移動の実行]** [`WORKSPACE_RESTRUCTURE_PROCEDURE.md`](./WORKSPACE_RESTRUCTURE_PROCEDURE.md) の手順に従い、人間実行タスク YAML（8件＋テンプレート類）を `tasks/` から `human_tasks/` へ移動し、実行コード一式（`run.py`, `ald_geometry.py`, `RUNBOOK.md`）を `outputs/` から `sim_runs/` へ移動して内部パスを更新する。
+- [x] **[フォルダ分割・ファイル移動の実行]** [`WORKSPACE_RESTRUCTURE_PROCEDURE.md`](./WORKSPACE_RESTRUCTURE_PROCEDURE.md) の手順に従い、人間実行タスク YAML（8件＋テンプレート類）を `tasks/` から `human_tasks/` へ移動し、実行コード一式（`run.py`, `ald_geometry.py`, `RUNBOOK.md`）を `outputs/` から `sim_runs/` へ移動して内部パスを更新する。
 - [ ] **[Drive 回収]** ユーザーが Drive ルートに `task-09`〜`11` の結果ファイルを置いたら回収・分割・検証し、`outputs/` への格納と `tasks/done/` への移動を行う。
 - [ ] **[フラグ同期]** ファイル移動やタスク状態に変化があれば、`FLAG_MANAGEMENT.md` に従って本 `TODO.md` のチェックボックスとサマリー表を更新する。
 
@@ -77,10 +77,10 @@
 <!-- TODO-LIST-P0-START -->
 | ID | 課題名・対象タスクID | 計算環境 | 4段階パイプライン進行状況 | 現在の状態・備考 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`[ID:P0-1]`** | **P0-① ボウタイギャップ近傍の局所高解像度電界・$V_m$ 収束テスト**<br>📄G: `20261027-01-p0-bowtie-local-convergence`<br>📄H: `20261027-01-human-p0-bowtie-local-convergence` | Z840 (`pmp`)<br>2D TE / 3D縮小 | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` へ移動対象 |
-| **`[ID:P0-2]`** | **P0-② 2Dツイスト共振器の解像度・$N_{\text{ring}}$・PML距離 3点収束確認**<br>📄G: `20261027-02-p0-cavity-global-convergence`<br>📄H: `20261027-02-human-p0-cavity-global-convergence` | Z840 (`pmp`)<br>3D FDTD (MPI) | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` へ移動対象 |
-| **`[ID:P0-3]`** | **P0-③ REF-01（Nature 2024）実験・FEM条件の再現ベンチマーク計算**<br>📄G: `20261027-03-p0-ref01-benchmark-driver`<br>📄H: `20261027-03-human-p0-ref01-benchmark-driver` | Z840 (`pmp`)<br>3D FDTD (MPI) | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` へ移動対象 |
-| **`[ID:P0-4]`** | **P0-④ ALD $\text{TiO}_2$ 共形被覆層ジオメトリ拡張と膜厚スイープ検証**<br>📄G: `20261027-04-p0-ald-tio2-conformal-model`<br>📄H: `20261027-04-human-p0-ald-tio2-conformal-model` | Z840 (`pmp`)<br>2D / 3D FDTD | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` へ移動対象 |
+| **`[ID:P0-1]`** | **P0-① ボウタイギャップ近傍の局所高解像度電界・$V_m$ 収束テスト**<br>📄G: `20261027-01-p0-bowtie-local-convergence`<br>📄H: `20261027-01-human-p0-bowtie-local-convergence` | Z840 (`pmp`)<br>2D TE / 3D縮小 | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
+| **`[ID:P0-2]`** | **P0-② 2Dツイスト共振器の解像度・$N_{\text{ring}}$・PML距離 3点収束確認**<br>📄G: `20261027-02-p0-cavity-global-convergence`<br>📄H: `20261027-02-human-p0-cavity-global-convergence` | Z840 (`pmp`)<br>3D FDTD (MPI) | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
+| **`[ID:P0-3]`** | **P0-③ REF-01（Nature 2024）実験・FEM条件の再現ベンチマーク計算**<br>📄G: `20261027-03-p0-ref01-benchmark-driver`<br>📄H: `20261027-03-human-p0-ref01-benchmark-driver` | Z840 (`pmp`)<br>3D FDTD (MPI) | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
+| **`[ID:P0-4]`** | **P0-④ ALD $\text{TiO}_2$ 共形被覆層ジオメトリ拡張と膜厚スイープ検証**<br>📄G: `20261027-04-p0-ald-tio2-conformal-model`<br>📄H: `20261027-04-human-p0-ald-tio2-conformal-model` | Z840 (`pmp`)<br>2D / 3D FDTD | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
 <!-- TODO-LIST-P0-END -->
 
 ---
@@ -91,10 +91,10 @@
 <!-- TODO-LIST-P1-START -->
 | ID | 課題名・対象タスクID | 計算環境 | 4段階パイプライン進行状況 | 現在の状態・備考 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`[ID:P1-1]`** | **P1-① 案1（SPEC-01）多モードレート方程式・実効Purcell係数・閾値再導出**<br>📄G: `20261027-05-p1-spec01-rate-eq-recalc`<br>📄H: `20261027-05-human-p1-spec01-rate-eq-recalc` | Local Python<br>(H-1 軽量計算) | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` へ移動対象 |
-| **`[ID:P1-2]`** | **P1-② 案2（SPEC-02）小信号変調応答 $H(\omega)$・K因子限界と目標再設定**<br>📄G: `20261027-06-p1-spec02-modulation-kfactor`<br>📄H: `20261027-06-human-p1-spec02-modulation-kfactor` | Local Python<br>(H-1 軽量計算) | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` へ移動対象 |
-| **`[ID:P1-3]`** | **P1-③ MPBによるモアレ超格子導波路のバンド分散・群屈折率 $n_g$・GBP評価**<br>📄G: `20261027-07-p1-mpb-moire-slowlight-bands`<br>📄H: `20261027-07-human-p1-mpb-moire-slowlight-bands` | Z840 (`pmp`)<br>MPB 1.11.1 | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` へ移動対象 |
-| **`[ID:P1-4]`** | **P1-④ モアレ共振器–導波路間の断熱・エバネッセント結合 $Q_c$ と臨界結合評価**<br>📄G: `20261027-08-p1-cavity-waveguide-coupling`<br>📄H: `20261027-08-human-p1-cavity-waveguide-coupling` | Z840 (`pmp`)<br>CMT + 2D Meep | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` へ移動対象 |
+| **`[ID:P1-1]`** | **P1-① 案1（SPEC-01）多モードレート方程式・実効Purcell係数・閾値再導出**<br>📄G: `20261027-05-p1-spec01-rate-eq-recalc`<br>📄H: `20261027-05-human-p1-spec01-rate-eq-recalc` | Local Python<br>(H-1 軽量計算) | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
+| **`[ID:P1-2]`** | **P1-② 案2（SPEC-02）小信号変調応答 $H(\omega)$・K因子限界と目標再設定**<br>📄G: `20261027-06-p1-spec02-modulation-kfactor`<br>📄H: `20261027-06-human-p1-spec02-modulation-kfactor` | Local Python<br>(H-1 軽量計算) | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
+| **`[ID:P1-3]`** | **P1-③ MPBによるモアレ超格子導波路のバンド分散・群屈折率 $n_g$・GBP評価**<br>📄G: `20261027-07-p1-mpb-moire-slowlight-bands`<br>📄H: `20261027-07-human-p1-mpb-moire-slowlight-bands` | Z840 (`pmp`)<br>MPB 1.11.1 | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
+| **`[ID:P1-4]`** | **P1-④ モアレ共振器–導波路間の断熱・エバネッセント結合 $Q_c$ と臨界結合評価**<br>📄G: `20261027-08-p1-cavity-waveguide-coupling`<br>📄H: `20261027-08-human-p1-cavity-waveguide-coupling` | Z840 (`pmp`)<br>CMT + 2D Meep | - [x] `G:生成` (`done`)<br>- [x] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`summary.csv`)<br>- [ ] `A5:昇格` (`[E2]反映`) | 🟩 **H:計算実行可能 (prepared)**<br>`human_tasks/ready/` ＆ `sim_runs/` 配備完了 |
 <!-- TODO-LIST-P1-END -->
 
 ---

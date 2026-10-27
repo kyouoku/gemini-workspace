@@ -45,9 +45,9 @@ flowchart TD
 | :--- | :--- | :--- |
 | **A-1**<br>**論文・大型資料の抽出と要約** | PDF・長大文書のダイジェスト化<br>*(※ミューには振らない)* | ・`materials/` の論文 PDF や 25 KB 超の文書を読み込み、主要数式・パラメータ・境界条件・ベンチマーク数値を **3,000〜5,000 字（約 5〜8 KB）** に凝縮した `materials/extracted/<資料名>.summary.md` を作成する。<br>・既存大型コード（`run_sim.py` 等）から、ミューが拡張に必要な関数シグネチャ・単位系のみを抜粋する。 |
 | **A-2**<br>**文献・書誌のWeb裏付け** | DOI・arXiv・原典情報の検証<br>*(※ミューはWeb検索禁止)* | ・仕様書内の未確認文献や関連研究を Web 検索で裏付け、`research_policy.md` §10 の目録を更新する。 |
-| **A-3**<br>**タスク設計・YAML起票** | ミュー用・人間用タスクの作成 | ・ロードマップ（P0〜P3）の課題を G-1〜G-5 の粒度（入力 30,000 字以内・出力 10,000 字以内）に分割し、`tasks/ready/YYYYMMDD-連番-title.yaml` を起票する。 |
-| **A-4**<br>**`human` パッケージ検収・配備** | 実行前の安全チェックと `sim_runs/` 配備<br>(`status: prepared` 化) | ・ミューが `outputs/<タスク名>/` に生成した `run.py`（および補助 `.py`）と `RUNBOOK.md` を点検（相対パス出力、MPIガード、`.h5` 自動削除、コマンドの整合性）する。<br>・合格した実行コード一式（`run.py`, 補助 `.py`, `RUNBOOK.md`）を **`sim_runs/<タスク名>/`** へ移動（配備）し、`human_tasks/ready/YYYYMMDD-XX-human-title.yaml` を `status: prepared`（`package: sim_runs/<タスク名>/`）として起票・更新する。 |
-| **A-5**<br>**正本への昇格・新陳代謝** | 確定結果の統合とアーカイブ | ・`human` タスク（`sim_runs/<タスク名>/results/summary.csv`）で収束確認（`research_policy.md` §7.2）をクリアした数値を `[E2]` として `research_policy.md` に反映する。<br>・汎用性の高い関数を `simulation/*.py` へマージする。<br>・差し替えタスク（`superseded`）や旧フェーズタスクを `tasks/archive/` および `human_tasks/archive/` へ整理する。 |
+| **A-3**<br>**タスク設計・YAML起票** | ミュー用・人間用タスクの作成 | ・ロードマップ（P0〜P3）の課題を G-1〜G-5 の粒度（入力 30,000 字以内・出力 10,000 字以内）に分割し、`tasks/ready/YYYYMMDD-連番-title.yaml` を起票する。<br>・**提出用フォルダの事前作成**: 起票と同時に、必ず対応する提出用空フォルダ **`outputs/<タスク名>/`**（`.gitkeep` 付き）を作成する。 |
+| **A-4**<br>**`human` パッケージ検収・配備** | 実行前の安全チェックと `sim_runs/` 配備<br>(`status: prepared` 化) | ・ミューが `outputs/<タスク名>/` に生成した `run.py`（および補助 `.py`）と `RUNBOOK.md` を点検（相対パス出力、MPIガード、`.h5` 自動削除、コマンドの整合性）する。<br>・合格した実行コード一式（`run.py`, 補助 `.py`, `RUNBOOK.md`）を **`sim_runs/<タスク名>/`** へ移動（配備）し、`human_tasks/ready/YYYYMMDD-XX-human-title.yaml` を `status: prepared`（`package: sim_runs/<タスク名>/`）として起票・更新する。<br>・**提出用フォルダの事前作成**: 人間タスク起票時に、必ず提出用空フォルダ **`outputs/YYYYMMDD-XX-human-<タイトル>/`**（`.gitkeep` 付き）を作成する。 |
+| **A-5**<br>**正本への昇格・新陳代謝** | 確定結果の統合とアーカイブ | ・`outputs/<タスク名>/` に配置された成果品（`summary.csv` 等）の収束確認（`research_policy.md` §7.2）をクリアした数値を `[E2]` として `research_policy.md` に反映する。<br>・**成果品検知時の自動同期**: 資料整理作業（`scripts/sync_task_state.py`）により、`outputs/` 配下の成果品（`.gitkeep` 以外のファイル）を検知してタスクの `status: completed` 化、`done/` 移動、`TODO.md` 更新を自動実行する。<br>・汎用性の高い関数を `simulation/*.py` へマージする。<br>・差し替えタスク（`superseded`）や旧フェーズタスクを `tasks/archive/` および `human_tasks/archive/` へ整理する。 |
 
 ---
 
@@ -138,7 +138,8 @@ Antigravity が `tasks/ready/` に `executor: gemini` タスク（雛形: `tasks
 | **1. 生成 (G)** | `completed` (G側) | `tasks/done/` | `outputs/<タスク名>/` (初期出力) | ミュー (G-1〜G-3) | ミューが `run.py`, `RUNBOOK.md`（および `theory_derivation.md`）を生成し `outputs/<タスク名>/` に格納。 |
 | **2. 検収・配備 (A-4)** | `prepared` | `human_tasks/ready/` | `sim_runs/<タスク名>/` | **Antigravity (A-4)** / 整理エージェント | Pre-flight チェックを実施。合格した `run.py`（＋補助 `.py`）と `RUNBOOK.md` を **`sim_runs/<タスク名>/`** へ移動し、`human_tasks/ready/YYYYMMDD-XX-human-*.yaml` を `status: prepared`（`package: sim_runs/<タスク名>/`）で起票。 |
 | **3. 計算実行 (H)** | `running` | `human_tasks/doing/` | `sim_runs/<タスク名>/` | **User (H-1/H-2)** | `status: prepared` のタスクを着手（`human_tasks/doing/` へ移動）。`sim_runs/<タスク名>/RUNBOOK.md` の手順で実行し、結果を `sim_runs/<タスク名>/results/` に出力。エラー時は `sim_runs/<タスク名>/error_excerpt.log` を切り出して G-5 タスクへ回す。 |
-| **4. 返却・昇格 (A-5)** | `completed` | `human_tasks/done/` | `sim_runs/<タスク名>/results/` | **User** ➔ **Antigravity (A-5)** | User が一時大型ファイルの削除確認と `sim_runs/<タスク名>/result.yaml` 記入を行い、タスク YAML を `human_tasks/done/` へ移動。Antigravity が収束確認済みの数値を `[E2]` として `research_policy.md` へ昇格反映する。 |
+| **4. 成果品提出 (H)** | `running` | `human_tasks/doing/` | `outputs/<タスク名>/` | **User** | 計算完了後、成果品（`summary.csv`, 主要 `.png` 等）を提出用フォルダ **`outputs/<タスク名>/`** に配置（コピー）する。 |
+| **5. 返却・昇格 (A-5)** | `completed` | `human_tasks/done/` | `outputs/<タスク名>/` | **Antigravity (A-5)** / 資料整理 | 資料整理エージェント（または `scripts/sync_task_state.py`）が `outputs/<タスク名>/` 内の成果品を検知し、タスクの `status: completed` 化、`human_tasks/done/` への移動、`TODO.md` の完了フラグ同期を自動実行。Antigravity が収束確認済みの数値を `[E2]` として `research_policy.md` へ昇格反映する。 |
 
 ### Pre-flight / Post-flight チェックリスト（Antigravity 検収用）
 - **Pre-flight（`sim_runs/<タスク名>/` への移動配備と `status: prepared` 化の前）**:
@@ -146,8 +147,10 @@ Antigravity が `tasks/ready/` に `executor: gemini` タスク（雛形: `tasks
   - [ ] MPI 実行コードの場合、`mp.am_master()` ガードが入っているか。
   - [ ] 3D `.h5` 等の巨大ダンプをスクリプト内で 2D 断面・統計量に縮約し、終了前に自動削除する処理が入っているか。
   - [ ] 実行コード（`run.py`, 補助 `.py`, `RUNBOOK.md`）が `outputs/<タスク名>/` から `sim_runs/<タスク名>/` へ移動され、`RUNBOOK.md` 内のコマンドパスが `sim_runs/<タスク名>/` になっているか。
-- **Post-flight（`human_tasks/done/` で `status: completed` になった後）**:
-  - [ ] `sim_runs/<タスク名>/` に `.gitignore` 対象の巨大ファイル（`.h5`, `*checkpoint*` 等）が残っていないか。
+  - [ ] 提出先となる空フォルダ **`outputs/<タスク名>/`**（`.gitkeep` 入り）が作成されているか。
+- **Post-flight（`outputs/<タスク名>/` に成果品が配置された後）**:
+  - [ ] 資料整理スクリプトまたはエージェントにより、タスクが `human_tasks/done/` に移動され `status: completed`、`TODO.md` が同期されたか。
+  - [ ] `outputs/<タスク名>/` に `.gitignore` 対象の巨大ファイル（`.h5`, `*checkpoint*` 等）が誤混入していないか。
   - [ ] 過去タスクの再計算だった場合、旧タスクの YAML に `status: superseded` と `superseded_by: human_tasks/done/<新タスク>.yaml` を記録したか（`result.yaml` には `superseded_by` のみ。`status` は書かない）。
   - [ ] 収束確認（`research_policy.md` §7.2）を満たした `[E2]` 数値や汎用関数を、`research_policy.md` および `simulation/` へ昇格統合したか。
 

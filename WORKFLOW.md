@@ -19,7 +19,9 @@
 
 - **ミュー用と人間用のフォルダ完全分離**:
   - **ミュー（`executor: gemini`）系統**: タスク YAML は **`tasks/{ready,doing,done,archive}/`**、生成台帳・理論ドキュメントは **`outputs/<タスク名>/`** に置く。
-  - **人間（`executor: human`）系統**: タスク YAML は **`human_tasks/{ready,doing,done,archive}/`**、実行するべきシミュレーションコード一式（`run.py`, 補助 `.py`, `RUNBOOK.md`）および計算結果（`results/summary.csv`, `result.yaml`）は **`sim_runs/<タスク名>/`** に置く。
+  - **人間（`executor: human`）系統**: タスク YAML は **`human_tasks/{ready,doing,done,archive}/`**、実行するべきシミュレーションコード一式（`run.py`, 補助 `.py`, `RUNBOOK.md`）は **`sim_runs/<タスク名>/`** に置く。
+  - **提出用フォルダ `outputs/` の事前作成ルール**: タスク起票・振り分け時、必ず対応する提出用空フォルダ **`outputs/<タスク名>/`**（`.gitkeep` 付き）を作成する。
+  - **成果品提出と自動ステータス更新**: 人間が計算完了後、成果品（`summary.csv`, 主要画像等）を `outputs/<タスク名>/` に配置すると、資料整理作業（`scripts/sync_task_state.py`）が自動でそれを検知し、タスクの `status: completed` 更新、`done/` への移動、および `TODO.md` のフラグ同期を自動実行する。
 - 状態の正は各タスク YAML の `status` のみ。フォルダ（`ready` / `doing` / `done`）は `status` と必ず一致させ、状態遷移は「フォルダ移動＋`status` 更新」を同じ push で行う。
 - `outputs/<タスク名>/result.yaml` および `sim_runs/<タスク名>/result.yaml` に `status` は書かない（成果物の台帳であり、状態管理はタスク側）。`superseded_by` のポインタは `result.yaml` にも書いてよい。
 

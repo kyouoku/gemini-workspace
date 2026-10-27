@@ -1,0 +1,46 @@
+# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
+# ファイル名: human_tasks/ready/20261027-05-human-p1-spec01-rate-eq-recalc.yaml
+
+title: "P1-①: 案1（SPEC-01）多モードレート方程式・実効Purcell係数・閾値再導出計算の実行"
+executor: human
+size: small
+priority: 高
+created: 2026-10-27
+model: おまかせ
+depends_on:
+  - tasks/done/20261027-05-p1-spec01-rate-eq-recalc.yaml
+
+purpose: |
+  【分類 H-1 / ロードマップ P1-① / RQ2（research_policy.md §5.1, §5.3, §9）】
+  新アーキテクチャ案1の仕様書目標値の物理的不整合（閾値 0.11 uW と共振器サイズ矛盾、Purcell係数過大評価）を
+  室温MQW発光線幅考慮（Q_em ~ 50〜100）レート方程式ソルバーによって再計算し、整合した目標値を確定する。
+
+simulation:
+  pattern: standalone
+  description: |
+    sim_runs/20261027-05-p1-spec01-rate-eq-recalc/run.py をローカル Python または WSL にて実行。
+    L-L 曲線、キャリア密度クランプ、SMSR、Fp_eff マップを出力する。
+  entrypoint: run.py
+  environment: "Local Python 3.9+ (Windows / WSL Ubuntu / macOS) または HP Z840 pmp"
+  expected_runtime: "約 3〜10 秒"
+
+output:
+  files:
+    - summary.csv
+    - LL_and_SMSR_curves.png
+    - Purcell_beta_threshold_map.png
+
+notes: |
+  A-4 Pre-flight 静的検収合格済（構文検査・相対パス・GUI非依存プロット・要約CSV出力OK）。
+  実行手順の詳細は sim_runs/20261027-05-p1-spec01-rate-eq-recalc/RUNBOOK.md を参照。
+
+prepared_at: 2026-10-27 14:15 JST
+package: sim_runs/20261027-05-p1-spec01-rate-eq-recalc/
+status: prepared
+superseded_by:
+
+assignee:
+started_at:
+completed_at:
+outputs:
+

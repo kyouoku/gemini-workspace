@@ -1,0 +1,41 @@
+# 人間実行タスク定義（シミュレーション・数値計算専用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
+# ファイル名: YYYYMMDD-連番-human-短いタイトル.yaml で human_tasks/ready/ に置く（※human_tasks/ は executor: human 専用）。
+
+title: （タスクのタイトル）
+executor: human      # human（ユーザー本人が実行環境を直接操作して実行）
+size: large
+priority: 中          # 高 | 中 | 低
+created: YYYY-MM-DD
+model: おまかせ       # 準備（実行ファイルと手順書の作成）に使うモデル
+depends_on: []       # 前提タスク（例: run.py を生成する tasks/done/ 内の gemini タスク）があれば記載
+
+purpose: |
+  （何のために計算するのか。何が分かれば成功か。research_policy.md の対応章・P0〜P3 を明記）
+
+simulation:
+  pattern: standalone         # standalone（単一 run.py 完結） | simulation_mpi（simulation/ 連携・MPI並列）
+  description: |
+    （何を計算するか。手法、パラメータの要点、収束確認条件などを書く。実行パッケージは sim_runs/<タスク名>/）
+  entrypoint: run.py          # A-4 検収・配備で sim_runs/<タスク名>/ に置かれる実行ファイル名
+  environment: （例: HP Z840 WSL Ubuntu / conda pmp / mpirun -np 20、または Local Python 3.11）
+  expected_runtime: （例: 約10分）
+
+output:
+  files:             # 実行して出す成果物。計算後は提出用フォルダ outputs/<タスク名>/ へ配置する
+                     # ※多点データは必ず軽量な summary.csv に集約し、3D .h5 等はスクリプト内で断面抽出後に自動削除する
+    - summary.csv
+
+notes: |
+  （注意点があれば。手順書は sim_runs/<タスク名>/RUNBOOK.md を参照。提出先は outputs/<タスク名>/）
+
+# ↓準備・検収フェーズ（ミュー生成 ➔ Antigravity A-4 検収・sim_runs/ 配備）が更新する
+prepared_at:         # YYYY-MM-DD HH:MM JST
+package:             # sim_runs/<タスク名>/ へのパス（実行ファイル run.py ＋ RUNBOOK.md の配備先）
+status: draft        # draft（準備待ち） | prepared（準備完了・着手可） | running | completed | partial | error | superseded | canceled
+superseded_by:       # 後続タスクで置き換えられた場合のみ新タスク（human_tasks/done/...）のパスを記載
+
+# ↓実行者（ユーザー）または資料整理エージェントが更新する（着手・完了の記録）
+assignee:            # user
+started_at:          # YYYY-MM-DD HH:MM JST
+completed_at:        # YYYY-MM-DD HH:MM JST
+outputs:             # outputs/<タスク名>/ へのパス（成果品配置により資料整理スクリプトで自動 completed 化）
