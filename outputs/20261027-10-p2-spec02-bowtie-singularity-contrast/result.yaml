@@ -1,0 +1,17 @@
+task: tasks/done/20261027-10-p2-spec02-bowtie-singularity-contrast.yaml
+superseded_by:
+completed_at: 2026-10-27 20:55 JST
+executor: gemini
+assignee: user
+model:
+artifacts:
+  - theory_derivation.md
+  - run.py
+  - RUNBOOK.md
+summary: |
+  Drive 経由で回収。2026-10-27 19:42 JST に Drive ルートへ置かれた gemini-code-1793097745128.md を分割して格納。
+  埋め込みボウタイの特異性指数・偏光選択則・モード体積スケーリングの理論導出書 theory_derivation.md と数値計算パッケージ run.py、RUNBOOK.md。見出しの outputs/<タスク名>/ 接頭辞を除去してファイル名のみで格納した。
+  theory_derivation.md 14,895字・155行、run.py 19,108字・445行、RUNBOOK.md 4,552字・62行。Python ファイルは構文チェック通過。すべてのファイルが末尾まで完結していることを確認（Python は if __name__ == "__main__": main() まで、RUNBOOK.md は「終わったら」節まで）。
+  [cite: N] 参照マークの混入なし。RUNBOOK.md 内のチルダフェンス4行を ``` に復元して格納した。
+  注意: theory_derivation.md と run.py は1ファイル上限10,000字を超過。タスク側で分割指定がなく、全文完結を優先してそのまま保存した。
+error:

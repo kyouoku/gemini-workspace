@@ -1,0 +1,16 @@
+task: tasks/done/20261027-09-p2-spec01-uniform-hole-coords.yaml
+superseded_by:
+completed_at: 2026-10-27 20:55 JST
+executor: gemini
+assignee: user
+model:
+artifacts:
+  - run.py
+  - RUNBOOK.md
+summary: |
+  Drive 経由で回収。2026-10-27 19:42 JST に Drive ルートへ置かれた gemini-code-1793097713647.md を分割して格納。
+  均一孔径（R0=95 nm）・ディラック渦変位・最小ブリッジ幅 45 nm 初期座標＆GDSII生成スクリプト run.py と RUNBOOK.md。
+  run.py 18,504字・432行、RUNBOOK.md 4,666字・74行。Python ファイルは構文チェック通過。すべてのファイルが末尾まで完結していることを確認（Python は if __name__ == "__main__": main() まで、RUNBOOK.md は「終わったら」節まで）。
+  [cite: N] 参照マークの混入なし。RUNBOOK.md 内のチルダフェンス4行を ``` に復元して格納した。
+  注意: run.py は1ファイル上限10,000字を超過。タスク側で分割指定がなく、全文完結を優先してそのまま保存した。
+error:
