@@ -1,0 +1,81 @@
+# タスク定義（契約書：gemini タスク用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+
+title: "P1-③: MPBによるモアレ超格子導波路のバンド分散・群屈折率 n_g・群屈折率帯域積（GBP）計算スクリプト作成"
+executor: gemini     # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: large          # small（〜10分） | large（長文・コード生成等）
+priority: 中          # 高 | 中 | 低
+created: 2026-10-27
+model: おまかせ
+depends_on: []
+
+purpose: |
+  【分類 G-3 / ロードマップ P1-① / RQ3（research_policy.md §6.1, §7.1, §9）】
+  モアレフォトニック結晶の光導波路応用（優先度A：§6.1 スローライト・極小群速度導波路）に向けて、
+  Conda 環境 pmp に導入済みの MPB（1.11.1）を用いてモアレ超格子導波路のライトライン下のバンド分散 ω(k)、
+  群速度 v_g = dω/dk、群屈折率 n_g = c/v_g、群速度分散（GVD）、および群屈折率帯域積（GBP = <n_g> * Δω/ω_0）を計算し、
+  後方散乱損失スケーリング（∝ n_g^2）を考慮した実用的なスローライト動作領域（n_g ≈ 20〜100）を特定する
+  計算パッケージ（run.py + RUNBOOK.md）を作成する。
+
+input:
+  prompt: |
+    ## 1. 背景と目的
+    `research_policy.md` §6.1, §7.1 および §9（ロードマップ P1-①、RQ3）に対応する MPB バンド計算ドライバ作成タスク（G-3）です。
+    モアレ超格子のバンド折り畳みと副格子間結合を利用すると、超格子周期方向（$\Lambda_M = N a_1 = (N+1) a_2$）に平坦な分散（フラットバンド）を持つ導波モードが形成され、群速度 $v_g = d\omega/dk \to 0$（群屈折率 $n_g = c/v_g$ の増大）が得られます。
+    ただし、`research_policy.md` §6.1 で注意されている通り、
+    1. **MPB は周期境界固有値ソルバーであり放射 $Q$ を直接計算できない**ため、必ず**空気ライトライン $\omega = c |k|$ より下側（Guided region）**にある導波モード（または実効屈折率閉じ込め領域）を抽出・識別する必要があります。
+    2. **群屈折率帯域積（$\text{GBP} = \langle n_g \rangle \cdot \frac{\Delta\omega}{\omega_0}$）はほぼ一定**であり、また構造揺らぎによる後方散乱損失は $\alpha_{\text{back}} \propto n_g^2$ に比例して増大するため、実用的なターゲットとして **$n_g \approx 20\text{〜}100$ のフラットバンド領域における帯域幅 $\Delta\lambda$ `[nm]`、GBP、群速度分散 $\beta_2 = d^2k/d\omega^2$** を定量評価する必要があります。
+
+    HP Z840 の `pmp` 環境（`pymeep 1.24.0`, `mpb 1.11.1`, `from meep import mpb`）で実行可能なモアレ超格子導波路バンド解析スクリプト `run.py` と手順書 `RUNBOOK.md` を作成してください。
+
+    ## 2. 具体的な出力ファイル仕様（`outputs/20261027-07-p1-mpb-moire-slowlight-bands/` 配下）
+    ### (1) `run.py`
+    - **対象構造とパラメータ（先頭に大文字定数で集約、単位明記）**:
+      - 1次元モアレナノビーム導波路または2次元スラブ線欠陥モアレ導波路の2D実効屈折率／3Dスーパーセルモデル（実行時間を抑えるためデフォルトは 2D 実効屈折率 $n_{\text{eff}} = 2.85$（または $n = 3.42$）スーパーセルとし、`--dim 3` オプションで 3D スラブ計算にも切替可能にすること）。
+      - 超格子周期比 $N : (N+1)$ をスイープ: `N_SUPERCELL_LIST = [6, 8, 10, 12]`（および比較用の単一周期基準導波路）。
+      - 変調振幅（孔半径比 $r/a$ または二層間の相対シフト・アポダイズ強度）をパラメータとして走査。
+    - **MPB 計算と物理量抽出**:
+      - `mpb.ModeSolver` を構成し、超格子ブリルアンゾーン $k_x \in [0, 0.5 / \Lambda_M]$ を `N_KPOINTS = 31` 点以上で補間計算し、`run_te()`（または偶対称モード）で固有周波数 $\omega_n(k_x)$ と群速度 $v_{g,n}(k_x)$（`ms.compute_group_velocities()` または中心差分 $d\omega/dk$）を取得する。
+      - 各バンドについてライトライン条件 $\omega(k) < c |k + G_{\text{fold}}|$ を判定し、導波ギャップ近傍のフラットバンドについて以下を算出する：
+        1. 平均群屈折率 $\langle n_g \rangle$（変調変動 $\pm 10\%$ 以内の平坦帯域内平均）および最大群屈折率 $n_{g,\max}$。
+        2. 平坦帯域幅 $\Delta\omega / \omega_0$ および波長換算帯域幅 $\Delta\lambda_{\text{flat}}$ `[nm]`（中心波長 $1550\ \text{nm}$ 基準）。
+        3. **群屈折率帯域積 $\text{GBP} = \langle n_g \rangle \cdot (\Delta\omega / \omega_0)$**。
+        4. **規格化後方散乱損失指数 $(n_g / n_{g,\text{ref}})^2$** および群速度分散（GVD パラメータ $D$ `[ps/(nm·km)]`）。
+    - **出力ファイル（`RESULTS_DIR = Path(__file__).resolve().parent / "results"`）**:
+      - `results/summary.csv`: 各 `(N_supercell, mod_param, band_idx)` に対する `freq_center_a, lambda_center_nm, ng_avg, ng_max, bandwidth_nm, delta_omega_over_omega, GBP, backscattering_penalty_rel, max_gvd_ps_nm_km`。
+      - `results/moire_band_structure_and_ng.png`: 左パネルに折り畳みバンド分散 $\omega(k)$（ライトライン網掛け付き）、右パネルに周波数に対する群屈折率 $n_g(\omega)$（対数軸）と GVD のプロット。
+      - `results/slowlight_GBP_tradeoff.png`: 超格子周期数 $N$・変調強度に対する $\langle n_g \rangle$, 帯域幅 $\Delta\lambda$, GBP, 後方散乱ペナルティの比較図。
+
+    ### (2) `RUNBOOK.md`
+    - `tasks/runbook-template.md` に準拠した実行手順書（`conda activate pmp` での実行コマンド、想定実行時間、チェック基準）。
+
+    ## 3. 厳守事項
+    - **省略禁止**: コードは `# ...` 等で中略せず全文を書くこと。
+    - **未検算数値の明示**: チャットやコメント内の予想値には必ず **`[E3:未検算]`** を付けること。
+    - **サイズ上限**: 1ファイル **10,000 字（Python 約 250〜300 行）以内**。
+    - **シミュレーション実装規約**: スレッド数 `"1"` 固定、`RESULTS_DIR` 相対パス出力、`mp.am_master()` ガード、`plt.savefig(..., dpi=180, bbox_inches="tight")`（`plt.show()` 禁止）、一時 `.h5` の自動削除を厳守すること。
+
+    ## 4. 出力フォーマット
+    `run.py` と `RUNBOOK.md` を、ファイル名を明示したコードブロック（```` ```python:run.py ```` および ```` ```markdown:RUNBOOK.md ````）として順番に出力してください。
+  files:
+    - materials/extracted/research_policy.summary.md
+    - simulation/README.md
+    - tasks/runbook-template.md
+
+output:
+  format: code
+  files:
+    - run.py
+    - RUNBOOK.md
+
+notes: |
+  P1-① 光導波路応用（優先度A：スローライト導波路）の初期解析タスク。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status: completed
+superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee:            # muse | claude | antigravity
+started_at:          # YYYY-MM-DD HH:MM JST
+completed_at: 2026-10-27 10:53 JST
+outputs: outputs/20261027-07-p1-mpb-moire-slowlight-bands/
+
