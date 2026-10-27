@@ -1,0 +1,88 @@
+# タスク定義（契約書：gemini タスク用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+
+title: "P1-①: 案1（SPEC-01）の多モードレート方程式・発光線幅考慮 Purcell 係数・発振閾値の理論再導出と計算コード作成"
+executor: gemini     # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: large          # small（〜10分） | large（長文・コード生成等）
+priority: 高          # 高 | 中 | 低
+created: 2026-10-27
+model: おまかせ
+depends_on: []
+
+purpose: |
+  【分類 G-1 / ロードマップ P1-③ / RQ2（research_policy.md §5.1, §5.3, §9）】
+  新アーキテクチャ案1（SPEC-01: MPHC-DV-MBIC-2026-REV1）における仕様書記載目標値 [E3] の物理的不整合
+  （①発振閾値 0.11 uW と共振器径 φ4.2 um・透明キャリア密度の矛盾、②Purcell係数 1.15×10^5 の定義式不整合と
+  室温MQW発光線幅 Q_em ~ 50〜100 によるクランプ効果、③自然放出結合係数 β = 0.992 の根拠）を解消する。
+  厳密な理論再導出ドキュメント（theory_derivation.md）と、多モード結合レート方程式による L-L 曲線・SMSR・閾値スイープ計算コード
+  （run.py + RUNBOOK.md）を作成する。
+
+input:
+  prompt: |
+    ## 1. 背景と目的
+    `research_policy.md` §5.1, §5.3 および §9（ロードマップ P1-③、RQ2）に対応する理論導出＋計算コード生成タスク（G-1）です。
+    `SPEC-01_MPHC-DV-MBIC.summary.md` および `research_policy.summary.md` §4 に記載の通り、案1（均一孔径 Merging-BIC × ディラック渦 2D モアレレーザー）の仕様書目標値には以下の重大な物理的不整合が見つかっており、外部発表前に再計算・改訂が必須です：
+    1. **Purcell 係数 $F_p$ と自然放出結合係数 $\beta$ の過大評価**:
+       - 単色双極子の理想式 $F_{p,\text{cav}} = \frac{3}{4\pi^2}\frac{Q}{V_m / (\lambda/n)^3}$ に仕様書値 $Q = 2.5\times 10^7, V_m = 0.45(\lambda/n)^3$ を代入すると $4.22\times 10^6$ となり、仕様書記載の $1.15\times 10^5$ と一致しない。
+       - さらに室温（$300\ \text{K}$）の InGaAsP 量子井戸では、均一・不均一広がりによる発光スペクトル線幅が $\Delta\lambda_{\text{em}} \approx 20\text{〜}30\ \text{nm}$（発光品質係数 $Q_{\text{em}} = \lambda_0 / \Delta\lambda_{\text{em}} \approx 50\text{〜}80$）と広いため、実効品質係数は $Q_{\text{eff}}^{-1} = Q_{\text{cav}}^{-1} + Q_{\text{em}}^{-1} \approx Q_{\text{em}}^{-1}$ で律速される。
+    2. **発振閾値パワー $P_{\text{th}} = 0.11\ \mu\text{W}$ と励起面積・透明化条件の矛盾**:
+       - 仕様書記載の $0.11\ \mu\text{W}$ と $0.08\ \text{kW/cm}^2$ から逆算した面積は $0.138\ \mu\text{m}^2$（直径 $0.42\ \mu\text{m}$）であり、共振器フットプリント直径 $D_{\text{cav}} = 4.20\ \mu\text{m}$（面積 $13.85\ \mu\text{m}^2$）と矛盾する。
+       - 7層 MQW（井戸厚 $6.5\ \text{nm} \times 7 = 45.5\ \text{nm}$、孔充填率を差し引いた実効活性層体積 $V_a$）、透明キャリア密度 $N_{\text{tr}} = 1.5\times 10^{18}\ \text{cm}^{-3}$、非放射・表面再結合（$v_s = 1.2\times 10^4\ \text{cm/s}$）・オージェ再結合を考慮して、物理的に整合した閾値パワー $P_{\text{th}}$ と閾値励起密度 $I_{\text{th}}$ `[kW/cm^2]` を再導出する必要がある。
+
+    ## 2. 具体的な出力ファイル仕様（`outputs/20261027-05-p1-spec01-rate-eq-recalc/` 配下）
+    ### (1) `theory_derivation.md`
+    - **導出すべき内容**:
+      1. **発光体線幅を考慮した実効 Purcell 係数 $F_{p,\text{eff}}$ と $\beta$ の厳密定式化**:
+         - ローレンツ型（またはガウス型）発光スペクトル幅 $Q_{\text{em}}$、空間・偏光重なり因子 $\xi$ を含む一般式：
+           $$F_{p,\text{eff}} = \frac{3}{4\pi^2} \frac{Q_{\text{cav}} Q_{\text{em}}}{Q_{\text{cav}} + Q_{\text{em}}} \frac{(\lambda_0 / n_{\text{eff}})^3}{V_m} \cdot \xi$$
+         - 自由空間・スラブ導波路漏れモードへの自然放出レートに対する基本モード結合率 $\beta_0(Q_{\text{cav}}, Q_{\text{em}}, V_m)$ の導出。
+      2. **活性層体積 $V_a$・表面再結合レート $A_{\text{surf}}$・閾値励起パワー $P_{\text{th}}$ の解析解導出**:
+         - 均一孔径（$R_0 = 95\ \text{nm}$、孔数 $N_{\text{holes}}$）の側壁周囲長と面積充填率 $f_{\text{fill}}$ を考慮した実効表面再結合寿命 $\tau_{\text{nr}}^{-1} = A_{\text{bulk}} + \frac{2 R_0 N_{\text{holes}}}{R_{\text{cav}}^2 (1 - f_{\text{fill}})} v_s$ の定式化。
+         - 定常状態（$dN/dt = dS_m/dt = 0$）における閾値キャリア密度 $N_{\text{th}}$ と閾値ポンプパワー $P_{\text{th}}$（実効ガウシアンスポット径 $D_{\text{pump}}$ 基準 vs 共振器径 $4.2\ \mu\text{m}$ 基準）の導出。
+      3. **仕様書記載値 vs 再計算値の対照比較表**:
+         - 仕様書の各目標値（$F_p, \beta, P_{\text{th}}, I_{\text{th}}, \text{SMSR}$）がどの仮定のもとでズレていたかを明示し、室温 MQW 条件および狭線幅 QD 条件での現実的な改訂目標値（`[E3:未検算]` 付き）を提示すること。
+
+    ### (2) `run.py`
+    - Pure Python（`numpy`, `scipy`, `matplotlib`, `pandas` のみ使用、ローカル環境でも即実行可能）による多モード結合レート方程式ソルバー。
+    - 基本モード（$m=0$: ディラック渦ゼロモード、$Q_0 = 6.8\times 10^6 \sim 2.5\times 10^7, \Gamma_{g,0} = 0.88$）と競合バンド端モード（$m=1$: $Q_1, \Gamma_{g,1}$, 利得デチューニング）の2モード連立定常解をニュートン法または `scipy.optimize.root` / `solve_ivp` で高精度に解く。
+    - **パラメトリックスイープ**:
+      - 発光線幅 $Q_{\text{em}} \in \{50, 100, 500, 5000, \infty\}$、共振器 $Q_0 \in \{10^5, 10^6, 6.8\times 10^6, 2.5\times 10^7\}$、励起スポット径 $D_{\text{spot}} \in \{1.2\ \mu\text{m}, 4.2\ \mu\text{m}\}$ をスイープ。
+    - **出力ファイル（`RESULTS_DIR = Path(__file__).resolve().parent / "results"`）**:
+      - `results/summary.csv`: 各条件に対する `Q0, Q_em, D_spot_um, Fp_ideal, Fp_eff, beta_eff, N_th_cm3, P_th_uW, I_th_kW_cm2, SMSR_at_10Pth_dB, SMSR_at_50Pth_dB`。
+      - `results/LL_and_SMSR_curves.png`: 両対数 L-L 曲線（光子数 $S_0, S_1$ vs $P_{\text{pump}}$）、キャリア密度クランプ曲線、および励起パワーに対する SMSR `[dB]` の推移図。
+      - `results/Purcell_beta_threshold_map.png`: $Q_{\text{em}}$ と $Q_0$ に対する $F_{p,\text{eff}}, \beta, P_{\text{th}}$ の依存性プロット。
+
+    ### (3) `RUNBOOK.md`
+    - `tasks/runbook-template.md` に準拠した実行手順書（軽量スタンドアロン計算 H-1 用）。
+
+    ## 3. 厳守事項
+    - **省略禁止**: 数式展開・Python コードともに `# ...` 等で中略せず全文を書くこと。
+    - **未検算数値の明示**: チャットや `theory_derivation.md` 内で算出した数値には必ず **`[E3:未検算]`** を付けること。
+    - **サイズ上限**: 1ファイル **10,000 字以内**。
+    - **コード規約**: パラメータ先頭集約（単位コメント付き）、`RESULTS_DIR` 相対パス出力、`plt.savefig(..., dpi=180, bbox_inches="tight")`（`plt.show()` 禁止）、`results/summary.csv` 出力を厳守すること。
+
+    ## 4. 出力フォーマット
+    `theory_derivation.md`, `run.py`, `RUNBOOK.md` の3ファイルを、それぞれファイル名を明示したコードブロック（```` ```markdown:theory_derivation.md ````、```` ```python:run.py ````、```` ```markdown:RUNBOOK.md ````）として順番に出力してください。
+  files:
+    - materials/extracted/SPEC-01_MPHC-DV-MBIC.summary.md
+    - materials/extracted/research_policy.summary.md
+    - tasks/runbook-template.md
+
+output:
+  format: code
+  files:
+    - theory_derivation.md
+    - run.py
+    - RUNBOOK.md
+
+notes: |
+  P1 最重要の理論再計算タスク（G-1）。人間がローカル Python で即座に実行でき、research_policy.md §5.3 の ❌ 項目を解消する。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status: completed
+superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee:            # muse | claude | antigravity
+started_at:          # YYYY-MM-DD HH:MM JST
+completed_at: 2026-10-27 10:53 JST
+outputs: outputs/20261027-05-p1-spec01-rate-eq-recalc/
+
