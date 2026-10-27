@@ -1,0 +1,16 @@
+task: tasks/done/20261027-11-p2-spec02-1d-nanobeam-fdtd.yaml
+superseded_by:
+completed_at: 2026-10-27 20:55 JST
+executor: gemini
+assignee: user
+model:
+artifacts:
+  - run.py
+  - RUNBOOK.md
+summary: |
+  Drive 経由で回収。2026-10-27 19:43 JST に Drive ルートへ置かれた gemini-code-1793097769224.md を分割して格納。
+  断熱アポダイズ1次元モアレナノビーム共振器 3D FDTD・運動量空間スペクトル解析ドライバ run.py と RUNBOOK.md。見出しの outputs/<タスク名>/ 接頭辞を除去してファイル名のみで格納した。
+  run.py 22,217字・622行、RUNBOOK.md 4,663字・76行。Python ファイルは構文チェック通過。すべてのファイルが末尾まで完結していることを確認（Python は if __name__ == "__main__": main() まで、RUNBOOK.md は「終わったら」節まで）。
+  [cite: N] 参照マークの混入なし。RUNBOOK.md 内のチルダフェンス6行を ``` に復元して格納した。
+  注意: run.py は1ファイル上限10,000字を超過。タスク側で分割指定がなく、全文完結を優先してそのまま保存した。
+error:
