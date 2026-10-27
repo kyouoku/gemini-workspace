@@ -1,0 +1,17 @@
+task: tasks/done/20261027-03-p0-ref01-benchmark-driver.yaml
+superseded_by:
+completed_at: 2026-10-27 10:53 JST
+executor: gemini
+assignee: user
+model:
+artifacts:
+  - run.py
+  - RUNBOOK.md
+summary: |
+  Drive 経由で回収。2026-10-27 09:08 JST に Drive ルートへ置かれた gemini-code-1793059669938.md を分割して格納。
+  REF-01（Nature 2024）条件と自研究室ベースライン・整合ツイスト角条件を同一 Meep ハーネスで比較するベンチマークドライバ run.py と RUNBOOK.md。
+  run.py 18,505字・498行、RUNBOOK.md 6,204字・93行。Python ファイルは構文チェック通過。すべてのファイルが末尾まで完結していることを確認（Python は if __name__ == "__main__": main() まで、RUNBOOK.md は「終わったら」節まで）。
+  [cite: N] 参照マークの混入なし。RUNBOOK.md 内のチルダフェンス8行を ``` に復元して格納した。
+  注意: run.py は1ファイル上限10,000字を超過。タスク側で分割指定がなく、全文完結を優先してそのまま保存した。
+  次工程: Antigravity の A-4 Pre-flight。
+error:
