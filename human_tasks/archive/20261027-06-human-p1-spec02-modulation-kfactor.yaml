@@ -1,4 +1,4 @@
-# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
+﻿# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
 # ファイル名: human_tasks/ready/20261027-06-human-p1-spec02-modulation-kfactor.yaml
 
 title: "P1-②: 案2（SPEC-02）小信号変調応答 H(ω)・光子寿命限界（K因子）解析の実行"
@@ -36,7 +36,7 @@ notes: |
 
 prepared_at: 2026-10-27 14:15 JST
 package: sim_runs/20261027-06-p1-spec02-modulation-kfactor/
-status: prepared
+status: canceled
 superseded_by:
 
 assignee:

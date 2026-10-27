@@ -119,33 +119,21 @@ def update_todo_file(root: Path, completed_tasks: list, now_str: str) -> bool:
     todo_txt = "".join(new_lines)
 
     # ダッシュボードサマリー集計 (Table 1)
-    p0_match = re.search(r"<!-- TODO-LIST-P0-START -->(.*?)<!-- TODO-LIST-P0-END -->", todo_txt, re.DOTALL)
-    if p0_match:
-        p0_block = p0_match.group(1)
-        p0_h_done = len(re.findall(r"-\s*\[x\]\s*`H:計算`", p0_block))
-        p0_badge = "🟩 **A4検収・配備済 ➔ H:計算実行待ち**" if p0_h_done == 0 else (
-            "🟪 **H計算完了 ➔ A5正本昇格待ち**" if p0_h_done == 4 else f"🟦 **H:計算進行中 ({p0_h_done}/4)**"
-        )
-        p0_val = f"**{p0_h_done} / 4**" if p0_h_done == 4 else f"{p0_h_done} / 4"
-        todo_txt = re.sub(
-            r"(\|\s*\*\*P0 \(直近・最優先\)\*\*\s*\|.*?\|\s*)\d+ / 4(\s*\|\s*\*\*0 / 4\*\*\s*\|\s*)(?:[^\n|]+)(\s*\|)",
-            rf"\g<1>{p0_val}\g<2>{p0_badge}\g<3>",
-            todo_txt
-        )
-
-    p1_match = re.search(r"<!-- TODO-LIST-P1-START -->(.*?)<!-- TODO-LIST-P1-END -->", todo_txt, re.DOTALL)
-    if p1_match:
-        p1_block = p1_match.group(1)
-        p1_h_done = len(re.findall(r"-\s*\[x\]\s*`H:計算`", p1_block))
-        p1_badge = "🟩 **A4検収・配備済 ➔ H:計算実行待ち**" if p1_h_done == 0 else (
-            "🟪 **H計算完了 ➔ A5正本昇格待ち**" if p1_h_done == 4 else f"🟦 **H:計算進行中 ({p1_h_done}/4)**"
-        )
-        p1_val = f"**{p1_h_done} / 4**" if p1_h_done == 4 else f"{p1_h_done} / 4"
-        todo_txt = re.sub(
-            r"(\|\s*\*\*P1 \(短期\)\*\*\s*\|.*?\|\s*)\d+ / 4(\s*\|\s*\*\*0 / 4\*\*\s*\|\s*)(?:[^\n|]+)(\s*\|)",
-            rf"\g<1>{p1_val}\g<2>{p1_badge}\g<3>",
-            todo_txt
-        )
+    for phase_tag in ("P0", "P1", "P2", "P3"):
+        p_match = re.search(rf"<!-- TODO-LIST-{phase_tag}-START -->(.*?)<!-- TODO-LIST-{phase_tag}-END -->", todo_txt, re.DOTALL)
+        if p_match:
+            p_block = p_match.group(1)
+            total_rows = len(re.findall(r"\|\s*\*\*`\[ID:" + phase_tag + r"-\d+\]`\*\*", p_block))
+            if total_rows > 0:
+                g_done = len(re.findall(r"-\s*\[x\]\s*`G:生成`", p_block))
+                h_done = len(re.findall(r"-\s*\[x\]\s*`H:計算`", p_block))
+                g_val = f"**{g_done} / {total_rows}**"
+                h_val = f"**{h_done} / {total_rows}**" if h_done == total_rows else f"{h_done} / {total_rows}"
+                todo_txt = re.sub(
+                    rf"(\|\s*\*\*{phase_tag}\s*\([^)]+\)\*\*\s*\|[^|]+\|\s*{total_rows}\s*\|\s*)(?:\*\*)?\d+\s*/\s*{total_rows}(?:\*\*)?(\s*\|\s*[^|]+\|\s*)(?:\*\*)?\d+\s*/\s*{total_rows}(?:\*\*)?(\s*\|)",
+                    rf"\g<1>{g_val}\g<2>{h_val}\g<3>",
+                    todo_txt
+                )
 
     # 最終更新日時
     todo_txt = re.sub(
@@ -221,8 +209,8 @@ def sync():
             tid = yf.stem
             out_dir = root / "outputs" / tid
             deliverables = get_deliverables(out_dir)
-            # ミュータスクは result.yaml またはコード成果品が存在する場合に完了とみなす
-            if deliverables and any(f in deliverables for f in ("result.yaml", "run.py", "theory_derivation.md")):
+            # ミュータスクは result.yaml または .md / .py 成果品が存在する場合に完了とみなす
+            if deliverables and any(f.endswith((".yaml", ".py", ".md")) for f in deliverables):
                 print(f"Deliverables found for gemini task '{tid}': {deliverables}")
                 new_yaml_txt = update_gemini_task_yaml(yf, tid, now_str)
                 dst_yf = root / "tasks" / "done" / yf.name

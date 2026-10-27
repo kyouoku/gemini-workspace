@@ -1,4 +1,4 @@
-# タスク定義（契約書：gemini タスク用）。
+﻿# タスク定義（契約書：gemini タスク用）。
 # 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
 
 title: "P2-③: 案2（SPEC-02）の断熱アポダイズ1次元モアレナノビーム共振器 3D FDTD・運動量空間スペクトル解析ドライバ作成"
@@ -82,7 +82,7 @@ notes: |
   P2 案2（SPEC-02）の1次元モアレナノビーム 3D FDTD・運動量空間検証タスク（G-3）。
 
 # ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
-status:              # running | completed | partial | error | superseded | canceled
+status: canceled
 superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
 assignee:            # muse | claude | antigravity
 started_at:          # YYYY-MM-DD HH:MM JST

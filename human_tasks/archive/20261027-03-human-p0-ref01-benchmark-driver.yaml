@@ -1,4 +1,4 @@
-# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
+﻿# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
 # ファイル名: human_tasks/ready/20261027-03-human-p0-ref01-benchmark-driver.yaml
 
 title: "P0-③: REF-01（Nature 2024）実験・FEM条件再現ベンチマーク計算の実行"
@@ -36,7 +36,7 @@ notes: |
 
 prepared_at: 2026-10-27 14:15 JST
 package: sim_runs/20261027-03-p0-ref01-benchmark-driver/
-status: prepared
+status: canceled
 superseded_by:
 
 assignee:

@@ -1,4 +1,4 @@
-# タスク定義（契約書：gemini タスク用）。
+﻿# タスク定義（契約書：gemini タスク用）。
 # 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
 
 title: "P2-①: 案1（SPEC-01）の均一孔径（R0=95 nm）・ディラック渦変位・最小ブリッジ幅 45 nm 初期座標＆GDSII生成スクリプト作成"
@@ -78,7 +78,7 @@ notes: |
   P2 案1（SPEC-01）の幾何構造生成タスク（G-2）。生成された hole_coordinates.csv は後続の Meep 小規模検証および simulation/my_geometry.py への昇格に用いる。
 
 # ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
-status:              # running | completed | partial | error | superseded | canceled
+status: canceled
 superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
 assignee:            # muse | claude | antigravity
 started_at:          # YYYY-MM-DD HH:MM JST

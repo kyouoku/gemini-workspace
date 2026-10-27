@@ -1,4 +1,4 @@
-# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
+﻿# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
 # ファイル名: human_tasks/ready/20261027-01-human-p0-bowtie-local-convergence.yaml
 
 title: "P0-①: ボウタイギャップ近傍の局所高解像度電界・モード体積 V_m 収束計算の実行"
@@ -41,7 +41,7 @@ notes: |
 # ↓準備・検収フェーズ（ミュー生成 ➔ Antigravity 検収）が更新する
 prepared_at: 2026-10-27 14:15 JST
 package: sim_runs/20261027-01-p0-bowtie-local-convergence/
-status: running
+status: canceled
 superseded_by:
 
 # ↓実行者（ユーザー）が更新する（着手・完了の記録）

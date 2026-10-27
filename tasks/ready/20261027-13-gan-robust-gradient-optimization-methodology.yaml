@@ -1,0 +1,85 @@
+# タスク定義（契約書：ミュー / gemini タスク専用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+
+title: "GaN均一孔径共振器におけるノイズ注入型ロバスト勾配最適化（穴位置最適化）の数理設計と強化手法の構築"
+executor: gemini     # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: large          # small（〜10分） | large（長文・コード生成等）
+priority: 高          # 高 | 中 | 低
+created: 2026-10-27
+model: おまかせ
+depends_on: []
+
+purpose: |
+  【分類 G-1 & G-2 / ロードマップ P2〜P3 / RQ2（research_policy.md rev3 §2.2, §5.4, §7）】
+  均一孔径（Uniform-Hole）制約を保ったまま穴の中心位置 (x_i, y_i) を勾配法で最適化する手法について、
+  単なる理想 Q 値の過学習（Over-optimization）を防ぎ、加工誤差（位置・孔径ゆらぎ σ=3〜5 nm）および下地基板接近（Sac_t=300〜500 nm / サファイア下地）
+  に対して Q_robust >= 1.5×10^4 とモード体積安定性 |ΔV_m|/V_m <= 20% を同時に保証するための「ノイズ注入型・波数空間ロバスト勾配最適化手法」を
+  数理的に構築し、ローカル Python で直ちに動作するプロトタイプ最適化コードを作成する。
+
+input:
+  prompt: |
+    ## 1. 背景と目的
+    GaN 短波長マイクロ発振器（$\lambda_0 = 440\ \text{nm}, n_{\text{GaN}} = 2.40, t = 140\text{〜}160\ \text{nm}$）において、ドライエッチングのマイクロローディング効果を防ぐため「すべての空気孔の半径 $R_0$ を均一（$2R_0 \ge 60\ \text{nm}$）に固定し、穴の中心座標 $\mathbf{r}_i = (x_i, y_i)$ のみをシフトさせる」設計アプローチを採ります。
+    ここで勾配法による穴位置の最適化を行う際、以下の **2つの重大な課題** を克服し、手法を極限まで強化する必要があります：
+    1. **過学習（Over-optimization）によるロバスト性喪失の克服**:
+       - 数百個の穴座標を独立に動かして誤差ゼロ時の $Q_{\text{ideal}}$ だけを最大化すると、わずか $\sigma = 3\ \text{nm}$ の加工誤差（位置ゆらぎ $\sigma_{\text{pos}}$・孔径ゆらぎ $\sigma_r$）で干渉条件が崩れ、$Q$ が急落したり、フラットバンド特有の異常局在（ホットスポット化）によってモード体積 $V_m$ が大きく歪む（$|\Delta V_m|/V_m > 20\%$）危険があります。
+    2. **HP Z840（20コア CPU・RAM 128 GB）における 3D FDTD 計算負荷と微分可能性の壁**:
+       - Meep 3D FDTD の Harminv 出力 $Q$ はそのままでは自動微分できず、また 3D FDTD を何百回も反復するのは計算コストが高すぎます。
+
+    そこで本タスクでは、**「① 低次元対称基底による座標パラメータ化（5〜15変数）」「② 波数空間（2D FFT ライトコーン漏洩＋基板エバネッセント結合漏洩）と実空間包絡線安定性を統合した微分可能サロゲート目的関数」「③ ノイズ注入（Stochastic / Min-Max）およびヘッセ曲率ペナルティによるロバスト勾配最適化アルゴリズム」** を数理的に構築し、さらに Python で動作するプロトタイプ最適化スクリプト `prototype_optimizer.py` を作成してください。
+
+    ## 2. 具体的な出力ファイル仕様（`outputs/20261027-13-gan-robust-gradient-optimization-methodology/` 配下）
+
+    ### (1) `robust_optimization_theory.md`
+    以下の構成で、ロバスト勾配最適化の理論・アルゴリズム設計書を作成してください（1ファイル 10,000 字以内）：
+    1. **低次元・対称性適応基底展開（Symmetry-Adapted Basis Parameterization）**:
+       - 全 $N_{\text{hole}}$ 個の孔座標 $(x_i, y_i)$ を直接変数にするのではなく、$C_{6v}$ または $C_{3v}$ 対称性と滑らかな動径・方位角基底関数（ラゲール・ガウス基底、ゼルニケ動径多項式、モアレ包絡線高調波、リング別シフト量など）を用いて **5〜15個の設計変数ベクトル $\boldsymbol{\theta} \in \mathbb{R}^M$** で表す定式化：
+         $$\mathbf{r}_i(\boldsymbol{\theta}) = \mathbf{r}_i^{(0)} + \sum_{m=1}^{M} \theta_m \boldsymbol{\Phi}_m\left(\mathbf{r}_i^{(0)}\right)$$
+       - この基底展開自体が「空間的な高周波乱れの抑制（正則化）」および「最小壁厚 $w_{ij}(\boldsymbol{\theta}) = |\mathbf{r}_i - \mathbf{r}_j| - 2R_0 \ge 40\ \text{nm}$ の保証」として機能する数学的証明。
+    2. **6つのプロジェクト目標を統合した微分可能目的関数 $\mathcal{L}(\mathbf{r}, \mathbf{R})$ の導出**:
+       - 3D FDTD を毎回最後まで回さずに高速評価・勾配計算できる物理情報目的関数として、以下の各項を厳密に定式化してください：
+         - **項1（面外放射損失・下地基板漏洩項 $\mathcal{L}_{\text{rad}}$）**: モード電界包絡線 $\mathbf{E}(\mathbf{r}_\perp)$（または誘電率摂動とモードプロファイルの畳み込み $\mathbf{P}(\mathbf{r}_\perp) = \Delta\varepsilon(\mathbf{r}_\perp)\mathbf{E}_0(\mathbf{r}_\perp)$）の2次元フーリエ変換 $|\tilde{\mathbf{P}}(\mathbf{k}_\parallel)|^2$ に基づく、**①上部空気ライトコーン内積分（$|\mathbf{k}_\parallel| < k_0$）** と **②下部有限犠牲層 `Sac_t` を介した下地基板へのエバネッセントトンネリング漏洩（重み $e^{-2\sqrt{k_\parallel^2 - k_0^2}\,\text{Sac\_t}}$ for $k_0 < |\mathbf{k}_\parallel| < n_{\text{sub}}k_0$）** の和。
+         - **項2（モード体積ターゲット窓＆誘電体閉じ込め項 $\mathcal{L}_{V,\Gamma}$）**: $V_m \in [1.5, 5.0]\,(\lambda/n)^3$ からの逸脱ペナルティと、空気孔領域への電界しみ出し率 $1 - \Gamma_{\text{GaN}}$（$\Gamma_{\text{GaN}} \ge 80\%$ 目標）の最小化項。
+         - **項3（単一モード選択性項 $\mathcal{L}_{\text{SMSR}}$）**: 基本モード（偶対称）と第1高次モード（双極子／奇対称）の波数空間漏洩比または周波数分離を広げて $Q_0/Q_1 \ge 5$ を確保する項。
+         - **項4（加工制約バリア項 $\mathcal{L}_{\text{DRC}}$）**: 最小壁厚 $w_{\min} \ge 40\ \text{nm}$ を守る滑らかな対数／指数バリア関数。
+    3. **加工誤差（位置ゆらぎ $\sigma_{\text{pos}}$・孔径ゆらぎ $\sigma_r = 3\text{〜}5\ \text{nm}$）に対するロバスト化手法**:
+       - **ノイズ注入期待値＋分散ペナルティ最適化**:
+         $$\min_{\boldsymbol{\theta}} \ \mathbb{E}_{\boldsymbol{\delta}_r, \boldsymbol{\delta}_R}\left[\mathcal{L}\big(\mathbf{r}(\boldsymbol{\theta}) + \boldsymbol{\delta}_r,\, R_0\mathbf{1} + \boldsymbol{\delta}_R\big)\right] + \lambda_{\text{var}}\,\text{Var}_{\boldsymbol{\delta}_r, \boldsymbol{\delta}_R}\left[\frac{V_m(\boldsymbol{\theta}, \boldsymbol{\delta})}{V_{m,\text{ideal}}}\right]$$
+         の勾配推定式（Reparameterization trick / 共通乱数アンサンブル勾配 / SPSA / L-BFGS-B）の導出。
+       - **なぜ「穴の位置 $\mathbf{r}_i$ の最適化」によって「穴の半径ゆらぎ $\sigma_r$ に対する感度」まで低減できるのか**（穴の境界 $|\mathbf{r} - \mathbf{r}_i| = R_0$ における電界強度 $|\mathbf{E}|^2$ を複数の穴へ均等分散・低減させることで、摂動論 $\Delta\omega \propto \sum_i \Delta R_i \oint_{\partial\Omega_i} \Delta\varepsilon |\mathbf{E}|^2 dl$ の分散が最小化される物理機構の証明）。
+    4. **HP Z840 環境での「Stage 1（高速波数空間ロバスト勾配最適化）➔ Stage 2（2D/3D Meep FDTD 応答曲面・随伴微調整）」の実装ワークフロー**。
+
+    ### (2) `prototype_optimizer.py`
+    上記の理論を具現化し、ローカル Python（`numpy`, `scipy`, `matplotlib` のみで数秒〜数十秒で完走）で GaN（$\lambda_0 = 440\ \text{nm}, n = 2.40, a = 175\ \text{nm}, R_0 = 42\ \text{nm}$）の単一格子モアレ／ケクレ包絡線共振器の穴座標を **ノイズ注入ロバスト勾配法（`scipy.optimize.minimize` L-BFGS-B + 解析的/有限差分アンサンブル勾配）** で最適化する自己完結プロトタイプコードを作成してください（1ファイル 10,000 字以内）：
+    - 初期構造（未最適化の単一格子モアレ／ディラック渦変調）と、ロバスト勾配最適化後の構造について：
+      1. 最小壁厚 $w_{\min} \ge 40\ \text{nm}$ の達成確認。
+      2. 理想状態および $\sigma = 3.0\ \text{nm}, 5.0\ \text{nm}$ の加工誤差（位置＋半径ゆらぎ 20シード）を入れた際の、波数空間ライトコーン漏洩率 $\eta_{\text{LC}}$（＋`Sac_t = 400 nm` エバネッセント基板漏洩）と実効包絡線モード体積 $V_m / (\lambda/n)^3$ の変動率 $|\Delta V_m|/V_m$ を計算し、コンソールおよび `results/optimizer_demo_summary.csv`・比較プロット `results/robust_optimization_demo.png` に出力するコードとすること。
+
+    ## 3. 厳守事項
+    - **省略禁止**: 数式導出・Python コードともに `# ...` 等で中略せず全文を書くこと。
+    - **未検算数値の明示**: 算出した予想値には必ず **`[E3:未検算]`** を付けること。
+    - **サイズ上限**: 各ファイル **10,000 字以内** に収めること。
+    - **出力形式**: `WORKFLOW.md` §3「STEP 2 補足」の Drive 受け渡し標準形式（`===== ファイル: <ファイル名> =====` 見出し区切り）に従うこと。
+  files:
+    - materials/extracted/research_policy.summary.md
+    - materials/extracted/REF-03_Ma2023_FundamRes.summary.md
+    - materials/extracted/REF-04_Jin2019_Nature_MergingBIC.summary.md
+    - materials/extracted/REF-05_Gao2020_NatNanotechnol_DiracVortex.summary.md
+    - materials/extracted/REF-06_Albrechtsen2022_NatCommun_DielectricConfinement.summary.md
+
+output:
+  format: code
+  files:
+    - robust_optimization_theory.md
+    - prototype_optimizer.py
+
+notes: |
+  GaN均一孔径共振器のノイズ注入型ロバスト勾配最適化（穴位置最適化）の理論構築＆プロトタイプ実装タスク（G-1/G-2）。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status:              # running | completed | partial | error | superseded | canceled
+superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee:            # muse | claude | antigravity
+started_at:          # YYYY-MM-DD HH:MM JST
+completed_at:        # YYYY-MM-DD HH:MM JST
+outputs:             # outputs/<タスク名>/ へのパス

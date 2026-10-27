@@ -1,4 +1,4 @@
-# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
+﻿# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
 # ファイル名: human_tasks/ready/20261027-08-human-p1-cavity-waveguide-coupling.yaml
 
 title: "P1-④: モアレ共振器–導波路間の断熱・エバネッセント結合 Q_c と臨界結合評価計算の実行"
@@ -36,7 +36,7 @@ notes: |
 
 prepared_at: 2026-10-27 14:15 JST
 package: sim_runs/20261027-08-p1-cavity-waveguide-coupling/
-status: prepared
+status: canceled
 superseded_by:
 
 assignee:
