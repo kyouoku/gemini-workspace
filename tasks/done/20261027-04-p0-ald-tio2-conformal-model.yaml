@@ -1,0 +1,83 @@
+# タスク定義（契約書：gemini タスク用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+
+title: "P0-④: ALD TiO2 共形被覆層を含むボウタイ＋ツイスト格子ジオメトリ拡張モジュールと検証スクリプト作成"
+executor: gemini     # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: large          # small（〜10分） | large（長文・コード生成等）
+priority: 高          # 高 | 中 | 低
+created: 2026-10-27
+model: おまかせ
+depends_on: []
+
+purpose: |
+  【分類 G-2 / ロードマップ P0-④ / RQ1（research_policy.md §4.1, §7.2-6）】
+  REF-01（Nature 2024）における 1 nm スケールギャップ形成プロセス（初期エッチングギャップ ~20 nm に対する
+  ALD TiO2 共形薄膜堆積）を忠実にモデル化する。
+  research_policy.md §7.2-6 に従い、ボウタイ先端だけでなく全空気孔側壁を含む共形 TiO2 層（n ≈ 2.28）を
+  Meep ジオメトリオブジェクトとして生成するプラグインモジュール（ald_geometry.py）と、
+  ALD 膜厚スイープによる実効ギャップ縮小・共振周波数シフト・V_m 変化を検証するスクリプト（run.py + RUNBOOK.md）を作成する。
+
+input:
+  prompt: |
+    ## 1. 背景と目的
+    `research_policy.md` §4.1 および §7.2-6（ロードマップ P0-④、RQ1）に対応する構造モデリングタスク（G-2）です。
+    REF-01（Nature 2024）では、ドライエッチング後の初期ボウタイギャップ `g_0 ≈ 20 nm` に対し、原子層堆積法（ALD）によって
+    高共形な $\text{TiO}_2$ 薄膜（屈折率 $n_{\text{TiO}_2} = 2.28$）を全表面に成長させることで、最終的な空気ギャップを $g_{\text{eff}} \approx 1\text{〜}4\ \text{nm}$ まで精密縮小しています。
+    `research_policy.md` §7.2-6 が規定する通り、このギャップ縮小は「InGaAsP のギャップを直接狭める」のではなく、
+    **①周囲のツイスト格子空気孔の内壁（孔半径が $r_0 \to r_0 - t_{\text{ALD}}$ に縮小）、②中心欠陥円柱の内壁、③InGaAsP ボウタイくさびの側面・先端（先端が外側に $t_{\text{ALD}} / \sin(\theta_{\text{bt}}/2)$ または法線方向に $t_{\text{ALD}}$ 膨張し、実効空気ギャップが $g_{\text{eff}} = g_0 - 2 t_{\text{ALD}}$ 等に縮小）を覆う $\text{TiO}_2$ 共形層**としてモデル化する必要があります。
+
+    既存の `simulation/my_geometry.py` を壊さずに拡張できる独立モジュール `ald_geometry.py` と、ALD 膜厚 $t_{\text{ALD}}$ をスイープして誘電率プロファイル・周波数シフト・モード体積 $V_m$・利得媒質（InGaAsP）重なり率 $\Gamma_{\text{gain}}$ を検証する `run.py` および `RUNBOOK.md` を作成してください。
+
+    ## 2. 具体的な出力ファイル仕様（`outputs/20261027-04-p0-ald-tio2-conformal-model/` 配下）
+    ### (1) `ald_geometry.py`
+    - **関数 `build_ald_singular_bowtie_phc(...)`**:
+      - 引数: `period=0.465`, `n_slab=3.43`, `n_ald=2.28`, `r_ratio=85.0/465.0`, `slab_ratio=200.0/465.0`, `N_ring=8`, `twist_deg=3.89`, `core_r_ratio=0.55`, `initial_gap_nm=20.0`, `t_ald_nm=0.0`, `bowtie_angle=60.0`, `include_top_bottom_ald=False`。
+      - Meep オブジェクトの上書き順序（後のオブジェクトが優先される性質）を活用し、以下の共形積層構造を正確に構築すること：
+        1. ベース InGaAsP スラブ（屈折率 `n_slab`、厚さ `slab_t`、必要に応じ上下表面にも厚さ `t_ald` の $\text{TiO}_2$ 層）。
+        2. ツイスト格子の各円孔位置に、まず外径 `r_0` の $\text{TiO}_2$ 円柱（`material=ald_med`）を置き、その内側に半径 `max(r_0 - t_ald, 0)` の空気円柱（`material=air`）を重ねることで、孔側壁に厚さ `t_ald` の共形 $\text{TiO}_2$ リングを形成する。
+        3. 中心欠陥領域（`core_r`）と対向ボウタイプリズムについて、法線方向に `t_ald` だけオフセットした $\text{TiO}_2$ 外殻プリズム（`material=ald_med`）を先に配置し、その内側に元のエッチング形状の InGaAsP コアプリズム（`material=slab_med`, 初期ギャップ `initial_gap_nm`）を重ねることで、ボウタイ側壁および先端に共形 $\text{TiO}_2$ 被覆を形成する。
+      - 実効空気ギャップ幅 `eff_air_gap_nm` を計算して構造リスト `(geometry, meta_dict)` とともに返すこと。
+
+    ### (2) `run.py`
+    - `ald_geometry.py` を import し、ALD 膜厚 `T_ALD_NM_LIST = [0.0, 3.0, 6.0, 8.0, 9.0]`（初期ギャップ `20.0 nm` に対し、先端の空気ギャップが徐々に閉じていく系列）をスイープする。
+    - 1. **ジオメトリ・誘電率断面検証**: 高解像度 2D グリッド上で `sim.get_array(..., component=mp.Dielectric)` を取得し、ボウタイ先端部（$\pm 50\ \text{nm}$ 拡大図）と空気孔側壁の $\varepsilon(x,y)$ 分布（InGaAsP: $3.43^2$, $\text{TiO}_2$: $2.28^2$, Air: $1.0^2$ の3値階層）を可視化する。
+    - 2. **電磁界・周波数シフト・$\Gamma_{\text{gain}}$ 評価**: 各 `t_ald_nm` に対して共振周波数 `freq`、品質係数 `Q`、モード体積 `Vm_lambda3`、および **InGaAsP 利得領域内のエネルギー重なり率 $\Gamma_{\text{gain}}$** と **ギャップ＋$\text{TiO}_2$ 領域（直径 $50\ \text{nm}$ 円内）のエネルギー割合**（REF-01 Extended Data Fig. 4a–d に対応）を算出する。
+    - **出力ファイル（`RESULTS_DIR = Path(__file__).resolve().parent / "results"`）**:
+      - `results/summary.csv`: `t_ald_nm, eff_air_gap_nm, hole_air_radius_nm, freq_um_inv, wavelength_nm, Q, Vm_lambda3, gamma_gain_pct, gap_area_energy_pct`。
+      - `results/ald_epsilon_cross_sections.png`: 各 `t_ald_nm` におけるボウタイ先端の誘電率マップ比較図。
+      - `results/ald_sweep_metrics.png`: REF-01 Extended Data Fig. 4 に対応する、ギャップサイズに対する `Vm_lambda3`, `wavelength_nm`, `gamma_gain_pct` の変化プロット。
+
+    ### (3) `RUNBOOK.md`
+    - `tasks/runbook-template.md` に準拠した実行手順書。
+
+    ## 3. 厳守事項
+    - **省略禁止**: 3ファイルとも `# ...` 等の省略を一切行わず、全文を出力すること。
+    - **未検算数値の明示**: 予想される周波数シフト量や $V_m$ 等の概算値には **`[E3:未検算]`** を付けること。
+    - **サイズ上限**: 1ファイル **10,000 字以内**。
+    - **シミュレーション実装規約**: スレッド数 `"1"` 固定、`RESULTS_DIR` 相対パス出力、`mp.am_master()` ガード、`plt.savefig(..., dpi=180, bbox_inches="tight")`（`plt.show()` 禁止）、一時 `.h5` の自動削除を徹底すること。
+
+    ## 4. 出力フォーマット
+    `ald_geometry.py`, `run.py`, `RUNBOOK.md` の3ファイルを、それぞれファイル名を明示したコードブロック（```` ```python:ald_geometry.py ````、```` ```python:run.py ````、```` ```markdown:RUNBOOK.md ````）として順番に出力してください。
+  files:
+    - materials/extracted/REF-01_Ouyang2024_Nature.summary.md
+    - materials/extracted/research_policy.summary.md
+    - materials/extracted/run_sim_interface.summary.md
+    - tasks/runbook-template.md
+
+output:
+  format: code
+  files:
+    - ald_geometry.py
+    - run.py
+    - RUNBOOK.md
+
+notes: |
+  P0-④ ALD TiO2 共形膜モデル化タスク。検証完了後、汎用関数を simulation/my_geometry.py へ昇格統合（A-5）する。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status: completed
+superseded_by:       # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee:            # muse | claude | antigravity
+started_at:          # YYYY-MM-DD HH:MM JST
+completed_at: 2026-10-27 10:53 JST
+outputs: outputs/20261027-04-p0-ald-tio2-conformal-model/
