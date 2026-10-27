@@ -1,0 +1,45 @@
+# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
+# ファイル名: tasks/ready/20261027-04-human-p0-ald-tio2-conformal-model.yaml
+
+title: "P0-④: ALD TiO2 共形被覆層モデルの膜厚スイープ検証計算の実行"
+executor: human
+size: large
+priority: 高
+created: 2026-10-27
+model: おまかせ
+depends_on:
+  - tasks/done/20261027-04-p0-ald-tio2-conformal-model.yaml
+
+purpose: |
+  【分類 H-2 / ロードマップ P0-④ / RQ1（research_policy.md §4.1, §7.2-6）】
+  全孔側壁およびボウタイ先端を覆う ALD TiO2 共形薄膜（n=2.28）の膜厚スイープ（t_ald = 0〜9 nm）を実行し、
+  実効空気ギャップ縮小（20 nm ➔ 2 nm）、共振周波数シフト、利得媒質重なり率の変化を定量検証する。
+
+simulation:
+  pattern: simulation_mpi
+  description: |
+    初めに ald_geometry.py の単体テストを実行し、続いて run.py による膜厚スイープ FDTD 計算を実行する。
+  entrypoint: run.py
+  environment: "HP Z840 WSL Ubuntu / conda pmp / mpirun -np 20"
+  expected_runtime: "ald_geometry 単体: 数秒 / run.py スイープ: 約 1〜2 時間"
+
+output:
+  files:
+    - summary.csv
+    - ald_sweep_metrics.png
+    - ald_epsilon_cross_sections.png
+
+notes: |
+  A-4 Pre-flight 静的検収合格済（ald_geometry.py 構文検査・相対パス・MPIガード・HDF5削除OK）。
+  実行手順の詳細は outputs/20261027-04-p0-ald-tio2-conformal-model/RUNBOOK.md を参照。
+
+prepared_at: 2026-10-27 14:15 JST
+package: outputs/20261027-04-p0-ald-tio2-conformal-model/
+status: prepared
+superseded_by:
+
+assignee:
+started_at:
+completed_at:
+outputs:
+

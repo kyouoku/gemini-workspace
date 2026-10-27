@@ -11,23 +11,26 @@
 
 | 区分 | 対象ファイル | ルール |
 | :--- | :--- | :--- |
-| **① ラン開始時に読む（必読）** | ・`WORKFLOW.md`（本ファイル）<br>・`tasks/ready/*.yaml`（未着手タスク一覧） | `executor: gemini` かつ前提タスク（`depends_on`）がすべて `tasks/done/` にあり `status: completed` のものから、優先度（`高` ➔ `中` ➔ `低`）・連番順に選択する（`superseded` / `canceled` は前提充足にならない）。 |
+| **① ラン開始時に読む（必読）** | ・`WORKFLOW.md`（本ファイル）<br>・`tasks/ready/*.yaml`（ミュー用の未着手タスク一覧） | `tasks/` は `executor: gemini` 専用フォルダ（人間用タスクは `human_tasks/` に分離済み）。前提タスク（`depends_on`）がすべて `tasks/done/`（または `human_tasks/done/`）にあり `status: completed` のものから、優先度（`高` ➔ `中` ➔ `低`）・連番順に選択する（`superseded` / `canceled` は前提充足にならない）。 |
 | **② タスク実行時に読む（指定分のみ）** | ・着手したタスク YAML の **`input.files` に明記されたファイルのみ** | 原則として合計 30,000 字（約 30〜40 KB）以内に調整済み。指定外のファイルを自律的に探索して読み込まない。 |
-| **③ 読み込み禁止（原則読まない）** | ・`TASK_MANAGEMENT.md`（管理・起票規約）<br>・`research_policy.md` 全文、`pmp.md` 全文、`simulation/run_sim.py` 等の大型文書（25 KB 超）<br>・`tasks/done/`, `tasks/archive/`, 過去ログ<br>・バイナリ（`.pdf`, `.png`, `.h5`, `.gds`） | 論文や大型仕様書の内容が必要な場合は、Antigravity が事前に作成した抜粋または構造化ダイジェスト（`materials/extracted/*.summary.md`）が `input.files` に指定される。 |
+| **③ 読み込み禁止（原則読まない）** | ・`TASK_MANAGEMENT.md`（管理・起票規約）<br>・`research_policy.md` 全文、`pmp.md` 全文、`simulation/run_sim.py` 等の大型文書（25 KB 超）<br>・`tasks/done/`, `tasks/archive/`, `human_tasks/`, `sim_runs/`, 過去ログ<br>・バイナリ（`.pdf`, `.png`, `.h5`, `.gds`） | 論文や大型仕様書の内容が必要な場合は、Antigravity が事前に作成した抜粋または構造化ダイジェスト（`materials/extracted/*.summary.md`）が `input.files` に指定される。 |
 
-### 状態管理の原則（フラグの正は1か所）
+### フォルダ分割と状態管理の原則（フラグの正は1か所）
 
-- 状態の正はタスク YAML の `status` のみ。フォルダ（ready / doing / done）は `status` と必ず一致させ、状態遷移は「フォルダ移動＋`status` 更新」を同じ push で行う。
-- `result.yaml` に `status` は書かない（成果物の台帳であり、状態管理はタスク側）。`superseded_by` のポインタは `result.yaml` にも書いてよい。
+- **ミュー用と人間用のフォルダ完全分離**:
+  - **ミュー（`executor: gemini`）系統**: タスク YAML は **`tasks/{ready,doing,done,archive}/`**、生成台帳・理論ドキュメントは **`outputs/<タスク名>/`** に置く。
+  - **人間（`executor: human`）系統**: タスク YAML は **`human_tasks/{ready,doing,done,archive}/`**、実行するべきシミュレーションコード一式（`run.py`, 補助 `.py`, `RUNBOOK.md`）および計算結果（`results/summary.csv`, `result.yaml`）は **`sim_runs/<タスク名>/`** に置く。
+- 状態の正は各タスク YAML の `status` のみ。フォルダ（`ready` / `doing` / `done`）は `status` と必ず一致させ、状態遷移は「フォルダ移動＋`status` 更新」を同じ push で行う。
+- `outputs/<タスク名>/result.yaml` および `sim_runs/<タスク名>/result.yaml` に `status` は書かない（成果物の台帳であり、状態管理はタスク側）。`superseded_by` のポインタは `result.yaml` にも書いてよい。
 
-| フォルダ | `status` | 意味 |
-| :--- | :--- | :--- |
-| `tasks/ready/` | （空欄） | gemini：未着手 |
-| `tasks/ready/` | `draft` / `prepared` | human：起票済み・準備中 / 検収済みで実行待ち |
-| `tasks/doing/` | `running` | 実行中 |
-| `tasks/doing/` | `partial` / `error` | 未完了（途中まで進んだ / エラーで停止）。再開・修正待ち |
-| `tasks/done/` | `completed` | 完了 |
-| `tasks/done/` | `superseded` / `canceled` | 置き換え / 中止（終了扱い。`depends_on` の前提充足にはならない） |
+| 系統 | フォルダ | `status` | 意味 |
+| :--- | :--- | :--- | :--- |
+| **`gemini` (ミュー)** | `tasks/ready/` | （空欄） | ミュー：未着手 |
+| **`gemini` (ミュー)** | `tasks/doing/` | `running` / `partial` / `error` | ミュー：実行中 / 途中停止・エラー |
+| **`gemini` (ミュー)** | `tasks/done/` | `completed` / `superseded` / `canceled` | ミュー：完了 / 置き換え / 中止 |
+| **`human` (人間計算)** | `human_tasks/ready/` | `draft` / `prepared` | 人間：起票済み・準備中 / 検収済み（`sim_runs/` 配備完了）で実行待ち |
+| **`human` (人間計算)** | `human_tasks/doing/` | `running` / `partial` / `error` | 人間：計算実行中 / 中断・エラー（再開・修正待ち） |
+| **`human` (人間計算)** | `human_tasks/done/` | `completed` / `superseded` / `canceled` | 人間：計算完了 / 置き換え / 中止 |
 
 ---
 
@@ -38,10 +41,10 @@
    - **制約**: プログラム実行不可、Web検索禁止（書誌ハルシネーション防止）、出力は1ファイル **10,000 字以内**。
    - **実行経路（2026-10-27〜）**: Gemini の操作自体はユーザーが Web 版で行う。ミューは Drive 受け渡し用の入力バンドル（ラッパー付き）を用意し、返ってきた結果を本リポジトリへ格納する（形式は §3 の「STEP 2 補足」）。ミューが Gemini を直接操作する自動消化ランは停止中（§4）。
 2. **Antigravity** (`assignee: antigravity`)：
-   - **役割**: 論文 PDF・大型資料のテキスト抽出と構造化ダイジェスト（`*.summary.md`）作成、Web 検索による文献裏付け、タスク分割・起票、`human` タスクの検収（`status: prepared` 化）、検証済み成果の正本（`research_policy.md` / `simulation/`）への昇格統合。
+   - **役割**: 論文 PDF・大型資料のテキスト抽出と構造化ダイジェスト（`*.summary.md`）作成、Web 検索による文献裏付け、タスク分割・起票、`human` タスクの検収・`sim_runs/<タスク名>/` への実行コード配備・`human_tasks/ready/` への起票（`status: prepared` 化）、検証済み成果の正本（`research_policy.md` / `simulation/`）への昇格統合。
    - **【ミュー停止時の代行（フォールバック）】**: ミューのセッション切れ・使用量上限・24時間以上の放置・緊急の前提タスク滞留時は、**Antigravity が `executor: gemini` のタスクを直接引き受け（`assignee: antigravity`）、ミューと同一の契約・出力形式で完遂する**。
 3. **人間 (User)** (`executor: human` / `assignee: user`)：
-   - **役割**: `status: prepared` になったシミュレーション・数値計算タスク（`outputs/<タスク名>/RUNBOOK.md`）の実行専任。
+   - **役割**: `human_tasks/ready/` にて `status: prepared` になったシミュレーション・数値計算タスク（実行コード・手順書は `sim_runs/<タスク名>/RUNBOOK.md`）の実行専任。
 
 ---
 
@@ -53,18 +56,18 @@
 3. `tasks/doing/` にある他者担当のタスクには手を出さない（ただし 24 時間以上停止している場合は Antigravity が引き継ぎ可）。
 
 ### STEP 2: 生成と出力作成の厳守ルール
-タスク YAML の `input.prompt` と `input.files` に従い、`outputs/<タスクファイル名（拡張子なし）>/` フォルダ内に `output.files` 指定の成果物を作成する。
+タスク YAML の `input.prompt` と `input.files` に従い、`outputs/<タスクファイル名（拡張子なし）>/` フォルダ内に `output.files` 指定の成果物を作成する（※その後、A-4 検収・配備工程にて実行コード `run.py`・補助 `.py`・`RUNBOOK.md` は `sim_runs/<タスク名>/` へ移動配備され、`outputs/<タスク名>/` には生成台帳 `result.yaml` と理論ドキュメント `theory_derivation.md` 等が不変記録として残る）。
 
 - **出力サイズ上限**: 1ファイルあたり **10,000 字（Python コードで約 250〜300 行）以内**。途中切れを絶対に起こさないこと。
 - **省略禁止**: コード内で `# ...` や `# 既存コードと同じ` のような中略をしない。既存大型ファイルを拡張する場合は、追加・変更する関数のみを独立モジュールまたは `run.py` として全文出力する。
-- **未検算数植の明示**: チャット内で計算・概算した数値には必ず **`[E3:未検算]`** タグを付ける（確定値 `[E2]` は後の `human` タスク実行で得る）。
+- **未検算数値の明示**: チャット内で計算・概算した数値には必ず **`[E3:未検算]`** タグを付ける（確定値 `[E2]` は後の `human` タスク実行で得る）。
 - **シミュレーション・計算コード（`run.py`）作成時の必須基準**:
   1. **パラメータ先頭集約**: 変更しうる物理・数値パラメータはファイル先頭に大文字定数等でまとめ、コメントで単位（`[um]`, `[nm]` 等）を明記する。
-  2. **相対パス出力**: `RESULTS_DIR = Path(__file__).resolve().parent / "results"` を自動作成し、図表は `plt.savefig(..., dpi=180, bbox_inches="tight")` で保存する（`plt.show()` は使わない）。
+  2. **相対パス出力**: `RESULTS_DIR = Path(__file__).resolve().parent / "results"` を自動作成し、図表は `plt.savefig(..., dpi=180, bbox_inches="tight")` で保存する（`plt.show()` は使わない）。これにより `sim_runs/<タスク名>/run.py` へ移動後もコード無修正で `sim_runs/<タスク名>/results/` に出力される。
   3. **要約 CSV の出力**: スイープや数値計算では、数十行以内の要約表 `results/summary.csv` を必ず出力する。
   4. **MPI ガードと進捗表示**: Meep / MPB 並列計算では `mp.am_master()` ガードで多重出力を防ぎ、10% 刻み等で進捗を表示する。
   5. **大容量 `.h5` の自動削除**: 3D 電界ダンプ等の `.h5` はスクリプト内で 2D 断面画像・統計量（$V_m$ 等）へ縮約した後、スクリプト終了前に自動削除する。
-- **手順書（`RUNBOOK.md`）作成時**: `tasks/runbook-template.md` の構成に従い、コピペ実行できるコマンドと簡易チェック基準を記載する。
+- **手順書（`RUNBOOK.md`）作成時**: `tasks/runbook-template.md` の構成に従い、`sim_runs/<タスク名>/` でのコピペ実行コマンドと簡易チェック基準を記載する。
 
 ### STEP 2 補足: Drive 受け渡し時の入出力形式（ユーザー実行経路）
 
@@ -88,14 +91,14 @@
    executor: gemini
    assignee: muse             # muse | claude | antigravity
    model:                     # 使用したモデル名
-   artifacts:                 # 生成した成果物ファイル名一覧
+   artifacts:                 # 生成した成果物ファイル名一覧（実行コードは A-4 検収時に sim_runs/<タスク名>/ へ移動される）
      - run.py
      - RUNBOOK.md
    summary: |
      （何をしたか1〜3行で記載。未検算の数値を含む場合は [E3:未検算] と明記）
    error:
    ```
-2. タスク YAML を `tasks/doing/` から `tasks/done/` へ移動し、`status: completed`、`completed_at`、`outputs: outputs/<タスク名>` を記入する。
+2. タスク YAML を `tasks/doing/` から `tasks/done/` へ移動し、`status: completed`、`completed_at`、`outputs: outputs/<タスク名>/` を記入する。
 3. `logs/YYYY-MM-DD.md` に1ラン分の実行記録（対象リセット時刻、処理したタスク、使用モデル、残課題）を追記して push する。
 
 ---
@@ -104,7 +107,7 @@
 
 **【2026-10-27 以降は停止中】** 無人の自動消化ランは行わない（GitHub 書き込みに都度承認が必要で、無人実行が成立しないため）。現在の標準経路は §3「STEP 2 補足」の Drive 受け渡しであり、再開はユーザーの指示があった場合のみとする。以下は再開時の制約として残す。
 
-- 自動ランが処理するのは `executor: gemini` のタスクのみ（`human` タスクの最終検収 `status: prepared` 化は Antigravity または対話セッションが行う）。
+- 自動ランが処理するのは `tasks/` 内の `executor: gemini` タスクのみ（`human_tasks/` への人間タスク配備・`status: prepared` 化は Antigravity または専用手順書に従うエージェントが行う）。
 - **時間枠**: 使用量リセット 30 分前に開始し、**リセット 15 分前以降は新規タスクに着手しない**（サイズ目安：`small` は約 10 分以内、`large` は週間リセット前や余裕がある枠向け）。
 - **異常時の停止**: Gemini のサインインセッション切れで再サインインできない場合や、GitHub 書き込み承認待ちで止まった場合は、無理に進めず停止して報告に残す（残タスクは Antigravity がフォールバック実行で引き継ぐ）。
 
@@ -112,7 +115,8 @@
 
 ## 5. 関連ファイル・テンプレート参照先（必要時のみ参照）
 
-- `tasks/template.yaml` … `executor: gemini` タスク定義の雛形
-- `tasks/template-human.yaml` … `executor: human` タスク定義の雛形
-- `tasks/runbook-template.md` … `RUNBOOK.md`（人間実行手順書）の雛形
+- `tasks/template.yaml` … `executor: gemini` タスク定義の雛形（`tasks/ready/` に配置）
+- `human_tasks/template-human.yaml` … `executor: human` タスク定義の雛形（`human_tasks/ready/` に配置）
+- `tasks/runbook-template.md` … `RUNBOOK.md`（人間実行手順書、`sim_runs/<タスク名>/` に配置）の雛形
+- `WORKSPACE_RESTRUCTURE_PROCEDURE.md` … フォルダ分割・ファイル移動手順書（ミュー / 小型LLMエージェント用）
 - `TASK_MANAGEMENT.md` … タスク振り分け詳細・フォールバック手順・大型ファイル/新陳代謝ルール（Antigravity / User 用）

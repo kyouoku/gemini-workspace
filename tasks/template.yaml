@@ -1,6 +1,7 @@
-# タスク定義（契約書：gemini タスク用）。
+# タスク定義（契約書：ミュー / gemini タスク専用）。
 # 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
-# ファイル名: YYYYMMDD-連番-短いタイトル.yaml で tasks/ready/ に置く。
+# ファイル名: YYYYMMDD-連番-短いタイトル.yaml で tasks/ready/ に置く（※tasks/ は executor: gemini 専用）。
+# ※人間が実行するシミュレーションタスクは human_tasks/ready/ に分離されている。
 # ※論文・大型資料の要約（*.summary.md作成）はミューではなく Antigravity が直接行う。
 # ※ミュー停止・タイムアウト・緊急時は Antigravity が assignee: antigravity として本タスクを代行する。
 
@@ -27,7 +28,8 @@ input:
 
 output:
   format: markdown   # markdown | yaml | json | csv | text | code
-  files:             # outputs/<タスク名>/ に作る成果品ファイル名（1ファイル10,000字以内。長い場合は分割して列挙）
+  files:             # outputs/<タスク名>/ に作る初期成果品ファイル名（1ファイル10,000字以内。長い場合は分割して列挙）
+                     # ※実行コード(run.py, 補助.py, RUNBOOK.md)は A-4 検収時に sim_runs/<タスク名>/ へ移動される
     - result.md
 
 notes: |

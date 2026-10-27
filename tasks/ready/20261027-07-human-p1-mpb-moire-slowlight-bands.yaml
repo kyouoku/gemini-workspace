@@ -1,0 +1,46 @@
+# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
+# ファイル名: tasks/ready/20261027-07-human-p1-mpb-moire-slowlight-bands.yaml
+
+title: "P1-③: MPBによるモアレ超格子導波路のバンド分散・群屈折率 n_g・GBP計算の実行"
+executor: human
+size: medium
+priority: 中
+created: 2026-10-27
+model: おまかせ
+depends_on:
+  - tasks/done/20261027-07-p1-mpb-moire-slowlight-bands.yaml
+
+purpose: |
+  【分類 H-2 / ロードマップ P1-③ / RQ3（research_policy.md §6.1, §7.1, §9）】
+  MPB 1.11.1 を用いてモアレ超格子導波路のライトライン下のバンド分散 ω(k)、群屈折率 n_g、
+  群屈折率帯域積（GBP）を計算し、実用的なスローライト動作領域（n_g ≈ 20〜100）を定量評価する。
+
+simulation:
+  pattern: simulation_mpi
+  description: |
+    outputs/20261027-07-p1-mpb-moire-slowlight-bands/run.py を実行。
+    デフォルト 2D 計算（--dim 2）および高精度 3D 計算（--dim 3 --res 16）を実行する。
+  entrypoint: run.py
+  environment: "HP Z840 WSL Ubuntu / conda pmp (mpb 1.11.1)"
+  expected_runtime: "2D MPB: 約 2〜5 分 / 3D MPB: 約 30〜60 分"
+
+output:
+  files:
+    - summary.csv
+    - moire_band_structure_and_ng.png
+    - slowlight_GBP_tradeoff.png
+
+notes: |
+  A-4 Pre-flight 静的検収合格済（構文検査・相対パス・MPIガード・HDF5削除・10000字完結性OK）。
+  実行手順の詳細は outputs/20261027-07-p1-mpb-moire-slowlight-bands/RUNBOOK.md を参照。
+
+prepared_at: 2026-10-27 14:15 JST
+package: outputs/20261027-07-p1-mpb-moire-slowlight-bands/
+status: prepared
+superseded_by:
+
+assignee:
+started_at:
+completed_at:
+outputs:
+

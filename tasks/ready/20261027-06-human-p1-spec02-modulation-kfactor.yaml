@@ -1,0 +1,46 @@
+# 人間実行タスク定義（シミュレーション・数値計算用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
+# ファイル名: tasks/ready/20261027-06-human-p1-spec02-modulation-kfactor.yaml
+
+title: "P1-②: 案2（SPEC-02）小信号変調応答 H(ω)・光子寿命限界（K因子）解析の実行"
+executor: human
+size: small
+priority: 高
+created: 2026-10-27
+model: おまかせ
+depends_on:
+  - tasks/done/20261027-06-p1-spec02-modulation-kfactor.yaml
+
+purpose: |
+  【分類 H-1 / ロードマップ P1-② / RQ2（research_policy.md §5.2, §5.3, §9）】
+  案2の仕様書における「Q = 5×10^4 にて 115 GHz 変調帯域」の物理的矛盾（光子寿命限界 f_max ≈ 5.5 GHz）を解消し、
+  高Q超低閾値モードと低Q超高速直接変調モードのトレードオフ領域を特定して目標値を再設定する。
+
+simulation:
+  pattern: standalone
+  description: |
+    outputs/20261027-06-p1-spec02-modulation-kfactor/run.py をローカル Python または WSL にて実行。
+    変調応答曲線 H(f)、緩和振動周波数 f_r、減衰率 γ、トレードオフマップを出力する。
+  entrypoint: run.py
+  environment: "Local Python 3.9+ (Windows / WSL Ubuntu / macOS) または HP Z840 pmp"
+  expected_runtime: "約 3〜10 秒"
+
+output:
+  files:
+    - summary.csv
+    - modulation_response_curves.png
+    - Q_vs_bandwidth_threshold_tradeoff.png
+
+notes: |
+  A-4 Pre-flight 静的検収合格済（構文検査・相対パス・GUI非依存プロット・要約CSV出力OK）。
+  実行手順の詳細は outputs/20261027-06-p1-spec02-modulation-kfactor/RUNBOOK.md を参照。
+
+prepared_at: 2026-10-27 14:15 JST
+package: outputs/20261027-06-p1-spec02-modulation-kfactor/
+status: prepared
+superseded_by:
+
+assignee:
+started_at:
+completed_at:
+outputs:
+

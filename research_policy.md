@@ -282,6 +282,8 @@ flowchart TD
 ```
 gemini-workspace/
 ├── README.md                   # ワークスペース全体のインデックス
+├── TODO.md                     # 【進行管理】人間用の全体進行ダッシュボード＆4段階チェックリスト
+├── FLAG_MANAGEMENT.md          # 【小型LLM用】TODOフラグ同期・整合性チェック手順書
 ├── WORKFLOW.md                 # 【軽量】ミュー実行手順・読込ファイル定義・Antigravity代行ルール
 ├── TASK_MANAGEMENT.md          # 【管理】タスク振り分け詳細・起票基準・大型/旧ファイル管理ルール
 ├── research_policy.md          # 本ドキュメント（研究方針・全体統括）
@@ -303,20 +305,25 @@ gemini-workspace/
 │   ├── experimental_data/      # ★実験・測定データ（SEM像、スペクトル、L-I曲線等）
 │   └── designs/                # ★CAD、GDSIIマスクレイアウト
 │
-├── tasks/
+├── tasks/                      # 【ミュー専用 (executor: gemini)】理論導出・コード生成タスク管理
 │   ├── template.yaml           # gemini タスク雛形（ミュー主力 / Antigravity 代行可）
-│   ├── template-human.yaml     # human タスク雛形（ユーザー実行用）
 │   ├── runbook-template.md     # human タスク手順書（RUNBOOK.md）雛形
-│   ├── ready/  doing/  done/   # タスク状態（Active / Frozen）
+│   ├── ready/  doing/  done/   # ミュー用タスク状態（Active / Frozen）
 │   └── archive/                # ★旧フェーズ・差し替え済(superseded)・中止(canceled)タスクの退避先
-├── outputs/                    # 各タスクの成果品・実行パッケージ（run.py, RUNBOOK.md, results/summary.csv, result.yaml）
+├── outputs/                    # 【ミュー専用】各タスクの生成台帳・理論ドキュメント（result.yaml, theory_derivation.md 等）
+├── human_tasks/                # 【人間専用 (executor: human)】シミュレーション・数値計算タスク管理
+│   ├── template-human.yaml     # human タスク雛形（ユーザー実行用）
+│   ├── PREPARE_HUMAN_TASKS_PROCEDURE.md # A-4 検収後の人間タスク起票・配備手順書
+│   ├── ready/  doing/  done/   # 人間計算タスク状態（prepared / running / completed）
+│   └── archive/                # ★旧フェーズ・差し替え済人間タスクの退避先
+├── sim_runs/                   # 【人間専用】実行コードパッケージ＆計算結果（run.py, RUNBOOK.md, results/summary.csv, result.yaml）
 └── logs/                       # 日次実行ログ（月次で logs/archive/ へ退避）
 ```
 
 ### 8.1 資料追加・タスク進行・ファイル新陳代謝の概要（詳細は `TASK_MANAGEMENT.md`）
 1. **資料のダイジェスト化（Antigravity 専任：A-1）**: 論文 PDF や 25 KB 超の大型文書はミューに直接読ませず、**Antigravity が 3,000〜5,000 字の構造化ダイジェスト（`materials/extracted/*.summary.md`）を作成**してミューの入力コンテキストを節約する。
-2. **理論導出・コード作成（ミュー主力：G-1〜G-5 / 停止時は Antigravity 代行）**: 論文要約以外の理論導出、`run.py`・`RUNBOOK.md` 生成、結果 CSV 解析、エラー修正パッチ作成は `executor: gemini` タスクとしてミューが担う（ミュー停止時は Antigravity が `assignee: antigravity` として代行）。
-3. **計算実行（User 専任：H-1〜H-2）と正本への昇格（Antigravity：A-5）**: `status: prepared` になった計算パッケージをユーザーが実行し、§7.2 の収束確認を満たした計算値を `[E2]` として本方針書および `simulation/*.py` へ昇格統合する。
+2. **理論導出・コード作成（ミュー主力：G-1〜G-5 / 停止時は Antigravity 代行）**: 論文要約以外の理論導出、`run.py`・`RUNBOOK.md` 生成、結果 CSV 解析、エラー修正パッチ作成は `tasks/` 配下の `executor: gemini` タスクとしてミューが担い、生成台帳・理論書を `outputs/<タスク名>/` に記録する。
+3. **検収・配備（Antigravity：A-4）と計算実行（User 専任：H-1〜H-2）・正本昇格（A-5）**: A-4 検収合格後、実行コード一式（`run.py`, 補助 `.py`, `RUNBOOK.md`）は `sim_runs/<タスク名>/` に移動配備され、`human_tasks/ready/` に `status: prepared` として起票される。ユーザーが計算を実行して `sim_runs/<タスク名>/results/summary.csv` を取得した後、§7.2 の収束確認を満たした計算値を `[E2]` として本方針書および `simulation/*.py` へ昇格統合する。
 
 ---
 
