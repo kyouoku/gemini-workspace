@@ -1,4 +1,4 @@
-task: tasks/done/20261027-07-p1-mpb-moire-slowlight-bands.yaml
+task: tasks/archive/20261027-07-p1-mpb-moire-slowlight-bands.yaml
 superseded_by:
 completed_at: 2026-10-27 10:53 JST
 executor: gemini

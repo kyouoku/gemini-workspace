@@ -1,4 +1,4 @@
-task: tasks/done/20261027-09-p2-spec01-uniform-hole-coords.yaml
+task: tasks/archive/20261027-09-p2-spec01-uniform-hole-coords.yaml
 superseded_by:
 completed_at: 2026-10-27 20:55 JST
 executor: gemini
