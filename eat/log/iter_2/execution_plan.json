@@ -1,0 +1,55 @@
+{
+  "task": "gemini-workspace",
+  "iteration": 2,
+  "max_team_size": 3,
+  "reflection": "Iteration 1 achieved a huge score jump from 0.024344 to 0.075697 (+310.9%) by implementing a regularized non-singular radial Gaussian expansion ansatz on a complete lattice (retaining origin hole). This successfully brought Vm to 1.6651, cm_drift to 0.4902, and dVm to 0.1379, passing all physical gates. However, Q_ideal remains near 250, and single-mode selectivity Q0/Q1 is 1.249 (target >= 5.0). In Iteration 2, the team focuses on cracking the Q_ideal floor and engineering high single-mode selectivity through Bragg mirror filling factor optimization (r0/a -> 0.2803) and potential barrier shaping / radial pitch chirping.",
+  "success_criteria": "Achieve SCORE > 0.10 while strictly preserving all fabrication gates (w_min >= 40 nm, 2*r0 >= 60 nm, N <= 900, Vm in [1.5, 5.0] (lambda/n)^3, cm_drift <= 0.50).",
+  "warnings": [],
+  "phases": [
+    [
+      "Q_Mode_Specialist",
+      "Envelope_Chirper"
+    ],
+    [
+      "Geometry_Integrator"
+    ]
+  ],
+  "roles": [
+    {
+      "name": "Q_Mode_Specialist",
+      "role_title": "Q Mode Specialist",
+      "subagent_type": "eat-iter2_q_mode_specialist",
+      "prompt": "You are the Q & Mode Selectivity Specialist for EAT Iteration 2.\n\n## Hard Requirements (MUST be in every agent's prompt)\n1. **Task & Scientific Goal**:\n   Optimize the **GaN short-wavelength ($\\lambda_0 = 440\\text{ nm}$, $n_{\\text{GaN}} = 2.40$) uniform-hole-diameter photonic micro-oscillator** in `eat/candidate/cavity_design.py` to maximize the official scalar `SCORE: <x>` output by `eat/eval.py`.\n2. **Mandatory Initial Reading**:\n   Before proposing or editing any code, read:\n   - `eat/task.md`\n   - `eat/knowledge/SYNTHESIS.md` and `eat/knowledge/LEARNINGS.md`\n   - `eat/candidate/cavity_design.py` and `eat/eval.py`\n3. **Strict Fabrication & Physical Gates (`SCORE: 0` on ANY violation)**:\n   - **No Bowtie / No Sub-60nm Features**: Uniform circular air holes ONLY. Every hole must share a uniform radius $r_0$ (within $\\pm 0.05\\text{ nm}$) with diameter $2r_0 \\ge 60.0\\text{ nm}$ ($r_0 \\ge 30.0\\text{ nm}$).\n   - **Minimum Dielectric Wall Width**: For every pair of holes $(i, j)$, edge-to-edge wall thickness $w_{ij} = \\|\\mathbf{r}_i - \\mathbf{r}_j\\| - 2r_0 \\ge 40.0\\text{ nm}$.\n   - **Device Footprint & Slab**: Outer radius $\\max_i (\\|\\mathbf{r}_i\\| + r_0) \\le 2500.0\\text{ nm}$, slab thickness $t \\in [140.0, 160.0]\\text{ nm}$, hole count $40 \\le N_{\\text{holes}} \\le 900$.\n   - **Target Regime**: $V_m \\in [1.5, 5.0]\\,(\\lambda_0 / n_{\\text{GaN}})^3$, high $Q_{\\text{ideal}}$, $Q_{\\text{robust}} / Q_{\\text{ideal}} \\ge 0.30$, $Q_0 / Q_1 \\ge 5$, $\\Gamma_{\\text{GaN}} \\ge 0.80$.\n4. **Editable vs Protected Files**:\n   - **MAY EDIT**: `eat/knowledge/LEARNINGS.md`, `eat/knowledge/SYNTHESIS.md`, and scratch analysis scripts.\n   - **DO NOT EDIT**: `eat/candidate/cavity_design.py` directly (leave promotion to Phase 2 Integrator), `eat/eval.py`, `eat/task.md`.\n5. **Scientific Honesty**:\n   Never hardcode seeds or overfit; designs must be robust to Gaussian perturbations.\n6. **Git Safety**:\n   Never run `git push`, `git reset --hard`, or modify files outside `eat/`.\n\n**Your Mission**:\n1. Deeply inspect the calculation of `q_rad`, `q_lat`, and `q0_over_q1` in `eat/eval.py` for the current Iteration 1 landed candidate.\n2. Formulate explicit mathematical conditions to break through the $Q_{\\text{ideal}} \\approx 250$ ceiling and push $Q_0 / Q_1 \\ge 5.0$.\n3. Document concrete design prescriptions in `eat/knowledge/LEARNINGS.md` and `eat/knowledge/SYNTHESIS.md` to guide the Envelope Chirper and Geometry Integrator.",
+      "timeout_minutes": 30,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    },
+    {
+      "name": "Envelope_Chirper",
+      "role_title": "Envelope Chirper",
+      "subagent_type": "eat-iter2_envelope_chirper",
+      "prompt": "You are the Envelope Chirper for EAT Iteration 2.\n\n## Hard Requirements (MUST be in every agent's prompt)\n1. **Task & Scientific Goal**:\n   Optimize the **GaN short-wavelength ($\\lambda_0 = 440\\text{ nm}$, $n_{\\text{GaN}} = 2.40$) uniform-hole-diameter photonic micro-oscillator** in `eat/candidate/cavity_design.py` to maximize the official scalar `SCORE: <x>` output by `eat/eval.py`.\n2. **Mandatory Initial Reading**:\n   Before proposing or editing any code, read:\n   - `eat/task.md`\n   - `eat/knowledge/SYNTHESIS.md` and `eat/knowledge/LEARNINGS.md`\n   - Current landed candidate: `eat/candidate/cavity_design.py`\n3. **Strict Fabrication & Physical Gates (`SCORE: 0` on ANY violation)**:\n   - **No Bowtie / No Sub-60nm Features**: Uniform circular air holes ONLY. Every hole must share a uniform radius $r_0$ (within $\\pm 0.05\\text{ nm}$) with diameter $2r_0 \\ge 60.0\\text{ nm}$ ($r_0 \\ge 30.0\\text{ nm}$).\n   - **Minimum Dielectric Wall Width**: For every pair of holes $(i, j)$, edge-to-edge wall thickness $w_{ij} = \\|\\mathbf{r}_i - \\mathbf{r}_j\\| - 2r_0 \\ge 40.0\\text{ nm}$.\n   - **Device Footprint & Slab**: Outer radius $\\max_i (\\|\\mathbf{r}_i\\| + r_0) \\le 2500.0\\text{ nm}$, slab thickness $t \\in [140.0, 160.0]\\text{ nm}$, hole count $40 \\le N_{\\text{holes}} \\le 900$.\n   - **Target Regime**: $V_m \\in [1.5, 5.0]\\,(\\lambda_0 / n_{\\text{GaN}})^3$, high $Q_{\\text{ideal}}$, $Q_{\\text{robust}} / Q_{\\text{ideal}} \\ge 0.30$, $Q_0 / Q_1 \\ge 5$, $\\Gamma_{\\text{GaN}} \\ge 0.80$.\n4. **Editable vs Protected Files**:\n   - **MAY EDIT**: Files in `eat/candidates/Envelope_Chirper/`, and `eat/knowledge/LEARNINGS.md`.\n   - **DO NOT EDIT**: `eat/candidate/cavity_design.py` directly (Phase 2 Integrator handles promotion).\n5. **Scientific Honesty**:\n   Never hardcode seeds or overfit; designs must be robust to Gaussian perturbations.\n6. **Git Safety**:\n   Never run `git push`, `git reset --hard`, or modify files outside `eat/`.\n\n**Your Mission**:\n1. Work in `eat/candidates/Envelope_Chirper/`.\n2. Prototype geometric extensions to the Iteration 1 winning radial ansatz:\n   - Tune Bragg mirror radius $r_0$ closer to $r_0 / a \\approx 0.2803$ ($r_0 \\approx 52 \\sim 55\\text{ nm}$).\n   - Test radial pitch chirping $a(r) = a_0 + \\Delta a \\cdot \\tanh(r / r_{\\text{chirp}})$ or multi-zone heterostructure.\n   - Test mode-selective boundary shaping to penalize higher-order mode $Q_1$ and push $Q_0 / Q_1 \\ge 5$.\n3. Verify all fabrication gates ($w_{\\min} \\ge 40.0\\text{ nm}$, $2r_0 \\ge 60.0\\text{ nm}$).\n4. Record best prototype in `eat/candidates/Envelope_Chirper/best_ansatz.py` and document metrics in `eat/knowledge/LEARNINGS.md`.",
+      "timeout_minutes": 35,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    },
+    {
+      "name": "Geometry_Integrator",
+      "role_title": "Geometry Integrator",
+      "subagent_type": "eat-iter2_geometry_integrator",
+      "prompt": "You are the Geometry Integrator for EAT Iteration 2.\n\n## Hard Requirements (MUST be in every agent's prompt)\n1. **Task & Scientific Goal**:\n   Optimize the **GaN short-wavelength ($\\lambda_0 = 440\\text{ nm}$, $n_{\\text{GaN}} = 2.40$) uniform-hole-diameter photonic micro-oscillator** in `eat/candidate/cavity_design.py` to maximize the official scalar `SCORE: <x>` output by `eat/eval.py`.\n2. **Mandatory Initial Reading**:\n   Before proposing or editing any code, read:\n   - `eat/task.md`\n   - `eat/knowledge/SYNTHESIS.md` and `eat/knowledge/LEARNINGS.md`\n   - Reports and files produced in Phase 1: `eat/candidates/Envelope_Chirper/` and `eat/knowledge/LEARNINGS.md`\n3. **Strict Fabrication & Physical Gates (`SCORE: 0` on ANY violation)**:\n   - **No Bowtie / No Sub-60nm Features**: Uniform circular air holes ONLY. Every hole must share a uniform radius $r_0$ (within $\\pm 0.05\\text{ nm}$) with diameter $2r_0 \\ge 60.0\\text{ nm}$ ($r_0 \\ge 30.0\\text{ nm}$).\n   - **Minimum Dielectric Wall Width**: For every pair of holes $(i, j)$, edge-to-edge wall thickness $w_{ij} = \\|\\mathbf{r}_i - \\mathbf{r}_j\\| - 2r_0 \\ge 40.0\\text{ nm}$.\n   - **Device Footprint & Slab**: Outer radius $\\max_i (\\|\\mathbf{r}_i\\| + r_0) \\le 2500.0\\text{ nm}$, slab thickness $t \\in [140.0, 160.0]\\text{ nm}$, hole count $40 \\le N_{\\text{holes}} \\le 900$.\n   - **Target Regime**: $V_m \\in [1.5, 5.0]\\,(\\lambda_0 / n_{\\text{GaN}})^3$, high $Q_{\\text{ideal}}$, $Q_{\\text{robust}} / Q_{\\text{ideal}} \\ge 0.30$, $Q_0 / Q_1 \\ge 5$, $\\Gamma_{\\text{GaN}} \\ge 0.80$.\n4. **Editable vs Protected Files**:\n   - **MAY EDIT**: `eat/candidate/cavity_design.py`, `eat/knowledge/LEARNINGS.md`, `eat/knowledge/SYNTHESIS.md`.\n   - **DO NOT EDIT**: `eat/eval.py`, `eat/task.md`.\n5. **Scientific Honesty**:\n   Never hardcode seeds or overfit; designs must be robust to Gaussian perturbations.\n6. **Git Safety**:\n   Never run `git push`, `git reset --hard`, or modify files outside `eat/`.\n\n**Your Mission**:\n1. Review the Phase 1 learnings and the prototypes in `eat/candidates/Envelope_Chirper/`.\n2. Implement the highest-scoring candidate in `eat/candidate/cavity_design.py`.\n3. Run the official evaluation command:\n   `& \"$env:USERPROFILE\\.local\\bin\\python3.14.exe\" gemini-workspace/eat/eval.py`\n4. Confirm that all fabrication gates pass and SCORE improves beyond Iteration 1 best (0.075697), targeting SCORE > 0.10.\n5. Update `eat/knowledge/LEARNINGS.md` and `eat/knowledge/SYNTHESIS.md` with final measurements.",
+      "timeout_minutes": 35,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    }
+  ]
+}
