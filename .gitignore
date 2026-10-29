@@ -51,3 +51,9 @@ Desktop.ini
 *.pem
 *.key
 
+# --- EAT (Evolving Agent Teams) ランタイム一時領域 ---
+.work/
+eat/log/.supervisor_*
+eat/PAUSE
+
+
