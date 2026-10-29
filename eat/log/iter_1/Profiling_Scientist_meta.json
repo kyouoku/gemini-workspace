@@ -1,0 +1,11 @@
+{
+  "name": "Profiling_Scientist",
+  "role_title": "Profiling Scientist",
+  "subagent_type": "eat-iter1_profiling_scientist",
+  "timeout_minutes": 30,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

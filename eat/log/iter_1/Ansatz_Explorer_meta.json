@@ -1,0 +1,11 @@
+{
+  "name": "Ansatz_Explorer",
+  "role_title": "Ansatz Explorer",
+  "subagent_type": "eat-iter1_ansatz_explorer",
+  "timeout_minutes": 35,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

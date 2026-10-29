@@ -1,0 +1,20 @@
+=== GaN 440nm Uniform-Hole Micro-Oscillator Official Eval (backend=surrogate) ===
+{
+  "t_nm": 150.0,
+  "r0_nm": 48.0,
+  "n_holes": 379.0,
+  "max_outer_r_nm": 2047.3338727616756,
+  "w_min_nm": 84.14424023170986,
+  "a_eff_nm": 193.00234018278366,
+  "Q_ideal": 249.8,
+  "Q_robust_sigma3nm": 249.8,
+  "Q_retention": 1.0,
+  "Vm_lambda_n3": 1.6651,
+  "dVm_rel_sigma3nm": 0.1379,
+  "cm_drift_over_a": 0.4902,
+  "Q0_over_Q1": 1.249,
+  "delta_lambda_nm": 7.071,
+  "Gamma_GaN": 0.8991,
+  "all_6_targets_met": false
+}
+SCORE: 0.075697

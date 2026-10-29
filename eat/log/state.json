@@ -1,0 +1,37 @@
+{
+  "task": "gemini-workspace",
+  "repo": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "status": "running",
+  "mode": "persistent",
+  "supervisor_conversation_id": "38f2c3ed-3c8b-4098-b7e2-6225fb56fcbd",
+  "current_iter": 2,
+  "max_iters": 10,
+  "max_team_size": 3,
+  "budget": 800.0,
+  "cumulative_cost": 0.0,
+  "baseline_score": 0.024344,
+  "best_score": 0.075697,
+  "best_iter": 1,
+  "target_score": null,
+  "disallowed_tools": [],
+  "phase_state": "ready_for_next_iter",
+  "consecutive_forced_continues": 0,
+  "started_at": "2026-10-29T21:32:09+09:00",
+  "updated_at": "2026-10-29T22:20:27+09:00",
+  "active_roles": [
+    "Profiling_Scientist",
+    "Ansatz_Explorer",
+    "Geometry_Lander"
+  ],
+  "active_phases": [
+    [
+      "Profiling_Scientist",
+      "Ansatz_Explorer"
+    ],
+    [
+      "Geometry_Lander"
+    ]
+  ],
+  "last_completed_iter": 1,
+  "last_score": 0.075697
+}
