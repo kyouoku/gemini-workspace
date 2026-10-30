@@ -1,0 +1,20 @@
+task: 20261030-03-eat-evaluator-e3-perturbation
+superseded_by:
+completed_at: 2026-10-30T19:50:00+09:00
+executor: gemini
+assignee: user
+model:
+artifacts:
+  - outputs/20261030-03-eat-evaluator-e3-perturbation/evaluator_e3_perturbation.py
+  - outputs/20261030-03-eat-evaluator-e3-perturbation/evaluator_e3_perturbation_notes.md
+  - outputs/20261030-03-eat-evaluator-e3-perturbation/selftest_e3_perturbation.py
+  - outputs/20261030-03-eat-evaluator-e3-perturbation/selftest_e3_perturbation_results.md
+summary: |
+  E3（摂動論＋Fermi黄金律）評価機を格納。
+  結果が2件届き（A: gemini-code-1793357257421、B: gemini-code-1793357263434）、ユーザー指示によりミューが A を選択した。
+  理由：B は Q0_over_Q1 が設計によらず常に 2.75 に固定され（ベースライン／半径変更／候補設計で実測）、候補設計で Q_retention が 1.0069 と 1 を超えるなど設計を識別できない。
+  一方 A は全量が設計から計算され、ゲート違反時の gate_ok=False＋物理量 None、seed 固定での決定性、selftest 正常終了をミューの実測で確認した。
+  B の生ファイルは Drive の gemini-workspace/archive に保存する。
+  A の selftest 出力表には [E3:未検算] タグが混入している（表示のみで実害なし）。
+  成果物の一部は10,000字超（20,236字）だが分割指定がないため全文保存した。
+error:
