@@ -1,0 +1,17 @@
+task: 20261030-05-eat-evaluator-e5-multiscattering
+superseded_by:
+completed_at: 2026-10-30T19:50:00+09:00
+executor: gemini
+assignee: user
+model:
+artifacts:
+  - outputs/20261030-05-eat-evaluator-e5-multiscattering/evaluator_e5_multiscattering.py
+  - outputs/20261030-05-eat-evaluator-e5-multiscattering/evaluator_e5_multiscattering_notes.md
+  - outputs/20261030-05-eat-evaluator-e5-multiscattering/selftest_e5_multiscattering.py
+  - outputs/20261030-05-eat-evaluator-e5-multiscattering/selftest_e5_multiscattering_results.md
+summary: |
+  E5（多重散乱 Foldy-Lax）評価機を格納。
+  ミュー側検証：py_compile OK、selftest 正常終了（exit 0）。
+  絶対値の校正は FDTD 検証待ち。
+  成果物の一部は10,000字超（25,866字）だが分割指定がないため全文保存した。
+error:
