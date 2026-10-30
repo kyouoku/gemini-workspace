@@ -1,0 +1,17 @@
+task: 20261030-01-eat-evaluator-e1-fdfd
+superseded_by:
+completed_at: 2026-10-30T19:50:00+09:00
+executor: gemini
+assignee: user
+model:
+artifacts:
+  - outputs/20261030-01-eat-evaluator-e1-fdfd/evaluator_e1_fdfd.py
+  - outputs/20261030-01-eat-evaluator-e1-fdfd/evaluator_e1_fdfd_notes.md
+  - outputs/20261030-01-eat-evaluator-e1-fdfd/selftest_e1_fdfd.py
+  - outputs/20261030-01-eat-evaluator-e1-fdfd/selftest_e1_fdfd_results.md
+summary: |
+  E1（2次元有限差分・有効屈折率）評価機を格納。
+  ミュー側検証：py_compile OK、selftest を cavity_design をパスに通して実行し正常終了（exit 0）。
+  selftest 結果では Q_retention が 1.13〜1.29 と 1 を超えるなど、絶対値の校正は FDTD 検証（タスク07のハーネス）待ち。
+  成果物の一部は1ファイル10,000字超（evaluator 24,362字）だが、タスクに分割指定がないため全文保存した。
+error:

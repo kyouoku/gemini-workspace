@@ -1,0 +1,96 @@
+# タスク定義（契約書：ミュー / gemini タスク専用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+# ※本タスクは EAT 実験ブランチ eat/run-gan-440nm 専用。実行担当は Antigravity（2026-10-30 ユーザー指示）。
+# ※起票と同時に提出用空フォルダ outputs/<タスク名>/（.gitkeep付き）を事前作成済み。
+
+title: "EATアンサンブル評価機 E1：有限差分固有モード系サロゲートの作成"
+executor: gemini # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: large # small（〜10分） | large（長文・コード生成等）
+priority: 中 # 高 | 中 | 低
+created: 2026-10-30
+model: おまかせ
+depends_on: []
+
+purpose: |
+
+  EAT（Evolving Agent Teams）の単一サロゲート評価機 eat/eval.py は、報酬整形への過適合と
+  実 FDTD との未照合が弱点である（2026-10-29 ミュー評価）。対策として、手法系統の異なる
+  複数評価機を独立に作成し、FDTD 実測で検証して量ごとに重み付け平均するアンサンブル化を行う。
+  本タスクはその E1 系統：モード場を「有効屈折率 2D 化＋有限差分固有モード」で数値的に構成する
+  評価機を作成する。既存 eval.py（解析的包絡線近似）とはモード場の作り方が根本的に異なることが
+  系統としての価値であり、誤差の decorrelation が狙いである。
+  共通契約・検証方法は 20261030-07-eat-fdtd-validation-harness と対になる。
+
+input:
+  prompt: |
+    ## 1. 背景と目的
+    `eat/task.md` の GaN 440 nm 均一孔径マイクロ発振器について、設計 dict から物理量を予測する
+    サロゲート評価機を、有限差分固有モード系の手法で新規に作成してください。
+    既存の `eat/eval.py` は読み取りのみ可（改変禁止）。その近似（包絡線固有モード＋ライトコーン漏洩）を
+    流用せず、モード場を格子上の固有問題として解く点が本系統の必須要件です。
+
+    ## 2. 共通入出力契約（全系統共通・厳守）
+    - 入力: `eat/candidate/cavity_design.py` の `build_cavity()` が返す設計 dict
+    （`slab_thickness_nm`, `hole_radius_nm`, `holes_nm: list[(x_nm, y_nm)]`、任意で包絡線メタデータ）。
+    `eat/eval.py` と同一の入力契約とし、追加の前提を置かないこと。
+    - 出力: `predict(design: dict) -> dict` が以下の物理量を**絶対値**で返すこと。
+    `Q_ideal`, `Q_robust_sigma3`, `Q_retention`（= Q_robust/Q_ideal）,
+    `Vm_over_lambda_n_cubed`（(λ0/n)^3 単位）, `Q0_over_Q1`, `delta_lambda_nm`, `Gamma_GaN`,
+    `gate_ok`（bool）, `gate_violations`（list[str]）, `diagnostics`（dict）。
+    - **スコア整形の禁止**: f_vm のような報酬整形・重み付き合成スコアを一切入れないこと。
+    最終スコア化は共通関数が別途行う。本タスクの成果物は「物理量の予測器」である。
+    - ハードゲート: `eat/task.md` §3 の加工制約（均一孔径 2r0 ≥ 60 nm（均一性 ±0.05 nm 以内）、
+    全孔ペア壁厚 ≥ 40 nm、外径 ≤ 5.0 µm、t ∈ [140, 160] nm、孔数 40〜900）を独立に検査し、
+    違反時は gate_ok=False と理由を返し、物理量は None とすること（数値を捏造しない）。
+    - 実装制約: Python 標準ライブラリのみ。1設計あたり数秒以内（目安 5 秒）を目標。
+    乱数を使う場合（ロバスト MC）は seed を引数で固定可能にし、`eat/eval.py` の内部 seed を参照しないこと。
+    ロバスト評価は σ=3 nm の位置・半径ガウス外乱、seed 数 8 以上。
+
+    ## 3. 本系統（E1）の手法仕様
+    1. スラブを有効屈折率法で 2D 化する：GaN スラブ（n=2.40, t）の TE0 導波モード有効屈折率 n_eff を
+    1D スラブ導波路の固有方程式から求め、孔部は空気（n=1）の有効屈折率で置換した 2D 屈折率分布を作る。
+    2. 粗格子（Δ = 20〜25 nm をパラメータ化）上に 2D 有限差分ヘルムホルツ固有問題を構築し、
+    設計の孔配置から作った有効ポテンシャル（または屈折率分布）に対して最低2モード分の
+    固有値・固有ベクトルを冪乗法／逆反復法（標準ライブラリのみ）で求める。
+    3. Q_ideal は固有ベクトルの 2D フーリエ変換からライトコーン内（|k_∥| < k0）成分の
+    エネルギー割合を求め、放射損失として換算する。第2モードから Q0_over_Q1 と Δλ を得る。
+    4. Vm は |E|^4 / max の体積積分（2D 面積 × 有効厚）で、Γ_GaN は誘電体領域のエネルギー割合で求める。
+    5. Q_robust は σ=3 nm 外乱を孔座標・半径に加えた設計で 1〜4 を seed 数 8 以上繰り返し、中央値を取る。
+    - パラメータ（Δ、格子範囲、反復回数、収束閾値）はファイル先頭に定数として集約し単位コメントを付けること。
+
+    ## 4. 出力ファイル仕様（`outputs/20261030-01-eat-evaluator-e1-fdfd/` 配下）
+    - `evaluator_e1_fdfd.py`: 評価機本体（`predict()` を公開。単体実行時は cavity_design.py の設計を評価して JSON を表示）。
+    - `evaluator_e1_fdfd_notes.md`: 手法・近似・既知の弱点（有効屈折率近似の限界、格子解像度依存性）・計算量の見積り。
+    - `selftest_e1_fdfd.py`: ベースライン2設計（無摂動三角格子 a=172 nm・r0=38.7 nm・t=150 nm と、
+    `eat/candidate/cavity_design.py` の現行設計）に対して predict() を実行し結果を表で出力するスクリプト。
+    - `selftest_e1_fdfd_results.md`: selftest の実行結果（Antigravity がローカル実行して記録。
+    実行できない場合は理由を明記）。数値には [E3:未検算] を付すこと。
+
+    ## 5. 厳守事項
+    - 省略禁止：コードは `#...` 等で省略せず全文を書くこと。各ファイル 10,000 字以内。
+    - `eat/eval.py`, `eat/task.md`, `TODO.md`, `WORKFLOW.md` 等の既存ファイルは改変しないこと。
+    - 成果物は outputs/ 配下にのみ置くこと（eat/evaluators/ への配備は検収後に Antigravity が行う）。
+  files:
+    - eat/task.md
+    - eat/README.md
+    - eat/candidate/cavity_design.py
+
+output:
+  format: code
+  files:
+    - evaluator_e1_fdfd.py
+    - evaluator_e1_fdfd_notes.md
+    - selftest_e1_fdfd.py
+    - selftest_e1_fdfd_results.md
+
+notes: |
+  EAT アンサンブル評価機 E1（有限差分固有モード系）。配備先は検収後に eat/evaluators/e1_fdfd/。
+  他系統（E2〜E6）とは手法を共有しないこと。検証は 20261030-07 のハーネスで行う。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status: completed
+superseded_by: # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee: user
+started_at: # YYYY-MM-DD HH:MM JST
+completed_at: 2026-10-30 19:50 JST
+outputs: outputs/20261030-01-eat-evaluator-e1-fdfd/
