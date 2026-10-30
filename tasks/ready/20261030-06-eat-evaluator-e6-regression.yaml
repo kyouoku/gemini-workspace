@@ -1,0 +1,97 @@
+# タスク定義（契約書：ミュー / gemini タスク専用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+# ※本タスクは EAT 実験ブランチ eat/run-gan-440nm 専用。実行担当は Antigravity（2026-10-30 ユーザー指示）。
+# ※起票と同時に提出用空フォルダ outputs/<タスク名>/（.gitkeep付き）を事前作成済み。
+
+title: "EATアンサンブル評価機 E6：データ駆動回帰系サロゲートの作成"
+executor: gemini # gemini（ミュー主力実行 / 停止時は Antigravity が代行可）
+size: large # small（〜10分） | large（長文・コード生成等）
+priority: 中 # 高 | 中 | 低
+created: 2026-10-30
+model: おまかせ
+depends_on: []
+
+purpose: |
+
+  EAT 評価機のアンサンブル化（背景は 20261030-01 の purpose 参照）の E6 系統：
+  幾何特徴量を抽出し、FDTD 検証プールの実測データに回帰で適合させるデータ駆動系の評価機を作成する。
+  物理モデル系（E1〜E5）と誤差構造が最も異なり、検証プールが育つほど精度が上がる唯一の系統である。
+  学習データの形式は 20261030-07-eat-fdtd-validation-harness が出力する validation_pool.csv のスキーマに従う。
+
+input:
+  prompt: |
+    ## 1. 背景と目的
+    `eat/task.md` の GaN 440 nm 均一孔径マイクロ発振器について、設計 dict から物理量を予測する
+    サロゲート評価機を、データ駆動回帰系の手法で新規に作成してください。
+    既存の `eat/eval.py` は読み取りのみ可（改変禁止）。その近似を流用しないこと。
+
+    ## 2. 共通入出力契約（全系統共通・厳守）
+    - 入力: `eat/candidate/cavity_design.py` の `build_cavity()` が返す設計 dict
+    （`slab_thickness_nm`, `hole_radius_nm`, `holes_nm: list[(x_nm, y_nm)]`、任意で包絡線メタデータ）。
+    `eat/eval.py` と同一の入力契約とし、追加の前提を置かないこと。
+    - 出力: `predict(design: dict) -> dict` が以下の物理量を**絶対値**で返すこと。
+    `Q_ideal`, `Q_robust_sigma3`, `Q_retention`（= Q_robust/Q_ideal）,
+    `Vm_over_lambda_n_cubed`（(λ0/n)^3 単位）, `Q0_over_Q1`, `delta_lambda_nm`, `Gamma_GaN`,
+    `gate_ok`（bool）, `gate_violations`（list[str]）, `diagnostics`（dict）。
+    - **スコア整形の禁止**: f_vm のような報酬整形・重み付き合成スコアを一切入れないこと。
+    最終スコア化は共通関数が別途行う。本タスクの成果物は「物理量の予測器」である。
+    - ハードゲート: `eat/task.md` §3 の加工制約（均一孔径 2r0 ≥ 60 nm（均一性 ±0.05 nm 以内）、
+    全孔ペア壁厚 ≥ 40 nm、外径 ≤ 5.0 µm、t ∈ [140, 160] nm、孔数 40〜900）を独立に検査し、
+    違反時は gate_ok=False と理由を返し、物理量は None とすること（数値を捏造しない）。
+    - 実装制約: Python 標準ライブラリのみ（numpy / sklearn は使わない）。1設計あたり数秒以内を目標。
+    乱数を使う場合は seed を引数で固定可能にし、`eat/eval.py` の内部 seed を参照しないこと。
+
+    ## 3. 本系統（E6）の手法仕様
+    1. 特徴量抽出 `extract_features(design) -> dict[str, float]` を実装する。最低限含めること：
+    平均周期 a_eff、r0、t、孔数、外径、最小壁厚 w_min と壁厚分布の分位点、
+    孔密度の動径モーメント（0〜4次）、変位場の動径プロファイルのフーリエ係数（低次）、
+    包絡線フィット幅 σ_env、局所充填率の中心／周辺比。
+    2. 学習データは `validation_pool.csv`（スキーマは 20261030-07 の成果物に準拠：
+    design_id, a_nm, r0_nm, t_nm, n_holes, holdout, Q_ideal_fdtd, Vm_fdtd,
+    Q0_over_Q1_fdtd, Gamma_fdtd, delta_lambda_fdtd 等）を読み、各物理量を対数（Q 系）または
+    そのまま（その他）で、ridge 回帰（標準ライブラリのみの正規方程式ソルバ）により特徴量から予測する。
+    特徴量の標準化と、学習データ範囲外への外挿警告（diagnostics に記録）を行うこと。
+    3. コールドスタート（学習データ 0〜4 件）の場合は、回帰に頼らず、特徴量に対する単調な
+    解析的初期モデル（notes に根拠を明記）で予測し、`diagnostics.cold_start=True` を立てること。
+    データが増えたら自動で回帰主体に切り替わる設計にすること。
+    4. Q_robust と Q_retention は、当面 FDTD 実測が ideal 中心のため、学習対象が揃うまでは
+    Q_ideal 予測 ×（外乱感度の特徴量ベース推定）で構成し、その旨を diagnostics に明記すること。
+
+    ## 4. 出力ファイル仕様（`outputs/20261030-06-eat-evaluator-e6-regression/` 配下）
+    - `evaluator_e6_regression.py`: 評価機本体（`extract_features()` と `predict()` を公開。
+    単体実行時は cavity_design.py の設計を評価して JSON を表示。学習データのパスは引数で指定可能に）。
+    - `evaluator_e6_regression_notes.md`: 特徴量の定義と選定理由、回帰の設計、コールドスタート方針、
+    既知の弱点（外挿、データ依存）・計算量の見積り。
+    - `selftest_e6_regression.py`: ベースライン2設計（無摂動三角格子 a=172 nm・r0=38.7 nm・t=150 nm と、
+    `eat/candidate/cavity_design.py` の現行設計）の特徴量と予測値を出力するスクリプト。
+    - `selftest_e6_regression_results.md`: selftest の実行結果（Antigravity がローカル実行して記録。
+    実行できない場合は理由を明記）。数値には [E3:未検算] を付すこと。
+
+    ## 5. 厳守事項
+    - 省略禁止：コードは `#...` 等で省略せず全文を書くこと。各ファイル 10,000 字以内。
+    - `eat/eval.py`, `eat/task.md`, `TODO.md`, `WORKFLOW.md` 等の既存ファイルは改変しないこと。
+    - 成果物は outputs/ 配下にのみ置くこと（eat/evaluators/ への配備は検収後に Antigravity が行う）。
+  files:
+    - eat/task.md
+    - eat/README.md
+    - eat/candidate/cavity_design.py
+
+output:
+  format: code
+  files:
+    - evaluator_e6_regression.py
+    - evaluator_e6_regression_notes.md
+    - selftest_e6_regression.py
+    - selftest_e6_regression_results.md
+
+notes: |
+  EAT アンサンブル評価機 E6（データ駆動回帰系）。配備先は検収後に eat/evaluators/e6_regression/。
+  学習データ validation_pool.csv は 20261030-07 のハーネスが生成する。検証も同ハーネスで行う。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status: # running | completed | partial | error | superseded | canceled
+superseded_by: # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee: # muse | claude | antigravity
+started_at: # YYYY-MM-DD HH:MM JST
+completed_at: # YYYY-MM-DD HH:MM JST
+outputs: # outputs/<タスク名>/ へのパス
