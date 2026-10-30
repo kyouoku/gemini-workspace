@@ -1,0 +1,17 @@
+task: 20261030-02-eat-evaluator-e2-coupled-mode
+superseded_by:
+completed_at: 2026-10-30T19:50:00+09:00
+executor: gemini
+assignee: user
+model:
+artifacts:
+  - outputs/20261030-02-eat-evaluator-e2-coupled-mode/evaluator_e2_coupled_mode.py
+  - outputs/20261030-02-eat-evaluator-e2-coupled-mode/evaluator_e2_coupled_mode_notes.md
+  - outputs/20261030-02-eat-evaluator-e2-coupled-mode/selftest_e2_coupled_mode.py
+  - outputs/20261030-02-eat-evaluator-e2-coupled-mode/selftest_e2_coupled_mode_results.md
+summary: |
+  E2（結合モード／タイトバインディング）評価機を格納。
+  納品コード evaluator_e2_coupled_mode.py の282行目にインデント不整合（IndentationError）があり、格納時にミューが空白1つ分を機械的に修正した（ロジック変更なし）。
+  修正後に py_compile と selftest の正常終了（exit 0）を確認。
+  成果物の一部は10,000字超（23,844字）だが分割指定がないため全文保存した。
+error:
