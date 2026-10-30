@@ -1,0 +1,17 @@
+task: 20261030-06-eat-evaluator-e6-regression
+superseded_by:
+completed_at: 2026-10-30T19:50:00+09:00
+executor: gemini
+assignee: user
+model:
+artifacts:
+  - outputs/20261030-06-eat-evaluator-e6-regression/evaluator_e6_regression.py
+  - outputs/20261030-06-eat-evaluator-e6-regression/evaluator_e6_regression_notes.md
+  - outputs/20261030-06-eat-evaluator-e6-regression/selftest_e6_regression.py
+  - outputs/20261030-06-eat-evaluator-e6-regression/selftest_e6_regression_results.md
+summary: |
+  E6（データ駆動リッジ回帰）評価機を格納。
+  ミュー側検証：py_compile OK、selftest 正常終了（exit 0）。
+  検証プール未投入のため現時点では解析的フォールバック側の動作確認。
+  成果物の一部は10,000字超（19,848字）だが分割指定がないため全文保存した。
+error:
