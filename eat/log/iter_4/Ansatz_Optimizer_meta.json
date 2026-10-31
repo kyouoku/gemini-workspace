@@ -1,0 +1,11 @@
+{
+  "name": "Ansatz_Optimizer",
+  "role_title": "Ansatz Optimizer",
+  "subagent_type": "eat-iter4_ansatz_optimizer",
+  "timeout_minutes": 45,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

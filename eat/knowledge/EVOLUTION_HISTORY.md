@@ -88,3 +88,35 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   4. `Geometry_Lander` (Phase 2, WriteTools: true): Takes the best audited candidate from Phase 1, performs deterministic fine-tuning to maximize the ensemble score, integrates into `eat/candidate/cavity_design.py`, and records full verification results.
 - **Coordination $\Pi$**: Phase 1 (parallel profiling, architecture design, and disciplinarian auditing) $\to$ Phase 2 (promotion & fine-tuning).
 - **Knowledge $M$**: `Ensemble_Profiler` and `Ansatz_Architect` update `eat/knowledge/LEARNINGS.md` and `eat/knowledge/SYNTHESIS.md` before `Geometry_Lander` promotes the solution.
+
+---
+
+## Iteration 4
+
+### Prior Behavior & Iteration 3 Outcome
+- **Iteration 3 Candidate**: `aniso_bichromatic_core_v2_tuned` ($a=197.0\text{ nm}, r_0=38.7\text{ nm}, t=150.0\text{ nm}, A_1=48\text{ nm}, \sigma_{1x}=350\text{ nm}, \sigma_{1y}=240\text{ nm}, A_2=140\text{ nm}, \sigma_2=650\text{ nm}, p_2=3.60$).
+- **Iteration 3 Score**: `SCORE: 0.279684` (+149.5% over Iteration 2, 2.50x gain, +1049% over baseline 0.024344).
+  - $V_m = 4.4630 \, (\lambda/n)^3$ (successfully compressed into $[1.5, 5.0]$, eliminating the ~55% penalty)
+  - $Q_{\text{ideal}} = 1622.1$, $Q_{\text{robust}} = 1378.8$ ($Q_{\text{retention}} = 0.8500 \ge 0.30$)
+  - $Q_0 / Q_1 = 1.650$ (slight increase from 1.481, but still well below target $\ge 5.0$)
+  - Fabrication gates: fully passed ($w_{\min} = 75.98\text{ nm} \ge 40.0\text{ nm}$, $2r_0 = 77.40\text{ nm} \ge 60.0\text{ nm}$, $D \le 5.0\ \mu\text{m}$, $\Gamma_{\text{GaN}} = 0.8821 \ge 0.80$).
+- **Ensemble Profiler Discovery**: The profiler identified a compact super-Gaussian regime ($a=195\text{ nm}, r_0=39\text{ nm}, A=170\text{ nm}, \sigma_d=520\text{ nm}, p=2.20$) reaching `SCORE: 0.304054` by centering $V_m = 2.13$ in the sweet spot and triggering dual outlier rejection of E1 and E2.
+
+### Reflection & Diagnosis
+- **Physical Bottlenecks & Levers**:
+  1. **Primary Score Chokepoint: Mode Selectivity $Q_0 / Q_1$**: Currently $Q_0 / Q_1 = 1.650$, yielding $f_{\text{single\_mode}} = (1.65 / 5.0) \times 1.10 \approx 0.363$. Because the score scales linearly with $f_{\text{single\_mode}}$, boosting $Q_0 / Q_1$ from $1.65$ to $2.5 \sim 3.5+$ will produce an immediate $+50\% \sim +100\%$ score multiplication without needing higher Q!
+  2. **Secondary Lever: Mode Volume Sweet Spot Optimization**: The current landed candidate operates at $V_m = 4.4630$ (near the upper gate $5.0$). Shifting $V_m$ down toward $2.4 \sim 2.6$ maximizes the reward multiplier $f_{vm}$ from $1.007$ to $1.120$ (+11.2% pure gain).
+  3. **Phase Boundary Safeguards**: Geometry Lander and Profiler mapped sharp cliffs:
+     - Deepening core well ($A_1 \ge 50\text{ nm}$) causes dipole mode localization in E2, collapsing $Q_0 / Q_1$ to $1.27$ (Dead End 7).
+     - Increasing outer barrier steepness ($p_2 \ge 3.65$) causes edge reflection mismatch, blowing $V_m$ up to $6.6$ (Dead End 8).
+     - Weak restoring stiffness ($k \propto A/\sigma^3 < 7 \times 10^{-7}\text{ nm}^{-2}$) causes disorder centroid runaway $r_{\text{cm}}/a > 0.50$ (Dead End 10).
+
+### Team Design $T_4 = (R, \Pi, M)$
+- **Team Size**: 4 agents (maximum allowed team size)
+- **Roles $R$**:
+  1. `Mode_Selectivity_Specialist` (Phase 1, WriteTools: true for candidates/knowledge): Focuses specifically on engineering mode discrimination $Q_0 / Q_1 \ge 2.5 \sim 4.0$ through higher-order mode radiative leak engineering (e.g. differential barrier transparency, anisotropic core aspect ratio $\sigma_x / \sigma_y$, localized outer leak channels).
+  2. `Ansatz_Optimizer` (Phase 1, WriteTools: true): Synthesizes the dual-scale anisotropic core architecture with the profiler's compact sweet spot ($V_m \in [2.2, 2.7]$), targeting candidates that break SCORE $> 0.3000$ in `eat/candidates/Ansatz_Optimizer/`.
+  3. `Fabrication_Disciplinarian` (Phase 1, WriteTools: false): Audits all Phase 1 candidates against hard fabrication limits ($w_{\min} \ge 40.0\text{ nm}$, $2r_0 \ge 60.0\text{ nm}$), 20-seed Monte Carlo stability ($\sigma=3\text{ nm}, 5\text{ nm}$), and verifies avoidance of the identified phase-boundary cliffs.
+  4. `Geometry_Lander` (Phase 2, WriteTools: true): Integrates the highest-scoring, cleared candidate into `eat/candidate/cavity_design.py`, executes fine-tuned multi-parameter polishing, verifies official evaluation, and logs results.
+- **Coordination $\Pi$**: Phase 1 (parallel mode selectivity engineering, ansatz synthesis, and fabrication audit) $\to$ Phase 2 (promotion & fine-tuning).
+- **Knowledge $M$**: Update `eat/knowledge/LEARNINGS.md` and `eat/knowledge/SYNTHESIS.md` with mode selectivity mechanics and new score records. Target: SCORE $> 0.3000$ (stretch $> 0.3500$).
