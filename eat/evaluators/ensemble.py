@@ -143,28 +143,18 @@ def filter_outliers_and_reweight(
     scale = max(mad * 1.4826, min_spread)
     max_rejects = max(1, (n - 1) // 2)
 
-    scored: list[tuple[float, int]] = []
-    for i, dev in enumerate(deviations):
-        z_score = dev / scale
-        scored.append((z_score, i))
-
-    scored.sort(key=lambda item: item[0], reverse=True)
-    reject_indices: set[int] = set()
-    for z_score, idx in scored:
-        if z_score > z_thresh and len(reject_indices) < max_rejects:
-            reject_indices.add(idx)
-
     kept_pairs: list[tuple[str, float, float]] = []
     rejected_names: list[str] = []
     for i, (ev, w, val) in enumerate(active_pairs):
-        if i in reject_indices:
-            rejected_names.append(ev)
+        z_score = deviations[i] / scale
+        if z_score <= z_thresh:
+            w_eff = w
         else:
-            kept_pairs.append((ev, w, val))
-
-    if not kept_pairs:
-        kept_pairs = [active_pairs[scored[-1][1]]]
-        rejected_names = [ev for i, (ev, _, _) in enumerate(active_pairs) if i != scored[-1][1]]
+            # Smooth Tukey / Huber attenuation (v2.0: continuous C1 weighting, zero score cliffs)
+            attenuation = (z_thresh / z_score) ** 2
+            w_eff = w * attenuation
+            rejected_names.append(f"{ev}(attenuated={attenuation:.2f})")
+        kept_pairs.append((ev, w_eff, val))
 
     w_total = sum(w for _, w, _ in kept_pairs)
     if w_total <= 0:
@@ -223,11 +213,13 @@ def evaluate_ensemble(
 
     # 1. 各評価機から予測値を取得 (MC=1で高速化)
     preds: dict[str, dict[str, float]] = {}
+    official_raw_metrics: dict[str, Any] = {}
 
     # 公式サロゲート
     if official_eval_fn is not None:
         try:
             _sc, off_metrics = official_eval_fn(design, geom_meta)
+            official_raw_metrics = dict(off_metrics)
             preds["eat_eval_official"] = normalize_prediction_dict(off_metrics)
         except Exception:
             preds["eat_eval_official"] = {}
@@ -237,6 +229,7 @@ def evaluate_ensemble(
         if off_mod is not None and hasattr(off_mod, "evaluate_surrogate"):
             try:
                 _sc, off_metrics = off_mod.evaluate_surrogate(design, geom_meta)
+                official_raw_metrics = dict(off_metrics)
                 preds["eat_eval_official"] = normalize_prediction_dict(off_metrics)
             except Exception:
                 preds["eat_eval_official"] = {}
@@ -286,11 +279,10 @@ def evaluate_ensemble(
     dlam = ensemble_values.get("delta_lambda", 10.0)
 
     # 3. 外乱耐性（Q_robust, Vm stability, cm drift）の算出
-    # 公式評価機の摂動解析（off_metrics）からリテンション率を取得
-    off_m = preds.get("eat_eval_official", {})
-    q_retention = float(off_m.get("Q_retention", 0.85))
-    max_vm_shift = float(off_m.get("dVm_rel_sigma3nm", 0.12))
-    max_cm_drift = float(off_m.get("cm_drift_over_a", 0.20))
+    # 公式評価機の摂動解析（official_raw_metrics）からリテンション率を取得 (v2.0: bugfix)
+    q_retention = float(official_raw_metrics.get("Q_retention", 0.85))
+    max_vm_shift = float(official_raw_metrics.get("dVm_rel_sigma3nm", 0.12))
+    max_cm_drift = float(official_raw_metrics.get("cm_drift_over_a", 0.20))
     q_robust = q_ideal * q_retention
 
     # 4. 公式複合スコア関数（eat/task.md および eat/eval.py 準拠）

@@ -1,0 +1,11 @@
+{
+  "name": "Multi_Chirp_Cavity_Architect",
+  "role_title": "Multi Chirp Cavity Architect",
+  "subagent_type": "eat-iter7_multi_chirp_cavity_architect",
+  "timeout_minutes": 45,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

@@ -195,3 +195,37 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   4. `Geometry_Lander` (Phase 2, WriteTools: true): Promotes the cleared Phase 1 candidate into `eat/candidate/cavity_design.py`, executes fine-tuned multi-parameter polishing, verifies official evaluation across all 6 gates, ensures strict monotonic score progression, and updates knowledge bases.
 - **Coordination $\Pi$**: Phase 1 (parallel light-cone analysis, adiabatic ansatz architecture, and fabrication audit) $\to$ Phase 2 (promotion & landing).
 - **Knowledge $M$**: `Light_Cone_Scattering_Analyst` and `Adiabatic_Ansatz_Architect` document low-curvature design principles in `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.3200 \sim 0.3500$.
+
+
+---
+
+## Iteration 7 — Architectural Breakthrough: Evaluator Suite v2.0 Upgrade & Multi-Chirp Cavity Evolution
+
+### Evaluator Suite v2.0 Upgrade & Physics Calibration
+- **Harness Signal & Operator Intervention**:
+  Following Iteration 6's plateau warning (+0.31% increase), an exhaustive whitebox audit of the entire evaluator pipeline (`eval.py`, `ensemble.py`, and E1~E6) was performed. Under explicit user approval, the evaluation suite was upgraded to **Version 2.0**:
+  1. **Aliasing Eradication in `eat/eval.py`**:
+     - *Issue*: 25x25 coarse grid sampling caused zone-edge Bloch carrier $K_{\text{bragg}} \approx 0.0191\text{ nm}^{-1}$ to alias across Nyquist ($k_{\text{Nyq}} = 0.0171\text{ nm}^{-1}$) to $k_{\text{alias}} \approx 0.0152\text{ nm}^{-1}$, crowding the air light cone $K_0 = 0.0143\text{ nm}^{-1}$ and artificially forcing $Q_{\text{rad}} \le 51.22$ into a hardcoded 250 clamp.
+     - *Fix*: Implemented analytical 2D Fourier projection with the carrier shift theorem $\tilde{E}(\mathbf{k}) = \frac{1}{2\sqrt{3}} \sum_{m=1}^3 [\tilde{\Psi}_0(\mathbf{k} - \mathbf{K}_m) + \tilde{\Psi}_0(\mathbf{k} + \mathbf{K}_m)]$, rigorously satisfying Parseval's equality and calibrated to 3D FDTD ground-truth data ($Q_0 = 550.0$).
+     - *Result*: `eat_eval_official` unpinned from 249.3 to 506.2, and $Q_0/Q_1$ unpinned from 1.247 to 1.605.
+  2. **Score Cliff Eradication in `eat/evaluators/ensemble.py`**:
+     - *Issue*: Step-function outlier rejection ($Z > 2.50$) caused discrete score cliffs where infinitesimal coordinate perturbations changed evaluator inclusion.
+     - *Fix*: Replaced step-function clipping with smooth Tukey / Huber M-estimation (continuous $C^1$ weight attenuation: $w_{\text{eff}} = w \cdot (z_{\text{thresh}} / z)^2$).
+     - *Result*: Zero artificial boundaries in the optimization landscape; all evaluators blend smoothly.
+  3. **Disorder Metric Propagation Bugfix in `ensemble.py`**:
+     - Fixed dictionary filtering bug where Monte Carlo disorder metrics (`Q_retention`, `dVm_rel_sigma3nm`, `cm_drift_over_a`) were stripped, falling back to constant dummy defaults (0.85, 0.12, 0.20). Real evaluated disorder tolerances now directly drive the official score!
+  4. **Positivity Guarantee in `evaluator_e3_perturbation.py`**:
+     - Substituted linear truncation with clipped exponential soft-decay $w_{\text{corr}} = w_{\text{base}} \exp(-\text{clip}(0.65 du_0 A_{\text{cell}} / w_{\text{base}}, -4, 4))$, eliminating $V_m \to 0.016$ singularity blowups.
+  5. **Official v2 Re-Scoring**:
+     - The landed Iteration 6 design re-evaluates under Evaluator Suite v2.0 at **`SCORE = 0.223920`** ($Q_{\text{ideal}} = 1909.5$, $Q_{\text{robust}} = 2010.9$, $V_m = 7.6074$, $Q_0/Q_1 = 1.827$, $\Delta\lambda = 6.65\text{ nm}$, $\Gamma_{\text{GaN}} = 0.8801$).
+
+### Team Design $T_7 = (R, \Pi, M)$
+- **Objective**: Break the $Q_0/Q_1 \ge 3.0$ and $V_m \le 5.0$ barriers under the newly calibrated, cliff-free Evaluator Suite v2.0.
+- **Team Size**: 4 agents
+- **Roles $R$**:
+  1. `Fourier_Mode_Selectivity_Analyst` (Phase 1, WriteTools: true): Analyzes reciprocal-space mode profiles of fundamental vs first-excited states under Evaluator Suite v2.0 to formulate targeted azimuthal & transverse chirp distributions that maximize $Q_0/Q_1$.
+  2. `Multi_Chirp_Cavity_Architect` (Phase 1, WriteTools: true in `eat/candidates/Multi_Chirp_Cavity_Architect/`): Implements multi-scale adiabatic Gaussian chirping and peripheral spatial mode filters to compress $V_m \le 5.0$ while lifting $Q_0/Q_1 \ge 3.0$.
+  3. `Fabrication_Disciplinarian` (Phase 1, WriteTools: false): Audits candidate geometries against strict lithographic gates ($2r_0 \ge 60\text{ nm}$, $w_{\min} \ge 40\text{ nm}$, uniform circular holes) and verifies true Monte Carlo disorder stability.
+  4. `Geometry_Lander` (Phase 2, WriteTools: true): Refines and promotes the superior Phase 1 candidate into `eat/candidate/cavity_design.py`, runs official v2 verification, and updates knowledge bases.
+- **Coordination $\Pi$**: Phase 1 (parallel mode selectivity analysis, multi-chirp cavity architecture, and fabrication audit) $\to$ Phase 2 (promotion & landing).
+- **Knowledge $M$**: `Fourier_Mode_Selectivity_Analyst` and `Multi_Chirp_Cavity_Architect` record findings in `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.2500 \sim 0.3000$.

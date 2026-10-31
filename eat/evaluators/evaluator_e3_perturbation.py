@@ -350,8 +350,10 @@ def _evaluate_physics_single(
     cx, cy = 0.0, 0.0
     pert_weights: list[float] = []
     for (x, y), w_base, du0 in zip(coords, hole_weights0, hole_du0):
-        # First-order corrected local energy density weight
-        w_corr = max(1e-6 * cell_area, w_base - 0.65 * du0 * cell_area)
+        # First-order corrected local energy density weight (v2.0: guaranteed positivity via clipped exponential)
+        arg = (0.65 * du0 * cell_area) / max(w_base, 1e-12)
+        arg_clipped = max(-4.0, min(4.0, arg))
+        w_corr = w_base * math.exp(-arg_clipped)
         pert_weights.append(w_corr)
         w_tot += w_corr
         cx += w_corr * x

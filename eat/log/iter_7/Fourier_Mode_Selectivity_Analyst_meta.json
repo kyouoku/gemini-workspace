@@ -1,0 +1,11 @@
+{
+  "name": "Fourier_Mode_Selectivity_Analyst",
+  "role_title": "Fourier Mode Selectivity Analyst",
+  "subagent_type": "eat-iter7_fourier_mode_selectivity_analyst",
+  "timeout_minutes": 45,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}
