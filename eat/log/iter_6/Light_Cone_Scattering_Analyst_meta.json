@@ -1,0 +1,11 @@
+{
+  "name": "Light_Cone_Scattering_Analyst",
+  "role_title": "Light Cone Scattering Analyst",
+  "subagent_type": "eat-iter6_light_cone_scattering_analyst",
+  "timeout_minutes": 45,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

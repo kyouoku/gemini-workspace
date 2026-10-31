@@ -1,11 +1,11 @@
 {
-  "best_score": 0.315401,
-  "best_iter": 5,
-  "previous_best": 0.31301,
-  "timestamp": "2026-10-31T13:44:50+09:00",
+  "best_score": 0.316381,
+  "best_iter": 6,
+  "previous_best": 0.315401,
+  "timestamp": "2026-10-31T18:02:25+09:00",
   "roles": [
-    "Q_Factor_Scientist",
-    "Ansatz_Evolver",
+    "Light_Cone_Scattering_Analyst",
+    "Adiabatic_Ansatz_Architect",
     "Fabrication_Disciplinarian",
     "Geometry_Lander"
   ]

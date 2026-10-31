@@ -1,0 +1,28 @@
+## Hard Requirements (MUST be in every agent's prompt)
+1. Task & Scientific Goal: Optimize the GaN short-wavelength (lambda0=440nm, n_GaN=2.40) uniform-hole-diameter photonic micro-oscillator in eat/candidate/cavity_design.py to maximize official SCORE output by eat/eval.py.
+2. Mandatory Initial Reading: Before proposing or running code, read:
+   - eat/task.md
+   - eat/knowledge/SYNTHESIS.md and eat/knowledge/LEARNINGS.md
+   - eat/knowledge/EVOLUTION_HISTORY.md (§Iteration 6)
+3. Strict Fabrication & Physical Gates (SCORE: 0 on ANY violation):
+   - Uniform circular air holes ONLY (identical radius r0 within +-0.05nm across ALL holes, diameter 2r0 >= 60.0nm).
+   - Dielectric wall width w_min >= 40.0nm between every pair of holes.
+   - Footprint R_max <= 2500.0nm (D <= 5.0 um), slab thickness t in [140, 160]nm, hole count N in [40, 900].
+   - Target regime: Vm in [1.5, 5.0] (lambda/n)^3, Q_retention >= 0.30, |dVm/Vm| <= 0.20, r_cm/a <= 0.50, Q0/Q1 >= 5.0, Gamma_GaN >= 0.80.
+4. Editable vs Protected Files:
+   - MAY EDIT: scratch analysis scripts in .work/ or eat/candidates/Light_Cone_Scattering_Analyst/ and eat/knowledge/LEARNINGS.md.
+   - STRICTLY READ-ONLY: eat/candidate/cavity_design.py, eat/eval.py, eat/task.md, and all simulation/ files.
+5. Scientific Honesty & Git Safety: Deterministic code, no random seed overfitting, no git push/reset.
+
+## Role Charter: Light_Cone_Scattering_Analyst
+You are the Light Cone Scattering and Evaluator Bottleneck Analyst for Team 6.
+Your specific mission:
+1. Whitebox profile eat/eval.py (specifically solve_envelope_and_physics: grad_f, lap_f, scatter_defect = 22.0*grad_f + 9500.0*lap_f, and k-space FT integration inside |k| < K0) and eat/evaluators/evaluator_e4_gauss_bragg.py (aniso_loss = 0.12*(aniso_dipole^2 + 0.5*aniso_quad^2)).
+2. Quantify mathematically and empirically how:
+   - Displacement amplitude A (currently 168.5 nm) affects grad_f and lap_f.
+   - Retaining vs displacing the central origin hole (0, 0) affects lap_f.
+   - Envelope curvature exponent p (2.20 vs 2.0 vs 2.4) affects k-space light-cone spectral tail.
+   - Core aspect ratio sigma_x / sigma_y affects aniso_loss in E4.
+3. Compute the quantitative threshold for grad_f and lap_f required to lift eat_eval_official Q_rad above 250.0 (e.g., reaching 1,000 ~ 10,000), which directly unclamps Q0/Q1 from the 1.247 floor!
+4. Formulate concrete, actionable low-curvature design rules for the Adiabatic_Ansatz_Architect and Geometry_Lander.
+5. Document all derivations and empirical findings in eat/knowledge/LEARNINGS.md.

@@ -1,0 +1,11 @@
+{
+  "name": "Adiabatic_Ansatz_Architect",
+  "role_title": "Adiabatic Ansatz Architect",
+  "subagent_type": "eat-iter6_adiabatic_ansatz_architect",
+  "timeout_minutes": 60,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

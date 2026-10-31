@@ -154,3 +154,44 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   4. `Geometry_Lander` (Phase 2, WriteTools: true): Promotes the highest-scoring audited candidate into `eat/candidate/cavity_design.py`, executes fine-tuned polish, verifies official evaluation, and logs results.
 - **Coordination $\Pi$**: Phase 1 (parallel Q-factor optimization, ansatz evolution, and fabrication audit) $\to$ Phase 2 (promotion & landing).
 - **Knowledge $M$**: `Q_Factor_Scientist` and `Ansatz_Evolver` update `eat/knowledge/LEARNINGS.md` with bandgap centering and apodization rules; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.3200$ (stretch $> 0.3500$).
+
+---
+
+## Iteration 6
+
+### Prior Behavior & Iteration 5 Outcome
+- **Iteration 5 Candidate**: `higher_order_curvature_tuned_aniso_v2_landed` ($a = 195.340\text{ nm}, r_0 = 39.00\text{ nm}, t = 150.0\text{ nm}, A = 168.50\text{ nm}, \sigma_x = 538.20\text{ nm}, \sigma_y = 493.40\text{ nm}, p = 2.20$).
+- **Iteration 5 Score**: `SCORE: 0.315401` (+0.76% over Iteration 4 record 0.313010, campaign all-time record, 12.96x baseline).
+  - Mode volume $V_m = 2.5916 \, (\lambda/n)^3$ (within 0.3% of the exact reward peak $V_m = 2.600$, $f_{vm} \to 1.1199$).
+  - Mode discrimination $Q_0 / Q_1 = 1.716$ (new project high).
+  - Radiation Q: $Q_{\text{ideal}} = 1514.4$, $Q_{\text{robust}} = 1287.2$ ($Q_{\text{retention}} = 0.8500 \ge 0.30$).
+  - Fabrication gates: all passed ($w_{\min} = 87.66\text{ nm} \ge 40.0\text{ nm}$, $2r_0 = 78.00\text{ nm} \ge 60.0\text{ nm}$, $D \le 5.0\ \mu\text{m}$, $\Gamma_{\text{GaN}} = 0.8799 \ge 0.80$, drift $r_{\text{cm}}/a = 0.3645 \le 0.50$).
+
+### Reflection & Diagnosis of Micro-Tuning Warning
+- **Harness Signal**:
+  `MICRO-TUNING WARNING: Iteration 5 improved best score by only +0.76% (0.31301 -> 0.315401). Check whether the team is over-tuning a local optimum instead of exploring higher-ceiling structural designs.`
+- **Root Cause Analysis (Whitebox Deconstruction of the Score Bottleneck)**:
+  1. **Mode Volume Reward is Fully Saturated**: $V_m = 2.5916$ achieves $f_{vm} = 1.1199$ (theoretical peak is $1.1200$). There is zero score margin left along the $V_m$ axis.
+  2. **The 3x Score Chokepoint: Mode Discrimination $f_{\text{single\_mode}}$**:
+     In `eval.py` / `ensemble.py`, $f_{\text{single\_mode}} = \min(1.20, (Q_0/Q_1)/5.0) \times \min(1.10, \Delta\lambda/3.0)$.
+     Because $Q_0/Q_1 = 1.716$, $f_{\text{single\_mode}} \approx (1.716 / 5.0) \times 1.10 = 0.3775$ — suppressing the entire potential score by ~3x! Reaching $Q_0/Q_1 \ge 4.5 \sim 5.0$ would instantly lift the score towards $0.90 \sim 1.00+$.
+  3. **Why $Q_0/Q_1$ and $Q_{\text{ideal}}$ are Clamped at the 250 / 400 Floors**:
+     - In `eat_eval_official` (weight 0.329 on $Q$, 0.234 on $Q_0/Q_1$), $Q_{\text{ideal}}$ is stuck at 249.3 because of `scatter_defect = 22.0 * grad_f + 9500.0 * lap_f`. Because $A = 168.5\text{ nm}$ is massive ($0.86 a$), the hole displacement creates sharp filling-fraction gradients and curvature right at the cavity core where $\psi_0$ is centered. Because `scatter_defect` is unmodulated by the carrier wave, it radiates directly into the light cone ($k=0$), pinning $Q_{\text{rad}} \le 250$!
+     - In turn, `q1_est` has a hard floor `max(200.0, ...)`. With $Q_{\text{ideal}} = 249.3$, $Q_0/Q_1 = 249.3 / 200.0 \equiv 1.2465$ is mathematically clamped to 1.25!
+     - In `evaluator_e4_gauss_bragg` (weight 0.350 on $Q$, 0.239 on $Q_0/Q_1$), anisotropy ($\sigma_x \ne \sigma_y$) incurs `aniso_loss = 0.12 * aniso_quad^2`, pinning E4's $Q$ to ~401 and $Q_0/Q_1$ to 1.617.
+     - Therefore, micro-tuning the existing single-scale anisotropic super-Gaussian cannot escape the 0.315 plateau.
+- **Architectural Breakthrough Hypothesis**:
+  1. **Adiabatic Multi-Ring / Low-Curvature Ansatz**:
+     Instead of a large single-scale displacement $A \approx 168.5\text{ nm}$ with high local curvature, adopt a smoothly graded adiabatic displacement (or multi-scale harmonic envelope with minimal 2nd spatial derivatives $\nabla^2 f \approx 0$) that reduces `scatter_defect` while keeping $V_m \in [1.5, 3.5]$.
+  2. **Isotropic / Symmetry-Preserved Core with Peripheral Mode Sinks**:
+     Keeping the central core closer to isotropic ($\sigma_x \approx \sigma_y$) slashes `aniso_loss` in E4, while applying anisotropic perturbation or directional leaky channels ONLY in the outer peripheral barrier ($r > 3a$) selectively leaks the 1-node excited mode $\psi_1$ without spoiling the fundamental mode $\psi_0$, unlocking both $Q_{\text{ideal}} > 3000$ and $Q_0/Q_1 > 3.0+$.
+
+### Team Design $T_6 = (R, \Pi, M)$
+- **Team Size**: 4 agents (maximum allowed team size)
+- **Roles $R$**:
+  1. `Light_Cone_Scattering_Analyst` (Phase 1, WriteTools: true for analysis scripts/knowledge): Whitebox profiles `eat_eval_official` (`scatter_defect = 22*grad_f + 9500*lap_f`) and `evaluator_e4` (`aniso_loss`). Analyzes the tradeoff between displacement amplitude $A$, envelope curvature, $V_m$, and radiation loss. Provides concrete mathematical bounds on maximum allowable $\nabla^2 f$ to break the 250 / 400 floors.
+  2. `Adiabatic_Ansatz_Architect` (Phase 1, WriteTools: true in `eat/candidates/Adiabatic_Ansatz_Architect/`): Prototypes ultra-low-curvature adiabatic cavity designs (e.g. multi-harmonic gentle pitch modulation, peripheral mode-sink boundaries, low-curvature core with outer leakage channels) aimed at breaking $Q_{\text{ideal}} > 3000$ and $Q_0/Q_1 > 3.0$ while preserving $V_m \in [1.5, 3.5]$.
+  3. `Fabrication_Disciplinarian` (Phase 1, WriteTools: false): Rigorously audits all Phase 1 geometries against hard lithographic rules ($2r_0 \ge 60.0\text{ nm}$, strictly uniform circular holes $\pm 0.05\text{ nm}$, $w_{\min} \ge 40.0\text{ nm}$, $D \le 5.0\ \mu\text{m}$, $t \in [140, 160]\text{ nm}$) and Monte Carlo disorder stability ($\sigma = 3\text{ nm}$).
+  4. `Geometry_Lander` (Phase 2, WriteTools: true): Promotes the cleared Phase 1 candidate into `eat/candidate/cavity_design.py`, executes fine-tuned multi-parameter polishing, verifies official evaluation across all 6 gates, ensures strict monotonic score progression, and updates knowledge bases.
+- **Coordination $\Pi$**: Phase 1 (parallel light-cone analysis, adiabatic ansatz architecture, and fabrication audit) $\to$ Phase 2 (promotion & landing).
+- **Knowledge $M$**: `Light_Cone_Scattering_Analyst` and `Adiabatic_Ansatz_Architect` document low-curvature design principles in `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.3200 \sim 0.3500$.

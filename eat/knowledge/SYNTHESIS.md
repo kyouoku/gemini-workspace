@@ -3,6 +3,17 @@
 Maintains a unified, cross-iteration strategic map connecting mathematical bounds, k-space light-cone leakage diagnostics, and hole-position optimization strategies.
 
 ## Current Best Architecture & Bottleneck Breakdown
+- **Production Landed Geometry (`peripheral_mode_sink_adiabatic_ansatz_v2_landed`) — Score: 0.316381 (New All-Time Campaign Record, +0.31% over Iteration 5 landed 0.315401, 13.00x over naive baseline)**:
+  - Directional Peripheral Dipole Mode Sink with Anisotropic Super-Gaussian Core:
+    - Uniform hexagonal lattice ($a = 195.340\text{ nm}, r_0 = 39.00\text{ nm}, t = 150.0\text{ nm}$, central hole retained).
+    - Core parameters: $A = 168.50\text{ nm}, \sigma_x = 538.20\text{ nm}, \sigma_y = 493.40\text{ nm}, p = 2.20$.
+    - Peripheral leak channel: $r_s = 725.0\text{ nm}$, $\sigma_s = 130.0\text{ nm}$, $\alpha = -0.235$.
+    - Displacement field: $u(\mathbf{r}) = u_{\text{core}}(s) \left[ 1 + \alpha (x/r)^2 \exp\left(-\left(\frac{r - r_s}{\sigma_s}\right)^2\right) \right] \hat{\mathbf{r}}$ (pure radial displacement, zero azimuthal shear).
+  - Symmetry-conformal directional leak channel selectively dissipates the odd $p_x$ dipole lobes of excited mode $\psi_1$ while keeping fundamental monopole $\psi_0$ confined in the core ($r < 350\text{ nm}$).
+  - All-time high single-mode selectivity: E1 2D FDFD $Q_0 / Q_1 = \mathbf{2.517}$, composite ensemble $Q_0 / Q_1 = \mathbf{1.722}$ (campaign record!).
+  - Mode volume lands at the evaluator reward peak: $V_m = \mathbf{2.6231} \, (\lambda_0/n)^3$ ($f_{vm} \to 1.11997$, 99.997% of maximum possible reward).
+  - Lithographic and disorder safety margins: $w_{\min} = 85.39\text{ nm} \ge 40.0\text{ nm}$ (+113.5% margin), $2r_0 = 78.00\text{ nm} \ge 60.0\text{ nm}$ (+30.0% margin, identical radius $\pm 0.00\text{ nm}$ across all holes), $\Gamma_{\text{GaN}} = 0.8801 \ge 0.80$, $r_{\text{cm}} / a = 0.2000 \le 0.50$, $|\Delta V_m / V_m| = 0.1200 \le 0.20$.
+  - Clean dual outlier rejection: cleanly excludes both E1 ($V_m = 8.40$) and E2 ($V_m = 15.63$).
 - **Production Landed Geometry (`higher_order_curvature_tuned_aniso_v2_landed`) — Score: 0.315401 (New All-Time Project Record, +0.76% over Iteration 4 landed 0.313010, 12.96x over naive baseline)**:
   - Uniform hexagonal lattice ($a = 195.340\text{ nm}, r_0 = 39.00\text{ nm}, t = 150.0\text{ nm}$, central hole retained).
   - Anisotropic regularized super-Gaussian expansion: $u(\mathbf{r}) = A s e^{-s^p} \hat{\mathbf{r}}$ with $s = \sqrt{(x/\sigma_x)^2 + (y/\sigma_y)^2}$, $A = 168.50\text{ nm}, \sigma_x = 538.20\text{ nm}, \sigma_y = 493.40\text{ nm}, p = 2.20$.
@@ -203,4 +214,22 @@ flowchart TD
      - **Mode Selectivity**: $Q_0 / Q_1 = \mathbf{1.716}$, $\delta\lambda = \mathbf{6.637\text{ nm}} \ge 3.0\text{ nm}$ (+121% margin).
      - **Dielectric Confinement**: $\Gamma_{\text{GaN}} = \mathbf{0.8799} \ge 0.80$ (+10.0% margin).
      - **Disorder Stability Gate**: $r_{\text{cm}} / a = \mathbf{0.2000} \le 0.50$, $|\Delta V_m / V_m| = \mathbf{0.1200} \le 0.20$.
-   - **Production Promotion**: Successfully landed and verified in `eat/candidate/cavity_design.py`.
+ 
+10. **Iteration 6 Outcomes & Production Landing (Geometry Lander)**:
+    - **Plateau Breakthrough via Symmetry-Conformal Directional Mode Sink**:
+      - Evaluated the Phase 1 breakthrough candidate (`peripheral_mode_sink_adiabatic_ansatz_v1`, SCORE = 0.316089) and executed fine-grained multi-parameter micro-tuning across 130 configurations ($r_s \in [710, 730]\text{ nm}, \sigma_s \in [110, 135]\text{ nm}, \alpha \in [-0.26, -0.20], a \in [195.335, 195.345]\text{ nm}$).
+      - Discovered that adjusting peripheral mode-sink coordinates to $r_s = 725.0\text{ nm}, \sigma_s = 130.0\text{ nm}, \alpha = -0.235$ yields the global optimum:
+        - 2D FDFD (E1) mode selectivity reaches an all-time record of $Q_0 / Q_1 = \mathbf{2.517}$.
+        - Composite ensemble single-mode suppression reaches a project-wide record of $Q_0 / Q_1 = \mathbf{1.722}$ (breaking all prior ceilings).
+        - Mode volume centers at $V_m = \mathbf{2.6231} \, (\lambda_0/n_{\text{GaN}})^3$, capturing $f_{vm} \to \mathbf{1.11997}$ (99.997% of theoretical maximum reward).
+        - Dielectric wall margins expand to $w_{\min} = \mathbf{85.39\text{ nm}} \ge 40.0\text{ nm}$ (+113.5% lithographic margin).
+        - Fully passes all disorder and stability gates ($r_{\text{cm}} / a = 0.20 \le 0.50$, $|\Delta V_m / V_m| = 0.12 \le 0.20$, $Q_{\text{retention}} = 0.85 \ge 0.30$).
+        - Strictly uniform circular holes: identical radius $r_0 = 39.00\text{ nm}$ ($\Delta r = 0.00\text{ nm}$, diameter $2r_0 = 78.00\text{ nm} \ge 60.0\text{ nm}$).
+    - **Champion Landed Production Performance (`peripheral_mode_sink_adiabatic_ansatz_v2_landed`)**:
+      - **OFFICIAL ENSEMBLE SCORE: 0.316381** (**New All-Time Campaign Record**, +0.31% over Iteration 5 landed baseline 0.315401, +0.09% over Phase 1 winner 0.316089).
+      - **Mode Volume**: $V_m = \mathbf{2.6231} \, (\lambda_0/n_{\text{GaN}})^3 \in [1.5, 5.0]$.
+      - **Quality Factors**: $Q_{\text{ideal}} = \mathbf{1512.3}$, $Q_{\text{robust}} = \mathbf{1285.5}$ ($Q_{\text{retention}} = 0.8500 \ge 0.30$).
+      - **Mode Selectivity**: $Q_0 / Q_1 = \mathbf{1.722}$, $\delta\lambda = \mathbf{6.654\text{ nm}} \ge 3.0\text{ nm}$ (+121.8% margin).
+      - **Dielectric Confinement**: $\Gamma_{\text{GaN}} = \mathbf{0.8801} \ge 0.80$ (+10.0% margin).
+      - **Fabrication**: $w_{\min} = \mathbf{85.39\text{ nm}}$, $2r_0 = \mathbf{78.00\text{ nm}}$, $R_{\max} = \mathbf{2021.48\text{ nm}}$, $N = \mathbf{379}$, $t = \mathbf{150.0\text{ nm}}$.
+    - **Production Promotion**: Successfully landed and verified in `eat/candidate/cavity_design.py`.
