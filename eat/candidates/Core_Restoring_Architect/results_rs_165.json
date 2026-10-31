@@ -1,0 +1,407 @@
+[
+  {
+    "rs_in": 690.0,
+    "score": 0.538702509126506,
+    "metrics": {
+      "t_nm": 150.0,
+      "r0_nm": 39.0,
+      "n_holes": 379.0,
+      "max_outer_r_nm": 2021.4790114300076,
+      "w_min_nm": 74.67279999999982,
+      "a_eff_nm": 185.43936271329258,
+      "Q_ideal": 2037.1,
+      "Q_robust_sigma3nm": 2117.1,
+      "Q_retention": 1.0393,
+      "Vm_lambda_n3": 4.2902,
+      "dVm_rel_sigma3nm": 0.127,
+      "cm_drift_over_a": 0.3858,
+      "Q0_over_Q1": 2.804,
+      "delta_lambda_nm": 6.696,
+      "Gamma_GaN": 0.8798,
+      "all_6_targets_met": false,
+      "backend": "grounded_ensemble",
+      "outliers_rejected": {
+        "Vm": [
+          "evaluator_e1_fdfd(attenuated=0.91)",
+          "evaluator_e2_coupled_mode(attenuated=0.49)"
+        ]
+      },
+      "raw_predictions": {
+        "eat_eval_official": {
+          "Q_ideal": 598.1,
+          "Vm": 1.6494,
+          "Q0_over_Q1": 8.442,
+          "Gamma": 0.9132,
+          "delta_lambda": 7.433
+        },
+        "evaluator_e1_fdfd": {
+          "Q_ideal": 1326774.6035,
+          "Vm": 8.3939,
+          "Q0_over_Q1": 2.1787,
+          "Gamma": 0.9565,
+          "delta_lambda": 112.2572
+        },
+        "evaluator_e2_coupled_mode": {
+          "Q_ideal": 14842071.2904,
+          "Vm": 10.3351,
+          "Q0_over_Q1": 0.9666,
+          "Gamma": 0.9302,
+          "delta_lambda": 1.6067
+        },
+        "evaluator_e3_perturbation": {
+          "Q_ideal": 6248.33,
+          "Vm": 3.0271,
+          "Q0_over_Q1": 8.282,
+          "Gamma": 0.8397,
+          "delta_lambda": 4.8207
+        },
+        "evaluator_e4_gauss_bragg": {
+          "Q_ideal": 402.25,
+          "Vm": 2.781,
+          "Q0_over_Q1": 1.6183,
+          "Gamma": 0.8535,
+          "delta_lambda": 2.8093
+        },
+        "evaluator_e5_multiscattering": {
+          "Q_ideal": 116771.12,
+          "Vm": 0.6919,
+          "Q0_over_Q1": 8.1295,
+          "Gamma": 0.9244,
+          "delta_lambda": 9.8339
+        },
+        "evaluator_e6_regression": {
+          "Q_ideal": 104904.95,
+          "Vm": 4.2677,
+          "Q0_over_Q1": 5.219,
+          "Gamma": 0.9049,
+          "delta_lambda": 8.571
+        }
+      },
+      "gate_ok": true
+    }
+  },
+  {
+    "rs_in": 710.0,
+    "score": 0.5363701192610968,
+    "metrics": {
+      "t_nm": 150.0,
+      "r0_nm": 39.0,
+      "n_holes": 379.0,
+      "max_outer_r_nm": 2021.4790114300076,
+      "w_min_nm": 74.67279999999982,
+      "a_eff_nm": 185.38182287957414,
+      "Q_ideal": 2044.0,
+      "Q_robust_sigma3nm": 2125.1,
+      "Q_retention": 1.0397,
+      "Vm_lambda_n3": 4.2158,
+      "dVm_rel_sigma3nm": 0.1264,
+      "cm_drift_over_a": 0.3887,
+      "Q0_over_Q1": 2.781,
+      "delta_lambda_nm": 6.69,
+      "Gamma_GaN": 0.8798,
+      "all_6_targets_met": false,
+      "backend": "grounded_ensemble",
+      "outliers_rejected": {
+        "Vm": [
+          "evaluator_e1_fdfd(attenuated=0.86)",
+          "evaluator_e2_coupled_mode(attenuated=0.46)"
+        ]
+      },
+      "raw_predictions": {
+        "eat_eval_official": {
+          "Q_ideal": 602.5,
+          "Vm": 1.6549,
+          "Q0_over_Q1": 8.205,
+          "Gamma": 0.9132,
+          "delta_lambda": 7.396
+        },
+        "evaluator_e1_fdfd": {
+          "Q_ideal": 1334293.2168,
+          "Vm": 8.3941,
+          "Q0_over_Q1": 2.1602,
+          "Gamma": 0.9565,
+          "delta_lambda": 110.12
+        },
+        "evaluator_e2_coupled_mode": {
+          "Q_ideal": 14845886.3941,
+          "Vm": 10.3385,
+          "Q0_over_Q1": 0.9665,
+          "Gamma": 0.9302,
+          "delta_lambda": 1.6061
+        },
+        "evaluator_e3_perturbation": {
+          "Q_ideal": 6309.61,
+          "Vm": 2.9971,
+          "Q0_over_Q1": 8.303,
+          "Gamma": 0.8397,
+          "delta_lambda": 4.8283
+        },
+        "evaluator_e4_gauss_bragg": {
+          "Q_ideal": 402.18,
+          "Vm": 2.781,
+          "Q0_over_Q1": 1.6183,
+          "Gamma": 0.8535,
+          "delta_lambda": 2.8093
+        },
+        "evaluator_e5_multiscattering": {
+          "Q_ideal": 116724.87,
+          "Vm": 0.6922,
+          "Q0_over_Q1": 8.1313,
+          "Gamma": 0.9244,
+          "delta_lambda": 9.8339
+        },
+        "evaluator_e6_regression": {
+          "Q_ideal": 104913.46,
+          "Vm": 4.2668,
+          "Q0_over_Q1": 5.2187,
+          "Gamma": 0.9049,
+          "delta_lambda": 8.571
+        }
+      },
+      "gate_ok": true
+    }
+  },
+  {
+    "rs_in": 725.0,
+    "score": 0.5366300347194831,
+    "metrics": {
+      "t_nm": 150.0,
+      "r0_nm": 39.0,
+      "n_holes": 379.0,
+      "max_outer_r_nm": 2021.4790114300076,
+      "w_min_nm": 74.67279999999982,
+      "a_eff_nm": 185.34213113651975,
+      "Q_ideal": 2046.1,
+      "Q_robust_sigma3nm": 2127.5,
+      "Q_retention": 1.0398,
+      "Vm_lambda_n3": 4.2215,
+      "dVm_rel_sigma3nm": 0.1277,
+      "cm_drift_over_a": 0.3987,
+      "Q0_over_Q1": 2.783,
+      "delta_lambda_nm": 6.663,
+      "Gamma_GaN": 0.8797,
+      "all_6_targets_met": false,
+      "backend": "grounded_ensemble",
+      "outliers_rejected": {
+        "Vm": [
+          "evaluator_e1_fdfd(attenuated=0.85)",
+          "evaluator_e2_coupled_mode(attenuated=0.46)"
+        ]
+      },
+      "raw_predictions": {
+        "eat_eval_official": {
+          "Q_ideal": 605.5,
+          "Vm": 1.6584,
+          "Q0_over_Q1": 8.06,
+          "Gamma": 0.9132,
+          "delta_lambda": 7.374
+        },
+        "evaluator_e1_fdfd": {
+          "Q_ideal": 1333954.3743,
+          "Vm": 8.3945,
+          "Q0_over_Q1": 2.2263,
+          "Gamma": 0.9565,
+          "delta_lambda": 114.7267
+        },
+        "evaluator_e2_coupled_mode": {
+          "Q_ideal": 14849028.9103,
+          "Vm": 10.3416,
+          "Q0_over_Q1": 0.9664,
+          "Gamma": 0.9302,
+          "delta_lambda": 1.6056
+        },
+        "evaluator_e3_perturbation": {
+          "Q_ideal": 6347.46,
+          "Vm": 2.9763,
+          "Q0_over_Q1": 8.323,
+          "Gamma": 0.8397,
+          "delta_lambda": 4.8328
+        },
+        "evaluator_e4_gauss_bragg": {
+          "Q_ideal": 400.78,
+          "Vm": 2.9074,
+          "Q0_over_Q1": 1.6182,
+          "Gamma": 0.8528,
+          "delta_lambda": 2.6872
+        },
+        "evaluator_e5_multiscattering": {
+          "Q_ideal": 116703.97,
+          "Vm": 0.6924,
+          "Q0_over_Q1": 8.1349,
+          "Gamma": 0.9244,
+          "delta_lambda": 9.8339
+        },
+        "evaluator_e6_regression": {
+          "Q_ideal": 104917.01,
+          "Vm": 4.2664,
+          "Q0_over_Q1": 5.2186,
+          "Gamma": 0.9049,
+          "delta_lambda": 8.571
+        }
+      },
+      "gate_ok": true
+    }
+  },
+  {
+    "rs_in": 740.0,
+    "score": 0.537458358394561,
+    "metrics": {
+      "t_nm": 150.0,
+      "r0_nm": 39.0,
+      "n_holes": 379.0,
+      "max_outer_r_nm": 2021.4790114300076,
+      "w_min_nm": 74.67279999999982,
+      "a_eff_nm": 185.3097682993332,
+      "Q_ideal": 2049.9,
+      "Q_robust_sigma3nm": 2131.7,
+      "Q_retention": 1.0399,
+      "Vm_lambda_n3": 4.2062,
+      "dVm_rel_sigma3nm": 0.1275,
+      "cm_drift_over_a": 0.3975,
+      "Q0_over_Q1": 2.784,
+      "delta_lambda_nm": 6.66,
+      "Gamma_GaN": 0.8797,
+      "all_6_targets_met": false,
+      "backend": "grounded_ensemble",
+      "outliers_rejected": {
+        "Vm": [
+          "evaluator_e1_fdfd(attenuated=0.84)",
+          "evaluator_e2_coupled_mode(attenuated=0.46)"
+        ]
+      },
+      "raw_predictions": {
+        "eat_eval_official": {
+          "Q_ideal": 608.0,
+          "Vm": 1.6613,
+          "Q0_over_Q1": 7.944,
+          "Gamma": 0.9132,
+          "delta_lambda": 7.356
+        },
+        "evaluator_e1_fdfd": {
+          "Q_ideal": 1333664.9849,
+          "Vm": 8.396,
+          "Q0_over_Q1": 2.2801,
+          "Gamma": 0.9564,
+          "delta_lambda": 123.6143
+        },
+        "evaluator_e2_coupled_mode": {
+          "Q_ideal": 14852382.2749,
+          "Vm": 10.345,
+          "Q0_over_Q1": 0.9664,
+          "Gamma": 0.9302,
+          "delta_lambda": 1.605
+        },
+        "evaluator_e3_perturbation": {
+          "Q_ideal": 6379.06,
+          "Vm": 2.9566,
+          "Q0_over_Q1": 8.347,
+          "Gamma": 0.8397,
+          "delta_lambda": 4.8363
+        },
+        "evaluator_e4_gauss_bragg": {
+          "Q_ideal": 400.73,
+          "Vm": 2.9074,
+          "Q0_over_Q1": 1.6182,
+          "Gamma": 0.8528,
+          "delta_lambda": 2.6872
+        },
+        "evaluator_e5_multiscattering": {
+          "Q_ideal": 116694.48,
+          "Vm": 0.6927,
+          "Q0_over_Q1": 8.1396,
+          "Gamma": 0.9244,
+          "delta_lambda": 9.8339
+        },
+        "evaluator_e6_regression": {
+          "Q_ideal": 104919.14,
+          "Vm": 4.2662,
+          "Q0_over_Q1": 5.2186,
+          "Gamma": 0.9049,
+          "delta_lambda": 8.571
+        }
+      },
+      "gate_ok": true
+    }
+  },
+  {
+    "rs_in": 760.0,
+    "score": 0.5307083409571091,
+    "metrics": {
+      "t_nm": 150.0,
+      "r0_nm": 39.0,
+      "n_holes": 379.0,
+      "max_outer_r_nm": 2021.4790114300076,
+      "w_min_nm": 74.67279999999982,
+      "a_eff_nm": 185.27780004799988,
+      "Q_ideal": 2062.6,
+      "Q_robust_sigma3nm": 2118.9,
+      "Q_retention": 1.0273,
+      "Vm_lambda_n3": 4.1901,
+      "dVm_rel_sigma3nm": 0.1234,
+      "cm_drift_over_a": 0.3991,
+      "Q0_over_Q1": 2.748,
+      "delta_lambda_nm": 6.646,
+      "Gamma_GaN": 0.8797,
+      "all_6_targets_met": false,
+      "backend": "grounded_ensemble",
+      "outliers_rejected": {
+        "Vm": [
+          "evaluator_e1_fdfd(attenuated=0.84)",
+          "evaluator_e2_coupled_mode(attenuated=0.45)"
+        ]
+      },
+      "raw_predictions": {
+        "eat_eval_official": {
+          "Q_ideal": 618.5,
+          "Vm": 1.6781,
+          "Q0_over_Q1": 7.568,
+          "Gamma": 0.9132,
+          "delta_lambda": 7.286
+        },
+        "evaluator_e1_fdfd": {
+          "Q_ideal": 1338500.3913,
+          "Vm": 8.3952,
+          "Q0_over_Q1": 2.2573,
+          "Gamma": 0.9565,
+          "delta_lambda": 121.39
+        },
+        "evaluator_e2_coupled_mode": {
+          "Q_ideal": 14856989.804,
+          "Vm": 10.3499,
+          "Q0_over_Q1": 0.9663,
+          "Gamma": 0.9301,
+          "delta_lambda": 1.6042
+        },
+        "evaluator_e3_perturbation": {
+          "Q_ideal": 6412.85,
+          "Vm": 2.9322,
+          "Q0_over_Q1": 8.382,
+          "Gamma": 0.8398,
+          "delta_lambda": 4.8399
+        },
+        "evaluator_e4_gauss_bragg": {
+          "Q_ideal": 400.68,
+          "Vm": 2.9074,
+          "Q0_over_Q1": 1.6182,
+          "Gamma": 0.8529,
+          "delta_lambda": 2.6872
+        },
+        "evaluator_e5_multiscattering": {
+          "Q_ideal": 116697.08,
+          "Vm": 0.6931,
+          "Q0_over_Q1": 8.1465,
+          "Gamma": 0.9244,
+          "delta_lambda": 9.8339
+        },
+        "evaluator_e6_regression": {
+          "Q_ideal": 104919.85,
+          "Vm": 4.2661,
+          "Q0_over_Q1": 5.2185,
+          "Gamma": 0.9049,
+          "delta_lambda": 8.571
+        }
+      },
+      "gate_ok": true
+    }
+  }
+]

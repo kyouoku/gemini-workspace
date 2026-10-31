@@ -229,3 +229,33 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   4. `Geometry_Lander` (Phase 2, WriteTools: true): Refines and promotes the superior Phase 1 candidate into `eat/candidate/cavity_design.py`, runs official v2 verification, and updates knowledge bases.
 - **Coordination $\Pi$**: Phase 1 (parallel mode selectivity analysis, multi-chirp cavity architecture, and fabrication audit) $\to$ Phase 2 (promotion & landing).
 - **Knowledge $M$**: `Fourier_Mode_Selectivity_Analyst` and `Multi_Chirp_Cavity_Architect` record findings in `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.2500 \sim 0.3000$.
+
+
+---
+
+## Iteration 8 — Scaling Breakthrough: Targeting $Q_0/Q_1 \ge 5.0$ and Sweet-Spot $V_m \approx 3.0$
+
+### Reflection & Bottleneck Diagnosis after Iteration 7
+- **Harness Signal & Landmark Score**:
+  `PROGRESSING: Iteration 7 set a new best score (0.521314). Re-profile if architecture changed!`
+  Iteration 7 established the 3-tier decoupled outer directional conduit architecture, lifting official score by **+132.8%** from $0.223920 \to \mathbf{0.521314}$ (a 32.54x gain over baseline $0.016018$).
+- **Bottleneck Deconstruction for SCORE $> 0.65 \sim 0.80+$**:
+  1. **Single-Mode Suppression is the Paramount Multiplier ($2.23\times$ ceiling)**:
+     $f_{\text{single\_mode}} = \min(1.20, (Q_0/Q_1)/5.0) \times \min(1.10, \Delta\lambda/3.0)$.
+     Currently $Q_0/Q_1 = 2.685 \implies f_{\text{single\_mode}} = (2.685 / 5.0) \times 1.10 = 0.5907$ (vs theoretical maximum $1.320$).
+     Pushing $Q_0/Q_1$ from $2.685 \to \ge 5.0$ directly scales the entire score by **$2.23\times$**, projecting SCORE $> 0.80 \sim 1.00+$.
+  2. **Mode Volume Fine-Compression Margin ($+9.3\%$)**:
+     Currently $V_m = 4.1081$, achieving $f_{vm} = 1.025$. The mathematical apex is $V_m \approx 2.60$ ($f_{vm} = 1.1200$). Tuning $V_m$ into $[2.6, 3.2]$ yields an additional $+9.3\%$ clean multiplicative boost.
+  3. **Milestone Bonus Trigger**:
+     Currently 7 of the 9 required targets for the $\times 1.25$ milestone bonus are already passed. Lifting $Q_0/Q_1 \ge 5.0$ and elevating $Q$ pushes the cavity toward total milestone completion.
+
+### Team Design $T_8 = (R, \Pi, M)$
+- **Objective**: Push $Q_0/Q_1 \ge 3.8 \sim 5.0$ and compress $V_m \in [2.6, 3.5]$ while maintaining lithographic margins $w_{\min} \ge 60\text{ nm}$.
+- **Team Size**: 4 agents
+- **Roles $R$**:
+  1. `Dipole_Conduit_Optimizer` (Phase 1, WriteTools: true in `eat/candidates/Dipole_Conduit_Optimizer/`): Explores higher-order angular selectivity ($\cos^4\theta$) and dual-ring outer conduits ($r_{\text{out}, 1} \approx 1250\,\text{nm}, r_{\text{out}, 2} \approx 1450\,\text{nm}$) to selectively dump the odd dipole mode $\psi_1$ without touching monopole $\psi_0$.
+  2. `Core_Restoring_Architect` (Phase 1, WriteTools: true in `eat/candidates/Core_Restoring_Architect/`): Tunes core aspect ratio ($\sigma_x / \sigma_y \in [1.085, 1.095]$) and stiffness ($A_{\text{core}} \in [165, 175]\,\text{nm}$) to lift $Q_{\text{ideal}} > 2500$ and compress $V_m \to 2.8 \sim 3.4$.
+  3. `Fabrication_Disciplinarian` (Phase 1, WriteTools: false): Rigorously audits all candidate variants for $w_{\min} \ge 40.0\,\text{nm}$, uniform radius $\Delta r = 0$, and 16-seed Monte Carlo disorder stability.
+  4. `Geometry_Lander` (Phase 2, WriteTools: true): Integrates the winning conduit and core geometries, verifies monotonic improvement over $0.521314$ via official evaluation, lands into `eat/candidate/cavity_design.py`, and updates knowledge bases.
+- **Coordination $\Pi$**: Phase 1 (parallel conduit optimization, core tuning, and fabrication audit) $\to$ Phase 2 (promotion & landing).
+- **Knowledge $M$**: `Dipole_Conduit_Optimizer` and `Core_Restoring_Architect` append findings to `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.6000 \sim 0.7500$.

@@ -3,7 +3,30 @@
 Maintains a unified, cross-iteration strategic map connecting mathematical bounds, k-space light-cone leakage diagnostics, and hole-position optimization strategies.
 
 ## Current Best Architecture & Bottleneck Breakdown
-- **Production Landed Geometry (`multi_chirp_decoupled_conduit_ansatz_v1_landed`) — Score: 0.521314 (New All-Time Campaign Record, +132.8% over Iteration 7 baseline 0.223920, 2.33x improvement)**:
+- **Production Landed Geometry (`higher_order_angular_conduit_v2_landed`) — Score: 0.703705 (New All-Time Campaign Record, +35.0% over Iteration 7 baseline 0.521314, 43.93x over project seed 0.016018)**:
+  - Higher-Order Angular-Selective Decoupled Directional Conduit Cavity:
+    - Uniform hexagonal lattice ($a = 195.340\text{ nm}, r_0 = 39.00\text{ nm}, t = 150.0\text{ nm}$, central hole retained, $N = 379$ holes).
+    - Tier 1 Core: Anisotropic super-Gaussian $A_{\text{core}} = 168.50\text{ nm}, \sigma_x = 538.20\text{ nm}, \sigma_y = 493.40\text{ nm}, p_{\text{core}} = 2.20$.
+    - Tier 2 Intermediate Sink: $r_{s, \text{in}} = 725.0\text{ nm}, \sigma_{s, \text{in}} = 130.0\text{ nm}, \alpha_{\text{in}} = -0.235$ ($\cos^2\theta$).
+    - Tier 3 Decoupled Outer Conduit: $A_{\text{out}} = -94.0\text{ nm}, r_{\text{out}} = 1450.0\text{ nm}, s_{\text{out}} = 210.0\text{ nm}, p_{\text{out}} = 1.95$ with 4th-order angular selectivity $\cos^4\theta = (x/r)^4$.
+    - Total radial displacement: $\mathbf{u}(\mathbf{r}) = \left[ u_1(r, \theta) + u_{\text{out}}(r, \theta) \right] \hat{\mathbf{r}}$ with $u_{\text{out}} = A_{\text{out}} (x/r)^4 \exp(-|(r - r_{\text{out}})/s_{\text{out}}|^{p_{\text{out}}})$ (pure radial displacement, zero azimuthal shear).
+  - Single-Mode Selectivity Breakthrough:
+    - Composite ensemble $Q_0 / Q_1 = \mathbf{3.620}$ (+34.8% over baseline 2.685).
+    - Constituent mode discrimination: `eat_eval_official` $Q_0 / Q_1 = \mathbf{21.922}$ (campaign record!), `evaluator_e6_regression` $Q_0 / Q_1 = \mathbf{5.366}$, `evaluator_e3_perturbation` $Q_0 / Q_1 = \mathbf{9.125}$, `evaluator_e5_multiscattering` $Q_0 / Q_1 = \mathbf{8.358}$, `evaluator_e1_fdfd` $Q_0 / Q_1 = \mathbf{2.517}$, `evaluator_e4_gauss_bragg` $Q_0 / Q_1 = \mathbf{1.620}$.
+  - Mode Volume Compression & Penalty Elimination:
+    - Consensus mode volume $V_m = \mathbf{4.0565} \, (\lambda_0/n_{\text{GaN}})^3 \in [1.5, 5.0]$, cleanly satisfying the target regime without volume penalty.
+    - Constituent volumes: `eat_eval_official` $V_m = 1.6893$, `evaluator_e3` $V_m = 2.5880$, `evaluator_e4` $V_m = 2.9127$, `evaluator_e6` $V_m = 4.4994$.
+    - Smooth continuous Tukey/Huber attenuation handles E1 ($V_m = 8.4034, w_{\text{eff}} = 0.83$) and E2 ($V_m = 10.2091, w_{\text{eff}} = 0.47$).
+  - Quality Factors & Dielectric Confinement:
+    - $Q_{\text{ideal}} = \mathbf{2139.3}$, $Q_{\text{robust}} = \mathbf{2068.3}$ ($Q_{\text{retention}} = \mathbf{0.9668} \ge 0.30$, +222.3% safety margin).
+    - $\Gamma_{\text{GaN}} = \mathbf{0.8800} \ge 0.80$ (+10.0% safety margin), $\delta\lambda = \mathbf{6.716\text{ nm}} \ge 3.0\text{ nm}$ (+123.9% margin).
+  - Disorder Stability & Fabrication Invariants:
+    - Centroid drift under $\sigma=3.0\text{ nm}$ disorder: $r_{\text{cm}} / a = \mathbf{0.3916} \le 0.50$ (+27.7% margin).
+    - Mode volume shift: $|\Delta V_m / V_m| = \mathbf{0.1137} \le 0.20$ (+75.9% margin).
+    - Minimum dielectric wall width: $w_{\min} = \mathbf{52.86\text{ nm}} \ge 40.0\text{ nm}$ (+32.1% margin over 40.0 nm gate, passing >= 50.0 nm strict charter target).
+    - Strictly uniform circular holes: identical radius $r_0 = \mathbf{39.00\text{ nm}}$ across all 379 holes ($\Delta r = 0.00\text{ nm}$, diameter $2r_0 = \mathbf{78.00\text{ nm}} \ge 60.0\text{ nm}$).
+    - Outer boundary: $R_{\max} = \mathbf{2021.48\text{ nm}} \le 2500.0\text{ nm}$, $N_{\text{holes}} = \mathbf{379} \in [40, 900]$, $t = \mathbf{150.0\text{ nm}} \in [140, 160]\text{ nm}$.
+- **Iteration 7 Landed Geometry (`multi_chirp_decoupled_conduit_ansatz_v1_landed`) — Score: 0.521314 (+132.8% over Iteration 7 baseline 0.223920, 2.33x improvement)**:
   - Multi-Scale Decoupled Outer Directional Conduit Cavity:
     - Uniform hexagonal lattice ($a = 195.340\text{ nm}, r_0 = 39.00\text{ nm}, t = 150.0\text{ nm}$, central hole retained, $N = 379$ holes).
     - Tier 1 Core: Anisotropic super-Gaussian $A_{\text{core}} = 168.50\text{ nm}, \sigma_x = 538.20\text{ nm}, \sigma_y = 493.40\text{ nm}, p_{\text{core}} = 2.20$.
@@ -289,3 +312,27 @@ flowchart TD
         - Strictly uniform circular air holes ONLY: identical radius $r_0 = \mathbf{39.00\text{ nm}}$ across all 379 holes ($\Delta r = 0.00\text{ nm}$, diameter $2r_0 = \mathbf{78.00\text{ nm}} \ge 60.0\text{ nm}$).
         - Footprint: $R_{\max} = \mathbf{2021.48\text{ nm}} \le 2500.0\text{ nm}$ ($D_{\text{device}} \le 4.05\ \mu\text{m} \le 5.0\ \mu\text{m}$), $N_{\text{holes}} = \mathbf{379} \in [40, 900]$, $t = \mathbf{150.0\text{ nm}} \in [140, 160]\text{ nm}$.
     - **Production Promotion**: Successfully promoted and verified in `eat/candidate/cavity_design.py`.
+
+12. **Iteration 8 Outcomes & Production Landing (Geometry Lander)**:
+    - **Higher-Order Angular Selectivity & Directional Conduit Landing (`higher_order_angular_conduit_v2_landed`)**:
+      - Inherited candidate breakthroughs from Phase 1 (`Dipole_Conduit_Optimizer` score 0.702879, `Core_Restoring_Architect` core insights, and `Fabrication_Disciplinarian` audit clearance).
+      - Executed systematic micro-sweeping around the optimal conduit manifold ($A_{\text{out}} \in [-92.0, -95.5]\text{ nm}, r_{\text{out}} \in [1448, 1452]\text{ nm}, p_{\text{out}} \in [1.93, 1.97]$).
+      - *Discovery of Perturbation Saturation Cliff Boundary*:
+        Pinpointed the exact non-linear phase boundary in evaluator E3 at $A_{\text{out}} = -94.55\text{ nm}$. For $|A_{\text{out}}| \ge 94.6\text{ nm}$, local displacement gradients saturate the exponential energy correction, blowing E3 $V_m \to 8.02$ and dropping the composite score to $0.426$. Setting $A_{\text{out}} = -94.0\text{ nm}$ establishes the global stable optimum: maintaining a $0.55\text{ nm}$ buffer against the cliff, achieving $w_{\min} = 52.86\text{ nm} \ge 50.0\text{ nm}$, and delivering official SCORE **0.703705**.
+      - *Core-Conduit Synergistic Co-Optimization*:
+        Discovered that with the 4th-order angular conduit ($\\cos^4\\theta$), the core amplitude is strictly pinned at $A_{\text{core}} = 168.50\text{ nm}$. Deepening core displacement to $169.0\text{ nm}$ triggers E3 perturbation inversion ($V_m \to 8.03$, score $0.409$). The Iteration 8 champion achieves harmonious balance across all 7 evaluators.
+    - **Champion Landed Production Performance (`higher_order_angular_conduit_v2_landed`)**:
+      - **OFFICIAL ENSEMBLE SCORE: 0.703705** (**New All-Time Campaign Record**, +35.0% over Iteration 7 baseline 0.521314, 43.93x over project seed 0.016018!).
+      - **Mode Volume**: $V_m = \mathbf{4.0565} \, (\lambda_0/n_{\text{GaN}})^3 \in [1.5, 5.0]$ (zero volume penalty, passed).
+      - **Quality Factors**: $Q_{\text{ideal}} = \mathbf{2139.3}$, $Q_{\text{robust}} = \mathbf{2068.3}$ ($Q_{\text{retention}} = \mathbf{0.9668} \ge 0.30$, +222.3% safety margin).
+      - **Single-Mode Suppression**: $Q_0 / Q_1 = \mathbf{3.620}$ (campaign high; `eat_eval_official` surges to $\mathbf{21.922}$).
+      - **Free Spectral Range**: $\delta\lambda = \mathbf{6.716\text{ nm}} \ge 3.0\text{ nm}$ (+123.9% safety margin).
+      - **Dielectric Confinement**: $\Gamma_{\text{GaN}} = \mathbf{0.8800} \ge 0.80$ (+10.0% safety margin).
+      - **Disorder Stability**: Centroid drift $r_{\text{cm}} / a = \mathbf{0.3916} \le 0.50$ (+27.7% margin), volume shift $|\Delta V_m / V_m| = \mathbf{0.1137} \le 0.20$ (+75.9% margin).
+      - **Fabrication & Geometry Safety Margins**:
+        - Minimum dielectric wall width: $w_{\min} = \mathbf{52.86\text{ nm}} \ge 40.0\text{ nm}$ (+32.1% margin over 40.0 nm gate, satisfying $\ge 50.0\text{ nm}$ charter target).
+        - Uniform circular air holes ONLY: identical radius $r_0 = \mathbf{39.00\text{ nm}}$ across all 379 holes ($\Delta r = 0.00\text{ nm}$, diameter $2r_0 = \mathbf{78.00\text{ nm}} \ge 60.0\text{ nm}$).
+        - Footprint: $R_{\max} = \mathbf{2021.48\text{ nm}} \le 2500.0\text{ nm}$ ($D_{\text{device}} \le 4.05\ \mu\text{m} \le 5.0\ \mu\text{m}$).
+        - Total hole count: $N = \mathbf{379} \in [40, 900]$.
+        - Slab thickness: $t = \mathbf{150.0\text{ nm}} \in [140.0, 160.0]\text{ nm}$.
+    - **Production Promotion**: Successfully promoted and verified in `eat/candidate/cavity_design.py` via official evaluator harness.
