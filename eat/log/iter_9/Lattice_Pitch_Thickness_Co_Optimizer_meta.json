@@ -1,0 +1,11 @@
+{
+  "name": "Lattice_Pitch_Thickness_Co_Optimizer",
+  "role_title": "Lattice Pitch Thickness Co",
+  "subagent_type": "eat-iter9_lattice_pitch_thickness_co_optimizer",
+  "timeout_minutes": 45,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

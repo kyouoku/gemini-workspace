@@ -1,0 +1,11 @@
+{
+  "name": "Angular_Conduit_Deepening_Specialist",
+  "role_title": "Angular Conduit Deepening Specialist",
+  "subagent_type": "eat-iter9_angular_conduit_deepening_specialist",
+  "timeout_minutes": 45,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

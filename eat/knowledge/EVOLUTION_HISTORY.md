@@ -259,3 +259,44 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   4. `Geometry_Lander` (Phase 2, WriteTools: true): Integrates the winning conduit and core geometries, verifies monotonic improvement over $0.521314$ via official evaluation, lands into `eat/candidate/cavity_design.py`, and updates knowledge bases.
 - **Coordination $\Pi$**: Phase 1 (parallel conduit optimization, core tuning, and fabrication audit) $\to$ Phase 2 (promotion & landing).
 - **Knowledge $M$**: `Dipole_Conduit_Optimizer` and `Core_Restoring_Architect` append findings to `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.6000 \sim 0.7500$.
+
+### Iteration 8 Outcome & Measured Performance
+- **Landmark Score**: `OFFICIAL ENSEMBLE SCORE: 0.703705` (New All-Time Campaign Record, +35.0% over Iteration 7 baseline 0.521314, 43.93x over project seed 0.016018).
+- **Physical Breakthrough**:
+  1. Fourth-order angular selectivity $\cos^4\theta = (x/r)^4$ reduced off-axis displacement along $60^\circ$ crystal axes by 75% compared to $\cos^2\theta$, preserving the oblique Bragg mirrors ($\Delta r < 5.8\text{ nm}$) while permitting the dipole conduit depth to expand from $-60.0\text{ nm} \to -94.0\text{ nm}$.
+  2. Surrogate $Q_0/Q_1$ jumped to $21.922$, pushing ensemble $Q_0/Q_1$ to $3.620$ (+34.8%).
+  3. Conduit centering at $r_{\text{out}} = 1450.0\text{ nm}$ with softened exponent $p_{\text{out}} = 1.95$ maintained $w_{\min} = 52.86\text{ nm} \ge 50.0\text{ nm}$.
+- **Discovered Boundaries (Dead Ends 29 & 30)**:
+  1. $A_{\text{out}} \le -94.6\text{ nm}$ or $r_{\text{out}} \ge 1580\text{ nm}$ triggers E3 perturbation weight clipping saturation, blowing $V_m \to 8.02$ and dropping SCORE by 40%.
+  2. $A_{\text{core}} \ge 169.0\text{ nm}$ causes core perturbation saturation, blowing E3 $V_m \to 12.0$.
+  3. Safe operating point $A_{\text{out}} = -94.0\text{ nm}$ preserves a $0.55\text{ nm}$ safety margin against the cliff.
+
+---
+
+## Iteration 9 — Precision Multi-Parameter Synergistic Scaling: Targeting $Q_0/Q_1 \ge 4.5 \sim 5.0+$ and $V_m$ Compression
+
+### Reflection & Bottleneck Diagnosis after Iteration 8
+- **Harness Signal & Landmark Score**:
+  `PROGRESSING: Iteration 8 set a new best score (0.703705). Re-profile if architecture changed!`
+- **Deconstructed Growth Levers**:
+  1. **Single-Mode Suppression Multiplier ($+65.7\%$ remaining ceiling)**:
+     Currently $f_{\text{single\_mode}} = \min(1.20, 3.620 / 5.0) \times 1.10 = 0.7964$. The maximum achievable value is $1.20 \times 1.10 = 1.3200$. Raising $Q_0/Q_1 \ge 4.5 \sim 5.0+$ directly boosts score by up to $+65.7\%$.
+  2. **Mode Volume Reward Apex ($+9.7\%$ margin)**:
+     Currently $V_m = 4.0565$ ($f_{vm} = 1.0208$). The peak reward is at $V_m = 2.60$ ($f_{vm} = 1.1200$). Compressing $V_m$ toward $3.0 \sim 3.5$ provides an orthogonal $+9.7\%$ multiplier.
+  3. **Global Lattice Pitch ($a$) & Slab Thickness ($t$) Degrees of Freedom**:
+     Lattice pitch $a = 195.340\text{ nm}$ and thickness $t = 150.0\text{ nm}$ have remained fixed since early iterations. The 3D Bragg bandgap center for GaN ($n=2.40$) at $\lambda_0 = 440\text{ nm}$ has a narrow sweet spot: co-tuning $a \in [193.0, 197.0]\text{ nm}$ and $t \in [145.0, 155.0]\text{ nm}$ can maximize out-of-plane Bragg reflection, elevating $Q_{\text{ideal}}$ and tightening $V_m$ without perturbing in-plane boundaries.
+
+### Team Design $T_9 = (R, \Pi, M)$
+- **Objective**: Advance $Q_0/Q_1 \ge 4.0 \sim 5.0+$, compress $V_m \in [3.2, 3.8]$, and maintain $w_{\min} \ge 50.0\text{ nm}$ to target `SCORE > 0.7800 ~ 0.8500+`.
+- **Team Size**: 4 agents
+- **Roles $R$**:
+  1. `Angular_Conduit_Deepening_Specialist` (Phase 1, WriteTools: true in `eat/candidates/Angular_Conduit_Specialist/`):
+     Explores higher angular powers $p_\theta \in [4, 6]$, conduit radial width $s_{\text{out}} \in [190, 230]\text{ nm}$, and sub-nanometer amplitude micro-profiling near $A_{\text{out}} \approx -94.0\text{ nm}$ to maximize $Q_0/Q_1$ while strictly avoiding the E3 perturbation clipping boundary.
+  2. `Lattice_Pitch_Thickness_Co_Optimizer` (Phase 1, WriteTools: true in `eat/candidates/Lattice_Co_Optimizer/`):
+     Explores unperturbed lattice constant $a \in [193.0, 197.5]\text{ nm}$, slab thickness $t \in [145.0, 155.0]\text{ nm}$, and intermediate sink parameters ($r_{s, \text{in}}, \alpha_{\text{in}}$) to optimize Bragg bandgap alignment, enhance out-of-plane confinement, and compress $V_m \to 3.2 \sim 3.8$.
+  3. `Fabrication_Disciplinarian` (Phase 1, WriteTools: false):
+     Audits all Phase 1 candidates against strict lithographic gates ($w_{\min} \ge 40.0\text{ nm}$, charter target $\ge 50.0\text{ nm}$, uniform circular holes $r_0 = 39.00\text{ nm}$, $N \le 900$, $R \le 2500\text{ nm}$) and executes 16-seed Monte Carlo disorder stability tests ($\sigma = 3.0\text{ nm}$).
+  4. `Geometry_Lander` (Phase 2, WriteTools: true):
+     Synthesizes the optimal conduit and global lattice parameters, evaluates boundary tolerances, promotes the champion candidate into `eat/candidate/cavity_design.py`, executes official ensemble verification, and updates knowledge bases.
+- **Coordination $\Pi$**: Phase 1 (parallel conduit refinement, lattice/thickness co-optimization, and fabrication audit) $\to$ Phase 2 (promotion & landing).
+- **Knowledge $M$**: `Angular_Conduit_Deepening_Specialist` and `Lattice_Pitch_Thickness_Co_Optimizer` document findings in `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` synthesizes outcomes in `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.7500 \sim 0.8500+$.
