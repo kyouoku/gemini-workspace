@@ -1,0 +1,11 @@
+{
+  "name": "Ansatz_Architect",
+  "role_title": "Ansatz Architect",
+  "subagent_type": "eat-iter3_ansatz_architect",
+  "timeout_minutes": 45,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

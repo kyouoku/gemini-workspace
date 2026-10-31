@@ -5,10 +5,7 @@ executor: gemini
 assignee: user
 model:
 artifacts:
-  - outputs/20261030-07-eat-fdtd-validation-harness/RUNBOOK.md
-  - outputs/20261030-07-eat-fdtd-validation-harness/compare_evaluators.py
-  - outputs/20261030-07-eat-fdtd-validation-harness/designs_pool.py
-  - outputs/20261030-07-eat-fdtd-validation-harness/run.py
+  - outputs/20261030-07-eat-fdtd-validation-harness/result.yaml
 summary: |
   FDTD 検証ハーネス（run.py、compare_evaluators.py、RUNBOOK.md）を格納。
   output.files 外の designs_pool.py も同梱されていたが、run.py と compare_evaluators.py が import するため一緒に格納した。
@@ -16,4 +13,5 @@ summary: |
   run.py は WSL 上の PyMeep 実行専用のためミュー環境では実行検証なし。
   FDTD 実走は後続の人間タスク。
   成果物の一部は10,000字超（run.py 16,753字、compare_evaluators.py 19,851字）だが分割指定がないため全文保存した。
+  次工程: A-4 Pre-flight 検収完了（2026-10-30 20:15 JST）。human_tasks/ready/20261030-07-human-eat-fdtd-validation-harness.yaml 起票済（status: prepared）。人間 (User) による計算実行待ち。実行コード一式（run.py, designs_pool.py, compare_evaluators.py, RUNBOOK.md）は sim_runs/20261030-07-eat-fdtd-validation-harness/ へ移動配備済。
 error:

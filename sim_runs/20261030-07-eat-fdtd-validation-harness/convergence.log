@@ -1,0 +1,850 @@
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:500: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/root/anaconda3/envs/pmp/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+Using MPI version 4.0, 10 processes
+Initializing eigensolver data
+Computing 4 bands with 1e-07 tolerance
+Working in 3 dimensions.
+Grid size is 24 x 24 x 96.
+Solving for 4 bands at a time.
+Creating Maxwell data...
+Mesh size is 3.
+Lattice vectors:
+     (0.5, 0.866025, 0)
+     (0.5, -0.866025, 0)
+     (0, 0, 4)
+Cell volume = 3.4641
+Reciprocal lattice vectors (/ 2 pi):
+     (1, 0.57735, -0)
+     (1, -0.57735, 0)
+     (-0, 0, 0.25)
+Geometric objects:
+     block, center = (0,0,0)
+          size (1e+20,1e+20,0.761421)
+          axes (1,0,0), (0,1,0), (0,0,1)
+     cylinder, center = (0,0,0)
+          radius 0.196447, height 0.761421, axis (0, 0, 1)
+Geometric object tree has depth 1 and 10 object nodes (vs. 2 actual objects)
+Initializing epsilon function...
+Allocating fields...
+Solving for band polarization: zeven.
+Initializing fields to random numbers...
+1 k-points
+  Vector3<0.3333333333333333, 0.3333333333333333, 0.0>
+elapsed time for initialization: 0.07377910614013672
+solve_kpoint (0.333333,0.333333,0):
+zevenfreqs:, k index, k1, k2, k3, kmag/2pi, zeven band 1, zeven band 2, zeven band 3, zeven band 4
+Solving for bands 1 to 4...
+    near maximum in trace
+    linmin: converged after 7 iterations.
+    iteration    1: trace = 9.35602459050471 (194.198% change)
+    linmin: converged after 11 iterations.
+    iteration    2: trace = 0.9811401693944907 (162.034% change)
+    linmin: converged after 6 iterations.
+    iteration    3: trace = 0.7680534128215952 (24.364% change)
+    linmin: converged after 5 iterations.
+    iteration    4: trace = 0.7162968380701698 (6.97363% change)
+    linmin: converged after 4 iterations.
+    iteration    5: trace = 0.698176764269796 (2.56209% change)
+    linmin: converged after 3 iterations.
+    iteration    6: trace = 0.6946243722726163 (0.510108% change)
+    linmin: converged after 4 iterations.
+    iteration    7: trace = 0.6939200509803292 (0.101447% change)
+    linmin: converged after 4 iterations.
+    iteration    8: trace = 0.6937300772254793 (0.0273806% change)
+    linmin: converged after 4 iterations.
+    iteration    9: trace = 0.6936199121326725 (0.0158814% change)
+    linmin: converged after 4 iterations.
+    iteration   10: trace = 0.6935150772221379 (0.0151153% change)
+    linmin: converged after 4 iterations.
+    iteration   11: trace = 0.6933675309167202 (0.0212774% change)
+    linmin: converged after 4 iterations.
+    iteration   12: trace = 0.6932273898729681 (0.0202137% change)
+    linmin: converged after 4 iterations.
+    iteration   13: trace = 0.6931470937627051 (0.0115836% change)
+    linmin: converged after 4 iterations.
+    iteration   14: trace = 0.693122274432185 (0.00358074% change)
+    linmin: converged after 2 iterations.
+    iteration   15: trace = 0.6931155581404214 (0.000968996% change)
+    linmin: converged after 2 iterations.
+    iteration   16: trace = 0.693112900229736 (0.000383474% change)
+    linmin: converged after 2 iterations.
+    iteration   17: trace = 0.6931120330386266 (0.000125115% change)
+    linmin: converged after 2 iterations.
+    iteration   18: trace = 0.6931117575897546 (3.97409e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   19: trace = 0.693111662336256 (1.37429e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   20: trace = 0.6931116181830506 (6.37029e-06% change)
+Finished solving for bands 1 to 4 after 20 iterations.
+zevenfreqs:, 1, 0.333333, 0.333333, 0, 0.666667, 0.328886, 0.368721, 0.368738, 0.559484
+elapsed time for k point: 5.043004274368286
+total elapsed time for run: 5.116912841796875
+done
+[FDTD-START] design=cand_v2_best | res=24 px/um | fcen=2.2727 | total_t=172.2
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+-----------
+Initializing structure...
+Halving computational cell along direction z
+Splitting into 10 chunks by voxels
+time for choose_chunkdivision = 0.00514293 s
+Working in 3D dimensions.
+Computational cell is 6.29167 x 6.29167 x 2.66667 with resolution 24
+     block, center = (0,0,0)
+          size (1e+20,1e+20,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (5.76,5.76,5.76)
+     cylinder, center = (-1.97,0.341214,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.8715,0.511822,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.77301,0.68243,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.67451,0.853038,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.57601,1.02365,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.4775,1.19425,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.379,1.36486,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.2805,1.53546,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.97,0,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     ...(+ 370 objects not shown)...
+time for set_epsilon = 3.87315 s
+-----------
+Meep progress: 3.7916666666666665/12.222222222222221 = 31.0% done in 4.0s, 8.9s to go
+on time step 182 (time=3.79167), 0.0220133 s/step
+run 0 finished at t = 12.229166666666666 (587 timesteps)
+on time step 724 (time=15.0833), 0.00738741 s/step
+Meep progress: 10.604166348775227/28.229166984558105 = 37.6% done in 4.0s, 6.7s to go
+on time step 1235 (time=25.7292), 0.00783551 s/step
+harminv1:, frequency, imag. freq., Q, |amp|, amplitude, error
+harminv1:, 2.270035405943532, 0.0022845513008834064, -496.82303152171255, 7.378181420698614, -6.897834370020493+2.6186718161133156i, 0.0001471592065882219+0.0i
+harminv1:, frequency, imag. freq., Q, |amp|, amplitude, error
+harminv1:, 2.276691160236291, 0.0019446636428723599, -585.3688807781459, 7.401536557379932, -7.330743112581149-1.0212486609908604i, 0.00011448057212615472+0.0i
+run 1 finished at t = 28.25 (1356 timesteps)
+  [cand_v2_best] Decay progress:  10% completed
+on time step 1755 (time=36.5625), 0.00769403 s/step
+Meep progress: 11.3125/44.25 = 25.6% done in 4.0s, 11.7s to go
+run 2 finished at t = 44.25 (2124 timesteps)
+  [cand_v2_best] Decay progress:  20% completed
+on time step 2305 (time=48.0208), 0.00728051 s/step
+Meep progress: 11.583333333333329/60.25 = 19.2% done in 4.0s, 16.8s to go
+on time step 2863 (time=59.6458), 0.00716945 s/step
+run 3 finished at t = 60.25 (2892 timesteps)
+  [cand_v2_best] Decay progress:  30% completed
+on time step 3417 (time=71.1875), 0.00722727 s/step
+Meep progress: 11.583333333333329/76.25 = 15.2% done in 4.0s, 22.3s to go
+run 4 finished at t = 76.25 (3660 timesteps)
+  [cand_v2_best] Decay progress:  40% completed
+on time step 3979 (time=82.8958), 0.00711803 s/step
+Meep progress: 11.75/92.25 = 12.7% done in 4.0s, 27.5s to go
+run 5 finished at t = 92.25 (4428 timesteps)
+  [cand_v2_best] Decay progress:  50% completed
+on time step 4540 (time=94.5833), 0.00713351 s/step
+Meep progress: 11.708333333333329/108.25 = 10.8% done in 4.0s, 33.0s to go
+on time step 5101 (time=106.271), 0.007142 s/step
+run 6 finished at t = 108.25 (5196 timesteps)
+  [cand_v2_best] Decay progress:  60% completed
+on time step 5666 (time=118.042), 0.00707975 s/step
+Meep progress: 11.729166666666657/124.25 = 9.4% done in 4.0s, 38.4s to go
+run 7 finished at t = 124.25 (5964 timesteps)
+  [cand_v2_best] Decay progress:  70% completed
+on time step 6223 (time=129.646), 0.00718716 s/step
+Meep progress: 11.8125/140.25 = 8.4% done in 4.0s, 43.5s to go
+run 8 finished at t = 140.25 (6732 timesteps)
+  [cand_v2_best] Decay progress:  80% completed
+on time step 6783 (time=141.312), 0.00714951 s/step
+Meep progress: 11.520833333333314/156.25 = 7.4% done in 4.0s, 50.3s to go
+on time step 7337 (time=152.854), 0.00722433 s/step
+run 9 finished at t = 156.25 (7500 timesteps)
+  [cand_v2_best] Decay progress:  90% completed
+on time step 7902 (time=164.625), 0.00708578 s/step
+Meep progress: 11.604166666666657/172.25 = 6.7% done in 4.0s, 55.5s to go
+run 10 finished at t = 172.25 (8268 timesteps)
+  [cand_v2_best] Decay progress: 100% completed
+[FDTD-DONE]  design=cand_v2_best | Q_ideal=585.4 | Vm=25.7920 | Q0/Q1=1.18 | Gamma=0.5852 | dLambda=1.29nm | time=1.20min
+Initializing eigensolver data
+Computing 4 bands with 1e-07 tolerance
+Working in 3 dimensions.
+Grid size is 24 x 24 x 96.
+Solving for 4 bands at a time.
+Creating Maxwell data...
+Mesh size is 3.
+Lattice vectors:
+     (0.5, 0.866025, 0)
+     (0.5, -0.866025, 0)
+     (0, 0, 4)
+Cell volume = 3.4641
+Reciprocal lattice vectors (/ 2 pi):
+     (1, 0.57735, -0)
+     (1, -0.57735, 0)
+     (-0, 0, 0.25)
+Geometric objects:
+     block, center = (0,0,0)
+          size (1e+20,1e+20,0.761421)
+          axes (1,0,0), (0,1,0), (0,0,1)
+     cylinder, center = (0,0,0)
+          radius 0.196447, height 0.761421, axis (0, 0, 1)
+Geometric object tree has depth 1 and 10 object nodes (vs. 2 actual objects)
+Initializing epsilon function...
+Allocating fields...
+Solving for band polarization: zeven.
+Initializing fields to random numbers...
+1 k-points
+  Vector3<0.3333333333333333, 0.3333333333333333, 0.0>
+elapsed time for initialization: 0.06868910789489746
+solve_kpoint (0.333333,0.333333,0):
+zevenfreqs:, k index, k1, k2, k3, kmag/2pi, zeven band 1, zeven band 2, zeven band 3, zeven band 4
+Solving for bands 1 to 4...
+    near maximum in trace
+    linmin: converged after 7 iterations.
+    iteration    1: trace = 9.29792946807164 (194.247% change)
+    linmin: converged after 10 iterations.
+    iteration    2: trace = 1.075417713318973 (158.532% change)
+    linmin: converged after 6 iterations.
+    iteration    3: trace = 0.7956761583471285 (29.9014% change)
+    linmin: converged after 5 iterations.
+    iteration    4: trace = 0.7330539112083851 (8.19271% change)
+    linmin: converged after 4 iterations.
+    iteration    5: trace = 0.7070169879147777 (3.61606% change)
+    linmin: converged after 3 iterations.
+    iteration    6: trace = 0.6995674560044493 (1.05924% change)
+    linmin: converged after 4 iterations.
+    iteration    7: trace = 0.6979153755022456 (0.236437% change)
+    linmin: converged after 4 iterations.
+    iteration    8: trace = 0.6973021209560084 (0.0879081% change)
+    linmin: converged after 4 iterations.
+    iteration    9: trace = 0.6967439441884712 (0.0800801% change)
+    linmin: converged after 4 iterations.
+    iteration   10: trace = 0.6960740218760105 (0.0961967% change)
+    linmin: converged after 4 iterations.
+    iteration   11: trace = 0.6951928635263119 (0.12667% change)
+    linmin: converged after 4 iterations.
+    iteration   12: trace = 0.6942549816378094 (0.135001% change)
+    linmin: converged after 3 iterations.
+    iteration   13: trace = 0.6935941172940508 (0.0952358% change)
+    linmin: converged after 3 iterations.
+    iteration   14: trace = 0.6932986427802399 (0.0426096% change)
+    linmin: converged after 3 iterations.
+    iteration   15: trace = 0.6931803000502453 (0.017071% change)
+    linmin: converged after 3 iterations.
+    iteration   16: trace = 0.6931327995397601 (0.00685278% change)
+    linmin: converged after 2 iterations.
+    iteration   17: trace = 0.6931203217090066 (0.00180022% change)
+    linmin: converged after 2 iterations.
+    iteration   18: trace = 0.6931174102270808 (0.000420055% change)
+    linmin: converged after 2 iterations.
+    iteration   19: trace = 0.6931164029148436 (0.000145331% change)
+    linmin: converged after 2 iterations.
+    iteration   20: trace = 0.6931157737027913 (9.07802e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   21: trace = 0.6931152724575071 (7.23177e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   22: trace = 0.6931147752509997 (7.17351e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   23: trace = 0.6931142410355637 (7.70746e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   24: trace = 0.6931138507682642 (5.63064e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   25: trace = 0.6931137183932378 (1.90986e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   26: trace = 0.6931136704061459 (6.92341e-06% change)
+Finished solving for bands 1 to 4 after 26 iterations.
+zevenfreqs:, 1, 0.333333, 0.333333, 0, 0.666667, 0.328886, 0.368721, 0.368738, 0.559486
+elapsed time for k point: 10.523899555206299
+total elapsed time for run: 10.592702865600586
+done
+[FDTD-START] design=cand_v2_best | res=32 px/um | fcen=2.2727 | total_t=172.2
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+-----------
+Initializing structure...
+Padding z to even number of grid points.
+Halving computational cell along direction z
+Splitting into 10 chunks by voxels
+time for choose_chunkdivision = 0.00476599 s
+Working in 3D dimensions.
+Computational cell is 6.28125 x 6.28125 x 2.65625 with resolution 32
+     block, center = (0,0,0)
+          size (1e+20,1e+20,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (5.76,5.76,5.76)
+     cylinder, center = (-1.97,0.341214,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.8715,0.511822,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.77301,0.68243,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.67451,0.853038,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.57601,1.02365,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.4775,1.19425,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.379,1.36486,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.2805,1.53546,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.97,0,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     ...(+ 370 objects not shown)...
+time for set_epsilon = 2.03128 s
+-----------
+Meep progress: 0.015625/12.222222222222221 = 0.1% done in 4.5s, 3549.1s to go
+on time step 1 (time=0.015625), 4.54307 s/step
+Meep progress: 4.125/12.222222222222221 = 33.8% done in 8.6s, 16.8s to go
+on time step 264 (time=4.125), 0.0152395 s/step
+Meep progress: 8.234375/12.222222222222221 = 67.4% done in 12.6s, 6.1s to go
+on time step 527 (time=8.23438), 0.0152178 s/step
+run 0 finished at t = 12.234375 (783 timesteps)
+on time step 789 (time=12.3281), 0.0152739 s/step
+Meep progress: 3.890625/28.234375 = 13.8% done in 4.0s, 25.1s to go
+on time step 1038 (time=16.2188), 0.0160956 s/step
+Meep progress: 7.765625/28.234375 = 27.5% done in 8.0s, 21.1s to go
+on time step 1286 (time=20.0938), 0.0161355 s/step
+Meep progress: 11.65625/28.234375 = 41.3% done in 12.0s, 17.1s to go
+on time step 1535 (time=23.9844), 0.0160963 s/step
+Meep progress: 15.546875/28.234375 = 55.1% done in 16.0s, 13.1s to go
+on time step 1784 (time=27.875), 0.0160899 s/step
+harminv1:, frequency, imag. freq., Q, |amp|, amplitude, error
+harminv1:, 2.4056620918174496, -0.003399194588424958, 353.85766087197305, 2.064152555151375, 1.1150764393175592-1.7370464315661873i, 0.002575663259496+0.0i
+harminv1:, frequency, imag. freq., Q, |amp|, amplitude, error
+harminv1:, 2.38363088256465, -0.018591708036922682, 64.10467714506964, 5.369312794256178, -3.276363551689144-4.253817316214459i, 0.00016320235381419215+0.0i
+run 1 finished at t = 28.234375 (1807 timesteps)
+  [cand_v2_best] Decay progress:  10% completed
+on time step 2032 (time=31.75), 0.0161513 s/step
+Meep progress: 3.96875/44.234375 = 9.0% done in 4.0s, 40.6s to go
+on time step 2295 (time=35.8594), 0.0152476 s/step
+Meep progress: 8.078125/44.234375 = 18.3% done in 8.0s, 35.8s to go
+on time step 2558 (time=39.9688), 0.0152249 s/step
+Meep progress: 12.1875/44.234375 = 27.6% done in 12.0s, 31.6s to go
+on time step 2820 (time=44.0625), 0.0152894 s/step
+run 2 finished at t = 44.234375 (2831 timesteps)
+  [cand_v2_best] Decay progress:  20% completed
+on time step 3082 (time=48.1562), 0.0152808 s/step
+Meep progress: 4.109375/60.234375 = 6.8% done in 4.0s, 54.8s to go
+on time step 3345 (time=52.2656), 0.0152386 s/step
+Meep progress: 8.21875/60.234375 = 13.6% done in 8.0s, 50.7s to go
+on time step 3609 (time=56.3906), 0.0151981 s/step
+Meep progress: 12.328125/60.234375 = 20.5% done in 12.0s, 46.7s to go
+run 3 finished at t = 60.234375 (3855 timesteps)
+  [cand_v2_best] Decay progress:  30% completed
+on time step 3872 (time=60.5), 0.0152655 s/step
+Meep progress: 4.09375/76.234375 = 5.4% done in 4.0s, 70.6s to go
+on time step 4134 (time=64.5938), 0.015275 s/step
+Meep progress: 8.203125/76.234375 = 10.8% done in 8.0s, 66.4s to go
+on time step 4398 (time=68.7188), 0.015201 s/step
+Meep progress: 12.3125/76.234375 = 16.2% done in 12.0s, 62.4s to go
+on time step 4661 (time=72.8281), 0.0152372 s/step
+run 4 finished at t = 76.234375 (4879 timesteps)
+  [cand_v2_best] Decay progress:  40% completed
+on time step 4923 (time=76.9219), 0.0153088 s/step
+Meep progress: 4.109375/92.234375 = 4.5% done in 4.0s, 85.9s to go
+on time step 5187 (time=81.0469), 0.0151948 s/step
+Meep progress: 8.203125/92.234375 = 8.9% done in 8.0s, 82.0s to go
+on time step 5449 (time=85.1406), 0.0153007 s/step
+Meep progress: 12.296875/92.234375 = 13.3% done in 12.0s, 78.1s to go
+on time step 5711 (time=89.2344), 0.0152687 s/step
+run 5 finished at t = 92.234375 (5903 timesteps)
+  [cand_v2_best] Decay progress:  50% completed
+on time step 5974 (time=93.3438), 0.0152459 s/step
+Meep progress: 4.109375/108.234375 = 3.8% done in 4.0s, 101.6s to go
+on time step 6237 (time=97.4531), 0.0152617 s/step
+Meep progress: 8.21875/108.234375 = 7.6% done in 8.0s, 97.6s to go
+on time step 6500 (time=101.562), 0.015249 s/step
+Meep progress: 12.328125/108.234375 = 11.4% done in 12.0s, 93.6s to go
+on time step 6763 (time=105.672), 0.015262 s/step
+run 6 finished at t = 108.234375 (6927 timesteps)
+  [cand_v2_best] Decay progress:  60% completed
+on time step 7026 (time=109.781), 0.015225 s/step
+Meep progress: 4.09375/124.234375 = 3.3% done in 4.0s, 117.4s to go
+on time step 7289 (time=113.891), 0.0152519 s/step
+Meep progress: 8.203125/124.234375 = 6.6% done in 8.0s, 113.2s to go
+on time step 7552 (time=118), 0.0152368 s/step
+Meep progress: 12.3125/124.234375 = 9.9% done in 12.0s, 109.2s to go
+on time step 7814 (time=122.094), 0.015271 s/step
+run 7 finished at t = 124.234375 (7951 timesteps)
+  [cand_v2_best] Decay progress:  70% completed
+on time step 8077 (time=126.203), 0.0152417 s/step
+Meep progress: 4.109375/140.234375 = 2.9% done in 4.0s, 132.5s to go
+on time step 8340 (time=130.312), 0.015239 s/step
+Meep progress: 8.203125/140.234375 = 5.8% done in 8.0s, 128.8s to go
+on time step 8602 (time=134.406), 0.0152693 s/step
+Meep progress: 12.296875/140.234375 = 8.8% done in 12.0s, 124.9s to go
+on time step 8865 (time=138.516), 0.0152544 s/step
+run 8 finished at t = 140.234375 (8975 timesteps)
+  [cand_v2_best] Decay progress:  80% completed
+on time step 9127 (time=142.609), 0.0153057 s/step
+Meep progress: 4.09375/156.234375 = 2.6% done in 4.0s, 148.8s to go
+on time step 9388 (time=146.688), 0.015341 s/step
+Meep progress: 8.171875/156.234375 = 5.2% done in 8.0s, 145.2s to go
+on time step 9651 (time=150.797), 0.0152393 s/step
+Meep progress: 12.296875/156.234375 = 7.9% done in 12.0s, 140.7s to go
+on time step 9914 (time=154.906), 0.0152264 s/step
+run 9 finished at t = 156.234375 (9999 timesteps)
+  [cand_v2_best] Decay progress:  90% completed
+on time step 10176 (time=159), 0.0152757 s/step
+Meep progress: 4.09375/172.234375 = 2.4% done in 4.0s, 164.7s to go
+on time step 10439 (time=163.109), 0.0152271 s/step
+Meep progress: 8.203125/172.234375 = 4.8% done in 8.0s, 160.3s to go
+on time step 10702 (time=167.219), 0.0152509 s/step
+Meep progress: 12.3125/172.234375 = 7.1% done in 12.0s, 156.1s to go
+on time step 10965 (time=171.328), 0.0152635 s/step
+run 10 finished at t = 172.234375 (11023 timesteps)
+  [cand_v2_best] Decay progress: 100% completed
+[FDTD-DONE]  design=cand_v2_best | Q_ideal=353.9 | Vm=18.2114 | Q0/Q1=5.52 | Gamma=0.7730 | dLambda=3.84nm | time=3.11min
+Initializing eigensolver data
+Computing 4 bands with 1e-07 tolerance
+Working in 3 dimensions.
+Grid size is 24 x 24 x 96.
+Solving for 4 bands at a time.
+Creating Maxwell data...
+Mesh size is 3.
+Lattice vectors:
+     (0.5, 0.866025, 0)
+     (0.5, -0.866025, 0)
+     (0, 0, 4)
+Cell volume = 3.4641
+Reciprocal lattice vectors (/ 2 pi):
+     (1, 0.57735, -0)
+     (1, -0.57735, 0)
+     (-0, 0, 0.25)
+Geometric objects:
+     block, center = (0,0,0)
+          size (1e+20,1e+20,0.761421)
+          axes (1,0,0), (0,1,0), (0,0,1)
+     cylinder, center = (0,0,0)
+          radius 0.196447, height 0.761421, axis (0, 0, 1)
+Geometric object tree has depth 1 and 10 object nodes (vs. 2 actual objects)
+Initializing epsilon function...
+Allocating fields...
+Solving for band polarization: zeven.
+Initializing fields to random numbers...
+1 k-points
+  Vector3<0.3333333333333333, 0.3333333333333333, 0.0>
+elapsed time for initialization: 0.06103205680847168
+solve_kpoint (0.333333,0.333333,0):
+zevenfreqs:, k index, k1, k2, k3, kmag/2pi, zeven band 1, zeven band 2, zeven band 3, zeven band 4
+Solving for bands 1 to 4...
+    near maximum in trace
+    linmin: converged after 6 iterations.
+    iteration    1: trace = 9.670181156274801 (193.998% change)
+    linmin: converged after 11 iterations.
+    iteration    2: trace = 1.026264384069567 (161.622% change)
+    linmin: converged after 6 iterations.
+    iteration    3: trace = 0.7989036381738415 (24.914% change)
+    linmin: converged after 5 iterations.
+    iteration    4: trace = 0.7299721912830188 (9.01727% change)
+    linmin: converged after 4 iterations.
+    iteration    5: trace = 0.7034648143294125 (3.69844% change)
+    linmin: converged after 3 iterations.
+    iteration    6: trace = 0.6973299352385065 (0.875914% change)
+    linmin: converged after 4 iterations.
+    iteration    7: trace = 0.6957254186398754 (0.230359% change)
+    linmin: converged after 4 iterations.
+    iteration    8: trace = 0.6952748096647799 (0.0647892% change)
+    linmin: converged after 4 iterations.
+    iteration    9: trace = 0.694939108514768 (0.0482949% change)
+    linmin: converged after 4 iterations.
+    iteration   10: trace = 0.6945242602200402 (0.0597135% change)
+    linmin: converged after 4 iterations.
+    iteration   11: trace = 0.6940212447445977 (0.0724521% change)
+    linmin: converged after 4 iterations.
+    iteration   12: trace = 0.6935350576241969 (0.0700782% change)
+    linmin: converged after 3 iterations.
+    iteration   13: trace = 0.6932496995530881 (0.0411539% change)
+    linmin: converged after 3 iterations.
+    iteration   14: trace = 0.6931600542658261 (0.012932% change)
+    linmin: converged after 2 iterations.
+    iteration   15: trace = 0.6931270720700983 (0.00475835% change)
+    linmin: converged after 2 iterations.
+    iteration   16: trace = 0.6931110635091884 (0.00230964% change)
+    linmin: converged after 2 iterations.
+    iteration   17: trace = 0.6931066812457324 (0.000632262% change)
+    linmin: converged after 2 iterations.
+    iteration   18: trace = 0.6931056053676994 (0.000155226% change)
+    linmin: converged after 2 iterations.
+    iteration   19: trace = 0.6931052367991967 (5.31764e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   20: trace = 0.6931050693015028 (2.41663e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   21: trace = 0.6931049946206749 (1.07748e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   22: trace = 0.6931049044166703 (1.30145e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   23: trace = 0.6931047832730151 (1.74784e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   24: trace = 0.693104667312197 (1.67306e-05% change)
+    linmin: converged after 2 iterations.
+    iteration   25: trace = 0.6931046080627238 (8.54842e-06% change)
+Finished solving for bands 1 to 4 after 25 iterations.
+zevenfreqs:, 1, 0.333333, 0.333333, 0, 0.666667, 0.328886, 0.368721, 0.368738, 0.559478
+elapsed time for k point: 8.834246158599854
+total elapsed time for run: 8.89537787437439
+done
+[FDTD-START] design=cand_v2_best | res=40 px/um | fcen=2.2727 | total_t=172.2
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+-----------
+Initializing structure...
+Halving computational cell along direction z
+Splitting into 10 chunks by voxels
+time for choose_chunkdivision = 0.00491214 s
+Working in 3D dimensions.
+Computational cell is 6.275 x 6.275 x 2.65 with resolution 40
+     block, center = (0,0,0)
+          size (1e+20,1e+20,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (5.76,5.76,5.76)
+     cylinder, center = (-1.97,0.341214,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.8715,0.511822,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.77301,0.68243,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.67451,0.853038,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.57601,1.02365,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.4775,1.19425,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.379,1.36486,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.2805,1.53546,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     cylinder, center = (-1.97,0,0)
+          radius 0.0387, height 0.15, axis (0, 0, 1)
+          dielectric constant epsilon diagonal = (1,1,1)
+     ...(+ 370 objects not shown)...
+time for set_epsilon = 3.63972 s
+-----------
+Meep progress: 0.0125/12.222222222222221 = 0.1% done in 7.0s, 6846.5s to go
+on time step 1 (time=0.0125), 7.0093 s/step
+Meep progress: 1.7750000000000001/12.222222222222221 = 14.5% done in 11.0s, 64.9s to go
+on time step 142 (time=1.775), 0.028437 s/step
+Meep progress: 3.5375/12.222222222222221 = 28.9% done in 15.0s, 36.9s to go
+on time step 283 (time=3.5375), 0.0285225 s/step
+Meep progress: 5.300000000000001/12.222222222222221 = 43.4% done in 19.0s, 24.9s to go
+on time step 424 (time=5.3), 0.028392 s/step
+Meep progress: 7.0625/12.222222222222221 = 57.8% done in 23.1s, 16.8s to go
+on time step 565 (time=7.0625), 0.0285034 s/step
+Meep progress: 8.825000000000001/12.222222222222221 = 72.2% done in 27.1s, 10.4s to go
+on time step 706 (time=8.825), 0.0283922 s/step
+Meep progress: 10.5875/12.222222222222221 = 86.6% done in 31.1s, 4.8s to go
+on time step 847 (time=10.5875), 0.0285011 s/step
+run 0 finished at t = 12.225000000000001 (978 timesteps)
+on time step 988 (time=12.35), 0.0285037 s/step
+Meep progress: 1.7249996185302745/28.225000381469727 = 6.1% done in 4.0s, 61.9s to go
+on time step 1125 (time=14.0625), 0.0292319 s/step
+Meep progress: 3.424999618530274/28.225000381469727 = 12.1% done in 8.1s, 58.3s to go
+on time step 1261 (time=15.7625), 0.0295572 s/step
+Meep progress: 5.137499618530274/28.225000381469727 = 18.2% done in 12.1s, 54.2s to go
+on time step 1398 (time=17.475), 0.0292404 s/step
+Meep progress: 6.849999618530273/28.225000381469727 = 24.3% done in 16.1s, 50.2s to go
+on time step 1535 (time=19.1875), 0.0293135 s/step
+Meep progress: 8.562499618530275/28.225000381469727 = 30.3% done in 20.1s, 46.1s to go
+on time step 1673 (time=20.9125), 0.0291692 s/step
+Meep progress: 10.287499618530276/28.225000381469727 = 36.4% done in 24.1s, 42.0s to go
+on time step 1811 (time=22.6375), 0.0291178 s/step
+Meep progress: 11.999999618530275/28.225000381469727 = 42.5% done in 28.1s, 38.0s to go
+on time step 1948 (time=24.35), 0.0294108 s/step
+Meep progress: 13.712499618530273/28.225000381469727 = 48.6% done in 32.1s, 34.0s to go
+on time step 2085 (time=26.0625), 0.0292021 s/step
+Meep progress: 15.424999618530276/28.225000381469727 = 54.7% done in 36.1s, 30.0s to go
+on time step 2222 (time=27.775), 0.0292483 s/step
+harminv1:, frequency, imag. freq., Q, |amp|, amplitude, error
+harminv1:, 2.1170992121785934, -0.018727124932561835, 56.52493962107024, 1.5010895187155062, 0.31149331474966124-1.4684146751050327i, 0.0005177783286275071+0.0i
+harminv1:, 2.291785444958142, -0.00045246410465584375, 2532.5605074255946, 68.82111244781237, 12.50748770219625+67.67501954143674i, 8.968088185043421e-05+0.0i
+harminv1:, frequency, imag. freq., Q, |amp|, amplitude, error
+harminv1:, 2.3216456151976166, -0.005875521876025102, 197.56931079356752, 9.742017061587655, -1.2066426990179604+9.667001077126846i, 8.741803703041268e-05+0.0i
+run 1 finished at t = 28.225 (2258 timesteps)
+  [cand_v2_best] Decay progress:  10% completed
+on time step 2353 (time=29.4125), 0.0305809 s/step
+Meep progress: 1.7374996185302756/44.22500038146973 = 3.9% done in 4.0s, 97.9s to go
+on time step 2493 (time=31.1625), 0.0285944 s/step
+Meep progress: 3.4874996185302756/44.22500038146973 = 7.9% done in 8.0s, 93.5s to go
+on time step 2634 (time=32.925), 0.0284578 s/step
+Meep progress: 5.249999618530275/44.22500038146973 = 11.9% done in 12.0s, 89.2s to go
+on time step 2775 (time=34.6875), 0.0284856 s/step
+Meep progress: 7.012499618530278/44.22500038146973 = 15.9% done in 16.0s, 85.1s to go
+on time step 2916 (time=36.45), 0.0283959 s/step
+Meep progress: 8.787499618530276/44.22500038146973 = 19.9% done in 20.1s, 80.9s to go
+on time step 3057 (time=38.2125), 0.0283806 s/step
+Meep progress: 10.54999961853028/44.22500038146973 = 23.9% done in 24.1s, 76.8s to go
+on time step 3198 (time=39.975), 0.0284252 s/step
+Meep progress: 12.312499618530275/44.22500038146973 = 27.8% done in 28.1s, 72.8s to go
+on time step 3340 (time=41.75), 0.0283675 s/step
+Meep progress: 14.074999618530278/44.22500038146973 = 31.8% done in 32.1s, 68.7s to go
+on time step 3481 (time=43.5125), 0.0284765 s/step
+Meep progress: 15.837499618530273/44.22500038146973 = 35.8% done in 36.1s, 64.7s to go
+run 2 finished at t = 44.237500000000004 (3539 timesteps)
+  [cand_v2_best] Decay progress:  20% completed
+on time step 3622 (time=45.275), 0.0284997 s/step
+Meep progress: 1.7625007629394531/60.23749923706055 = 2.9% done in 4.0s, 132.9s to go
+on time step 3763 (time=47.0375), 0.0283737 s/step
+Meep progress: 3.525000762939456/60.23749923706055 = 5.9% done in 8.0s, 129.0s to go
+on time step 3903 (time=48.7875), 0.0286056 s/step
+Meep progress: 5.287500762939459/60.23749923706055 = 8.8% done in 12.1s, 125.3s to go
+on time step 4043 (time=50.5375), 0.0286537 s/step
+Meep progress: 7.037500762939459/60.23749923706055 = 11.7% done in 16.1s, 121.4s to go
+on time step 4184 (time=52.3), 0.0283875 s/step
+Meep progress: 8.800000762939455/60.23749923706055 = 14.6% done in 20.1s, 117.3s to go
+on time step 4325 (time=54.0625), 0.0284491 s/step
+Meep progress: 10.562500762939457/60.23749923706055 = 17.5% done in 24.1s, 113.2s to go
+on time step 4466 (time=55.825), 0.0284502 s/step
+Meep progress: 12.325000762939453/60.23749923706055 = 20.5% done in 28.1s, 109.2s to go
+on time step 4607 (time=57.5875), 0.028438 s/step
+Meep progress: 14.087500762939456/60.23749923706055 = 23.4% done in 32.1s, 105.1s to go
+on time step 4749 (time=59.3625), 0.0283408 s/step
+Meep progress: 15.862500762939455/60.23749923706055 = 26.3% done in 36.1s, 101.0s to go
+run 3 finished at t = 60.237500000000004 (4819 timesteps)
+  [cand_v2_best] Decay progress:  30% completed
+on time step 4890 (time=61.125), 0.0284294 s/step
+Meep progress: 1.775000762939456/76.23749923706055 = 2.3% done in 4.0s, 169.0s to go
+on time step 5032 (time=62.9), 0.028357 s/step
+Meep progress: 3.537500762939459/76.23749923706055 = 4.6% done in 8.0s, 165.0s to go
+on time step 5173 (time=64.6625), 0.0284017 s/step
+Meep progress: 5.300000762939462/76.23749923706055 = 7.0% done in 12.0s, 161.2s to go
+on time step 5314 (time=66.425), 0.0284385 s/step
+Meep progress: 7.06250076293945/76.23749923706055 = 9.3% done in 16.0s, 157.1s to go
+on time step 5455 (time=68.1875), 0.0283801 s/step
+Meep progress: 8.837500762939456/76.23749923706055 = 11.6% done in 20.1s, 153.1s to go
+on time step 5597 (time=69.9625), 0.0283467 s/step
+Meep progress: 10.612500762939462/76.23749923706055 = 13.9% done in 24.1s, 149.0s to go
+on time step 5738 (time=71.725), 0.0284373 s/step
+Meep progress: 12.37500076293945/76.23749923706055 = 16.2% done in 28.1s, 145.1s to go
+on time step 5880 (time=73.5), 0.0283589 s/step
+Meep progress: 14.150000762939456/76.23749923706055 = 18.6% done in 32.1s, 141.0s to go
+on time step 6022 (time=75.275), 0.0283462 s/step
+Meep progress: 15.912500762939459/76.23749923706055 = 20.9% done in 36.1s, 137.0s to go
+run 4 finished at t = 76.2375 (6099 timesteps)
+  [cand_v2_best] Decay progress:  40% completed
+on time step 6164 (time=77.05), 0.028351 s/step
+Meep progress: 1.7624969482421875/92.23750305175781 = 1.9% done in 4.0s, 205.5s to go
+on time step 6305 (time=78.8125), 0.0283999 s/step
+Meep progress: 3.537496948242193/92.23750305175781 = 3.8% done in 8.0s, 201.2s to go
+on time step 6447 (time=80.5875), 0.0283544 s/step
+Meep progress: 5.299996948242196/92.23750305175781 = 5.7% done in 12.0s, 197.3s to go
+on time step 6588 (time=82.35), 0.0284203 s/step
+Meep progress: 7.062496948242199/92.23750305175781 = 7.7% done in 16.0s, 193.5s to go
+on time step 6729 (time=84.1125), 0.0283784 s/step
+Meep progress: 8.83749694824219/92.23750305175781 = 9.6% done in 20.1s, 189.3s to go
+on time step 6870 (time=85.875), 0.0284255 s/step
+Meep progress: 10.599996948242193/92.23750305175781 = 11.5% done in 24.1s, 185.4s to go
+on time step 7011 (time=87.6375), 0.028416 s/step
+Meep progress: 12.362496948242196/92.23750305175781 = 13.4% done in 28.1s, 181.4s to go
+on time step 7152 (time=89.4), 0.0283769 s/step
+Meep progress: 14.124996948242199/92.23750305175781 = 15.3% done in 32.1s, 177.4s to go
+on time step 7293 (time=91.1625), 0.0284321 s/step
+Meep progress: 15.887496948242188/92.23750305175781 = 17.2% done in 36.1s, 173.4s to go
+run 5 finished at t = 92.23750000000001 (7379 timesteps)
+  [cand_v2_best] Decay progress:  50% completed
+on time step 7435 (time=92.9375), 0.0283524 s/step
+Meep progress: 1.7624969482421875/108.23750305175781 = 1.6% done in 4.0s, 241.7s to go
+on time step 7576 (time=94.7), 0.0284259 s/step
+Meep progress: 3.5249969482421903/108.23750305175781 = 3.3% done in 8.0s, 238.2s to go
+on time step 7717 (time=96.4625), 0.0284484 s/step
+Meep progress: 5.287496948242193/108.23750305175781 = 4.9% done in 12.0s, 234.4s to go
+on time step 7858 (time=98.225), 0.0285135 s/step
+Meep progress: 7.062496948242199/108.23750305175781 = 6.5% done in 16.1s, 230.1s to go
+on time step 8000 (time=100), 0.0283673 s/step
+Meep progress: 8.824996948242188/108.23750305175781 = 8.2% done in 20.1s, 226.2s to go
+on time step 8141 (time=101.763), 0.0284351 s/step
+Meep progress: 10.58749694824219/108.23750305175781 = 9.8% done in 24.1s, 222.1s to go
+on time step 8282 (time=103.525), 0.0284137 s/step
+Meep progress: 12.349996948242193/108.23750305175781 = 11.4% done in 28.1s, 218.1s to go
+on time step 8423 (time=105.288), 0.0284282 s/step
+Meep progress: 14.112496948242196/108.23750305175781 = 13.0% done in 32.1s, 214.1s to go
+on time step 8564 (time=107.05), 0.0283754 s/step
+Meep progress: 15.887496948242188/108.23750305175781 = 14.7% done in 36.1s, 210.0s to go
+run 6 finished at t = 108.23750000000001 (8659 timesteps)
+  [cand_v2_best] Decay progress:  60% completed
+on time step 8705 (time=108.812), 0.0284138 s/step
+Meep progress: 1.7624969482421875/124.23750305175781 = 1.4% done in 4.0s, 278.2s to go
+on time step 8846 (time=110.575), 0.0284404 s/step
+Meep progress: 3.5249969482421903/124.23750305175781 = 2.8% done in 8.0s, 274.4s to go
+on time step 8988 (time=112.35), 0.0283605 s/step
+Meep progress: 5.299996948242196/124.23750305175781 = 4.3% done in 12.0s, 270.1s to go
+on time step 9130 (time=114.125), 0.0283598 s/step
+Meep progress: 7.062496948242199/124.23750305175781 = 5.7% done in 16.0s, 266.2s to go
+on time step 9271 (time=115.888), 0.0284315 s/step
+Meep progress: 8.824996948242188/124.23750305175781 = 7.1% done in 20.1s, 262.3s to go
+on time step 9412 (time=117.65), 0.0284569 s/step
+Meep progress: 10.58749694824219/124.23750305175781 = 8.5% done in 24.1s, 258.3s to go
+on time step 9553 (time=119.413), 0.0284321 s/step
+Meep progress: 12.349996948242193/124.23750305175781 = 9.9% done in 28.1s, 254.3s to go
+on time step 9694 (time=121.175), 0.0284258 s/step
+Meep progress: 14.112496948242196/124.23750305175781 = 11.4% done in 32.1s, 250.4s to go
+on time step 9835 (time=122.938), 0.028551 s/step
+Meep progress: 15.874996948242199/124.23750305175781 = 12.8% done in 36.1s, 246.5s to go
+run 7 finished at t = 124.23750000000001 (9939 timesteps)
+  [cand_v2_best] Decay progress:  70% completed
+on time step 9976 (time=124.7), 0.0284476 s/step
+Meep progress: 1.7624969482421875/140.2375030517578 = 1.3% done in 4.0s, 314.5s to go
+on time step 10117 (time=126.463), 0.0283754 s/step
+Meep progress: 3.5249969482421903/140.2375030517578 = 2.5% done in 8.0s, 310.8s to go
+on time step 10258 (time=128.225), 0.0284432 s/step
+Meep progress: 5.287496948242193/140.2375030517578 = 3.8% done in 12.0s, 307.0s to go
+on time step 10399 (time=129.988), 0.0284657 s/step
+Meep progress: 7.062496948242199/140.2375030517578 = 5.0% done in 16.1s, 302.8s to go
+on time step 10540 (time=131.75), 0.0283999 s/step
+Meep progress: 8.824996948242188/140.2375030517578 = 6.3% done in 20.1s, 298.9s to go
+on time step 10681 (time=133.513), 0.0284883 s/step
+Meep progress: 10.587496948242205/140.2375030517578 = 7.5% done in 24.1s, 295.0s to go
+on time step 10822 (time=135.275), 0.0284382 s/step
+Meep progress: 12.349996948242193/140.2375030517578 = 8.8% done in 28.1s, 290.9s to go
+on time step 10963 (time=137.037), 0.0283954 s/step
+Meep progress: 14.112496948242182/140.2375030517578 = 10.1% done in 32.1s, 286.9s to go
+on time step 11104 (time=138.8), 0.0284631 s/step
+Meep progress: 15.874996948242199/140.2375030517578 = 11.3% done in 36.1s, 282.9s to go
+run 8 finished at t = 140.2375 (11219 timesteps)
+  [cand_v2_best] Decay progress:  80% completed
+on time step 11245 (time=140.562), 0.028407 s/step
+Meep progress: 1.7624969482421875/156.2375030517578 = 1.1% done in 4.0s, 351.6s to go
+on time step 11386 (time=142.325), 0.028462 s/step
+Meep progress: 3.5249969482422046/156.2375030517578 = 2.3% done in 8.0s, 347.1s to go
+on time step 11528 (time=144.1), 0.0283631 s/step
+Meep progress: 5.287496948242193/156.2375030517578 = 3.4% done in 12.0s, 343.0s to go
+on time step 11669 (time=145.863), 0.028377 s/step
+Meep progress: 7.049996948242182/156.2375030517578 = 4.5% done in 16.0s, 339.1s to go
+on time step 11810 (time=147.625), 0.0284518 s/step
+Meep progress: 8.812496948242199/156.2375030517578 = 5.6% done in 20.0s, 335.3s to go
+on time step 11951 (time=149.388), 0.0284868 s/step
+Meep progress: 10.574996948242188/156.2375030517578 = 6.8% done in 24.0s, 331.2s to go
+on time step 12092 (time=151.15), 0.0283901 s/step
+Meep progress: 12.337496948242205/156.2375030517578 = 7.9% done in 28.1s, 327.3s to go
+on time step 12233 (time=152.912), 0.0284828 s/step
+Meep progress: 14.099996948242193/156.2375030517578 = 9.0% done in 32.1s, 323.2s to go
+on time step 12374 (time=154.675), 0.0283877 s/step
+Meep progress: 15.874996948242199/156.2375030517578 = 10.2% done in 36.1s, 319.1s to go
+run 9 finished at t = 156.2375 (12499 timesteps)
+  [cand_v2_best] Decay progress:  90% completed
+on time step 12515 (time=156.438), 0.0285011 s/step
+Meep progress: 1.7624969482421875/172.2375030517578 = 1.0% done in 4.0s, 388.8s to go
+on time step 12657 (time=158.213), 0.0283582 s/step
+Meep progress: 3.5249969482422046/172.2375030517578 = 2.0% done in 8.0s, 384.7s to go
+on time step 12798 (time=159.975), 0.0284838 s/step
+Meep progress: 5.287496948242193/172.2375030517578 = 3.1% done in 12.1s, 380.7s to go
+on time step 12939 (time=161.738), 0.028491 s/step
+Meep progress: 7.062496948242199/172.2375030517578 = 4.1% done in 16.1s, 376.2s to go
+on time step 13080 (time=163.5), 0.0283869 s/step
+Meep progress: 8.824996948242188/172.2375030517578 = 5.1% done in 20.1s, 372.1s to go
+on time step 13221 (time=165.263), 0.0283889 s/step
+Meep progress: 10.587496948242205/172.2375030517578 = 6.1% done in 24.1s, 368.0s to go
+on time step 13362 (time=167.025), 0.0284351 s/step
+Meep progress: 12.349996948242193/172.2375030517578 = 7.2% done in 28.1s, 363.9s to go
+on time step 13503 (time=168.788), 0.0284087 s/step
+Meep progress: 14.11249694824221/172.2375030517578 = 8.2% done in 32.1s, 359.8s to go
+on time step 13645 (time=170.562), 0.0283376 s/step
+Meep progress: 15.887496948242188/172.2375030517578 = 9.2% done in 36.1s, 355.5s to go
+run 10 finished at t = 172.2375 (13779 timesteps)
+  [cand_v2_best] Decay progress: 100% completed
+[FDTD-DONE]  design=cand_v2_best | Q_ideal=2532.6 | Vm=6.1426 | Q0/Q1=12.82 | Gamma=0.7815 | dLambda=5.61nm | time=6.88min
+[CONVERGENCE] Saved 3 rows to /home/utlab/noguchi/sims_runs/20261030-07-eat-fdtd-validation-harness/results/summary.csv
+
+Elapsed run time = 671.2834 s

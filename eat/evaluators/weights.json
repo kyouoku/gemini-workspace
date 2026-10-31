@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.1",
+  "weighting_rule": "top5_inv_sq_err_capped0.5_shrunk50pct_uniform",
+  "outlier_rejection": {
+    "enabled": true,
+    "method": "robust_zscore_mad_floor",
+    "z_threshold": 2.5,
+    "min_evaluators_preserved": 3,
+    "reweight_sum": 1.0
+  },
+  "n_train_designs": 6,
+  "n_holdout_designs": 3,
+  "train_design_ids": [
+    "cand_v2_best",
+    "iter1_gaussian_v1",
+    "iter2_wide_barrier",
+    "unperturbed_a172",
+    "unperturbed_a197",
+    "env_var_steep_p260"
+  ],
+  "holdout_design_ids": [
+    "iter2_compact_v2",
+    "env_var_soft_p195",
+    "cand_v2_perturbed_3nm"
+  ],
+  "weights": {
+    "Q_ideal": {
+      "eat_eval_official": 0.329225,
+      "evaluator_e1_fdfd": 0.0,
+      "evaluator_e2_coupled_mode": 0.0,
+      "evaluator_e3_perturbation": 0.107969,
+      "evaluator_e4_gauss_bragg": 0.35,
+      "evaluator_e5_multiscattering": 0.10685,
+      "evaluator_e6_regression": 0.105956
+    },
+    "Vm": {
+      "eat_eval_official": 0.165331,
+      "evaluator_e1_fdfd": 0.158472,
+      "evaluator_e2_coupled_mode": 0.17536,
+      "evaluator_e3_perturbation": 0.35,
+      "evaluator_e4_gauss_bragg": 0.150836,
+      "evaluator_e5_multiscattering": 0.0,
+      "evaluator_e6_regression": 0.0
+    },
+    "Q0_over_Q1": {
+      "eat_eval_official": 0.234423,
+      "evaluator_e1_fdfd": 0.157546,
+      "evaluator_e2_coupled_mode": 0.187539,
+      "evaluator_e3_perturbation": 0.0,
+      "evaluator_e4_gauss_bragg": 0.239274,
+      "evaluator_e5_multiscattering": 0.0,
+      "evaluator_e6_regression": 0.181219
+    },
+    "Gamma": {
+      "eat_eval_official": 0.162571,
+      "evaluator_e1_fdfd": 0.0,
+      "evaluator_e2_coupled_mode": 0.0,
+      "evaluator_e3_perturbation": 0.251262,
+      "evaluator_e4_gauss_bragg": 0.255437,
+      "evaluator_e5_multiscattering": 0.158978,
+      "evaluator_e6_regression": 0.171752
+    },
+    "delta_lambda": {
+      "eat_eval_official": 0.204767,
+      "evaluator_e1_fdfd": 0.0,
+      "evaluator_e2_coupled_mode": 0.0,
+      "evaluator_e3_perturbation": 0.203869,
+      "evaluator_e4_gauss_bragg": 0.192135,
+      "evaluator_e5_multiscattering": 0.181722,
+      "evaluator_e6_regression": 0.217507
+    }
+  }
+}

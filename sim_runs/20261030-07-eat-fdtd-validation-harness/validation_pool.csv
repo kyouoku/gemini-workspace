@@ -1,0 +1,11 @@
+design_id,source,a_nm,r0_nm,t_nm,n_holes,holdout,Q_ideal_fdtd,Vm_fdtd,Q0_over_Q1_fdtd,Gamma_fdtd,delta_lambda_fdtd,fdtd_resolution,fdtd_runtime_min,notes
+cand_v2_best,eat/candidate/cavity_design.py,197.0,38.7,150.0,379,False,353.86,18.2114,5.52,0.773,3.842,32,3.071,"Current best super-Gaussian chirp v2 (A=200, sd=655, p=2.30)"
+iter1_gaussian_v1,eat/log/iter_1,192.0,38.0,150.0,385,False,25.0,3.8334,1.0,0.7121,18.0,32,3.093,"Iteration 1 Gaussian chirp baseline (A=145, sd=520, p=2.00)"
+iter2_compact_v2,eat/log/iter_2,197.0,38.5,150.0,379,True,5456.29,18.756,70.11,0.7934,15.787,32,3.069,"Iteration 2 pre-tuned compact envelope (A=165, sd=560, p=2.20)"
+iter2_wide_barrier,eat/log/iter_2,195.0,39.0,150.0,379,False,690.03,27.5654,1.196,0.7127,24.882,32,3.053,"Iteration 2 wide-barrier exploration (A=185, sd=640, p=2.25)"
+unperturbed_a172,baseline_unperturbed_a172,172.0,36.0,150.0,499,False,147.09,20.7099,2.868,0.602,33.121,32,3.061,Unperturbed triangular lattice at lower band-edge a=172nm
+unperturbed_a197,baseline_unperturbed_a197,197.0,38.7,150.0,379,False,756.3,25.1123,1.263,0.8067,15.696,32,3.112,Unperturbed triangular lattice at best pitch a=197nm
+env_var_steep_p260,envelope_variant_p260_sd680,197.0,38.7,150.0,379,False,440.42,23.0579,3.565,0.7027,21.551,32,3.079,"Envelope variant with steeper super-Gaussian wall (p=2.60, sd=680nm)"
+env_var_soft_p195,envelope_variant_p195_sd620,197.0,38.7,150.0,379,True,607.26,27.2638,25.0,0.7846,18.0,32,3.12,"Envelope variant with softer restoring profile (p=1.95, sd=620nm)"
+cand_v2_perturbed_3nm,cand_v2_perturbed_sigma3nm_s301,197.0,38.7,150.0,379,True,313.31,20.5523,1.498,0.7899,25.092,32,3.078,Representative sigma=3.0nm disorder realization (seed=301) on cand_v2_best
+cand_v2_best,eat/candidate/cavity_design.py,197.0,38.7,150.0,379,False,353.86,18.2114,5.52,0.773,3.842,32,2.505,"Current best super-Gaussian chirp v2 (A=200, sd=655, p=2.30) | Q_robust(sigma=3nm,n=3)=655.3"

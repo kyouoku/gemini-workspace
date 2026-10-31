@@ -1,6 +1,6 @@
 # プロジェクト進行管理 TODO リスト（TODO.md）
 
-> **最終更新**: `2026-10-27 22:30 JST` （更新担当: `antigravity`）  
+> **最終更新**: `2026-10-30 20:15 JST` （更新担当: `antigravity`）  
 > **運用ルール**: 本ファイルのフラグ更新は小型LLMエージェントが [`FLAG_MANAGEMENT.md`](./FLAG_MANAGEMENT.md) の手順に従って行う。タスク単体の実行状態の一次情報（正）は、ミュー系統が `tasks/{ready,doing,done}/*.yaml` ＋ `outputs/<タスク名>/`、人間計算系統が `human_tasks/{ready,doing,done}/*.yaml` ＋ `sim_runs/<タスク名>/` である（※旧 InGaAsP 1550 nm・ボウタイ前提のタスク `01`〜`11` および `01-human`〜`08-human` はすべて各 `archive/` へ退避済み）。
 
 ---
@@ -36,7 +36,8 @@
 | フェーズ | 位置づけ・目標 | 課題数 | `G:生成` 完了 | `A4:検収` 完了 | `H:計算` 完了 | `A5:昇格` (完遂) | フェーズ状態 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **基盤 (Setup)** | 資料ダイジェスト化・GaN目標数値仕様策定・旧タスク退避 | 7 | — | — | — | **7 / 7** | 🟩 **完了 (`research_policy.md` rev3・旧タスクArchive済)** |
-| **P0 (構造・手法・戦略の多角的考察)** | GaN新構造の目標適合性監査・ロバスト勾配最適化設計・3ヶ月開発ストーリー構築 | 3 | **0 / 3** | 0 / 3 | 0 / 3 | **0 / 3** | 🟧 **Gタスク3件起票済 (`12`〜`14` 実行待ち)** |
+| **P0 (構造・手法・戦略の多角的考察)** | GaN新構造の目標適合性監査・ロバスト勾配最適化設計・3ヶ月開発ストーリー構築 | 3 | **3 / 3** | 0 / 3 | 0 / 3 | **0 / 3** | 🟨 **Gタスク3件完了 (`12`〜`14` A-4検収待ち)** |
+| **EAT (アンサンブル評価機・FDTD検証)** | 多角的サロゲート評価機（E1〜E6）構築と 3D FDTD 実測検証接地 | 7 | **7 / 7** | **7 / 7** | 0 / 1 | **6 / 7** | 🟦 **FDTD検証ハーネス実走待ち (`07-human`)** |
 | **P1 (GaN基準モデル・初期構造検証)** | P0の考察に基づくGaN ($\lambda_0=440\text{ nm}$) 本命構造と従来構造の初期FDTD/MPB検証 | 3 | **0 / 3** | 0 / 3 | 0 / 3 | **0 / 3** | ⬜ **未起票 (タスク `12`〜`14` 完了後に起票)** |
 | **P2 (ロバスト勾配最適化の実装・適用)** | 均一孔径・ノイズ注入型穴位置勾配最適化による $Q_{\text{ideal}}, V_m, Q_0/Q_1, \Gamma_{\text{GaN}}$ 実証 | 3 | **0 / 3** | 0 / 3 | 0 / 3 | **0 / 3** | ⬜ **未着手 (P1 完了後)** |
 | **P3 (加工誤差・下地基板ロバスト性実証)** | $\sigma=3\text{–}5\text{ nm}$ モンテカルロ＆下地（`Sac_t` / サファイア）耐性の従来構造比較総括 | 3 | **0 / 3** | 0 / 3 | 0 / 3 | **0 / 3** | ⬜ **未着手 (P2 完了後)** |
@@ -47,17 +48,17 @@
 ## 2. ネクストアクション・キュー（今すぐ誰が何をすべきか）
 
 <!-- TODO-NEXT-ACTIONS-START -->
-### 🔄 ミュー (Muse) / 小型LLMエージェントのアクション（最優先）
-- [ ] **[新規Gタスク3件のバンドル化 / 回収]** `tasks/ready/` に起票された GaN 短波長マイクロ発振器向けの多角的考察・設計タスク3件（`20261027-12`〜`14`）について、Drive 入力バンドルを作成（またはユーザーの Gemini 実行結果を回収・分割・検証）し、`outputs/<タスク名>/` への格納と `tasks/done/` への移動を行う。
-- [ ] **[フラグ同期]** タスク状態に変化があれば、`FLAG_MANAGEMENT.md` に従って本 `TODO.md` のチェックボックスとサマリー表を更新する。
+### 🔄 ミュー (Muse) / 小型LLMエージェントのアクション
+- [x] **[新規Gタスク3件の回収完了]** `tasks/ready/` に起票された GaN 短波長マイクロ発振器向けの多角的考察・設計タスク3件（`20261027-12`〜`14`）について、成果物を `outputs/<タスク名>/` へ格納し `tasks/done/` へ移動完了。
+- [x] **[EAT サロゲート評価機群（E1〜E6）および検証ハーネス（E7）の格納完了]** `tasks/done/20261030-01`〜`07` へ格納完了。
 
 ### 👤 人間 (User) のアクション
-- [ ] **[Web版 Gemini 実行（タスク 12〜14）]** `tasks/ready/20261027-12-*.yaml` 〜 `14-*.yaml`（または Drive の入力バンドル）を Gemini で実行し、構造監査・新構造考案（タスク12）、ロバスト勾配最適化理論＆プロトタイプ（タスク13）、3ヶ月開発ストーリー＆キラーフィギュア設計（タスク14）の出力を取得する。
+- [x] **[EAT FDTD検証ハーネス実走 (`20261030-07-human`)]** HP Z840 の `pmp` 環境にて 3D FDTD 実測（解像度収束確認、検証プール9件、Q_robust実測）および Antigravity による手順5比較器実行を完了し、`validation_pool.csv` と `weights.json` を取得完了。
 
 ### 🤖 Antigravity のアクション
-- [x] **[旧タスク一括アーカイブ完了]** 旧前提（InGaAsP 1550 nm・ボウタイ特異点）のミュータスク11件（`01`〜`11`）を `tasks/archive/` へ、人間タスク8件（`01-human`〜`08-human`）を `human_tasks/archive/` へ、対応する旧出力・実行フォルダを `outputs/archive/` および `sim_runs/archive/` へ整理完了。
-- [x] **[GaN 440 nm 多角的考察・強化用の新規ミュータスク3件起票完了]** `tasks/ready/20261027-12`〜`14` および提出用空フォルダ `outputs/20261027-12`〜`14` を作成完了。
-- [ ] **[A-4 検収・統合]** タスク `12`〜`14` の完了後、提案された新構造・ロバスト勾配最適化プロトタイプ・開発ストーリーを検収し、`research_policy.md` への統合と次フェーズ（P1 本番シミュレーション）タスクの起票を行う。
+- [x] **[EAT 検証ハーネス A-4 検収・配備完了]** 実行ファイル（`run.py`, `designs_pool.py`, `compare_evaluators.py`, `RUNBOOK.md`）を `sim_runs/20261030-07-eat-fdtd-validation-harness/` へ移動配備し、`human_tasks/ready/20261030-07-human-eat-fdtd-validation-harness.yaml`（`status: prepared`）を起票完了。
+- [x] **[EAT 評価機モジュール配備完了]** E1〜E6 の各評価機コードを `eat/evaluators/` へコピー配置し、`compare_evaluators.py` からの動的検出を確認完了。
+- [ ] **[A-4 検収・統合]** タスク `12`〜`14` で提案された新構造・ロバスト勾配最適化プロトタイプ・開発ストーリーを検収し、`research_policy.md` への統合と次フェーズ（P1 本番シミュレーション）タスクの起票を行う。
 <!-- TODO-NEXT-ACTIONS-END -->
 
 ---
@@ -94,10 +95,27 @@
 <!-- TODO-LIST-P0-START -->
 | ID | 課題名・対象タスクID | 計算環境 | 4段階パイプライン進行状況 | 現在の状態・備考 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`[ID:P0-1]`** | **P0-① GaN短波長マイクロ発振器（440 nm）に向けた現在構造の目標適合性監査と新構造候補の多角的考案**<br>📄G: `20261027-12-gan-novel-structures-and-goal-audit` | Gemini (`G-1`)<br>理論考察・数式化 | - [ ] `G:生成` (`ready`)<br>- [ ] `A4:検収`<br>- [-] `H:計算` (`不要:理論書`)<br>- [ ] `A5:昇格` (`方針反映`) | 🟧 **G:生成待ち**<br>`tasks/ready/` に起票済（`structure_audit_and_candidates.md`, `geometry_formulation_catalog.md`） |
-| **`[ID:P0-2]`** | **P0-② GaN均一孔径共振器におけるノイズ注入型ロバスト勾配最適化（穴位置最適化）の数理設計と強化手法の構築**<br>📄G: `20261027-13-gan-robust-gradient-optimization-methodology` | Gemini (`G-1/G-2`)<br>＋ Local Python (`H-1`) | - [ ] `G:生成` (`ready`)<br>- [ ] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`prototype実行`)<br>- [ ] `A5:昇格` (`手法確定`) | 🟧 **G:生成待ち**<br>`tasks/ready/` に起票済（`robust_optimization_theory.md`, `prototype_optimizer.py`） |
-| **`[ID:P0-3]`** | **P0-③ GaN短波長マイクロ発振器プロジェクト（3ヶ月・完全シミュレーション完結）の洗練された開発ストーリー・物理仮説・検証実験設計**<br>📄G: `20261027-14-gan-development-story-and-3month-strategy` | Gemini (`G-1`)<br>戦略・実験設計 | - [ ] `G:生成` (`ready`)<br>- [ ] `A4:検収`<br>- [-] `H:計算` (`不要:計画書`)<br>- [ ] `A5:昇格` (`計画確定`) | 🟧 **G:生成待ち**<br>`tasks/ready/` に起票済（`development_story_and_killer_figures.md`, `three_month_simulation_masterplan.md`） |
+| **`[ID:P0-1]`** | **P0-① GaN短波長マイクロ発振器（440 nm）に向けた現在構造の目標適合性監査と新構造候補の多角的考案**<br>📄G: `20261027-12-gan-novel-structures-and-goal-audit` | Gemini (`G-1`)<br>理論考察・数式化 | - [x] `G:生成` (`completed`)<br>- [ ] `A4:検収`<br>- [-] `H:計算` (`不要:理論書`)<br>- [ ] `A5:昇格` (`方針反映`) | 🟨 **A4:検収待ち**<br>成果品格納済（`structure_audit_and_candidates.md`, `geometry_formulation_catalog.md`） |
+| **`[ID:P0-2]`** | **P0-② GaN均一孔径共振器におけるノイズ注入型ロバスト勾配最適化（穴位置最適化）の数理設計と強化手法の構築**<br>📄G: `20261027-13-gan-robust-gradient-optimization-methodology` | Gemini (`G-1/G-2`)<br>＋ Local Python (`H-1`) | - [x] `G:生成` (`completed`)<br>- [ ] `A4:検収` (`prepared`)<br>- [ ] `H:計算` (`prototype実行`)<br>- [ ] `A5:昇格` (`手法確定`) | 🟨 **A4:検収待ち**<br>成果品格納済（`robust_optimization_theory.md`, `prototype_optimizer.py`） |
+| **`[ID:P0-3]`** | **P0-③ GaN短波長マイクロ発振器プロジェクト（3ヶ月・完全シミュレーション完結）の洗練された開発ストーリー・物理仮説・検証実験設計**<br>📄G: `20261027-14-gan-development-story-and-3month-strategy` | Gemini (`G-1`)<br>戦略・実験設計 | - [x] `G:生成` (`completed`)<br>- [ ] `A4:検収`<br>- [-] `H:計算` (`不要:計画書`)<br>- [ ] `A5:昇格` (`計画確定`) | 🟨 **A4:検収待ち**<br>成果品格納済（`development_story_and_killer_figures.md`, `three_month_simulation_masterplan.md`） |
 <!-- TODO-LIST-P0-END -->
+
+---
+
+### 【EAT】アンサンブルサロゲート評価機群（E1〜E6）＆ 3D FDTD 検証ハーネス（eat/run-gan-440nm）
+> **フェーズ完了条件**: EAT（Evolving Agent Teams）の単一サロゲートへの過適合を防ぐため、異なる物理近似系統の評価機6件（E1〜E6）および FDTD 実測検証ハーネスが構築され、Z840 pmp 環境での検証実測（`validation_pool.csv`）に基づきアンサンブル重み（`weights.json`）が算出されること。
+
+<!-- TODO-LIST-EAT-START -->
+| ID | 課題名・対象タスクID | 計算環境 | 4段階パイプライン進行状況 | 現在の状態・備考 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`[ID:EAT-E1]`** | **E1: 有限差分固有モード系サロゲート評価機の作成**<br>📄G: `20261030-01-eat-evaluator-e1-fdfd` | Python 3<br>標準ライブラリ | - [x] `G:生成` (`completed`)<br>- [x] `A4:配備` (`eat/evaluators/`)<br>- [-] `H:計算`<br>- [ ] `A5:昇格` | 🟩 **完了**<br>`evaluator_e1_fdfd.py` 配備済（py_compile / selftest OK） |
+| **`[ID:EAT-E2]`** | **E2: 結合モード・格子摂動系サロゲート評価機の作成**<br>📄G: `20261030-02-eat-evaluator-e2-coupled-mode` | Python 3<br>標準ライブラリ | - [x] `G:生成` (`completed`)<br>- [x] `A4:配備` (`eat/evaluators/`)<br>- [-] `H:計算`<br>- [ ] `A5:昇格` | 🟩 **完了**<br>`evaluator_e2_coupled_mode.py` 配備済（py_compile / selftest OK） |
+| **`[ID:EAT-E3]`** | **E3: グリーン関数・多重散乱系サロゲート評価機の作成**<br>📄G: `20261030-03-eat-evaluator-e3-perturbation` | Python 3<br>標準ライブラリ | - [x] `G:生成` (`completed`)<br>- [x] `A4:配備` (`eat/evaluators/`)<br>- [-] `H:計算`<br>- [ ] `A5:昇格` | 🟩 **完了**<br>`evaluator_e3_perturbation.py` 配備済（py_compile / selftest OK） |
+| **`[ID:EAT-E4]`** | **E4: ガウシアン・ブラッグ包絡線系サロゲート評価機の作成**<br>📄G: `20261030-04-eat-evaluator-e4-gauss-bragg` | Python 3<br>標準ライブラリ | - [x] `G:生成` (`completed`)<br>- [x] `A4:配備` (`eat/evaluators/`)<br>- [-] `H:計算`<br>- [ ] `A5:昇格` | 🟩 **完了**<br>`evaluator_e4_gauss_bragg.py` 配備済（py_compile / selftest OK） |
+| **`[ID:EAT-E5]`** | **E5: 局所散乱・多重干渉系サロゲート評価機の作成**<br>📄G: `20261030-05-eat-evaluator-e5-multiscattering` | Python 3<br>標準ライブラリ | - [x] `G:生成` (`completed`)<br>- [x] `A4:配備` (`eat/evaluators/`)<br>- [-] `H:計算`<br>- [ ] `A5:昇格` | 🟩 **完了**<br>`evaluator_e5_multiscattering.py` 配備済（py_compile / selftest OK） |
+| **`[ID:EAT-E6]`** | **E6: 物理ガイド回帰・特徴量系サロゲート評価機の作成**<br>📄G: `20261030-06-eat-evaluator-e6-regression` | Python 3<br>標準ライブラリ | - [x] `G:生成` (`completed`)<br>- [x] `A4:配備` (`eat/evaluators/`)<br>- [-] `H:計算`<br>- [ ] `A5:昇格` | 🟩 **完了**<br>`evaluator_e6_regression.py` 配備済（py_compile / selftest OK） |
+| **`[ID:EAT-H]`** | **EAT評価機のFDTD検証ハーネス実走（Z840 pmp 環境）**<br>📄G: `20261030-07-eat-fdtd-validation-harness`<br>👤H: `20261030-07-human-eat-fdtd-validation-harness` | Z840 (`pmp`)<br>3D FDTD / MPB (20コアMPI) | - [x] `G:生成` (`completed`)<br>- [x] `A4:検収` (`prepared`)<br>- [x] `H:計算` (`completed`)<br>- [x] `A5:昇格` | 🟩 **完了**<br>`validation_pool.csv` および `weights.json` 生成完了 |
+<!-- TODO-LIST-EAT-END -->
 
 ---
 
@@ -121,7 +139,7 @@
 | ID | 課題名・対象タスクID | 計算環境 | 4段階パイプライン進行状況 | 現在の状態・備考 |
 | :--- | :--- | :--- | :--- | :--- |
 | **`[ID:P2-1]`** | **P2-① 波数空間ライトコーン漏洩 $\eta_{\text{LC}}$ ＆ $\sigma=3\text{ nm}$ ノイズ注入サロゲート勾配最適化による最適孔座標の導出**<br>📄 *（未起票：P1 完了後に起票）* | Local Python / Z840<br>勾配最適化 | - [ ] `G:生成`<br>- [ ] `A4:検収`<br>- [ ] `H:計算`<br>- [ ] `A5:昇格` | ⬜ **未着手**<br>P1 完了後に着手 |
-| **`[ID:P2-2]`** | **P2-② 勾配最適化前後における実空間包絡線・波数空間スペクトル・3D FDTD $Q, V_m, Q_0/Q_1, \Gamma_{\text{GaN}}$ の比較実証**<br>📄 *（未起票：P2-① 完了後に起票）* | Z840 (`pmp`)<br>3D FDTD (MPI) | - [ ] `G:生成`<br>- [ ] `A4:検収`<br>- [ ] `H:計算`<br>- [ ] `A5:昇格` | ⬜ **未着手**<br>P2-① 完了後に着手 |
+| **`[ID:P2-2]`** | **P2-② 勾配最適化前後における実空間包らか線・波数空間スペクトル・3D FDTD $Q, V_m, Q_0/Q_1, \Gamma_{\text{GaN}}$ の比較実証**<br>📄 *（未起票：P2-① 完了後に起票）* | Z840 (`pmp`)<br>3D FDTD (MPI) | - [ ] `G:生成`<br>- [ ] `A4:検収`<br>- [ ] `H:計算`<br>- [ ] `A5:昇格` | ⬜ **未着手**<br>P2-① 完了後に着手 |
 | **`[ID:P2-3]`** | **P2-③ 解像度・領域サイズ（$N_{\text{ring}}$）・PML距離の3点収束確認による `[E2]` 昇格検証**<br>📄 *（未起票：P2-② 完了後に起票）* | Z840 (`pmp`)<br>3D FDTD (MPI) | - [ ] `G:生成`<br>- [ ] `A4:検収`<br>- [ ] `H:計算`<br>- [ ] `A5:昇格` | ⬜ **未着手**<br>P2-② 完了後に着手 |
 <!-- TODO-LIST-P2-END -->
 

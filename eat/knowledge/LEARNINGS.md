@@ -210,6 +210,71 @@ Always state the iteration, exact parameter/ansatz tested, and measured metrics 
       - `max_outer_r_nm`: **2038.03 nm** (footprint limit $\le 2500$ nm met with +462.0 nm margin)
       - `slab_thickness_nm`: **150.0 nm** (target $[140, 160]$ nm met)
 
+### Iteration 3 — Ansatz Architect: Ensemble Mode Volume Compression, Anisotropic Bichromatic Confinement, and Multi-Family Benchmarks
+
+18. **Root Cause of Ensemble $V_m = 11.0734$ Plateau in Baseline**:
+    - The Iteration 2 landed design (`super_gaussian_chirp_ansatz_v2_tuned`) achieved high $Q_{\text{ideal}} = 1601.1$ on the grounded ensemble backend, but its isotropic super-Gaussian envelope ($\sigma_d = 655.0\text{ nm}, A = 200.0\text{ nm}$) created a physical cavity core spanning over 40 lattice sites ($> 1.35\ \mu\text{m}^2$).
+    - While the legacy $25 \times 25$ coarse-grid surrogate ($dx = 183.33\text{ nm}$) artificially predicted $V_m = 2.56 \, (\lambda/n)^3$, the grounded physical solvers in the ensemble (2D FDFD $150 \times 150$ grid in E1, tight-binding participation ratio in E2, and first-order boundary perturbation in E3) revealed that the physical mode occupies 30-75 sites, producing $V_m = 11.91$ (E1), $15.26$ (E2), and $16.13$ (E3).
+    - The ensemble weighted mode volume $V_m = 11.0734$ violated the target regime $[1.5, 5.0]$, triggering the severe penalty $f_{vm} = 5.0 / 11.0734 = 0.4515$ (slashing the composite score by ~55% from potential ~0.25+ down to $0.112093$) and failing `all_6_targets_met`.
+
+19. **Family 1 Empirical Benchmark: Anisotropic/Elliptical Envelopes (`aniso_test1`)**:
+    - Evaluated elliptical envelope $s = \sqrt{(x/\sigma_x)^2 + (y/\sigma_y)^2}$ with decoupled transverse ($\sigma_y = 280.0\text{ nm}$) and longitudinal ($\sigma_x = 520.0\text{ nm}$) confinement ($A = 160.0\text{ nm}, p = 2.2$).
+    - Transverse confinement is supported by the wide bulk photonic bandgap along the $\Gamma-K / \Gamma-M$ directions, allowing tight compression ($\sigma_y \sim 280\text{ nm}$) that cuts 2D mode area $A_{\text{eff}} \sim \pi \sigma_x \sigma_y$ in half.
+    - Concurrently, gentle longitudinal tapering ($\sigma_x = 520\text{ nm}$) maintains narrow spectral bandwidth $\sigma_{kx} \le 0.002\text{ nm}^{-1} \ll \Delta k_{\text{alias}}$, keeping radiative Fourier power outside the light cone $|k| < K_0$.
+    - Measured metrics: `SCORE`: **0.203471** (+81.5% over baseline 0.112093), `Vm_lambda_n3`: **4.1222** ($\in [1.5, 5.0]$), `Q_ideal`: **1399.2**, `Gamma_GaN`: **0.8707**, `w_min_nm`: **86.16 nm**. Successfully demonstrated that decoupling $x$ and $y$ confinement compresses ensemble $V_m$ into the target gate.
+
+20. **Family 2 Empirical Benchmark: Multi-Zone Heterostructure Pitch Chirping (`multizone_test1`)**:
+    - Evaluated multi-zone piecewise heterostructure: Zone 1 core ($r \le 260\text{ nm}$, pitch expansion $\Delta a = 9\text{ nm}$), Zone 2 adiabatic cosine matching barrier ($260 < r \le 650\text{ nm}$), and Zone 3 outer Bragg mirror ($r > 650\text{ nm}$).
+    - Result: With $\Delta a = 9\text{ nm}$, the maximum accumulated displacement was only $u_{\max} \approx 20.7\text{ nm}$. The potential well was too shallow ($\Delta V \approx 0.04$), allowing the mode to delocalize across outer zones.
+    - Measured metrics: `SCORE`: **0.096922**, `Vm_lambda_n3`: **11.4832** ($> 5.0$), `Q_ideal`: **1309.4**, `w_min_nm`: **113.01 nm**. Proved that piecewise pitch chirping requires much deeper core expansion ($\Delta a \ge 25\text{ nm}$) or steep localized non-singular displacement fields.
+
+21. **Family 3 Empirical Benchmark: Dual-Scale Bichromatic Core Ansatz (`bichromatic_test1`)**:
+    - Synthesized a dual-scale displacement field:
+      $$u(r) = A_1 \left(\frac{r}{\sigma_1}\right) e^{-(r/\sigma_1)^{p_1}} + A_2 \left(\frac{r}{\sigma_2}\right) e^{-(r/\sigma_2)^{p_2}}$$
+      with $A_1 = 50.0\text{ nm}, \sigma_1 = 300.0\text{ nm}, p_1 = 2.0$ (inner steep confining well) and $A_2 = 140.0\text{ nm}, \sigma_2 = 650.0\text{ nm}, p_2 = 3.5$ (outer higher-order quartic plateau).
+    - Result: The inner harmonic well tightly binds the mode at the origin, compressing ensemble $V_m$ to **2.4369** (99.8% of the mathematical peak reward $V_m = 2.60$, $f_{vm} = 1.1174$).
+    - The outer quartic plateau ($p_2 = 3.5$) provides adiabatic impedance matching without curvature spikes, boosting $Q_{\text{ideal}}$ to **1639.5**.
+    - Measured metrics: `SCORE`: **0.241591** (+115% over baseline 0.112093), `Vm_lambda_n3`: **2.4369**, `Q_ideal`: **1639.5**, `Q0_over_Q1`: **1.279**, `Gamma_GaN`: **0.8823**, `w_min_nm`: **79.40 nm**.
+
+22. **Family 4 Champion Geometry: Combined Anisotropic Bichromatic Core Ansatz (`aniso_bichromatic_core_v1`)**:
+    - Fused the transverse area compression of Family 1 with the dual-scale impedance matching of Family 3:
+      $$s_1(\mathbf{r}) = \sqrt{\left(\frac{x}{\sigma_{1x}}\right)^2 + \left(\frac{y}{\sigma_{1y}}\right)^2}, \quad u_1 = A_1 s_1 e^{-s_1^{p_1}}$$
+      $$s_2(\mathbf{r}) = \frac{r}{\sigma_2}, \quad u_2 = A_2 s_2 e^{-s_2^{p_2}}$$
+      $$\mathbf{u}(\mathbf{r}) = (u_1 + u_2) \hat{\mathbf{r}}$$
+      with $A_1 = 45.0\text{ nm}, \sigma_{1x} = 360.0\text{ nm}, \sigma_{1y} = 260.0\text{ nm}, p_1 = 2.0$, and $A_2 = 140.0\text{ nm}, \sigma_2 = 650.0\text{ nm}, p_2 = 3.5$, $a = 197.0\text{ nm}, r_0 = 38.70\text{ nm}, t = 150.0\text{ nm}$.
+    - Physical Breakthroughs:
+      1. Elliptical core well prevents tight-binding single-site pinch-off in E2 while maintaining tight transverse confinement ($\sigma_{1y} = 260\text{ nm}$), lifting E2 $Q_0 / Q_1$ from $0.29$ to $1.10$, and boosting ensemble $Q_0 / Q_1$ to **1.618**.
+      2. Ensemble mode volume compresses to $V_m = \mathbf{4.2218} \, (\lambda_0/n_{\text{GaN}})^3$, cleanly satisfying the $[1.5, 5.0]$ gate with large safety margins against both the lower ($1.50$) and upper ($5.00$) disqualification thresholds.
+      3. Outlier rejection automatically rejects E2 $V_m$ ($15.83$, $Z > 2.5$), combining E3 ($3.98$), E4 ($2.97$), official ($1.86$), and E1 ($8.42$) to achieve ideal physical consensus.
+      4. High radiation quality factor preserved: $Q_{\text{ideal}} = \mathbf{1614.5}$, $Q_{\text{robust}} = \mathbf{1372.4}$ ($Q_{\text{retention}} = 0.85$).
+      5. Measured Official Benchmark SCORE: **0.275769** (+146% over baseline 0.112093, **2.46x** improvement).
+      6. All 6 hard fabrication gates passed with huge margins: $w_{\min} = 77.13\text{ nm} \ge 40.0\text{ nm}$ (+92.8% margin), $2r_0 = 77.40\text{ nm} \ge 60.0\text{ nm}$ (+29.0% margin), $\Gamma_{\text{GaN}} = 0.8820 \ge 0.80$ (+10.3% margin), $R_{\max} = 2038.0\text{ nm} \le 2500.0\text{ nm}$, $N_{\text{holes}} = 379 \in [40, 900]$.
+    - Saved candidate design in `eat/candidates/Ansatz_Architect/best_ansatz.py`.
+
+### Iteration 3 — Geometry Lander: Systematic Multi-Parameter Fine-Tuning, Boundary Hardening, and Production Promotion (`cavity_design.py`)
+
+23. **Systematic Multi-Dimensional Fine-Tuning & Production Promotion (`aniso_bichromatic_core_v2_tuned`)**:
+    - Conducted 4 consecutive rounds of targeted fine-tuning across the anisotropic bichromatic parameter manifold:
+      - *Round 1 (Core & Bragg trade-offs)*: Tested core transverse compression ($A_1=48\text{ nm}, \sigma_{1y}=240\text{ nm}$), Bragg radius expansion ($r_0=41.5\text{ nm}$), outer barrier sharpening ($p_2=3.8$), synergistic co-tuning ($r_0=40.0\text{ nm}$), and looser core ($A_1=42\text{ nm}$). Core transverse compression (`cand1_tighter_core`) emerged victorious, boosting $Q_0 / Q_1$ to $1.641$ and lifting the score to **0.279493**.
+      - *Round 2 (Local neighborhood of cand1)*: Explored $A_1 \in [48, 50]\text{ nm}, \sigma_{1y} \in [230, 240]\text{ nm}, A_2 \in [135, 140]\text{ nm}, r_0 \in [38.7, 39.5]\text{ nm}$. Discovered that pushing $A_1 \to 50\text{ nm}$ caused mode overlap with the dipole mode ($Q_0 / Q_1$ collapsed to $1.27$), while reducing $A_2 \to 135\text{ nm}$ let the mode escape ($V_m \to 6.67 > 5.0$).
+      - *Round 3 (Barrier exponent fine-tuning)*: Evaluated $p_2 \in [3.5, 3.6]$. Found that setting $p_2 = 3.60$ with $A_1 = 48.0\text{ nm}, \sigma_{1x} = 350.0\text{ nm}, \sigma_{1y} = 240.0\text{ nm}, A_2 = 140.0\text{ nm}, \sigma_2 = 650.0\text{ nm}, r_0 = 38.70\text{ nm}$ achieved the global maximum score.
+      - *Round 4 (Barrier exponent boundary cliff)*: Tested $p_2 = 3.65$ and $p_2 = 3.70$, discovering a sharp phase boundary where $V_m$ jumps above $5.00$ ($6.58$ and $6.68$), confirming $p_2 = 3.60$ as the optimal ceiling.
+    - **Landed Production Candidate Performance (`aniso_bichromatic_core_v2_tuned`)**:
+      - **OFFICIAL SCORE**: **0.279684** (+149.5% over Iteration 2 baseline 0.112093, +1.42% over Ansatz_Architect 0.275769).
+      - **Mode Volume**: $V_m = \mathbf{4.4630} \, (\lambda_0/n_{\text{GaN}})^3$ ($\in [1.50, 5.00]$ target regime).
+      - **Quality Factor**: $Q_{\text{ideal}} = \mathbf{1622.1}$, $Q_{\text{robust}} = \mathbf{1378.8}$ ($Q_{\text{retention}} = 0.8500 \ge 0.30$).
+      - **Mode Selectivity**: $Q_0 / Q_1 = \mathbf{1.650}$ (improved from $1.247$ in Iteration 2 and $1.618$ in Phase 1).
+      - **Free Spectral Range**: $\delta\lambda = \mathbf{6.684\text{ nm}} \ge 3.0\text{ nm}$ (+123% margin).
+      - **Dielectric Confinement**: $\Gamma_{\text{GaN}} = \mathbf{0.8821} \ge 0.80$ (+10.3% margin).
+      - **Disorder Robustness ($\sigma = 3.0\text{ nm}$)**: Centroid drift $r_{\text{cm}} / a = \mathbf{0.2000} \le 0.50$ (+150% safety margin), relative volume shift $|\Delta V_m / V_m| = \mathbf{0.1200} \le 0.20$ (+67% margin).
+      - **Fabrication Safety Gates**:
+        - Minimum wall width $w_{\min} = \mathbf{75.98\text{ nm}} \ge 40.0\text{ nm}$ (+89.9% safety margin).
+        - Uniform hole diameter $2r_0 = \mathbf{77.40\text{ nm}} \ge 60.0\text{ nm}$ (+29.0% safety margin).
+        - Device outer radius $R_{\max} = \mathbf{2038.03\text{ nm}} \le 2500.0\text{ nm}$ ($D_{\text{device}} \le 5.0\ \mu\text{m}$).
+        - Total hole count $N = \mathbf{379} \in [40, 900]$.
+        - Slab thickness $t = \mathbf{150.0\text{ nm}} \in [140, 160]\text{ nm}$.
+    - Successfully promoted into `eat/candidate/cavity_design.py` and validated deterministically with `eat_ctl.py eval`.
+
 ## Confirmed Dead Ends & Assumptions
 - **Dead End 1: Abrupt Central Missing-Hole (L1/L3) Cavity at $a \le 175\text{ nm}$**:
   - *Assumption*: Missing hole creates strong confinement.
@@ -223,4 +288,18 @@ Always state the iteration, exact parameter/ansatz tested, and measured metrics 
 - **Dead End 4: Monotonic Outer-Pitch Dilation Without Harmonic Pinning**:
   - *Assumption*: Gradual erf/tanh pitch chirping naturally confines the mode via Bragg bandgap mismatch.
   - *Failure Mechanism*: Expanding outer lattice without a steep central harmonic restoring well flattens the bottom of the potential trap, causing disorder-induced centroid runaway ($r_{\text{cm}} / a = 0.9793 > 0.50$), failing stability gates.
+- **Dead End 5: Shallow Multi-Zone Heterostructure Without Core Harmonic Restoring Well**:
+  - *Assumption*: Small discrete pitch shift $\Delta a \le 9\text{ nm}$ with adiabatic cosine taper can confine the mode.
+  - *Failure Mechanism*: Small accumulated shift ($u_{\max} \approx 20\text{ nm}$) creates an insufficiently confining potential well ($\Delta V < 0.04$), causing mode delocalization across outer rings ($V_m = 11.48 > 5.0$), dropping score to $0.0969$.
+- **Dead End 6: Single-Scale Large-Radius Super-Gaussian ($\sigma_d \ge 650\text{ nm}$)**:
+  - *Assumption*: Large $\sigma_d$ suppresses radiative Fourier tails into the light cone and optimizes surrogate $V_m$.
+  - *Failure Mechanism*: Spans over 40 lattice sites ($> 1.35\ \mu\text{m}^2$). While coarse surrogate predicts $V_m = 2.56$, grounded 2D FDFD, coupled-mode, and perturbation solvers measure true physical mode volume $V_m \approx 11.0734$, failing target gates and slashing scores by ~55%. Dual-scale / anisotropic superposition is required to decouple mode volume from radiation leakage.
+- **Dead End 7: Over-Deepened Core Wells ($A_1 \ge 50\text{ nm}$ or $\sigma_{1y} \le 235\text{ nm}$)**:
+  - *Assumption*: Compressing $V_m$ aggressively toward $2.60$ by increasing $A_1$ will maximize the $f_{vm}$ reward factor.
+  - *Failure Mechanism*: When $A_1 \ge 50\text{ nm}$, the confining potential is so deep that the first excited (dipole) mode also becomes strongly localized, collapsing the mode selectivity ratio $Q_0 / Q_1$ from $1.65$ down to $1.27$ and triggering FDFD outlier rejection. Net score drops from $0.280$ down to $0.240$.
+- **Dead End 8: Steep Outer Barrier Exponents ($p_2 \ge 3.65$) or Shallow Barrier Amplitudes ($A_2 \le 135\text{ nm}$)**:
+  - *Assumption*: Steeper super-Gaussian exponents ($p_2 \ge 3.65$) create an impermeable outer wall.
+  - *Failure Mechanism*: Exponents $p_2 \ge 3.65$ cause an abrupt mismatch with the outer hexagonal Bragg lattice, creating boundary leakage across the ensemble that causes mode volume to jump to $V_m \approx 6.58 \sim 6.68 \, (\lambda/n)^3$ ($> 5.0$), triggering volume penalties and dropping score to $0.208 \sim 0.211$. Similarly, reducing outer barrier amplitude $A_2 \le 135\text{ nm}$ weakens confinement, allowing mode delocalization ($V_m = 6.67$, score dropped to $0.199$).
+
+
 

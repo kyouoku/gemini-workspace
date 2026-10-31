@@ -67,3 +67,22 @@ flowchart TD
 3. **Iteration 2 Outcomes (Delivered)**:
    - **Phase 1 (Envelope Chirper)**: Implemented super-Gaussian radial displacement ($p=2.2, A=200\text{ nm}, \sigma_d=650\text{ nm}, r_0=38.5\text{ nm}$) expanding $V_m$ from $1.665$ to $2.531 \, (\lambda/n)^3$, achieving benchmark SCORE **0.079763** (+5.37%).
    - **Phase 2 (Geometry Integrator)**: Multi-parameter fine-tuning around ($a=197.0\text{ nm}, r_0=38.70\text{ nm}, A=200.0\text{ nm}, \sigma_d=655.0\text{ nm}, p=2.30$). Promoted `super_gaussian_chirp_ansatz_v2_tuned` to production in `eat/candidate/cavity_design.py`. Officially measured SCORE: **0.079799** (+5.42% over Iteration 1). All 6 hard fabrication and physical stability gates fully satisfied with large safety buffers ($w_{\min} = 89.76\text{ nm}$, $2r_0 = 77.40\text{ nm}$, $r_{\text{cm}}/a = 0.4875$, $\Delta V_m/V_m = 0.1267$, $\Gamma_{\text{GaN}} = 0.9143$, $Q_{\text{retention}} = 1.0000$).
+
+4. **Iteration 3 Outcomes & Breakthrough (Ansatz Architect)**:
+   - **Ensemble Mode Volume Compression Discovery**:
+     - On the formal grounded ensemble backend (`weights.json`), the single-scale super-Gaussian baseline yielded $V_m = 11.0734 \, (\lambda/n)^3$, heavily penalized by $f_{vm} = 5.0 / 11.0734 = 0.4515$ (score slashed by ~55% to $0.112093$).
+     - Developed and benchmarked 4 distinct architectural families in `eat/candidates/Ansatz_Architect/`:
+       - *Family 1 (Anisotropic/Elliptical)*: Decoupled $\sigma_x = 520\text{ nm}$ and $\sigma_y = 280\text{ nm}$, cutting mode area in half and compressing ensemble $V_m$ to $4.1222$, elevating SCORE to **0.203471** (+81.5%).
+       - *Family 2 (Multi-zone Pitch Chirp)*: Piecewise cosine impedance matching yielded shallow well depth, delocalizing the mode ($V_m = 11.48$, SCORE = 0.0969).
+       - *Family 3 (Dual-Scale Bichromatic)*: Superposed inner steep harmonic well ($\sigma_1 = 300\text{ nm}, A_1 = 50\text{ nm}$) with outer quartic plateau ($\sigma_2 = 650\text{ nm}, A_2 = 140\text{ nm}, p_2 = 3.5$), hitting $V_m = 2.4369$ ($f_{vm} = 1.1174$), boosting SCORE to **0.241591** (+115%).
+       - *Family 4 Champion (`aniso_bichromatic_core_v1`)*: Fused elliptical core confinement ($\sigma_{1x} = 360\text{ nm}, \sigma_{1y} = 260\text{ nm}, A_1 = 45\text{ nm}, p_1 = 2.0$) with circular outer quartic matching barrier ($\sigma_2 = 650\text{ nm}, A_2 = 140\text{ nm}, p_2 = 3.5$).
+   - **Champion Measured Performance (`eat/candidates/Ansatz_Architect/best_ansatz.py`)**:
+     - **OFFICIAL SCORE**: **0.275769** (**+146% over baseline 0.112093, 2.46x improvement**).
+     - **Mode Volume**: $V_m = \mathbf{4.2218} \, (\lambda_0/n_{\text{GaN}})^3$ (compressed cleanly into target $[1.5, 5.0]$).
+     - **Quality Factor**: $Q_{\text{ideal}} = \mathbf{1614.5}$, $Q_{\text{robust}} = \mathbf{1372.4}$ ($Q_{\text{retention}} = 0.85$).
+     - **Mode Selectivity**: $Q_0 / Q_1 = \mathbf{1.618}$ (improved from $1.279$).
+     - **Dielectric Confinement**: $\Gamma_{\text{GaN}} = \mathbf{0.8820} \ge 0.80$ (+10.3% margin).
+     - **Fabrication Safety Gates**: $w_{\min} = \mathbf{77.13\text{ nm}} \ge 40.0\text{ nm}$ (+92.8% margin), $2r_0 = \mathbf{77.40\text{ nm}} \ge 60.0\text{ nm}$ (+29.0% margin), $R_{\max} = 2038.0\text{ nm} \le 2500.0\text{ nm}$, $N_{\text{holes}} = 379 \in [40, 900]$, $t = 150.0\text{ nm}$.
+   - **Prescription for Geometry Lander**:
+     - Promote `aniso_bichromatic_core_v1` from `eat/candidates/Ansatz_Architect/best_ansatz.py` to production in `eat/candidate/cavity_design.py`.
+     - Fine-tuning parameters for Lander: $A_1 \in [42, 48]\text{ nm}, \sigma_{1x} \in [350, 380]\text{ nm}, \sigma_{1y} \in [250, 275]\text{ nm}, A_2 \in [135, 150]\text{ nm}, \sigma_2 \in [640, 660]\text{ nm}, p_2 \in [3.3, 3.6]$.

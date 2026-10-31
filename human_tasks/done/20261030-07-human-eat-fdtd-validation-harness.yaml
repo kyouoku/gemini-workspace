@@ -1,0 +1,54 @@
+# 人間実行タスク定義（シミュレーション・数値計算専用）。運用・検収ルールは TASK_MANAGEMENT.md §4 を参照。
+# ファイル名: human_tasks/done/20261030-07-human-eat-fdtd-validation-harness.yaml
+
+title: "EAT評価機のFDTD検証ハーネス実走：pmp環境での実測比較・誤差評価・重み算出"
+executor: human      # human（ユーザー本人が実行環境を直接操作して実行）
+size: large
+priority: 中
+created: 2026-10-30
+model: おまかせ
+depends_on:
+  - tasks/done/20261030-07-eat-fdtd-validation-harness.yaml
+
+purpose: |
+  EAT（Evolving Agent Teams）のサロゲート評価機群（eat/eval.py および eat/evaluators/evaluator_*.py）の
+  予測精度を実 3D FDTD / MPB 計算に接地（Grounding）させ、物理量ごとの予測誤差とアンサンブル重み（weights.json）を算出する。
+  検証設計プール9件（holdout 3件含む）の実測データ（validation_pool.csv）を生成し、E6（回帰系）の学習データ基盤を構築する。
+
+simulation:
+  pattern: simulation_mpi
+  description: |
+    sim_runs/20261030-07-eat-fdtd-validation-harness/run.py を HP Z840 の pmp 環境にて実行。
+    検証プール9件の 3D FDTD 実測（validation_pool.csv）、アンカー設計の解像度収束確認（results/summary.csv）、
+    および compare_evaluators.py による予測誤差評価・アンサンブル重み算出（results/weights.json, results/error_report.md）を実施する。
+  entrypoint: run.py
+  environment: "HP Z840 WSL Ubuntu / conda pmp / mpirun -np 20"
+  expected_runtime: "約 60〜110 分 (解像度収束 25〜45分 ＋ プール9件 60〜110分)"
+
+output:
+  files:
+    - validation_pool.csv
+    - results/summary.csv
+    - results/convergence_summary.csv
+    - results/error_report.md
+    - results/error_report.csv
+    - results/weights.json
+
+notes: |
+  A-4 Pre-flight 静的検収合格済（構文検査・相対パス・MPIガード・HDF5削除・10000字完結性OK）。
+  実行手順の詳細は sim_runs/20261030-07-eat-fdtd-validation-harness/RUNBOOK.md を参照。提出先は outputs/20261030-07-human-eat-fdtd-validation-harness/。
+  【実行記録】
+  - 手順1〜4: ユーザーにより Z840 pmp 環境にて 3D FDTD 実走（解像度収束、検証プール9件、Q_robust実測）。
+  - 手順5: リモート実行時のパス不整合および Vm キーのエイリアス欠落を Antigravity 側で修正し、全評価機の予測誤差評価とアンサンブル重み（weights.json）の算出を完了。全簡易チェック基準合格。
+
+# ↓準備・検収フェーズ（ミュー生成 ➔ Antigravity A-4 検収・sim_runs/ 配備）が更新する
+prepared_at: 2026-10-30 20:15 JST
+package: sim_runs/20261030-07-eat-fdtd-validation-harness/
+status: completed
+superseded_by:
+
+# ↓実行者（ユーザー）または資料整理エージェントが更新する（着手・完了の記録）
+assignee: user
+started_at: 2026-10-30 21:00 JST
+completed_at: 2026-10-31 08:02 JST
+outputs: outputs/20261030-07-human-eat-fdtd-validation-harness/

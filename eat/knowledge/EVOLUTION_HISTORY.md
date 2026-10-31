@@ -55,3 +55,36 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   3. `Geometry_Integrator` (Phase 2, WriteTools: true): Integrates the verified innovations into `eat/candidate/cavity_design.py`, validates fabrication gates, and targets SCORE > 0.10.
 - **Coordination $\Pi$**: Phase 1 (parallel Q-mode analysis & chirp prototyping) $\to$ Phase 2 (integration & promotion).
 - **Knowledge $M$**: Detailed analytical notes on $Q_0/Q_1$ and $Q_{\text{ideal}}$ scaling in `LEARNINGS.md` and `SYNTHESIS.md`.
+
+---
+
+## Iteration 3
+
+### Prior Behavior & Iteration 2 Outcome
+- **Iteration 2 Candidate**: `super_gaussian_chirp_ansatz_v2_tuned` ($a=197.0\text{ nm}, r_0=38.7\text{ nm}, t=150.0\text{ nm}, A=200\text{ nm}, \sigma_d=655\text{ nm}, p=2.30$).
+- **Iteration 2 Score**: `SCORE: 0.079799` (surrogate mode) / `0.112093` (grounded ensemble mode).
+  - Evaluated on newly activated FDTD-grounded ensemble backend (E1~E6):
+    - $Q_{\text{ideal}} = 1601.1$ (escaping the single-grid surrogate 250 clamp)
+    - $Q_{\text{robust}} = 1360.9$ ($Q_{\text{retention}} = 0.85 \ge 0.30$)
+    - $V_m = 11.0734\,(\lambda/n)^3$ (EXCEEDS target maximum $5.0$, triggering severe $f_{vm} \approx 0.45$ penalty)
+    - $Q_0 / Q_1 = 1.481$ (below target $5.0$)
+    - Fabrication gates: fully passed ($w_{\min} = 89.76\text{ nm} \ge 40\text{ nm}$, $2r_0 = 77.4\text{ nm} \ge 60\text{ nm}$, $D \le 5.0\ \mu\text{m}$).
+
+### Reflection & Diagnosis
+- **Physical & Evaluator Bottleneck**:
+  1. The grounded ensemble backend exposes that while the super-Gaussian radial displacement achieves higher $Q$, the mode in full wave models spreads out to $V_m \approx 11.07$, well beyond the upper gate of $5.0\,(\lambda/n)^3$. This incurs a $>50\%$ penalty on the final figure of merit ($f_{vm} = 5.0 / 11.07 \approx 0.45$).
+  2. Single-mode selectivity $Q_0 / Q_1 = 1.481$ remains far below the desired $\ge 5.0$ threshold.
+  3. Bringing $V_m$ into the $[1.5, 5.0]$ target (ideally $2.0 \sim 3.0$) while maintaining or improving $Q_{\text{ideal}} \ge 2000$ and $Q_0/Q_1 \ge 5$ can yield an immediate $>2\times$ score breakthrough ($0.11 \to 0.25+$).
+- **Hypothesis**:
+  1. Establishing an explicit transverse vs longitudinal confinement hierarchy (e.g. anisotropic modulations, heterostructure mode-gap shifts, or multi-stage chirping) will compress $V_m$ into $[1.5, 5.0]$ under the ensemble models without collapsing $Q_{\text{ideal}}$.
+  2. Introducing mode-selective leaky outer barriers will selectively suppress higher-order transverse modes, boosting $Q_0 / Q_1 \ge 5.0$.
+
+### Team Design $T_3 = (R, \Pi, M)$
+- **Team Size**: 4 agents (up to maximum allowed team size)
+- **Roles $R$**:
+  1. `Ensemble_Profiler` (Phase 1, WriteTools: true for knowledge): Directly inspects and benchmarks `eat/eval.py` and the ensemble modules (`eat/evaluators/ensemble.py`, E1~E6) to quantify how candidate geometry parameters ($a, r_0, A, \sigma$, barrier profiles) influence ensemble $V_m$, $Q_{\text{ideal}}$, and $Q_0/Q_1$. Documents actionable sensitivity maps in `eat/knowledge/LEARNINGS.md`.
+  2. `Ansatz_Architect` (Phase 1, WriteTools: true): Operates in `eat/candidates/Ansatz_Architect/` to prototype and benchmark high-Q, mode-selective, and $V_m$-compressed geometries (heterostructure chirping, anisotropic Gaussian/parabolic envelopes) against the official ensemble evaluator.
+  3. `Fabrication_Disciplinarian` (Phase 1, WriteTools: false): Rigorously audits candidate geometries against all hard fabrication rules ($w_{\min} \ge 40.0\text{ nm}$, $2r_0 \ge 60.0\text{ nm}$, $D \le 5.0\ \mu\text{m}$, uniform circular holes, $t \in [140, 160]\text{ nm}$) and Monte Carlo disorder stability ($\sigma=3\text{ nm}$ and $\sigma=5\text{ nm}$).
+  4. `Geometry_Lander` (Phase 2, WriteTools: true): Takes the best audited candidate from Phase 1, performs deterministic fine-tuning to maximize the ensemble score, integrates into `eat/candidate/cavity_design.py`, and records full verification results.
+- **Coordination $\Pi$**: Phase 1 (parallel profiling, architecture design, and disciplinarian auditing) $\to$ Phase 2 (promotion & fine-tuning).
+- **Knowledge $M$**: `Ensemble_Profiler` and `Ansatz_Architect` update `eat/knowledge/LEARNINGS.md` and `eat/knowledge/SYNTHESIS.md` before `Geometry_Lander` promotes the solution.

@@ -1,0 +1,77 @@
+=== GaN 440nm Uniform-Hole Micro-Oscillator Official Eval (backend=ensemble) ===
+{
+  "t_nm": 150.0,
+  "r0_nm": 38.7,
+  "n_holes": 379.0,
+  "max_outer_r_nm": 2038.0316852549531,
+  "w_min_nm": 75.9836,
+  "a_eff_nm": 190.50242657284974,
+  "Q_ideal": 1622.1,
+  "Q_robust_sigma3nm": 1378.8,
+  "Q_retention": 0.85,
+  "Vm_lambda_n3": 4.463,
+  "dVm_rel_sigma3nm": 0.12,
+  "cm_drift_over_a": 0.2,
+  "Q0_over_Q1": 1.65,
+  "delta_lambda_nm": 6.684,
+  "Gamma_GaN": 0.8821,
+  "all_6_targets_met": false,
+  "backend": "grounded_ensemble",
+  "outliers_rejected": {
+    "Vm": [
+      "evaluator_e2_coupled_mode"
+    ]
+  },
+  "raw_predictions": {
+    "eat_eval_official": {
+      "Q_ideal": 249.3,
+      "Vm": 1.8046,
+      "Q0_over_Q1": 1.246,
+      "Gamma": 0.9145,
+      "delta_lambda": 6.673
+    },
+    "evaluator_e1_fdfd": {
+      "Q_ideal": 1360896.3572,
+      "Vm": 8.4584,
+      "Q0_over_Q1": 2.0306,
+      "Gamma": 0.9568,
+      "delta_lambda": 107.3768
+    },
+    "evaluator_e2_coupled_mode": {
+      "Q_ideal": 15852752.9661,
+      "Vm": 15.8521,
+      "Q0_over_Q1": 1.1008,
+      "Gamma": 0.9305,
+      "delta_lambda": 0.0313
+    },
+    "evaluator_e3_perturbation": {
+      "Q_ideal": 9658.49,
+      "Vm": 4.5538,
+      "Q0_over_Q1": 9.467,
+      "Gamma": 0.8403,
+      "delta_lambda": 5.0647
+    },
+    "evaluator_e4_gauss_bragg": {
+      "Q_ideal": 403.55,
+      "Vm": 2.9683,
+      "Q0_over_Q1": 1.6172,
+      "Gamma": 0.8598,
+      "delta_lambda": 2.6273
+    },
+    "evaluator_e5_multiscattering": {
+      "Q_ideal": 136511.37,
+      "Vm": 0.6191,
+      "Q0_over_Q1": 9.6395,
+      "Gamma": 0.9253,
+      "delta_lambda": 10.8274
+    },
+    "evaluator_e6_regression": {
+      "Q_ideal": 100526.96,
+      "Vm": 1.5743,
+      "Q0_over_Q1": 3.0875,
+      "Gamma": 0.9057,
+      "delta_lambda": 8.3345
+    }
+  }
+}
+SCORE: 0.279684

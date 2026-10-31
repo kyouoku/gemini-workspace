@@ -180,9 +180,9 @@ def extract_primary_and_secondary_modes(
     candidates: list[tuple[float, float]] = []
     for probe in harminv_probes:
         for m in probe.modes:
-            freq = float(m.freq)
-            q_val = abs(float(m.Q))
-            err = abs(float(m.error))
+            freq = float(getattr(m, "freq", 0.0).real if hasattr(getattr(m, "freq", 0.0), "real") else getattr(m, "freq", 0.0))
+            q_val = float(abs(getattr(m, "Q", 0.0)))
+            err = float(abs(getattr(m, "err", getattr(m, "error", 0.0))))
             if q_val >= MIN_HARMINV_Q and err <= MAX_HARMINV_ERR and 1.85 <= freq <= 2.70:
                 candidates.append((freq, q_val))
 

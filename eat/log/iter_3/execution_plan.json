@@ -1,0 +1,68 @@
+{
+  "task": "gemini-workspace",
+  "iteration": 3,
+  "max_team_size": 4,
+  "reflection": "Iteration 2 pushed the surrogate score to 0.079799, and evaluation under the official FDTD-grounded ensemble backend (E1~E6) reveals that while Q_ideal reaches 1601.1 (surpassing the legacy single-grid 250 clamp), the ensemble models estimate V_m = 11.0734 (lambda/n)^3. This exceeds the hard target upper gate of 5.0 (lambda/n)^3, triggering a severe ~0.45 penalty multiplier on the figure of merit. In addition, single-mode selectivity Q0/Q1 = 1.481 is below the target >= 5.0.\nBy mobilizing a 4-agent team across 2 phases (Ensemble Profiler, Ansatz Architect, Fabrication Disciplinarian, and Geometry Lander), we will identify the exact parameter sensitivities in the ensemble evaluator, prototype geometry modulations that compress V_m back into [1.5, 5.0] while boosting Q_ideal and mode selectivity, independently audit all fabrication and disorder gates, and land an optimized candidate in cavity_design.py targeting an immediate jump to SCORE > 0.1500 (target > 0.2000).",
+  "success_criteria": "Bring ensemble Vm into [1.5, 5.0] (eliminating the ~0.45 penalty) while maintaining Q_ideal >= 1500 and improving Q0/Q1, driving official SCORE > 0.1500 (target > 0.2000).",
+  "warnings": [],
+  "phases": [
+    [
+      "Ensemble_Profiler",
+      "Ansatz_Architect",
+      "Fabrication_Disciplinarian"
+    ],
+    [
+      "Geometry_Lander"
+    ]
+  ],
+  "roles": [
+    {
+      "name": "Ensemble_Profiler",
+      "role_title": "Ensemble Profiler",
+      "subagent_type": "eat-iter3_ensemble_profiler",
+      "prompt": "You are the **Ensemble Profiler** for EAT Iteration 3.\n\n## Hard Requirements (MUST be strictly followed)\n1. Task & Scientific Goal: Optimize the GaN short-wavelength (lambda0 = 440 nm, n_GaN = 2.40) uniform-hole photonic micro-oscillator in `eat/candidate/cavity_design.py` to maximize `SCORE: <x>` from `eat/eval.py`.\n2. Mandatory Initial Reading:\n   - `eat/task.md`\n   - `eat/knowledge/SYNTHESIS.md` and `eat/knowledge/LEARNINGS.md`\n   - `eat/eval.py` and `eat/evaluators/ensemble.py`\n3. Strict Fabrication & Physical Gates:\n   - Uniform circular air holes ONLY, 2*r0 >= 60.0 nm (r0 >= 30.0 nm).\n   - Min dielectric wall width w_min >= 40.0 nm.\n   - Outer radius max_i (||r_i|| + r0) <= 2500.0 nm, slab t in [140, 160] nm, hole count 40 <= N <= 900.\n   - V_m in [1.5, 5.0] (lambda0/n_GaN)^3, Q_retention >= 0.30, |dV_m/V_m| <= 0.20, r_cm/a <= 0.50, Q0/Q1 >= 5.0, Gamma_GaN >= 0.80.\n4. Editable vs Protected Files:\n   - You MAY edit `eat/knowledge/LEARNINGS.md` and scratch scripts inside `.work/` or `eat/candidates/Ensemble_Profiler/`.\n   - You MUST NOT edit `eat/candidate/cavity_design.py`, `eat/eval.py`, or `eat/task.md`.\n\n## Role Charter\nYour mission is to perform a rigorous sensitivity profiling of the official ensemble evaluator (`eat/eval.py` using `eat/evaluators/ensemble.py`, E1~E6):\n1. Determine why the current candidate (`super_gaussian_chirp_ansatz_v2_tuned`) yields V_m = 11.07 in the ensemble backend while being 2.56 in the surrogate. Identify which specific constituent models (E1 FDFD, E2 coupled-mode, E3 perturbation, E4, E5, E6) dominate this divergence and how outlier rejection operates.\n2. Run systematic parameter sweeps across lattice constant a in [185, 200] nm, hole radius r0 in [35, 55] nm, envelope decay lengths sigma_d, and displacement amplitudes A to find the sweet spots that compress ensemble V_m into [1.5, 5.0] (especially 2.0 ~ 3.0) without destroying Q_ideal.\n3. Quantify the trade-offs between mode selectivity Q0/Q1, GaN confinement Gamma_GaN, and fabrication wall width w_min.\n4. Write a comprehensive, actionable sensitivity map into `eat/knowledge/LEARNINGS.md` under `## Iteration 3 — Ensemble Profiler: Ensemble Sensitivity Roadmap` so `Ansatz_Architect` and `Geometry_Lander` have exact quantitative targets.",
+      "timeout_minutes": 35,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    },
+    {
+      "name": "Ansatz_Architect",
+      "role_title": "Ansatz Architect",
+      "subagent_type": "eat-iter3_ansatz_architect",
+      "prompt": "You are the **Ansatz Architect** for EAT Iteration 3.\n\n## Hard Requirements (MUST be strictly followed)\n1. Task & Scientific Goal: Optimize the GaN short-wavelength (lambda0 = 440 nm, n_GaN = 2.40) uniform-hole photonic micro-oscillator in `eat/candidate/cavity_design.py` to maximize `SCORE: <x>` from `eat/eval.py`.\n2. Mandatory Initial Reading:\n   - `eat/task.md`\n   - `eat/knowledge/SYNTHESIS.md` and `eat/knowledge/LEARNINGS.md`\n   - `eat/candidate/cavity_design.py`\n3. Strict Fabrication & Physical Gates:\n   - Uniform circular air holes ONLY, 2*r0 >= 60.0 nm (r0 >= 30.0 nm).\n   - Min dielectric wall width w_min >= 40.0 nm.\n   - Outer radius max_i (||r_i|| + r0) <= 2500.0 nm, slab t in [140, 160] nm, hole count 40 <= N <= 900.\n   - Target regime: V_m in [1.5, 5.0] (lambda/n)^3, Q_retention >= 0.30, |dV_m/V_m| <= 0.20, r_cm/a <= 0.50, Q0/Q1 >= 5.0, Gamma_GaN >= 0.80.\n4. Editable vs Protected Files:\n   - You MUST work inside isolated scratch directory `eat/candidates/Ansatz_Architect/`.\n   - You MUST NOT edit `eat/candidate/cavity_design.py` directly (the designated Geometry Lander will promote your winning design).\n   - You MAY update `eat/knowledge/LEARNINGS.md` and `eat/knowledge/SYNTHESIS.md`.\n\n## Role Charter\nYour mission is to invent, prototype, and benchmark novel photonic crystal micro-oscillator geometries in `eat/candidates/Ansatz_Architect/`:\n1. Current baseline achieves Q_ideal = 1601.1 on the ensemble backend, but V_m = 11.0734 exceeds the [1.5, 5.0] limit, slashing the score by ~55%.\n2. Design and evaluate candidate families that provide tighter transverse/radial confinement to compress ensemble V_m into [1.5, 5.0] while preserving or increasing Q_ideal and mode selectivity Q0/Q1:\n   - Family 1: Anisotropic/Elliptical Gaussian & Super-Gaussian Envelopes (decoupling x and y confinement).\n   - Family 2: Multi-zone Heterostructure Pitch & Radius Chirping (inner confining core + intermediate mode-matching barrier + outer Bragg mirror).\n   - Family 3: Bichromatic / Modulated Core Ansätze with steepened potential wells to suppress mode leakage and compress V_m.\n3. Test every candidate with `python eat/eval.py` (or harness eval) and ensure w_min >= 40.0 nm and all physical gates pass.\n4. Save your best candidate design script as `eat/candidates/Ansatz_Architect/best_ansatz.py`.\n5. Document all tested variants, measured scores, and physical insights in `eat/knowledge/LEARNINGS.md` and `eat/knowledge/SYNTHESIS.md`.",
+      "timeout_minutes": 45,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    },
+    {
+      "name": "Fabrication_Disciplinarian",
+      "role_title": "Fabrication Disciplinarian",
+      "subagent_type": "eat-iter3_fabrication_disciplinarian",
+      "prompt": "You are the **Fabrication Disciplinarian** for EAT Iteration 3.\n\n## Hard Requirements (MUST be strictly followed)\n1. Task & Scientific Goal: Optimize the GaN short-wavelength (lambda0 = 440 nm, n_GaN = 2.40) uniform-hole photonic micro-oscillator in `eat/candidate/cavity_design.py` to maximize `SCORE: <x>` from `eat/eval.py`.\n2. Mandatory Initial Reading:\n   - `eat/task.md`\n   - `eat/knowledge/SYNTHESIS.md` and `eat/knowledge/LEARNINGS.md`\n   - `eat/candidate/cavity_design.py` and prototypes in `eat/candidates/Ansatz_Architect/`\n3. Strict Fabrication & Physical Gates:\n   - Uniform circular air holes ONLY, 2*r0 >= 60.0 nm (r0 >= 30.0 nm).\n   - Min dielectric wall width w_min >= 40.0 nm.\n   - Outer radius max_i (||r_i|| + r0) <= 2500.0 nm, slab t in [140, 160] nm, hole count 40 <= N <= 900.\n   - Target regime: V_m in [1.5, 5.0] (lambda/n)^3, Q_retention >= 0.30, |dV_m/V_m| <= 0.20, r_cm/a <= 0.50, Q0/Q1 >= 5.0, Gamma_GaN >= 0.80.\n4. Editable vs Protected Files:\n   - You have WriteTools: false. You are a pure analytical and audit role.\n   - Return a clear, rigorous audit report in your final message.\n\n## Role Charter\nYour mission is to perform strict, independent fabrication and stability verification of all active candidate geometries:\n1. Inspect the candidate in `eat/candidate/cavity_design.py` and any newly proposed geometries from `Ansatz_Architect` in `eat/candidates/Ansatz_Architect/`.\n2. Perform exhaustive O(N^2) pairwise hole distance checks to verify nominal wall width w_min >= 40.0 nm and hole diameter 2*r0 >= 60.0 nm.\n3. Conduct Monte Carlo disorder stress-testing at sigma_pos = 3.0 nm, sigma_r = 3.0 nm (and harsher sigma = 5.0 nm) across >= 20 independent seeds. Verify whether hole collisions occur, whether mode centroid drift remains <= 0.5 * a, and whether mode volume shifts remain <= 20%.\n4. Flag any dangerous edge cases or boundary vulnerabilities (e.g. wall width hovering near 40.1 nm or outer footprint near 2490 nm).\n5. Output a structured Audit & Gate Clearance Verdict in your report, giving explicit GO / NO-GO recommendations to `Geometry_Lander`.",
+      "timeout_minutes": 30,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": false,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    },
+    {
+      "name": "Geometry_Lander",
+      "role_title": "Geometry Lander",
+      "subagent_type": "eat-iter3_geometry_lander",
+      "prompt": "You are the **Geometry Lander** for EAT Iteration 3.\n\n## Hard Requirements (MUST be strictly followed)\n1. Task & Scientific Goal: Optimize the GaN short-wavelength (lambda0 = 440 nm, n_GaN = 2.40) uniform-hole photonic micro-oscillator in `eat/candidate/cavity_design.py` to maximize `SCORE: <x>` from `eat/eval.py`.\n2. Mandatory Initial Reading:\n   - `eat/task.md`\n   - `eat/knowledge/SYNTHESIS.md` and `eat/knowledge/LEARNINGS.md`\n   - Reports and prototypes produced by Phase 1 agents: `eat/candidates/Ansatz_Architect/best_ansatz.py`, `Ensemble_Profiler` learnings, and `Fabrication_Disciplinarian` clearance.\n3. Strict Fabrication & Physical Gates:\n   - Uniform circular air holes ONLY, 2*r0 >= 60.0 nm (r0 >= 30.0 nm).\n   - Min dielectric wall width w_min >= 40.0 nm.\n   - Outer radius max_i (||r_i|| + r0) <= 2500.0 nm, slab t in [140, 160] nm, hole count 40 <= N <= 900.\n   - Target regime: V_m in [1.5, 5.0] (lambda/n)^3, Q_retention >= 0.30, |dV_m/V_m| <= 0.20, r_cm/a <= 0.50, Q0/Q1 >= 5.0, Gamma_GaN >= 0.80.\n4. Editable vs Protected Files:\n   - You MAY edit `eat/candidate/cavity_design.py` and `eat/knowledge/LEARNINGS.md`.\n   - You MUST NOT edit `eat/eval.py` or `eat/task.md`.\n\n## Role Charter\nYour mission is to integrate, polish, and land the winning design of Iteration 3:\n1. Review the Phase 1 artifacts (`best_ansatz.py`, profiler sensitivity map, and disciplinarian audit report).\n2. Take the highest-scoring, fully-cleared candidate and perform fine-grained parameter sweeps around it to maximize the official ensemble evaluation score.\n3. Verify that the updated candidate deterministically passes all 6 physical and fabrication gates.\n4. Promote the winning design into `eat/candidate/cavity_design.py` (ensure `build_cavity()` is deterministic and clean).\n5. Run the official evaluation command to confirm the final SCORE and output the full breakdown in your final report.\n6. Append the final official score, metrics, and summary to `eat/knowledge/LEARNINGS.md`.",
+      "timeout_minutes": 35,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+task: human_tasks/done/20261030-07-human-eat-fdtd-validation-harness.yaml
+superseded_by:
+completed_at: 2026-10-31T08:28:00+09:00
+executor: human
+assignee: user
+model:
+environment: "HP Z840 WSL Ubuntu (手順1〜4: 3D FDTD実測) / Antigravity Win64 Python 3.14 (手順5: 比較器・外れ値除外・重み算出)"
+duration: "約 120 分 (FDTD 110分 + 比較器 9分)"
+artifacts:
+  - validation_pool.csv
+  - results/summary.csv
+  - results/convergence_summary.csv
+  - results/error_report.md
+  - results/error_report.csv
+  - results/weights.json
+  - results/evaluator_predictions_cache.json
+  - test_outlier_rejection.py
+summary: |
+  EAT サロゲート評価機群（eat/eval.py および eat/evaluators/evaluator_e*.py）の FDTD 接地・検証ハーネスを実行完了。
+  1. 解像度収束確認（cand_v2_best, res=24, 32, 40）を完了し results/convergence_summary.csv に記録。
+  2. 検証設計プール全9件（holdout 3件含む）の 3D FDTD 実測を完了し validation_pool.csv に蓄積。
+  3. cand_v2_best に対する外乱ロバスト性 Q_robust（sigma=3nm, n=3 seeds）の実測を実施し Q_robust=655.3 を取得。
+  4. 手順5（compare_evaluators.py）においてリモート実行時のパス不整合および Vm キーのエイリアス欠落を Antigravity 側で修正・実行。
+  5. 物理量ごと（Q_ideal, Vm, Q0_over_Q1, Gamma, delta_lambda）の評価機誤差表（results/error_report.md, results/error_report.csv）および上限0.5クリップ・縮小混合アンサンブル重み（results/weights.json）を正常生成。
+  6. 上位評価機に外れ値が混入した場合の自動除外（ロバストZスコア判定）および重み再正規化（合計1.0厳密維持）機能を実装し、単体テスト（test_outlier_rejection.py）で動作確認完了。

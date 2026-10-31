@@ -12,6 +12,9 @@
   * holdout 設計を除外した訓練設計群の誤差に基づき、物理量ごとに上位5評価機へ
     w ∝ 1 / (err^2 + eps) を割り当て。
   * 正規化後に上限 0.5 でクリップし、均等重みと 50% ずつ混合（縮小）して `weights.json` に出力。
+- 外れ値除外（Outlier Rejection）:
+  * アンサンブル予測時に上位評価機の中に外れ値が混入した場合、ロバストZスコア判定により
+    外れ値を除外し、残った有効評価機の重みを合計 1.0 に自動再正規化する。
 - 評価機 × 物理量の誤差表（訓練誤差・holdout 誤差・アンサンブル加重平均の holdout 誤差）を
   `error_report.md` と `error_report.csv` に出力する。
 """
@@ -20,6 +23,7 @@ from __future__ import annotations
 import argparse
 import csv
 import importlib.util
+import inspect
 import json
 import math
 import sys
@@ -45,7 +49,16 @@ FDTD_COL_MAP = {
 
 METRIC_ALIASES: dict[str, tuple[str, ...]] = {
     "Q_ideal": ("Q_ideal", "Q_ideal_fdtd", "q_ideal", "Q0", "Q_proxy", "q_proxy"),
-    "Vm": ("Vm", "V_m", "Vm_fdtd", "vm_norm", "mode_volume", "Vm_cubic"),
+    "Vm": (
+        "Vm",
+        "V_m",
+        "Vm_fdtd",
+        "vm_norm",
+        "mode_volume",
+        "Vm_cubic",
+        "Vm_over_lambda_n_cubed",
+        "Vm_lambda_n3",
+    ),
     "Q0_over_Q1": ("Q0_over_Q1", "Q0_over_Q1_fdtd", "q0_over_q1", "mode_suppression_ratio"),
     "Gamma": ("Gamma", "Gamma_GaN", "Gamma_fdtd", "gamma_gan", "confinement_factor"),
     "delta_lambda": ("delta_lambda", "delta_lambda_nm", "delta_lambda_fdtd", "d_lambda_nm"),
@@ -55,6 +68,7 @@ WEIGHT_EPS = 1.0e-6
 MAX_TOP_EVALUATORS = 5
 WEIGHT_CAP = 0.50
 SHRINKAGE_ALPHA = 0.50
+OUTLIER_Z_THRESH = 2.50
 
 
 def load_python_module(mod_name: str, file_path: Path) -> Any | None:
@@ -85,7 +99,6 @@ def normalize_prediction_dict(raw_out: Any) -> dict[str, float]:
     else:
         src_dict = {}
 
-    # ネストされた metrics 辞書がある場合もフラットに探索
     flat_dict: dict[str, Any] = dict(src_dict)
     for sub_key in ("metrics", "ideal", "physics", "predictions"):
         if isinstance(src_dict.get(sub_key), dict):
@@ -111,7 +124,6 @@ def discover_evaluators() -> dict[str, Any]:
     """`eat/eval.py` と `eat/evaluators/evaluator_*.py` を検出し呼び出し関数辞書を返す."""
     evaluators: dict[str, Any] = {}
 
-    # 1. 公式 eat/eval.py
     official_path = EAT_DIR / "eval.py"
     official_mod = load_python_module("eat_official_eval", official_path)
     if official_mod is not None:
@@ -127,7 +139,6 @@ def discover_evaluators() -> dict[str, Any]:
 
         evaluators["eat_eval_official"] = _call_official
 
-    # 2. eat/evaluators/evaluator_*.py
     if EVALUATORS_DIR.is_dir():
         for py_file in sorted(EVALUATORS_DIR.glob("evaluator_*.py")):
             ev_name = py_file.stem
@@ -137,7 +148,15 @@ def discover_evaluators() -> dict[str, Any]:
 
             def _call_sub(cavity: dict[str, Any], m: Any = mod) -> dict[str, float]:
                 if hasattr(m, "predict"):
-                    return normalize_prediction_dict(m.predict(cavity))
+                    kwargs: dict[str, Any] = {}
+                    try:
+                        sig = inspect.signature(m.predict)
+                        for param_name in ("num_mc_seeds", "n_mc_seeds", "n_mc", "mc_seeds", "n_runs"):
+                            if param_name in sig.parameters:
+                                kwargs[param_name] = 1
+                    except Exception:
+                        kwargs = {}
+                    return normalize_prediction_dict(m.predict(cavity, **kwargs))
                 if hasattr(m, "evaluate_surrogate") and hasattr(m, "check_fabrication_gates"):
                     ok, _msg, geom = m.check_fabrication_gates(cavity)
                     if ok:
@@ -167,7 +186,6 @@ def compute_capped_shrunk_weights(mean_errors: dict[str, float]) -> dict[str, fl
     if not valid:
         return {}
 
-    # 誤差昇順で上位5評価機を選出
     valid.sort(key=lambda item: item[1])
     top_k = valid[:MAX_TOP_EVALUATORS]
     k_count = len(top_k)
@@ -176,7 +194,6 @@ def compute_capped_shrunk_weights(mean_errors: dict[str, float]) -> dict[str, fl
     total_raw = sum(raw_w.values())
     norm_w = {ev: val / total_raw for ev, val in raw_w.items()}
 
-    # 上限 0.5 クリップと余剰重みの再配分（k_count >= 2 の場合は合計 1.0 かつ各重み <= 0.5 を維持）
     clipped_w = dict(norm_w)
     if k_count >= 2:
         for _ in range(10):
@@ -199,7 +216,6 @@ def compute_capped_shrunk_weights(mean_errors: dict[str, float]) -> dict[str, fl
         for ev in clipped_w:
             clipped_w[ev] = min(clipped_w[ev], WEIGHT_CAP)
 
-    # 均等重み (1/K) と 50% ずつ混合（縮小）
     uniform_w = 1.0 / k_count
     final_w: dict[str, float] = {}
     for ev in mean_errors:
@@ -212,25 +228,136 @@ def compute_capped_shrunk_weights(mean_errors: dict[str, float]) -> dict[str, fl
     return final_w
 
 
+def filter_outliers_and_reweight(
+    metric: str,
+    active_pairs: list[tuple[str, float, float]],
+    z_thresh: float = OUTLIER_Z_THRESH,
+) -> tuple[list[tuple[str, float, float]], list[str]]:
+    """上位評価機の予測値から外れ値を検出し除外した上で、残った重みを合計1.0に再正規化する.
+
+    Args:
+        metric: 物理量名 ("Q_ideal", "Vm", "Q0_over_Q1", "Gamma", "delta_lambda")
+        active_pairs: [(evaluator_name, weight, value), ...] のリスト (weight > 0)
+        z_thresh: 外れ値と判定するロバストZスコア閾値 (デフォルト 2.5)
+
+    Returns:
+        (filtered_pairs, rejected_evaluators)
+        filtered_pairs の各要素は (evaluator_name, reweighted_weight, value) で、
+        重みの合計は厳密に 1.0 に正規化される。
+    """
+    if len(active_pairs) < 3:
+        w_sum = sum(w for _, w, _ in active_pairs)
+        if w_sum <= 0:
+            return [], []
+        return [(ev, w / w_sum, val) for ev, w, val in active_pairs], []
+
+    # 1. 物理量に応じたスケール空間（対数 / 線形）での値 y_i を用意
+    is_log = metric in LOG_ERROR_METRICS
+    y_values: list[float] = []
+    for _, _, val in active_pairs:
+        if is_log:
+            y_values.append(math.log10(max(val, 1e-9)))
+        else:
+            y_values.append(val)
+
+    # 2. 中央値 m と中央値絶対偏差 MAD の計算
+    sorted_y = sorted(y_values)
+    n = len(sorted_y)
+    mid = n // 2
+    median_y = sorted_y[mid] if n % 2 == 1 else 0.5 * (sorted_y[mid - 1] + sorted_y[mid])
+
+    deviations = [abs(y - median_y) for y in y_values]
+    sorted_dev = sorted(deviations)
+    mad = sorted_dev[mid] if n % 2 == 1 else 0.5 * (sorted_dev[mid - 1] + sorted_dev[mid])
+
+    # 3. 物理量に応じた最小スプレッド floor の設定
+    if is_log:
+        min_spread = 0.35  # 対数スケールで 0.35 dex (約 2.2 倍の比率)
+    elif metric == "Vm":
+        min_spread = max(abs(median_y) * 0.30, 2.0)
+    elif metric == "Gamma":
+        min_spread = 0.15
+    elif metric == "delta_lambda":
+        min_spread = max(abs(median_y) * 0.30, 3.0)
+    else:
+        min_spread = max(abs(median_y) * 0.30, 1e-3)
+
+    scale = max(mad * 1.4826, min_spread)
+
+    # 4. 各評価機のロバストZスコア判定
+    # 安全ガード: 同時に除外できるのは最大 floor((n - 1) / 2) 件 (n=5なら最大2件)
+    max_rejects = max(1, (n - 1) // 2)
+
+    scored: list[tuple[float, int]] = []
+    for i, dev in enumerate(deviations):
+        z_score = dev / scale
+        scored.append((z_score, i))
+
+    scored.sort(key=lambda item: item[0], reverse=True)
+    reject_indices: set[int] = set()
+    for z_score, idx in scored:
+        if z_score > z_thresh and len(reject_indices) < max_rejects:
+            reject_indices.add(idx)
+
+    # 5. フィルタリングと重みの再正規化
+    kept_pairs: list[tuple[str, float, float]] = []
+    rejected_names: list[str] = []
+    for i, (ev, w, val) in enumerate(active_pairs):
+        if i in reject_indices:
+            rejected_names.append(ev)
+        else:
+            kept_pairs.append((ev, w, val))
+
+    if not kept_pairs:
+        kept_pairs = [active_pairs[scored[-1][1]]]
+        rejected_names = [ev for i, (ev, _, _) in enumerate(active_pairs) if i != scored[-1][1]]
+
+    w_total = sum(w for _, w, _ in kept_pairs)
+    if w_total <= 0:
+        norm_w = 1.0 / len(kept_pairs)
+        normalized_pairs = [(ev, norm_w, val) for ev, _, val in kept_pairs]
+    else:
+        normalized_pairs = [(ev, w / w_total, val) for ev, w, val in kept_pairs]
+
+    return normalized_pairs, rejected_names
+
+
 def compute_ensemble_prediction(
     metric: str,
     weights: dict[str, float],
     ev_preds_for_design: dict[str, dict[str, float]],
-) -> float | None:
-    """重み辞書を用いて単一設計・単一物理量のアンサンブル予測値を算出する."""
-    active_pairs: list[tuple[float, float]] = []
+    z_thresh: float = OUTLIER_Z_THRESH,
+) -> tuple[float | None, list[str]]:
+    """重み辞書を用いて単一設計・単一物理量のアンサンブル予測値を算出する.
+
+    上位評価機の予測値から外れ値を検出し除外した上で、残った重みを合計1.0に再正規化して加重平均を算出する.
+    Returns:
+        (ensemble_prediction, rejected_evaluators_list)
+    """
+    active_pairs: list[tuple[str, float, float]] = []
     for ev, w in weights.items():
         if w > 0.0 and metric in ev_preds_for_design.get(ev, {}):
-            active_pairs.append((w, ev_preds_for_design[ev][metric]))
+            val = ev_preds_for_design[ev][metric]
+            if val is not None and math.isfinite(val):
+                active_pairs.append((ev, w, val))
     if not active_pairs:
-        return None
-    w_sum = sum(w for w, _ in active_pairs)
+        return None, []
+
+    filtered_pairs, rejected_names = filter_outliers_and_reweight(
+        metric, active_pairs, z_thresh=z_thresh
+    )
+    if not filtered_pairs:
+        return None, rejected_names
+
+    w_sum = sum(w for _, w, _ in filtered_pairs)
     if w_sum <= 0.0:
-        return None
+        return None, rejected_names
+
     if metric in LOG_ERROR_METRICS:
-        log_sum = sum((w / w_sum) * math.log10(max(val, 1e-9)) for w, val in active_pairs)
-        return 10.0**log_sum
-    return sum((w / w_sum) * val for w, val in active_pairs)
+        log_sum = sum((w / w_sum) * math.log10(max(val, 1e-9)) for _, w, val in filtered_pairs)
+        return 10.0**log_sum, rejected_names
+    pred_val = sum((w / w_sum) * val for _, w, val in filtered_pairs)
+    return pred_val, rejected_names
 
 
 def load_fdtd_pool_csv(csv_path: Path) -> dict[str, dict[str, Any]]:
@@ -261,6 +388,17 @@ def main() -> None:
         default=BASE_DIR,
         help="Output directory for error_report.md, error_report.csv, weights.json",
     )
+    parser.add_argument(
+        "--force-recompute",
+        action="store_true",
+        help="Ignore cached predictions and force full recomputation",
+    )
+    parser.add_argument(
+        "--z-thresh",
+        type=float,
+        default=OUTLIER_Z_THRESH,
+        help="Robust Z-score threshold for ensemble outlier rejection",
+    )
     args = parser.parse_args()
 
     out_dir: Path = args.out_dir
@@ -277,19 +415,44 @@ def main() -> None:
     if not evaluators:
         raise RuntimeError(f"No evaluators found in {EAT_DIR} or {EVALUATORS_DIR}.")
 
-    # 全設計 × 全評価機で予測を取得
+    # 予測値キャッシュの確認
+    cache_path = out_dir / "evaluator_predictions_cache.json"
     predictions: dict[str, dict[str, dict[str, float]]] = {}
+    if cache_path.is_file() and not args.force_recompute:
+        try:
+            cached_data = json.loads(cache_path.read_text(encoding="utf-8"))
+            if isinstance(cached_data, dict):
+                predictions = cached_data
+                print(f"[INFO] Loaded predictions for {len(predictions)} designs from {cache_path}")
+        except Exception as exc:
+            print(f"[WARN] Failed to read cache {cache_path}: {exc}", file=sys.stderr)
+            predictions = {}
+
+    # 全設計 × 全評価機で予測を取得（キャッシュ未収録分のみ計算）
+    recomputed_count = 0
     for entry in pool_designs:
         d_id = str(entry["design_id"])
         if d_id not in fdtd_rows:
             continue
-        predictions[d_id] = {}
+        if d_id not in predictions:
+            predictions[d_id] = {}
         for ev_name, ev_fn in evaluators.items():
+            if ev_name in predictions[d_id] and predictions[d_id][ev_name]:
+                continue
             try:
                 predictions[d_id][ev_name] = ev_fn(entry["cavity"])
+                recomputed_count += 1
             except Exception as exc:
                 print(f"[WARN] Evaluator {ev_name} failed on {d_id}: {exc}", file=sys.stderr)
                 predictions[d_id][ev_name] = {}
+
+    # キャッシュの保存
+    try:
+        cache_path.write_text(json.dumps(predictions, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        if recomputed_count > 0:
+            print(f"[INFO] Computed {recomputed_count} new predictions and saved cache to {cache_path}")
+    except Exception as exc:
+        print(f"[WARN] Failed to save cache {cache_path}: {exc}", file=sys.stderr)
 
     # 訓練設計 (holdout=False) と 最終確認設計 (holdout=True) の分類
     train_ids: list[str] = []
@@ -332,6 +495,7 @@ def main() -> None:
     weights_by_metric: dict[str, dict[str, float]] = {}
     ensemble_train_err: dict[str, float] = {}
     ensemble_holdout_err: dict[str, float] = {}
+    outlier_events: list[dict[str, Any]] = []
 
     for m in METRICS:
         w_map = compute_capped_shrunk_weights(train_errors[m])
@@ -340,24 +504,45 @@ def main() -> None:
 
         ens_t: list[float] = []
         for d_id in train_ids:
-            ens_p = compute_ensemble_prediction(m, w_map, predictions[d_id])
+            ens_p, rejs = compute_ensemble_prediction(m, w_map, predictions[d_id], z_thresh=args.z_thresh)
             act_str = fdtd_rows[d_id].get(fdtd_col)
             if ens_p is not None and act_str not in (None, ""):
                 ens_t.append(compute_single_error(m, ens_p, float(act_str)))
+            if rejs:
+                outlier_events.append({
+                    "split": "train",
+                    "design_id": d_id,
+                    "metric": m,
+                    "rejected": rejs,
+                })
         ensemble_train_err[m] = sum(ens_t) / len(ens_t) if ens_t else float("inf")
 
         ens_h: list[float] = []
         for d_id in holdout_ids:
-            ens_p = compute_ensemble_prediction(m, w_map, predictions[d_id])
+            ens_p, rejs = compute_ensemble_prediction(m, w_map, predictions[d_id], z_thresh=args.z_thresh)
             act_str = fdtd_rows[d_id].get(fdtd_col)
             if ens_p is not None and act_str not in (None, ""):
                 ens_h.append(compute_single_error(m, ens_p, float(act_str)))
+            if rejs:
+                outlier_events.append({
+                    "split": "holdout",
+                    "design_id": d_id,
+                    "metric": m,
+                    "rejected": rejs,
+                })
         ensemble_holdout_err[m] = sum(ens_h) / len(ens_h) if ens_h else float("inf")
 
     # 1. weights.json の出力
     weights_payload = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "weighting_rule": "top5_inv_sq_err_capped0.5_shrunk50pct_uniform",
+        "outlier_rejection": {
+            "enabled": True,
+            "method": "robust_zscore_mad_floor",
+            "z_threshold": args.z_thresh,
+            "min_evaluators_preserved": 3,
+            "reweight_sum": 1.0,
+        },
         "n_train_designs": len(train_ids),
         "n_holdout_designs": len(holdout_ids),
         "train_design_ids": train_ids,
@@ -434,6 +619,7 @@ def main() -> None:
         f"- 訓練設計数 (`holdout=False`): {len(train_ids)} 件 ({', '.join(train_ids)})",
         f"- 最終確認設計数 (`holdout=True`): {len(holdout_ids)} 件 ({', '.join(holdout_ids)})",
         "- 誤差定義: `Q_ideal`, `Q0_over_Q1` は対数誤差 `|log10(pred/actual)|`、その他は相対誤差 `|pred-actual|/|actual|`",
+        f"- 外れ値除外（Outlier Rejection）: 有効 (ロバストZスコア閾値 Z > {args.z_thresh}、最低3評価機保持、重み再正規化和 1.0)",
         "",
         "## 1. 訓練プール誤差 (`holdout=False`, 重み算出用)",
         "",
@@ -490,6 +676,26 @@ def main() -> None:
             f"| {weights_by_metric['Gamma'].get(ev_name, 0.0):.4f} "
             f"| {weights_by_metric['delta_lambda'].get(ev_name, 0.0):.4f} |"
         )
+
+    md_lines.extend(
+        [
+            "",
+            "## 4. 外れ値除外（Outlier Rejection）ログ",
+            "",
+            "- 判定ルール: 上位5評価機の予測値群に対し、中央値および MAD に基づくロバスト Z スコア $Z > 2.5$ となる異常値を自動除外。",
+            "- 除外後の重み再正規化: 残存評価機（最低3評価機を保証）の重みの合計が常に厳密に 1.0 になるよう再配分。",
+        ]
+    )
+    if outlier_events:
+        md_lines.append(f"- 検出イベント数: {len(outlier_events)} 件")
+        md_lines.append("")
+        md_lines.append("| Split | 設計ID | 物理量 | 除外された評価機 |")
+        md_lines.append("|---|---|---|---|")
+        for ev in outlier_events:
+            rejs_str = ", ".join(f"`{r}`" for r in ev["rejected"])
+            md_lines.append(f"| {ev['split']} | `{ev['design_id']}` | `{ev['metric']}` | {rejs_str} |")
+    else:
+        md_lines.append("- 検出イベント数: 0 件（本検証プールにおいて上位5評価機の予測値は全て正常許容帯域内であり、全評価機が採用されました）")
 
     md_report_path = out_dir / "error_report.md"
     md_report_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")

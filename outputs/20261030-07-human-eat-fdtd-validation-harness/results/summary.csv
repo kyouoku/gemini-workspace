@@ -1,0 +1,2 @@
+design_id,source,a_nm,r0_nm,t_nm,n_holes,holdout,Q_ideal_fdtd,Vm_fdtd,Q0_over_Q1_fdtd,Gamma_fdtd,delta_lambda_fdtd,fdtd_resolution,fdtd_runtime_min,notes
+cand_v2_best,eat/candidate/cavity_design.py,197.0,38.7,150.0,379,False,353.86,18.2114,5.52,0.773,3.842,32,2.505,"Current best super-Gaussian chirp v2 (A=200, sd=655, p=2.30) | Q_robust(sigma=3nm,n=3)=655.3"

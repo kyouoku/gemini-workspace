@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Official Evaluator for GaN 440nm Uniform-Hole Micro-Oscillator (`gemini-workspace/eat/eval.py`).
 
-Supports two evaluation backends via `$EAT_EVAL_BACKEND` (`auto` | `wsl_pmp` | `surrogate`):
-  1. `wsl_pmp`: Invokes full Meep/MPB evaluation inside the `pmp` Conda environment (for HP Z840 runs)
+Supports evaluation backends via `$EAT_EVAL_BACKEND` (`ensemble` [default] | `surrogate` | `wsl_pmp`):
+  1. `ensemble` (default formal backend):
+     Invokes EAT surrogate evaluator suite (E1~E6) calibrated against 3D FDTD ground-truth data,
+     applying validation-pool weights (weights.json) and robust outlier rejection (Z > 2.5).
+  2. `surrogate` (legacy local surrogate, pure Python stdlib, <1.5s):
+     Single effective-index variational & k-space light-cone model.
+  3. `wsl_pmp`: Invokes full Meep/MPB evaluation inside the `pmp` Conda environment (for HP Z840 runs)
      when `eat/candidate/fdtd_results.json` or live `conda run -n pmp` FDTD driver is configured.
-  2. `surrogate` (default local mode, pure Python stdlib, <1.5s):
      Evaluates `build_cavity()` from `eat/candidate/cavity_design.py` against:
        (a) Strict fabrication gates: uniform circular holes, 2*r0 >= 60 nm, min wall width w_min >= 40 nm,
            device diameter <= 5.0 um, slab thickness t in [140, 160] nm;
@@ -53,6 +57,21 @@ def load_candidate(repo: Path) -> dict[str, Any]:
     if not isinstance(design, dict):
         raise TypeError("`build_cavity()` must return a dict.")
     return design
+
+
+def load_python_module(mod_name: str, file_path: Path) -> Any | None:
+    if not file_path.is_file():
+        return None
+    try:
+        spec = importlib.util.spec_from_file_location(mod_name, str(file_path))
+        if spec is None or spec.loader is None:
+            return None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    except Exception as exc:
+        print(f"[eval] WARN: Failed to load module {file_path}: {exc}", file=sys.stderr)
+        return None
 
 
 def check_fabrication_gates(design: dict[str, Any]) -> tuple[bool, str, dict[str, float]]:
@@ -473,7 +492,7 @@ def evaluate_surrogate(design: dict[str, Any], geom_meta: dict[str, float]) -> t
 
 def main() -> int:
     repo = Path(__file__).resolve().parent.parent
-    backend = os.environ.get("EAT_EVAL_BACKEND", "surrogate").lower()
+    backend = os.environ.get("EAT_EVAL_BACKEND", "ensemble").lower()
 
     try:
         design = load_candidate(repo)
@@ -500,6 +519,22 @@ def main() -> int:
         proc = subprocess.run(cmd, cwd=str(repo), capture_output=True, text=True)
         sys.stdout.write(proc.stdout + proc.stderr)
         return proc.returncode
+
+    if backend in ("ensemble", "auto"):
+        try:
+            ensemble_py = repo / "eat" / "evaluators" / "ensemble.py"
+            if ensemble_py.is_file():
+                ens_mod = load_python_module("eat_ensemble_eval", ensemble_py)
+                if ens_mod is not None and hasattr(ens_mod, "evaluate_ensemble"):
+                    score, metrics = ens_mod.evaluate_ensemble(
+                        design, geom_meta, repo, official_eval_fn=evaluate_surrogate
+                    )
+                    print("=== GaN 440nm Uniform-Hole Micro-Oscillator Official Eval (backend=ensemble) ===")
+                    print(json.dumps(metrics, indent=2))
+                    print(f"SCORE: {score:.6f}")
+                    return 0
+        except Exception as exc:
+            print(f"[eval] WARN: Ensemble evaluator failed ({exc}); falling back to surrogate", file=sys.stderr)
 
     score, metrics = evaluate_surrogate(design, geom_meta)
     print("=== GaN 440nm Uniform-Hole Micro-Oscillator Official Eval (backend=surrogate) ===")
