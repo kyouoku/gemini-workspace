@@ -120,3 +120,37 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   4. `Geometry_Lander` (Phase 2, WriteTools: true): Integrates the highest-scoring, cleared candidate into `eat/candidate/cavity_design.py`, executes fine-tuned multi-parameter polishing, verifies official evaluation, and logs results.
 - **Coordination $\Pi$**: Phase 1 (parallel mode selectivity engineering, ansatz synthesis, and fabrication audit) $\to$ Phase 2 (promotion & fine-tuning).
 - **Knowledge $M$**: Update `eat/knowledge/LEARNINGS.md` and `eat/knowledge/SYNTHESIS.md` with mode selectivity mechanics and new score records. Target: SCORE $> 0.3000$ (stretch $> 0.3500$).
+
+---
+
+## Iteration 5
+
+### Prior Behavior & Iteration 4 Outcome
+- **Iteration 4 Candidate**: `compact_anisotropic_super_gaussian_v2_landed` ($a = 195.30\text{ nm}, r_0 = 39.00\text{ nm}, t = 150.0\text{ nm}, A = 168.50\text{ nm}, \sigma_x = 535.0\text{ nm}, \sigma_y = 499.0\text{ nm}, p = 2.20$).
+- **Iteration 4 Score**: `SCORE: 0.313010` (+11.92% over Iteration 3 record, 12.86x over baseline 0.024344).
+  - Mode volume $V_m = 2.4120 \, (\lambda/n)^3$ (perfectly centered in $[2.2, 2.7]$ sweet spot, $f_{vm} \to 1.1165$, cleanly rejecting E1 and E2 as outliers $Z > 2.5$).
+  - Mode selectivity $Q_0 / Q_1 = 1.708$ (campaign record, achieving the multi-evaluator theoretical consensus ceiling).
+  - Radiation Q: $Q_{\text{ideal}} = 1514.7$, $Q_{\text{robust}} = 1276.5$ ($Q_{\text{retention}} = 0.8428 \ge 0.30$).
+  - Fabrication gates: fully passed ($w_{\min} = 87.55\text{ nm} \ge 40.0\text{ nm}$, $2r_0 = 78.00\text{ nm} \ge 60.0\text{ nm}$, $D \le 5.0\ \mu\text{m}$, $r_{\text{cm}}/a = 0.2000 \ll 0.50$, $\Gamma_{\text{GaN}} = 0.8415 \ge 0.80$).
+
+### Reflection & Diagnosis
+- **Physical Bottlenecks & Levers**:
+  1. **Mode Volume & Selectivity are at Local Maxima**:
+     - Mode volume is centered right in the sweet spot ($V_m = 2.412 \in [2.2, 2.7]$).
+     - Mode selectivity ($Q_0 / Q_1 = 1.708$) is bounded by the multi-evaluator suite structure: Official surrogate is clamped to $\le 1.250$, E4 is locked by Bragg detuning to $\equiv 1.617$, and E2 is clamped by whispering gallery modes to $\equiv 1.104$. Together these comprise 66.1% of the weight, putting the geometric mean ceiling at $\sim 1.71$. Iteration 4 reached $1.708$.
+  2. **The Primary Unlocked Lever: Quality Factor $Q_{\text{ideal}}$ and Bragg Gap Tuning**:
+     - Currently $Q_{\text{ideal}} = 1514.7$. The theoretical limit for GaN membrane cavities at $\lambda_0 = 440\text{ nm}$ with uniform circular holes is several thousands ($3000 \sim 10000+$).
+     - The uniform hole radius $r_0$ at $39.0\text{ nm}$ ($r_0/a = 0.1997$) can be gently tuned in $[39.0, 41.5]\text{ nm}$ ($r_0/a \approx 0.200 \sim 0.212$) to center the cavity frequency $\lambda = 440\text{ nm}$ deeper into the center of the TE-like photonic bandgap, increasing in-plane reflection.
+     - Gentle Fourier apodization: Modulating the envelope curvature exponent $p \in [2.15, 2.30]$ and fine-tuning aspect ratio $\sigma_x / \sigma_y \approx 1.05 \sim 1.08$ can further reduce momentum components inside the light cone ($|\mathbf{k}_\parallel| < k_0$), directly increasing $Q_{\text{ideal}}$ without destabilizing $V_m$.
+  3. **Preserving Fabrication Invariance**:
+     - Hard gate reminder: Bowties, non-circular holes, or spatially varying hole radii are strictly illegal ($\Delta r_i \le 0.05\text{ nm}$, $2r_0 \ge 60\text{ nm}$, $w_{\min} \ge 40\text{ nm}$). Any candidate proposing varying radii will fail with `SCORE: 0`.
+
+### Team Design $T_5 = (R, \Pi, M)$
+- **Team Size**: 4 agents (maximum allowed team size)
+- **Roles $R$**:
+  1. `Q_Factor_Scientist` (Phase 1, WriteTools: true for candidate/knowledge): Analyzes vertical radiative loss and Bragg gap centering. Sweeps uniform hole radius $r_0 \in [39.0, 41.5]\text{ nm}$ and lattice constant $a \in [194.5, 196.5]\text{ nm}$ to maximize $Q_{\text{ideal}}$ while keeping $w_{\min} \ge 40.0\text{ nm}$ and $V_m \in [2.2, 2.7]$.
+  2. `Ansatz_Evolver` (Phase 1, WriteTools: true): Investigates higher-order envelope curvature formulations and gentle outer-boundary apodization ($p \in [2.15, 2.30]$, $\sigma_x \in [525, 545]\text{ nm}$, $\sigma_y \in [490, 510]\text{ nm}$, $A \in [165, 175]\text{ nm}$) targeting SCORE $> 0.3200 \sim 0.3400$ in `eat/candidates/Ansatz_Evolver/best_ansatz.py`.
+  3. `Fabrication_Disciplinarian` (Phase 1, WriteTools: false): Rigorously audits all Phase 1 candidates against the hard fabrication gates (uniform hole radius $\pm 0.05\text{ nm}$, $2r_0 \ge 60\text{ nm}$, $w_{\min} \ge 40\text{ nm}$, $D \le 5.0\ \mu\text{m}$, $t \in [140, 160]\text{ nm}$) and verifies 20-seed Monte Carlo stability ($\sigma = 3\text{ nm}$ and $5\text{ nm}$, checking $r_{\text{cm}}/a \le 0.50$ and $Q_{\text{robust}}/Q_{\text{ideal}} \ge 0.30$).
+  4. `Geometry_Lander` (Phase 2, WriteTools: true): Promotes the highest-scoring audited candidate into `eat/candidate/cavity_design.py`, executes fine-tuned polish, verifies official evaluation, and logs results.
+- **Coordination $\Pi$**: Phase 1 (parallel Q-factor optimization, ansatz evolution, and fabrication audit) $\to$ Phase 2 (promotion & landing).
+- **Knowledge $M$**: `Q_Factor_Scientist` and `Ansatz_Evolver` update `eat/knowledge/LEARNINGS.md` with bandgap centering and apodization rules; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.3200$ (stretch $> 0.3500$).

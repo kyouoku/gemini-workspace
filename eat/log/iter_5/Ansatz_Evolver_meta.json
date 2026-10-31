@@ -1,0 +1,11 @@
+{
+  "name": "Ansatz_Evolver",
+  "role_title": "Ansatz Evolver",
+  "subagent_type": "eat-iter5_ansatz_evolver",
+  "timeout_minutes": 45,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

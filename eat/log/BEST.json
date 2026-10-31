@@ -1,11 +1,11 @@
 {
-  "best_score": 0.31301,
-  "best_iter": 4,
-  "previous_best": 0.279684,
-  "timestamp": "2026-10-31T12:13:41+09:00",
+  "best_score": 0.315401,
+  "best_iter": 5,
+  "previous_best": 0.31301,
+  "timestamp": "2026-10-31T13:44:50+09:00",
   "roles": [
-    "Mode_Selectivity_Specialist",
-    "Ansatz_Optimizer",
+    "Q_Factor_Scientist",
+    "Ansatz_Evolver",
     "Fabrication_Disciplinarian",
     "Geometry_Lander"
   ]

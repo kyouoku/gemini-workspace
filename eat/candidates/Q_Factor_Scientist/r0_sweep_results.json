@@ -1,0 +1,164 @@
+[
+  {
+    "a_nm": 195.3,
+    "r0_nm": 39.0,
+    "score": 0.3130096019114738,
+    "Q_ideal": 1514.7,
+    "Vm": 2.412,
+    "Q0_over_Q1": 1.708,
+    "Gamma_GaN": 0.8799,
+    "delta_lambda": 6.637,
+    "w_min_nm": 87.54999515327685,
+    "dt_s": 58.744484663009644,
+    "rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd",
+        "evaluator_e2_coupled_mode"
+      ]
+    },
+    "raw_q": {
+      "eat_eval_official": 249.3,
+      "evaluator_e1_fdfd": 1370978.4072,
+      "evaluator_e2_coupled_mode": 15428208.3908,
+      "evaluator_e3_perturbation": 5845.4,
+      "evaluator_e4_gauss_bragg": 401.98,
+      "evaluator_e5_multiscattering": 120489.67,
+      "evaluator_e6_regression": 100898.95
+    }
+  },
+  {
+    "a_nm": 195.3,
+    "r0_nm": 39.5,
+    "score": 0.30744807820212117,
+    "Q_ideal": 1523.2,
+    "Vm": 2.4428,
+    "Q0_over_Q1": 1.675,
+    "Gamma_GaN": 0.8789,
+    "delta_lambda": 6.682,
+    "w_min_nm": 86.54999515327685,
+    "dt_s": 132.63979172706604,
+    "rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd",
+        "evaluator_e2_coupled_mode"
+      ]
+    },
+    "raw_q": {
+      "eat_eval_official": 249.4,
+      "evaluator_e1_fdfd": 1305191.9786,
+      "evaluator_e2_coupled_mode": 15428747.1732,
+      "evaluator_e3_perturbation": 6174.27,
+      "evaluator_e4_gauss_bragg": 400.66,
+      "evaluator_e5_multiscattering": 120014.54,
+      "evaluator_e6_regression": 101977.43
+    }
+  },
+  {
+    "a_nm": 195.3,
+    "r0_nm": 40.0,
+    "score": 0.3057509450650089,
+    "Q_ideal": 1531.7,
+    "Vm": 2.4745,
+    "Q0_over_Q1": 1.662,
+    "Gamma_GaN": 0.878,
+    "delta_lambda": 6.728,
+    "w_min_nm": 85.54999515327685,
+    "dt_s": 189.8579397201538,
+    "rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd",
+        "evaluator_e2_coupled_mode"
+      ]
+    },
+    "raw_q": {
+      "eat_eval_official": 249.4,
+      "evaluator_e1_fdfd": 1129566.8151,
+      "evaluator_e2_coupled_mode": 15429290.3432,
+      "evaluator_e3_perturbation": 6529.3,
+      "evaluator_e4_gauss_bragg": 399.32,
+      "evaluator_e5_multiscattering": 119556.28,
+      "evaluator_e6_regression": 103067.44
+    }
+  },
+  {
+    "a_nm": 195.3,
+    "r0_nm": 40.5,
+    "score": 0.30656906722173216,
+    "Q_ideal": 1540.7,
+    "Vm": 2.5072,
+    "Q0_over_Q1": 1.664,
+    "Gamma_GaN": 0.877,
+    "delta_lambda": 6.774,
+    "w_min_nm": 84.54999515327685,
+    "dt_s": 155.5874319076538,
+    "rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd",
+        "evaluator_e2_coupled_mode"
+      ]
+    },
+    "raw_q": {
+      "eat_eval_official": 249.5,
+      "evaluator_e1_fdfd": 1072087.1783,
+      "evaluator_e2_coupled_mode": 15429837.8219,
+      "evaluator_e3_perturbation": 6913.01,
+      "evaluator_e4_gauss_bragg": 397.97,
+      "evaluator_e5_multiscattering": 119114.76,
+      "evaluator_e6_regression": 104169.1
+    }
+  },
+  {
+    "a_nm": 195.3,
+    "r0_nm": 41.0,
+    "score": 0.303196635550416,
+    "Q_ideal": 1549.7,
+    "Vm": 2.5409,
+    "Q0_over_Q1": 1.643,
+    "Gamma_GaN": 0.8761,
+    "delta_lambda": 6.821,
+    "w_min_nm": 83.54999515327685,
+    "dt_s": 112.33876395225525,
+    "rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd",
+        "evaluator_e2_coupled_mode"
+      ]
+    },
+    "raw_q": {
+      "eat_eval_official": 249.5,
+      "evaluator_e1_fdfd": 870865.7832,
+      "evaluator_e2_coupled_mode": 15430389.533,
+      "evaluator_e3_perturbation": 7328.23,
+      "evaluator_e4_gauss_bragg": 396.6,
+      "evaluator_e5_multiscattering": 118689.84,
+      "evaluator_e6_regression": 105282.53
+    }
+  },
+  {
+    "a_nm": 195.3,
+    "r0_nm": 41.5,
+    "score": 0.3008633241557657,
+    "Q_ideal": 1559.0,
+    "Vm": 2.5754,
+    "Q0_over_Q1": 1.628,
+    "Gamma_GaN": 0.8751,
+    "delta_lambda": 6.869,
+    "w_min_nm": 82.54999515327685,
+    "dt_s": 112.08366870880127,
+    "rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd",
+        "evaluator_e2_coupled_mode"
+      ]
+    },
+    "raw_q": {
+      "eat_eval_official": 249.5,
+      "evaluator_e1_fdfd": 726253.1173,
+      "evaluator_e2_coupled_mode": 15430945.4009,
+      "evaluator_e3_perturbation": 7778.07,
+      "evaluator_e4_gauss_bragg": 395.21,
+      "evaluator_e5_multiscattering": 118281.35,
+      "evaluator_e6_regression": 106407.87
+    }
+  }
+]
