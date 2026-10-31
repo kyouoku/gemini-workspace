@@ -1,0 +1,11 @@
+{
+  "name": "Core_Volume_Compressor",
+  "role_title": "Core Volume Compressor",
+  "subagent_type": "eat-iter10_core_volume_compressor",
+  "timeout_minutes": 45,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

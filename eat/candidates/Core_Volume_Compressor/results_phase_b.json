@@ -1,0 +1,290 @@
+[
+  {
+    "rs_in": 725.0,
+    "alpha_in": -0.22,
+    "ok": true,
+    "msg": "OK",
+    "score": 0.7114133900452535,
+    "dt_sec": 59.51,
+    "Vm": 4.0344,
+    "Q_ideal": 2170.3,
+    "Q_robust": 2097.8,
+    "Q0_over_Q1": 3.639,
+    "w_min_nm": 55.73049999999998,
+    "r_cm_over_a": 0.3909,
+    "dVm_rel": 0.114,
+    "raw_Vm": {
+      "eat_eval_official": 1.6855,
+      "evaluator_e1_fdfd": 8.4151,
+      "evaluator_e2_coupled_mode": 10.1258,
+      "evaluator_e3_perturbation": 2.5109,
+      "evaluator_e4_gauss_bragg": 2.9211,
+      "evaluator_e5_multiscattering": 0.6646,
+      "evaluator_e6_regression": 4.6494
+    },
+    "raw_Q": {
+      "eat_eval_official": 673.3,
+      "evaluator_e1_fdfd": 1350772.4765,
+      "evaluator_e2_coupled_mode": 14451015.785,
+      "evaluator_e3_perturbation": 7818.86,
+      "evaluator_e4_gauss_bragg": 396.77,
+      "evaluator_e5_multiscattering": 120685.65,
+      "evaluator_e6_regression": 106305.3
+    },
+    "raw_Q0_Q1": {
+      "eat_eval_official": 22.443,
+      "evaluator_e1_fdfd": 2.4062,
+      "evaluator_e2_coupled_mode": 1.0059,
+      "evaluator_e3_perturbation": 9.469,
+      "evaluator_e4_gauss_bragg": 1.6201,
+      "evaluator_e5_multiscattering": 8.3691,
+      "evaluator_e6_regression": 5.4547
+    },
+    "outliers_rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd(attenuated=0.83)",
+        "evaluator_e2_coupled_mode(attenuated=0.48)"
+      ]
+    }
+  },
+  {
+    "rs_in": 715.0,
+    "alpha_in": -0.22,
+    "ok": true,
+    "msg": "OK",
+    "score": 0.7105138306572301,
+    "dt_sec": 120.69,
+    "Vm": 4.0374,
+    "Q_ideal": 2167.6,
+    "Q_robust": 2095.9,
+    "Q0_over_Q1": 3.636,
+    "w_min_nm": 55.73049999999998,
+    "r_cm_over_a": 0.3899,
+    "dVm_rel": 0.121,
+    "raw_Vm": {
+      "eat_eval_official": 1.6836,
+      "evaluator_e1_fdfd": 8.4151,
+      "evaluator_e2_coupled_mode": 10.1242,
+      "evaluator_e3_perturbation": 2.5193,
+      "evaluator_e4_gauss_bragg": 2.9211,
+      "evaluator_e5_multiscattering": 0.6644,
+      "evaluator_e6_regression": 4.6495
+    },
+    "raw_Q": {
+      "eat_eval_official": 671.5,
+      "evaluator_e1_fdfd": 1350159.0695,
+      "evaluator_e2_coupled_mode": 14448903.7428,
+      "evaluator_e3_perturbation": 7790.42,
+      "evaluator_e4_gauss_bragg": 396.81,
+      "evaluator_e5_multiscattering": 120698.22,
+      "evaluator_e6_regression": 106303.86
+    },
+    "raw_Q0_Q1": {
+      "eat_eval_official": 22.383,
+      "evaluator_e1_fdfd": 2.4042,
+      "evaluator_e2_coupled_mode": 1.006,
+      "evaluator_e3_perturbation": 9.46,
+      "evaluator_e4_gauss_bragg": 1.62,
+      "evaluator_e5_multiscattering": 8.3664,
+      "evaluator_e6_regression": 5.4547
+    },
+    "outliers_rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd(attenuated=0.83)",
+        "evaluator_e2_coupled_mode(attenuated=0.48)"
+      ]
+    }
+  },
+  {
+    "rs_in": 705.0,
+    "alpha_in": -0.22,
+    "ok": true,
+    "msg": "OK",
+    "score": 0.707524833409575,
+    "dt_sec": 153.24,
+    "Vm": 4.0405,
+    "Q_ideal": 2164.6,
+    "Q_robust": 2093.6,
+    "Q0_over_Q1": 3.623,
+    "w_min_nm": 55.73049999999998,
+    "r_cm_over_a": 0.3886,
+    "dVm_rel": 0.121,
+    "raw_Vm": {
+      "eat_eval_official": 1.6813,
+      "evaluator_e1_fdfd": 8.4151,
+      "evaluator_e2_coupled_mode": 10.1227,
+      "evaluator_e3_perturbation": 2.5279,
+      "evaluator_e4_gauss_bragg": 2.9211,
+      "evaluator_e5_multiscattering": 0.6643,
+      "evaluator_e6_regression": 4.6497
+    },
+    "raw_Q": {
+      "eat_eval_official": 669.5,
+      "evaluator_e1_fdfd": 1351868.2167,
+      "evaluator_e2_coupled_mode": 14447221.3252,
+      "evaluator_e3_perturbation": 7758.56,
+      "evaluator_e4_gauss_bragg": 396.86,
+      "evaluator_e5_multiscattering": 120715.49,
+      "evaluator_e6_regression": 106300.99
+    },
+    "raw_Q0_Q1": {
+      "eat_eval_official": 22.316,
+      "evaluator_e1_fdfd": 2.3592,
+      "evaluator_e2_coupled_mode": 1.006,
+      "evaluator_e3_perturbation": 9.452,
+      "evaluator_e4_gauss_bragg": 1.62,
+      "evaluator_e5_multiscattering": 8.3644,
+      "evaluator_e6_regression": 5.4547
+    },
+    "outliers_rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd(attenuated=0.83)",
+        "evaluator_e2_coupled_mode(attenuated=0.48)"
+      ]
+    }
+  },
+  {
+    "rs_in": 695.0,
+    "alpha_in": -0.22,
+    "ok": true,
+    "msg": "OK",
+    "score": 0.7100392852867533,
+    "dt_sec": 154.57,
+    "Vm": 3.9722,
+    "Q_ideal": 2163.8,
+    "Q_robust": 2093.5,
+    "Q0_over_Q1": 3.622,
+    "w_min_nm": 55.73049999999998,
+    "r_cm_over_a": 0.3873,
+    "dVm_rel": 0.1215,
+    "raw_Vm": {
+      "eat_eval_official": 1.6789,
+      "evaluator_e1_fdfd": 8.4152,
+      "evaluator_e2_coupled_mode": 10.1213,
+      "evaluator_e3_perturbation": 2.5369,
+      "evaluator_e4_gauss_bragg": 2.7941,
+      "evaluator_e5_multiscattering": 0.6641,
+      "evaluator_e6_regression": 4.6499
+    },
+    "raw_Q": {
+      "eat_eval_official": 667.3,
+      "evaluator_e1_fdfd": 1349819.4879,
+      "evaluator_e2_coupled_mode": 14445651.2997,
+      "evaluator_e3_perturbation": 7723.09,
+      "evaluator_e4_gauss_bragg": 398.22,
+      "evaluator_e5_multiscattering": 120737.48,
+      "evaluator_e6_regression": 106297.39
+    },
+    "raw_Q0_Q1": {
+      "eat_eval_official": 22.242,
+      "evaluator_e1_fdfd": 2.371,
+      "evaluator_e2_coupled_mode": 1.0061,
+      "evaluator_e3_perturbation": 9.446,
+      "evaluator_e4_gauss_bragg": 1.6197,
+      "evaluator_e5_multiscattering": 8.3631,
+      "evaluator_e6_regression": 5.4548
+    },
+    "outliers_rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd(attenuated=0.79)",
+        "evaluator_e2_coupled_mode(attenuated=0.47)"
+      ]
+    }
+  },
+  {
+    "rs_in": 685.0,
+    "alpha_in": -0.22,
+    "ok": true,
+    "msg": "OK",
+    "score": 0.7022705404592845,
+    "dt_sec": 124.88,
+    "Vm": 3.9757,
+    "Q_ideal": 2160.2,
+    "Q_robust": 2090.8,
+    "Q0_over_Q1": 3.585,
+    "w_min_nm": 55.73049999999998,
+    "r_cm_over_a": 0.3858,
+    "dVm_rel": 0.1217,
+    "raw_Vm": {
+      "eat_eval_official": 1.6761,
+      "evaluator_e1_fdfd": 8.4132,
+      "evaluator_e2_coupled_mode": 10.1201,
+      "evaluator_e3_perturbation": 2.5463,
+      "evaluator_e4_gauss_bragg": 2.7941,
+      "evaluator_e5_multiscattering": 0.664,
+      "evaluator_e6_regression": 4.6502
+    },
+    "raw_Q": {
+      "eat_eval_official": 664.8,
+      "evaluator_e1_fdfd": 1354161.767,
+      "evaluator_e2_coupled_mode": 14444196.7286,
+      "evaluator_e3_perturbation": 7683.84,
+      "evaluator_e4_gauss_bragg": 398.29,
+      "evaluator_e5_multiscattering": 120763.95,
+      "evaluator_e6_regression": 106292.36
+    },
+    "raw_Q0_Q1": {
+      "eat_eval_official": 22.161,
+      "evaluator_e1_fdfd": 2.2325,
+      "evaluator_e2_coupled_mode": 1.0061,
+      "evaluator_e3_perturbation": 9.441,
+      "evaluator_e4_gauss_bragg": 1.6197,
+      "evaluator_e5_multiscattering": 8.3629,
+      "evaluator_e6_regression": 5.4548
+    },
+    "outliers_rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd(attenuated=0.79)",
+        "evaluator_e2_coupled_mode(attenuated=0.47)"
+      ]
+    }
+  },
+  {
+    "rs_in": 705.0,
+    "alpha_in": -0.23,
+    "ok": true,
+    "msg": "OK",
+    "score": 0.7101591108036129,
+    "dt_sec": 94.07,
+    "Vm": 3.9715,
+    "Q_ideal": 2166.1,
+    "Q_robust": 2095.3,
+    "Q0_over_Q1": 3.622,
+    "w_min_nm": 55.73049999999998,
+    "r_cm_over_a": 0.3883,
+    "dVm_rel": 0.1211,
+    "raw_Vm": {
+      "eat_eval_official": 1.6805,
+      "evaluator_e1_fdfd": 8.4151,
+      "evaluator_e2_coupled_mode": 10.123,
+      "evaluator_e3_perturbation": 2.5346,
+      "evaluator_e4_gauss_bragg": 2.7941,
+      "evaluator_e5_multiscattering": 0.6641,
+      "evaluator_e6_regression": 4.6497
+    },
+    "raw_Q": {
+      "eat_eval_official": 668.9,
+      "evaluator_e1_fdfd": 1351374.9211,
+      "evaluator_e2_coupled_mode": 14447622.1263,
+      "evaluator_e3_perturbation": 7747.51,
+      "evaluator_e4_gauss_bragg": 398.14,
+      "evaluator_e5_multiscattering": 120710.8,
+      "evaluator_e6_regression": 106300.99
+    },
+    "raw_Q0_Q1": {
+      "eat_eval_official": 22.296,
+      "evaluator_e1_fdfd": 2.3599,
+      "evaluator_e2_coupled_mode": 1.006,
+      "evaluator_e3_perturbation": 9.435,
+      "evaluator_e4_gauss_bragg": 1.6198,
+      "evaluator_e5_multiscattering": 8.3624,
+      "evaluator_e6_regression": 5.4547
+    },
+    "outliers_rejected": {
+      "Vm": [
+        "evaluator_e1_fdfd(attenuated=0.79)",
+        "evaluator_e2_coupled_mode(attenuated=0.47)"
+      ]
+    }
+  }
+]

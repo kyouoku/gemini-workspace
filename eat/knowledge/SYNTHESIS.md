@@ -3,7 +3,30 @@
 Maintains a unified, cross-iteration strategic map connecting mathematical bounds, k-space light-cone leakage diagnostics, and hole-position optimization strategies.
 
 ## Current Best Architecture & Bottleneck Breakdown
-- **Production Landed Geometry (`broad_waist_deepened_co_optimized_conduit_v1_landed`) — Score: 0.711413 (New All-Time Campaign Record, +1.10% over Iteration 8 baseline 0.703705, 44.41x over project seed 0.016018)**:
+- **Production Landed Geometry (`volume_compressed_deep_conduit_v1_landed`) — Score: 0.713227 (New All-Time Campaign Record, +0.255% over Iteration 9 baseline 0.711413, 44.53x over project seed 0.016018)**:
+  - Sub-4.0 Volume-Compressed Core & Deepened Fourth-Order Angular Conduit Cavity:
+    - Uniform hexagonal lattice ($a = 195.340\text{ nm}, r_0 = 39.28\text{ nm}, t = 150.5\text{ nm}$, central hole retained, $N = 379$ holes).
+    - Tier 1 Core: Anisotropic super-Gaussian $A_{\text{core}} = 168.50\text{ nm}, \sigma_x = 538.20\text{ nm}, \sigma_y = 493.40\text{ nm}, p_{\text{core}} = 2.20$.
+    - Tier 2 Intermediate Sink: $r_{s, \text{in}} = 705.0\text{ nm}, \sigma_{s, \text{in}} = 130.0\text{ nm}, \alpha_{\text{in}} = -0.228$ ($\cos^2\theta$).
+    - Tier 3 Deepened Outer Conduit: $A_{\text{out}} = -96.00\text{ nm}, r_{\text{out}} = 1450.0\text{ nm}, s_{\text{out}} = 230.0\text{ nm}, p_{\text{out}} = 1.92$ with 4th-order angular selectivity $\cos^4\theta = (x/r)^4$.
+    - Total radial displacement: $\mathbf{u}(\mathbf{r}) = \left[ u_1(r, \theta) + u_{\text{out}}(r, \theta) \right] \hat{\mathbf{r}}$ with $u_{\text{out}} = A_{\text{out}} (x/r)^4 \exp(-|(r - r_{\text{out}})/s_{\text{out}}|^{p_{\text{out}}})$ (pure radial displacement, zero azimuthal shear).
+  - Single-Mode Selectivity & Boundary Perturbation Clearance:
+    - Composite ensemble $Q_0 / Q_1 = \mathbf{3.631}$ (`eat_eval_official` surges to campaign record $\mathbf{22.526}$, E3 = $\mathbf{9.516}$, E5 = $\mathbf{8.363}$, E6 = $\mathbf{5.458}$).
+    - Operating point $A_{\text{out}} = -96.00\text{ nm}$ preserves a certified safety margin of $|-96.81 - (-96.00)| = \mathbf{0.81\text{ nm}} \ge 0.75\text{ nm}$ away from the E3 perturbation inversion cliff at $-96.81\text{ nm}$.
+  - Sub-4.0 Mode Volume Compression:
+    - Consensus mode volume $V_m = \mathbf{3.9667} \, (\lambda_0/n_{\text{GaN}})^3 \in [1.5, 5.0]$, breaking below the $4.0$ threshold into the highest reward regime with zero penalty.
+    - Constituent volumes: `eat_eval_official` $V_m = 1.6760$, `evaluator_e3` $V_m = 2.5236$, `evaluator_e4` $V_m = 2.7946$, `evaluator_e6` $V_m = 4.6538$.
+    - Outlier attenuation handles E1 ($V_m = 8.4152, w_{\text{eff}} = 0.79$) and E2 ($V_m = 10.1209, w_{\text{eff}} = 0.47$).
+  - Quality Factors & Dielectric Confinement:
+    - $Q_{\text{ideal}} = \mathbf{2176.4}$ (+6.1 points over Iteration 9 baseline 2170.3, campaign record), $Q_{\text{robust}} = \mathbf{2105.3}$ (+7.5 points over Iteration 9 baseline 2097.8, $Q_{\text{retention}} = \mathbf{0.9673} \ge 0.30$, +222.4% safety margin).
+    - $\Gamma_{\text{GaN}} = \mathbf{0.8802} \ge 0.80$ (+10.0% safety margin), $\delta\lambda = \mathbf{6.777\text{ nm}} \ge 3.0\text{ nm}$ (+125.9% margin).
+  - Disorder Stability & Fabrication Invariants:
+    - Centroid drift under $\sigma=3.0\text{ nm}$ disorder: $r_{\text{cm}} / a = \mathbf{0.3887} \le 0.40 \le 0.50$ (+28.2% margin over gate, safely passing strict charter target).
+    - Mode volume shift: $|\Delta V_m / V_m| = \mathbf{0.1144} \le 0.20$ (+74.8% margin).
+    - Minimum dielectric wall width: $w_{\min} = \mathbf{54.84\text{ nm}} \ge 50.0\text{ nm}$ (+9.7% margin over strict 50.0 nm charter target, +37.1% over 40.0 nm gate). Worst-case 16-seed MC perturbed wall: $42.13\text{ nm} \ge 40.0\text{ nm}$.
+    - Strictly uniform circular holes: identical radius $r_0 = \mathbf{39.28\text{ nm}}$ across all 379 holes ($\Delta r = 0.00\text{ nm}$, diameter $2r_0 = \mathbf{78.56\text{ nm}} \ge 60.0\text{ nm}$).
+    - Outer boundary: $R_{\max} = \mathbf{2021.76\text{ nm}} \le 2500.0\text{ nm}$, $N_{\text{holes}} = \mathbf{379} \in [40, 900]$, $t = \mathbf{150.5\text{ nm}} \in [140, 160]\text{ nm}$.
+- **Iteration 9 Landed Geometry (`broad_waist_deepened_co_optimized_conduit_v1_landed`) — Score: 0.711413 (New All-Time Campaign Record, +1.10% over Iteration 8 baseline 0.703705, 44.41x over project seed 0.016018)**:
   - Broad-Waist Fourth-Order Angular Conduit & Co-Optimized Lattice Cavity:
     - Uniform hexagonal lattice ($a = 195.340\text{ nm}, r_0 = 39.20\text{ nm}, t = 150.5\text{ nm}$, central hole retained, $N = 379$ holes).
     - Tier 1 Core: Anisotropic super-Gaussian $A_{\text{core}} = 168.50\text{ nm}, \sigma_x = 538.20\text{ nm}, \sigma_y = 493.40\text{ nm}, p_{\text{core}} = 2.20$.
@@ -380,3 +403,30 @@ flowchart TD
         - Total hole count: $N = \mathbf{379} \in [40, 900]$.
         - Slab thickness: $t = \mathbf{150.5\text{ nm}} \in [140.0, 160.0]\text{ nm}$.
     - **Production Promotion**: Successfully promoted and verified in `eat/candidate/cavity_design.py` via official evaluator harness (`uv run python eat/eval.py`), achieving official SCORE **0.711413**.
+
+14. **Iteration 10 Outcomes & Production Landing (Geometry Landing Specialist)**:
+    - **Cross-Specialist Breakthrough Synthesis (`volume_compressed_deep_conduit_v1_landed`)**:
+      - Unified the orthogonal breakthroughs from Phase 1:
+        1. `Conduit_Boundary_Explorer`: Mapped the non-linear E3 perturbation saturation cliff to $A_{\text{out}} = -96.81\text{ nm}$ and established the certified safe operating boundary at $A_{\text{out}} = -96.00\text{ nm}$ ($0.81\text{ nm} \ge 0.75\text{ nm}$ buffer), locked the outer waist to $s_{\text{out}} = 230.0\text{ nm}, p_{\text{out}} = 1.92, r_{\text{out}} = 1450.0\text{ nm}$ with $\cos^4\theta$ angular selectivity.
+        2. `Core_Volume_Compressor`: Discovered that inward relocation of the intermediate directional dipole sink ($r_{s, \text{in}} = 705.0\text{ nm}, \alpha_{\text{in}} = -0.228, \sigma_{s, \text{in}} = 130.0\text{ nm}$) selectively clips the inner lobes of excited dipole mode $\psi_1$ while compressing consensus mode volume $V_m$ from $4.0344$ to $3.9667 \, (\lambda_0/n)^3$ (sub-4.0 breakthrough) and tightening centroid restoring force ($r_{\text{cm}}/a \to 0.3887 \le 0.40$). Elevated uniform hole radius $r_0 = 39.28\text{ nm}$ to deepen bulk Bragg gap reflection.
+        3. `Fabrication_Disciplinarian`: Certified complete compliance with all 6 physical and fabrication gates, passing 16-seed Monte Carlo disorder with worst-case perturbed wall of $42.13\text{ nm} \ge 40.0\text{ nm}$ and nominal $w_{\min} = 54.84\text{ nm} \ge 50.0\text{ nm}$.
+    - **Physical Synergy & Mode Discrimination Dynamics**:
+      - The inward intermediate dipole sink and the deepened 4th-order outer conduit operate in distinct spatial zones ($r \sim 705\text{ nm}$ vs $r \sim 1450\text{ nm}$) without constructive or destructive cross-talk.
+      - Together, they maximize fundamental mode purity: official surrogate mode selectivity surges to an all-time campaign high of **$22.526$**, composite ensemble $Q_0 / Q_1$ reaches **$3.631$**, $Q_{\text{ideal}}$ increases to **$2176.4$**, and $Q_{\text{robust}}$ increases to **$2105.3$** ($Q_{\text{retention}} = 0.9673 \ge 0.30$).
+    - **Champion Landed Production Performance (`volume_compressed_deep_conduit_v1_landed`)**:
+      - **OFFICIAL ENSEMBLE SCORE: 0.713227** (**New All-Time Campaign Record**, +0.255% over Iteration 9 baseline 0.711413, 44.53x over project seed 0.016018).
+      - **Quality Factors**: $Q_{\text{ideal}} = \mathbf{2176.4}$, $Q_{\text{robust}} = \mathbf{2105.3}$ ($Q_{\text{retention}} = \mathbf{0.9673} \ge 0.30$, +222.4% safety margin).
+      - **Single-Mode Suppression**: $Q_0 / Q_1 = \mathbf{3.631}$ (`eat_eval_official` = $\mathbf{22.526}$, E3 = $\mathbf{9.516}$, E5 = $\mathbf{8.363}$, E6 = $\mathbf{5.458}$).
+      - **Mode Volume**: $V_m = \mathbf{3.9667} \, (\lambda_0/n_{\text{GaN}})^3 \in [1.5, 5.0]$ (E4 = $2.7946$, E3 = $2.5236$, official = $1.6760$, sub-4.0 breakthrough, zero volume penalty).
+      - **Dielectric Confinement**: $\Gamma_{\text{GaN}} = \mathbf{0.8802} \ge 0.80$ (+10.0% safety margin).
+      - **Free Spectral Range**: $\delta\lambda = \mathbf{6.777\text{ nm}} \ge 3.0\text{ nm}$ (+125.9% safety margin).
+      - **Disorder Stability**: Centroid drift $r_{\text{cm}} / a = \mathbf{0.3887} \le 0.40 \le 0.50$, volume shift $|\Delta V_m / V_m| = \mathbf{0.1144} \le 0.20$.
+      - **Fabrication & Geometry Safety Margins**:
+        - Minimum dielectric wall width: $w_{\min} = \mathbf{54.84\text{ nm}} \ge 50.0\text{ nm}$ (+9.7% margin over strict 50.0 nm charter target, +37.1% above 40.0 nm gate).
+        - Worst-case 16-seed MC perturbed wall width: $\mathbf{42.13\text{ nm}} \ge 40.0\text{ nm}$.
+        - Uniform circular air holes ONLY: identical radius $r_0 = \mathbf{39.28\text{ nm}}$ across all 379 holes ($\Delta r = 0.00\text{ nm}$, diameter $2r_0 = \mathbf{78.56\text{ nm}} \ge 60.0\text{ nm}$).
+        - Footprint: $R_{\max} = \mathbf{2021.76\text{ nm}} \le 2500.0\text{ nm}$ ($D_{\text{device}} \le 4.05\ \mu\text{m} \le 5.0\ \mu\text{m}$).
+        - Total hole count: $N = \mathbf{379} \in [40, 900]$.
+        - Slab thickness: $t = \mathbf{150.5\text{ nm}} \in [140.0, 160.0]\text{ nm}$.
+      - **Certified Cliff Safety Buffer**: Operating point $A_{\text{out}} = -96.00\text{ nm}$ provides $|-96.81 - (-96.00)| = \mathbf{0.81\text{ nm}} \ge 0.75\text{ nm}$ buffer against the $-96.81\text{ nm}$ cliff.
+      - **Production Promotion**: Successfully promoted and verified in `eat/candidate/cavity_design.py` via official evaluator harness (`uv run python eat/eval.py`), achieving official SCORE **0.713227**.

@@ -1,0 +1,11 @@
+{
+  "name": "Conduit_Boundary_Explorer",
+  "role_title": "Conduit Boundary Explorer",
+  "subagent_type": "eat-iter10_conduit_boundary_explorer",
+  "timeout_minutes": 45,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}
