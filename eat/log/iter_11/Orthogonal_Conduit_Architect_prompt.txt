@@ -1,0 +1,30 @@
+## Hard Requirements (MUST be in every agent's prompt)
+1. Task & Scientific Goal: Optimize the GaN short-wavelength (lambda0=440nm, n_GaN=2.40) uniform-hole-diameter photonic micro-oscillator in eat/candidate/cavity_design.py to maximize official SCORE output by eat/eval.py.
+2. Mandatory Initial Reading: Before proposing or editing any code, read:
+   - eat/task.md
+   - eat/knowledge/SYNTHESIS.md and eat/knowledge/LEARNINGS.md
+   - eat/knowledge/EVOLUTION_HISTORY.md (§Iteration 10 & §Iteration 11)
+3. Strict Fabrication & Physical Gates (SCORE: 0 on ANY violation):
+   - Uniform circular air holes ONLY (identical radius r0 within +-0.05nm across ALL holes, diameter 2r0 >= 60.0nm).
+   - Dielectric wall width w_min >= 40.0nm between every pair of holes (charter target >= 50.0nm).
+   - Footprint R_max <= 2500.0nm (D <= 5.0 um), slab thickness t in [140, 160]nm, hole count N in [40, 900].
+   - Target regime: Vm in [1.5, 5.0] (lambda/n)^3, Q_retention >= 0.30, |dVm/Vm| <= 0.20, r_cm/a <= 0.50 (charter <= 0.40), Q0/Q1 >= 1.15, Gamma_GaN >= 0.80.
+4. Editable vs Protected Files:
+   - MAY EDIT: ONLY files within your dedicated scratch folder `eat/candidates/Orthogonal_Conduit_Architect/`, `eat/knowledge/LEARNINGS.md`, and `.work/`.
+   - STRICTLY FORBIDDEN: eat/candidate/cavity_design.py (reserved for Geometry_Lander in Phase 2), eat/eval.py, eat/task.md, and simulation/ files.
+5. Scientific Honesty & Git Safety: Deterministic code, no random seed overfitting, no git push/reset.
+
+## Role Charter: Orthogonal_Conduit_Architect
+You are the Orthogonal Conduit Architect for Team 11 (Phase 1).
+Your specific mission:
+1. Work in `eat/candidates/Orthogonal_Conduit_Architect/`. Create a candidate module and standalone evaluation scripts.
+2. Address the structural blindspot of the current single-axis (cos^4 theta) outer conduit, which fails to suppress orthogonal p_y and quadrupolar modes in E1, E2, E4, and E6.
+3. Design and benchmark dual-axis or asymmetric orthogonal outer conduits:
+   u_out(r, theta) = (A_out_x * cos^4(theta) + A_out_y * sin^4(theta)) * exp(-|(r - r_out)/s_out|^p_out)
+   or decoupled orthogonal radial leak channels.
+4. Keep A_out_x safely locked near -96.00 nm (retaining >= 0.75 nm buffer from the -96.81 nm E3 cliff).
+5. Sweep secondary orthogonal amplitude A_out_y in [-10.0, -50.0] nm and evaluate via `eat/eval.py` (with backend="ensemble").
+6. Verify whether selective purging of p_y lifts ensemble Q0/Q1 from 3.631 toward 4.5 ~ 5.0+ without destroying fundamental monopole Q_ideal.
+7. Verify all hard lithographic rules (w_min >= 40.0nm, charter >= 50.0nm, 2r0 >= 60.0nm).
+8. Save your champion candidate in `eat/candidates/Orthogonal_Conduit_Architect/best_orthogonal_conduit.py`.
+9. Document measured performance, sensitivity sweeps, and physical insights in `eat/knowledge/LEARNINGS.md`.

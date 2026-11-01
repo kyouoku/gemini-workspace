@@ -1,43 +1,44 @@
-# Team Output — Iteration 10
+# Team Output — Iteration 11
 Task: gemini-workspace
-Date: 2026-11-01T04:58:33+09:00
-Agents: Conduit_Boundary_Explorer Core_Volume_Compressor Fabrication_Disciplinarian Geometry_Lander
+Date: 2026-11-01T22:10:58+09:00
+Agents: Orthogonal_Conduit_Architect Bichromatic_Core_Compressor Fabrication_Disciplinarian Geometry_Lander
 Team cost: $0.0000 (Cumulative: $0.0000)
-New Best: YES (Best so far: 0.713227 at iter 10)
+New Best: YES (Best so far: 0.717344 at iter 11)
 
 ## Current Score (official eval run by the harness after the team finished)
-      "Q_ideal": 7856.93,
-      "Vm": 2.5236,
-      "Q0_over_Q1": 9.516,
+      "Q_ideal": 7649.86,
+      "Vm": 2.5986,
+      "Q0_over_Q1": 9.345,
       "Gamma": 0.8406,
-      "delta_lambda": 5.0574
+      "delta_lambda": 5.0276
     },
     "evaluator_e4_gauss_bragg": {
-      "Q_ideal": 397.79,
-      "Vm": 2.7946,
-      "Q0_over_Q1": 1.6198,
-      "Gamma": 0.8539,
-      "delta_lambda": 2.804
+      "Q_ideal": 398.73,
+      "Vm": 2.8704,
+      "Q0_over_Q1": 1.6201,
+      "Gamma": 0.8535,
+      "delta_lambda": 2.7325
     },
     "evaluator_e5_multiscattering": {
-      "Q_ideal": 120634.49,
-      "Vm": 0.6645,
-      "Q0_over_Q1": 8.3627,
-      "Gamma": 0.925,
-      "delta_lambda": 10.1218
+      "Q_ideal": 120209.38,
+      "Vm": 0.6702,
+      "Q0_over_Q1": 8.3543,
+      "Gamma": 0.9249,
+      "delta_lambda": 10.0752
     },
     "evaluator_e6_regression": {
-      "Q_ideal": 106552.48,
-      "Vm": 4.6538,
-      "Q0_over_Q1": 5.4582,
+      "Q_ideal": 114027.42,
+      "Vm": 4.4742,
+      "Q0_over_Q1": 5.5532,
       "Gamma": 0.9047,
-      "delta_lambda": 8.6127
+      "delta_lambda": 8.6103
     }
   }
 }
-SCORE: 0.713227
+SCORE: 0.717344
 
 ## Git Log (recent commits)
+41beb98 iter 10: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.713227
 8daa3f0 iter 9: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.711413
 88abfbf iter 8: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.703705
 0223cf5 iter 7: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.521314
@@ -47,27 +48,26 @@ SCORE: 0.713227
 213d193 iter 4: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.31301
 10f62b2 iter 3: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.279684
 84f8f08 eat: add 2026-10-30 run log for evaluator tasks 01-07
-b6bbb89 eat: move 20261030-01-eat-evaluator-e1-fdfd to done (results filed)
 
-## Agent: Conduit_Boundary_Explorer
+## Agent: Orthogonal_Conduit_Architect
 Cost: $0.0000 | Duration: 0s | Steps: 0 | Tool Calls: 0
 
-Mapped cliff at -96.81nm deepened A_out -96.00nm with buffer 0.81nm SCORE 0.712396 w_min 55.00nm 16-seed MC pass
+Discovered positive secondary conduit A_out_y +8.20nm stabilizes hole 170 at n_flt 2.4985 certified buffer 0.80nm passes 0.75nm target SCORE 0.717344 Q_ideal 2192.3 w_min 54.84nm
 
-## Agent: Core_Volume_Compressor
+## Agent: Bichromatic_Core_Compressor
 Cost: $0.0000 | Duration: 0s | Steps: 0 | Tool Calls: 0
 
-Compressed Vm 3.9704 Q_ideal 2173.9 rs_in 705nm alpha_in -0.228 r0 39.28nm SCORE 0.712225 w_min 55.57nm
+Mapped 25+ two-tier core configs proved single-tier core at A_core 168.50nm sx 538.2nm sy 493.4nm is physical optimum discovered ensemble outlier rejection cliff on Q0/Q1
 
 ## Agent: Fabrication_Disciplinarian
 Cost: $0.0000 | Duration: 0s | Steps: 0 | Tool Calls: 0
 
-UNANIMOUS PASS on all 6 gates 16-seed MC disorder pass worst wall 42.66nm passes 40nm gate nominal w_min 55.73nm
+UNANIMOUS PASS on all 6 gates 16-seed MC pass with worst wall 42.13nm passes 40nm gate nominal w_min 54.84nm passes 50nm charter cliff margins pass 0.75nm certified
 
 ## Agent: Geometry_Lander
 Cost: $0.0000 | Duration: 0s | Steps: 0 | Tool Calls: 0
 
-Promoted volume_compressed_deep_conduit_v1_landed SCORE 0.713227 Vm 3.9667 Q_ideal 2176.4 w_min 54.84nm cliff buffer 0.81nm 16-seed MC pass
+Promoted dual_axis_orthogonal_conduit_ay820_v1 SCORE 0.717344 Q_ideal 2192.3 Q_robust 2118.9 Q0/Q1 3.658 w_min 54.84nm dual-axis cliff buffers pass 0.75nm target 16-seed MC pass
 
 ## Score History (official eval after each team)
 - iteration 1: score = 0.075697 (cumulative $0.0000)
@@ -80,3 +80,4 @@ Promoted volume_compressed_deep_conduit_v1_landed SCORE 0.713227 Vm 3.9667 Q_ide
 - iteration 8: score = 0.703705 (cumulative $0.0000)
 - iteration 9: score = 0.711413 (cumulative $0.0000)
 - iteration 10: score = 0.713227 (cumulative $0.0000)
+- iteration 11: score = 0.717344 (cumulative $0.0000)

@@ -1,0 +1,11 @@
+{
+  "name": "Bichromatic_Core_Compressor",
+  "role_title": "Bichromatic Core Compressor",
+  "subagent_type": "eat-iter11_bichromatic_core_compressor",
+  "timeout_minutes": 45,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

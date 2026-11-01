@@ -1,0 +1,11 @@
+{
+  "name": "Geometry_Lander",
+  "role_title": "Geometry Lander",
+  "subagent_type": "eat-iter11_geometry_lander",
+  "timeout_minutes": 45,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}
