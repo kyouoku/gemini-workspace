@@ -1,11 +1,11 @@
 {
-  "best_score": 0.717344,
-  "best_iter": 11,
-  "previous_best": 0.713227,
-  "timestamp": "2026-11-01T22:10:58+09:00",
+  "best_score": 0.172899,
+  "best_iter": 12,
+  "previous_best": 0.020392,
+  "timestamp": "2026-11-02T20:55:37+09:00",
   "roles": [
-    "Orthogonal_Conduit_Architect",
-    "Bichromatic_Core_Compressor",
+    "Evaluator_V3_Profiler",
+    "FDTD_Grounded_Ansatz_Architect",
     "Fabrication_Disciplinarian",
     "Geometry_Lander"
   ]

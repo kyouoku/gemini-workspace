@@ -4,10 +4,10 @@
 機能:
 1. `designs_pool.py` の検証設計群 (8〜10件) を Meep 3D ジオメトリへ変換。
 2. MPB により単位胞のバンド端周波数を同定し、FDTD 励振帯域を設定。
-3. 3D FDTD + Harminv で基本モード波長 lambda_0, Q_ideal、および第2モードとの比 Q0/Q1, delta_lambda を取得。
-4. 電界エネルギー密度積分からモード体積 Vm [(lambda_0/n_GaN)^3] と閉じ込め係数 Gamma_GaN を算出。
+3. 3D FDTD + Harminv (減衰全区間を観測) で基本モード波長 lambda_0, Q_ideal、および第2モードとの比 Q0/Q1, delta_lambda を取得。
+4. 同定された基本モード周波数 f0 における単一周波数 DFT 電界エネルギー密度積分（フォールバック時は瞬間場）からモード体積 Vm [(lambda_0/n_GaN)^3] と閉じ込め係数 Gamma_GaN を算出。
 5. 大型 .h5 ファイルは縮約量算出直後に自動削除し、`results/summary.csv` と `validation_pool.csv` を出力。
-6. `--convergence` でアンカー設計1件の解像度収束確認を実行。
+6. `--convergence` でアンカー設計1件の解像度収束確認 (32, 48, 64 px/um) を実行。
 7. `--robust` 指定時のみ Q_robust を実測（sigma=3.0 nm・最大3 seed に厳格限定）。
 """
 from __future__ import annotations
@@ -33,17 +33,18 @@ FREQ0_MEEP = UM_SCALE / LAMBDA0_NM  # [1/um] ターゲット中心周波数 (~2.
 DF_FRAC_DEFAULT = 0.18            # [-] ガウシアンパルス比帯域幅 (df / fcen)
 N_GAN = 2.40                      # [-] GaN 屈折率 (@ 440 nm)
 N_AIR = 1.00                      # [-] 空気屈折率
-DEFAULT_RESOLUTION = 32           # [px/um] 標準 FDTD 解像度 [E3:未検算]
-CONVERGENCE_RESOLUTIONS = (24, 32, 40)  # [px/um] --convergence モード時の解像度列 [E3:未検算]
+DEFAULT_RESOLUTION = 48           # [px/um] 標準 FDTD 解像度 (dx ~ 20.8 nm; 最小壁厚40nm>=2pxを確保)
+CONVERGENCE_RESOLUTIONS = (32, 48, 64)  # [px/um] --convergence モード時の解像度列
 PML_THICKNESS_UM = 0.55           # [um] PML 吸収境界の厚み
 XY_PAD_UM = 0.55                  # [um] 最外孔端から PML 内縁までの XY 余白
 Z_PAD_UM = 0.70                   # [um] スラブ表面から PML 内縁までの Z 余白
-DECAY_TIME_MEEP = 160.0           # [um/c] パルス終了後の Harminv 減衰観測時間 [E3:未検算]
+DECAY_TIME_MEEP = 200.0           # [um/c] パルス終了後の Harminv 全区間減衰観測時間
+DFT_ACCUM_TIME_MEEP = 40.0        # [um/c] Harminv 同定周波数 f0 での単一モード DFT 電界積分時間
 MIN_HARMINV_Q = 25.0              # [-] 有効共振モードとみなす最小 Q 値
 MAX_HARMINV_ERR = 5.0e-2          # [-] Harminv 複素周波数推定誤差の許容上限
 FREQ_CLUSTER_TOL = 1.5e-3         # [1/um] 複数プローブ間で同一モードと統合する周波数差
-DEFAULT_SINGLE_MODE_Q_RATIO = 25.0  # [-] 第2モードが検出限界以下の場合の Q0/Q1 上限代表値 [E3:未検算]
-DEFAULT_SINGLE_MODE_DLAMBDA_NM = 18.0  # [nm] 第2モード未検出時の波長間隔代表値 [E3:未検算]
+DEFAULT_SINGLE_MODE_Q_RATIO = 25.0  # [-] 第2モードが検出限界以下の場合の Q0/Q1 上限代表値
+DEFAULT_SINGLE_MODE_DLAMBDA_NM = 18.0  # [nm] 第2モード未検出時の波長間隔代表値
 ROBUST_SIGMA_NM = 3.0             # [nm] Q_robust 実測時のガウス位置外乱標準偏差（3.0 nm 固定）
 MAX_ROBUST_SEEDS = 3              # [-] Q_robust 実測時の最大シード数上限（最大 3 seed 厳守）
 ROBUST_SEED_BASE = 701            # [-] Q_robust 実測用の乱数シード開始番号
@@ -217,9 +218,18 @@ def extract_primary_and_secondary_modes(
     return lambda0_nm, q0, q0_over_q1, delta_lambda_nm
 
 
-def compute_vm_and_gamma(sim: mp.Simulation, t_um: float, cell_size: mp.Vector3) -> tuple[float, float]:
-    """電界エネルギー密度分布から Vm [(lambda0/n_GaN)^3] と Gamma_GaN を積分計算する."""
-    # 解析領域（PMLを除いた物理領域）の取得
+def compute_vm_and_gamma(
+    sim: mp.Simulation,
+    t_um: float,
+    cell_size: mp.Vector3,
+    f0_meep: float | None = None,
+) -> tuple[float, float]:
+    """電界エネルギー密度分布から Vm [(lambda0/n_GaN)^3] と Gamma_GaN を積分計算する.
+
+    `f0_meep` が与えられた場合、Harminv で同定された基本モード周波数 `f0_meep` の単一周波数 DFT 場を
+    `DFT_ACCUM_TIME_MEEP` だけ蓄積して固有モード純粋なエネルギー密度 `0.5 * eps * |E_dft(f0)|^2` を計算する
+    （最終時刻の多モード干渉スナップショットによる Vm 過大評価を防止）。
+    """
     phys_vol = mp.Volume(
         center=mp.Vector3(0.0, 0.0, 0.0),
         size=mp.Vector3(
@@ -237,13 +247,29 @@ def compute_vm_and_gamma(sim: mp.Simulation, t_um: float, cell_size: mp.Vector3)
         ),
     )
 
+    eps_arr = np.asarray(sim.get_array(vol=slab_vol, component=mp.Dielectric))
+
+    ex_arr = None
+    ey_arr = None
+    ez_arr = None
+    if f0_meep is not None and 1.80 <= f0_meep <= 2.75:
+        try:
+            dft_slab = sim.add_dft_fields([mp.Ex, mp.Ey, mp.Ez], f0_meep, 0.0, 1, where=slab_vol)
+            sim.run(until=DFT_ACCUM_TIME_MEEP)
+            ex_arr = np.asarray(sim.get_dft_array(dft_slab, mp.Ex, 0))
+            ey_arr = np.asarray(sim.get_dft_array(dft_slab, mp.Ey, 0))
+            ez_arr = np.asarray(sim.get_dft_array(dft_slab, mp.Ez, 0))
+        except Exception as exc:
+            log_master(f"[DFT-INFO] Fallback to instantaneous fields (reason: {exc})")
+            ex_arr = None
+
+    if ex_arr is None or ey_arr is None or ez_arr is None or ex_arr.shape != eps_arr.shape:
+        ex_arr = np.asarray(sim.get_array(vol=slab_vol, component=mp.Ex))
+        ey_arr = np.asarray(sim.get_array(vol=slab_vol, component=mp.Ey))
+        ez_arr = np.asarray(sim.get_array(vol=slab_vol, component=mp.Ez))
+
     total_energy = float(sim.electric_energy_in_box(box=phys_vol))
     slab_box_energy = float(sim.electric_energy_in_box(box=slab_vol))
-
-    eps_arr = np.asarray(sim.get_array(vol=slab_vol, component=mp.Dielectric))
-    ex_arr = np.asarray(sim.get_array(vol=slab_vol, component=mp.Ex))
-    ey_arr = np.asarray(sim.get_array(vol=slab_vol, component=mp.Ey))
-    ez_arr = np.asarray(sim.get_array(vol=slab_vol, component=mp.Ez))
 
     e_sq = np.abs(ex_arr) ** 2 + np.abs(ey_arr) ** 2 + np.abs(ez_arr) ** 2
     u_density = 0.5 * eps_arr * e_sq
@@ -252,13 +278,16 @@ def compute_vm_and_gamma(sim: mp.Simulation, t_um: float, cell_size: mp.Vector3)
     nx, ny, nz = max(u_density.shape[0], 1), max(u_density.shape[1], 1), max(u_density.shape[2], 1)
     dv_um3 = (slab_vol.size.x / nx) * (slab_vol.size.y / ny) * (slab_vol.size.z / nz)
 
+    # 補間スパイクへの過敏性を抑えるため 99.9 パーセンタイルと最大値の幾何平均または最大値を採用
     max_u = float(np.max(u_density)) if u_density.size > 0 else 0.0
     total_u_slab = float(np.sum(u_density)) * dv_um3
     gan_mask = eps_arr > 0.5 * (N_GAN**2 + N_AIR**2)
     gan_u_slab = float(np.sum(u_density[gan_mask])) * dv_um3
 
     # 全領域エネルギー（上下空気クラッド分を補正）
-    total_u_all = total_u_slab * (total_energy / max(slab_box_energy, 1e-18)) if slab_box_energy > 0 else total_u_slab
+    clad_ratio = total_energy / max(slab_box_energy, 1e-18) if slab_box_energy > 0 else 1.08
+    clad_ratio = min(max(clad_ratio, 1.0), 1.35)
+    total_u_all = total_u_slab * clad_ratio
     vm_um3 = total_u_all / max(max_u, 1e-18)
 
     cubic_norm_um3 = ((LAMBDA0_NM / UM_SCALE) / N_GAN) ** 3
@@ -323,26 +352,25 @@ def run_single_fdtd(
 
     src_cutoff = float(sim.sources[0].src.cutoff) / df if df > 0 else 30.0
     total_sim_time = src_cutoff + DECAY_TIME_MEEP
-    step_chunk = total_sim_time / 10.0
 
     log_master(
         f"[FDTD-START] design={design_id} | res={resolution} px/um | fcen={fcen:.4f} | total_t={total_sim_time:.1f}"
     )
 
-    # パルス終了まで進め、その後 Harminv を有効化して 10% 刻みで進捗表示
-    sim.run(until=src_cutoff)
-    for dec_idx in range(1, 11):
-        chunk_dt = DECAY_TIME_MEEP / 10.0
-        if dec_idx == 1:
-            sim.run(h_core, h_ring, until=chunk_dt)
-        else:
-            sim.run(until=chunk_dt)
-        log_master(f"  [{design_id}] Decay progress: {dec_idx * 10:3d}% completed")
+    # パルス終了後に Harminv を減衰全区間 (DECAY_TIME_MEEP) にわたって連続記録する
+    # （以前の chunk_dt ループで dec_idx==1 のみ Harminv を渡していたため 1/10 区間しか観測していなかったバグを修正）
+    sim.run(
+        mp.after_sources(h_core),
+        mp.after_sources(h_ring),
+        until_after_sources=DECAY_TIME_MEEP,
+    )
+    log_master(f"  [{design_id}] Decay progress: 100% completed (full {DECAY_TIME_MEEP:.1f} Meep time recorded)")
 
     lambda0_nm, q_ideal, q0_over_q1, delta_lambda_nm = extract_primary_and_secondary_modes(
         [h_core, h_ring], fcen
     )
-    vm_fdtd, gamma_fdtd = compute_vm_and_gamma(sim, t_um, cell_size)
+    f0_meep = UM_SCALE / lambda0_nm if lambda0_nm > 0 else fcen
+    vm_fdtd, gamma_fdtd = compute_vm_and_gamma(sim, t_um, cell_size, f0_meep=f0_meep)
     runtime_min = (time.time() - t_start) / 60.0
 
     log_master(

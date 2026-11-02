@@ -412,3 +412,31 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
      - Uniform circular holes: identical radius $r_0 = 39.28\text{ nm}$ ($\Delta r = 0.00\text{ nm}$, diameter $78.56\text{ nm} \ge 60.0\text{ nm}$).
 
 
+
+---
+
+## Iteration 12 — Evaluator Suite Version 3.0 (FDTD-Grounded) Re-Centering & Mode Re-Localization
+
+### Reflection & Bottleneck Diagnosis after Iteration 11
+- **Evaluator Calibration Milestone**:
+  - Independent 3D FDTD validation (`outputs/20261030-07-human-eat-fdtd-validation-harness` and `error_report.md`) demonstrated that the legacy multi-evaluator ensemble suffered from weak rank correlation with real Maxwell physics ($\rho_S \sim +0.0167$).
+  - In response, the official evaluator `eat/eval.py` was upgraded to Version 3.0 (`surrogate_v3`), which achieves $\rho_S = +0.9000$ and $\tau_K = +0.8333$ against 3D FDTD ground-truth.
+- **Physical Diagnosis of Current Production Candidate**:
+  - Re-evaluating the Iteration 11 candidate `dual_axis_orthogonal_conduit_ay820_v1` under official Version 3.0 yields `SCORE: 0.020392` ($Q_{\text{ideal}} = 1040.29, V_m = 22.5313, r_{\text{cm}}/a = 5.0236, Q_{\text{retention}} = 0.1836, \Gamma_{\text{GaN}} = 0.6992$).
+  - Under true 2D band-edge envelope physics, deep multi-conduit displacements ($max\_u_r \ge 66\text{ nm}$) and expanded lattice constants ($a > 194\text{ nm}$) break envelope localization, causing the mode to delocalize into the slab ($V_m > 22$) and destabilizing the centroid under disorder.
+  - To break out of this unphysical regime and maximize real FDTD-grounded score, the cavity must be re-centered into the physical bound-state regime where $V_m \in [1.5, 5.0]$ and centroid drift $\le 0.50 a$ are strictly preserved.
+
+### Team Design $T_{12} = (R, \Pi, M)$
+- **Objective**: Re-localize the fundamental cavity mode under official Version 3.0 evaluator, targeting $V_m \in [1.5, 5.0]$, $r_{\text{cm}}/a \le 0.50$, $Q_{\text{retention}} \ge 0.30$, and `SCORE > 0.0350 ~ 0.0800+` (a 2x to 4x gain over baseline 0.020392).
+- **Team Size**: 4 agents
+- **Roles $R$**:
+  1. `Evaluator_V3_Profiler` (Phase 1, WriteTools: true in `eat/candidates/Evaluator_V3_Profiler/`):
+     Profiles `eat/eval.py` (Version 3.0) and `eat/evaluators/v3/surrogate_v3.py`. Maps out the exact physical boundary conditions for $V_m \in [1.5, 5.0]$, centroid stability ($r_{\text{cm}}/a \le 0.50$), and $Q_{\text{ideal}}$ scaling across $(a, r_0, A, \sigma_d, p)$.
+  2. `FDTD_Grounded_Ansatz_Architect` (Phase 1, WriteTools: true in `eat/candidates/FDTD_Grounded_Ansatz_Architect/`):
+     Designs and benchmarks compact, tightly confined super-Gaussian and apodized cavity candidates in `eat/candidates/FDTD_Grounded_Ansatz_Architect/best_ansatz.py`, aiming to maximize $Q_{\text{ideal}}$ and single-mode discrimination while locking $V_m$ into $[2.0, 3.5]$.
+  3. `Fabrication_Disciplinarian` (Phase 1, WriteTools: false):
+     Rigorously audits candidate geometries against all hard fabrication gates ($2r_0 \ge 60.0\text{ nm}$, strictly uniform circular holes $\pm 0.05\text{ nm}$, $w_{\min} \ge 40.0\text{ nm}$, $D \le 5.0\ \mu\text{m}$, $t \in [140, 160]\text{ nm}$) and runs 16-seed Monte Carlo disorder testing ($\sigma = 3.0\text{ nm}$) for $Q_{\text{retention}} \ge 0.30$ and $r_{\text{cm}}/a \le 0.50$.
+  4. `Geometry_Lander` (Phase 2, WriteTools: true):
+     Synthesizes the audited candidate into `eat/candidate/cavity_design.py`, executes official evaluation to guarantee strict monotonic score improvement over baseline `0.020392`, and updates knowledge bases.
+- **Coordination $\Pi$**: Phase 1 (parallel v3 profiling, grounded ansatz architecture, and fabrication audit) $\to$ Phase 2 (promotion & landing).
+- **Knowledge $M$**: `Evaluator_V3_Profiler` and `FDTD_Grounded_Ansatz_Architect` document findings in `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.0350 \sim 0.0800+$.

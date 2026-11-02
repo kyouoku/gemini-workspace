@@ -1,0 +1,11 @@
+{
+  "name": "FDTD_Grounded_Ansatz_Architect",
+  "role_title": "Fdtd Grounded Ansatz Architect",
+  "subagent_type": "eat-iter12_fdtd_grounded_ansatz_architect",
+  "timeout_minutes": 35,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

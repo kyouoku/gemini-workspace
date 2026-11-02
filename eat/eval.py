@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Official Evaluator for GaN 440nm Uniform-Hole Micro-Oscillator (`gemini-workspace/eat/eval.py`) — Version 2.0 (Aliasing-Free Analytical FT & Calibrated Grounding).
+"""Official Evaluator for GaN 440nm Uniform-Hole Micro-Oscillator (`gemini-workspace/eat/eval.py`) — Version 3.0 (Sparse 2D FFT & FDTD Grounded).
 
-Supports evaluation backends via `$EAT_EVAL_BACKEND` (`ensemble` [default] | `surrogate` | `wsl_pmp`):
-  1. `ensemble` (default formal backend):
-     Invokes EAT surrogate evaluator suite (E1~E6) calibrated against 3D FDTD ground-truth data,
-     applying validation-pool weights (weights.json) and continuous smooth M-estimation (Huber/Tukey) gating.
-  2. `surrogate` (v2 local surrogate, pure Python stdlib, <0.2s):
-     Analytical Fourier transform on 2D envelope moments with carrier shift theorem (zero coarse-grid aliasing).
-  3. `wsl_pmp`: Invokes full Meep/MPB evaluation inside the `pmp` Conda environment (for HP Z840 runs)
+Supports evaluation backends via `$EAT_EVAL_BACKEND` (`v3` [default] | `ensemble` | `surrogate` | `wsl_pmp`):
+  1. `v3` (default formal backend):
+     Vectorized 2D Sparse Band-Edge Envelope + Full 2D FFT Light-Cone + Boundary Perturbation Surrogate (<0.5s, high FDTD rank correlation).
+  2. `ensemble`:
+     Legacy EAT surrogate evaluator suite (E1~E6) calibrated against 3D FDTD ground-truth data (~60s).
+  3. `surrogate`:
+     Legacy v2 local surrogate (pure Python stdlib, analytical Fourier on 2D envelope moments).
+  4. `wsl_pmp`: Invokes full Meep/MPB evaluation inside the `pmp` Conda environment (for HP Z840 runs)
      when `eat/candidate/fdtd_results.json` or live `conda run -n pmp` FDTD driver is configured.
 """
 from __future__ import annotations
@@ -496,7 +497,7 @@ def evaluate_surrogate(design: dict[str, Any], geom_meta: dict[str, float]) -> t
 
 def main() -> int:
     repo = Path(__file__).resolve().parent.parent
-    backend = os.environ.get("EAT_EVAL_BACKEND", "ensemble").lower()
+    backend = os.environ.get("EAT_EVAL_BACKEND", "v3").lower()
 
     try:
         design = load_candidate(repo)
@@ -524,7 +525,22 @@ def main() -> int:
         sys.stdout.write(proc.stdout + proc.stderr)
         return proc.returncode
 
-    if backend in ("ensemble", "auto"):
+    if backend in ("v3", "default", "auto"):
+        try:
+            v3_py = repo / "eat" / "evaluators" / "v3" / "surrogate_v3.py"
+            if v3_py.is_file():
+                v3_mod = load_python_module("eat_surrogate_v3", v3_py)
+                if v3_mod is not None and hasattr(v3_mod, "predict"):
+                    res = v3_mod.predict(design, n_mc=8)
+                    score = float(res.get("SCORE", 0.0))
+                    print("=== GaN 440nm Uniform-Hole Micro-Oscillator Official Eval (backend=v3) ===")
+                    print(json.dumps(res, indent=2))
+                    print(f"SCORE: {score:.6f}")
+                    return 0
+        except Exception as exc:
+            print(f"[eval] WARN: v3 evaluator failed ({exc}); falling back to legacy surrogate", file=sys.stderr)
+
+    if backend == "ensemble":
         try:
             ensemble_py = repo / "eat" / "evaluators" / "ensemble.py"
             if ensemble_py.is_file():

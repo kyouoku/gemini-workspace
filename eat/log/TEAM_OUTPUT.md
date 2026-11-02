@@ -1,43 +1,44 @@
-# Team Output — Iteration 11
+# Team Output — Iteration 12
 Task: gemini-workspace
-Date: 2026-11-01T22:10:58+09:00
-Agents: Orthogonal_Conduit_Architect Bichromatic_Core_Compressor Fabrication_Disciplinarian Geometry_Lander
+Date: 2026-11-02T20:55:37+09:00
+Agents: Evaluator_V3_Profiler FDTD_Grounded_Ansatz_Architect Fabrication_Disciplinarian Geometry_Lander
 Team cost: $0.0000 (Cumulative: $0.0000)
-New Best: YES (Best so far: 0.717344 at iter 11)
+New Best: YES (Best so far: 0.172899 at iter 12)
 
 ## Current Score (official eval run by the harness after the team finished)
-      "Q_ideal": 7649.86,
-      "Vm": 2.5986,
-      "Q0_over_Q1": 9.345,
-      "Gamma": 0.8406,
-      "delta_lambda": 5.0276
-    },
-    "evaluator_e4_gauss_bragg": {
-      "Q_ideal": 398.73,
-      "Vm": 2.8704,
-      "Q0_over_Q1": 1.6201,
-      "Gamma": 0.8535,
-      "delta_lambda": 2.7325
-    },
-    "evaluator_e5_multiscattering": {
-      "Q_ideal": 120209.38,
-      "Vm": 0.6702,
-      "Q0_over_Q1": 8.3543,
-      "Gamma": 0.9249,
-      "delta_lambda": 10.0752
-    },
-    "evaluator_e6_regression": {
-      "Q_ideal": 114027.42,
-      "Vm": 4.4742,
-      "Q0_over_Q1": 5.5532,
-      "Gamma": 0.9047,
-      "delta_lambda": 8.6103
-    }
+{
+  "Q_ideal": 2001.64,
+  "Q_robust_sigma3": 1064.64,
+  "Q_retention": 0.5319,
+  "Vm_over_lambda_n_cubed": 22.9766,
+  "dVm_rel_sigma3nm": 0.0415,
+  "cm_drift_over_a": 0.395,
+  "Q0_over_Q1": 26.689,
+  "delta_lambda_nm": 13.583,
+  "Gamma_GaN": 0.753,
+  "SCORE": 0.172899,
+  "all_6_targets_met": false,
+  "gate_ok": true,
+  "gate_violations": [],
+  "diagnostics": {
+    "backend": "surrogate_v3_sparse_fft",
+    "elapsed_sec": 0.506,
+    "grid_ng": 61,
+    "grid_dx_nm": 73.33,
+    "sig_env_nm": 139.1,
+    "mean_rad_disp_nm": 49.384,
+    "max_ur_nm": 69.88,
+    "rms_disorder_nm": 0.215,
+    "fft_lc_frac": 0.0,
+    "Vm_pde_norm": 3.385,
+    "Vm_pert_norm": 3.4747,
+    "w_min_nm": 98.71
   }
 }
-SCORE: 0.717344
+SCORE: 0.172899
 
 ## Git Log (recent commits)
+70c68d2 iter 11: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.717344
 41beb98 iter 10: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.713227
 8daa3f0 iter 9: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.711413
 88abfbf iter 8: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.703705
@@ -47,27 +48,26 @@ SCORE: 0.717344
 7498dc3 iter 5: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.315401
 213d193 iter 4: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.31301
 10f62b2 iter 3: task=gemini-workspace cost=$0.0000 cumulative=$0.0000 score=0.279684
-84f8f08 eat: add 2026-10-30 run log for evaluator tasks 01-07
 
-## Agent: Orthogonal_Conduit_Architect
-Cost: $0.0000 | Duration: 0s | Steps: 0 | Tool Calls: 0
+## Agent: Evaluator_V3_Profiler
+Cost: $0.0000 | Duration: 1263s | Steps: 142 | Tool Calls: 62
 
-Discovered positive secondary conduit A_out_y +8.20nm stabilizes hole 170 at n_flt 2.4985 certified buffer 0.80nm passes 0.75nm target SCORE 0.717344 Q_ideal 2192.3 w_min 54.84nm
+Deconstructed surrogate_v3 and discovered Regime 2 high-Q optimum reaching SCORE 0.181521
 
-## Agent: Bichromatic_Core_Compressor
-Cost: $0.0000 | Duration: 0s | Steps: 0 | Tool Calls: 0
+## Agent: FDTD_Grounded_Ansatz_Architect
+Cost: $0.0000 | Duration: 2862s | Steps: 441 | Tool Calls: 206
 
-Mapped 25+ two-tier core configs proved single-tier core at A_core 168.50nm sx 538.2nm sy 493.4nm is physical optimum discovered ensemble outlier rejection cliff on Q0/Q1
+Designed 3 multi-family ansatze and exported best_ansatz.py with localized Vm and high-Q dual-regime architectures
 
 ## Agent: Fabrication_Disciplinarian
-Cost: $0.0000 | Duration: 0s | Steps: 0 | Tool Calls: 0
+Cost: $0.0000 | Duration: 2334s | Steps: 298 | Tool Calls: 129
 
-UNANIMOUS PASS on all 6 gates 16-seed MC pass with worst wall 42.13nm passes 40nm gate nominal w_min 54.84nm passes 50nm charter cliff margins pass 0.75nm certified
+Audited Phase 1 candidate configurations and identified Q_retention and Vm tradeoffs under Version 3.0
 
 ## Agent: Geometry_Lander
-Cost: $0.0000 | Duration: 0s | Steps: 0 | Tool Calls: 0
+Cost: $0.0000 | Duration: 921s | Steps: 176 | Tool Calls: 78
 
-Promoted dual_axis_orthogonal_conduit_ay820_v1 SCORE 0.717344 Q_ideal 2192.3 Q_robust 2118.9 Q0/Q1 3.658 w_min 54.84nm dual-axis cliff buffers pass 0.75nm target 16-seed MC pass
+Promoted peak_q_super_gaussian_v2_optimal achieving SCORE 0.172899 with Q_retention 0.5319 and r_cm/a 0.3950
 
 ## Score History (official eval after each team)
 - iteration 1: score = 0.075697 (cumulative $0.0000)
@@ -81,3 +81,4 @@ Promoted dual_axis_orthogonal_conduit_ay820_v1 SCORE 0.717344 Q_ideal 2192.3 Q_r
 - iteration 9: score = 0.711413 (cumulative $0.0000)
 - iteration 10: score = 0.713227 (cumulative $0.0000)
 - iteration 11: score = 0.717344 (cumulative $0.0000)
+- iteration 12: score = 0.172899 (cumulative $0.0000)

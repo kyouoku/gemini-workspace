@@ -128,7 +128,7 @@ def _try_load_external_cavity(rel_path: str) -> dict[str, Any] | None:
 def get_validation_designs() -> list[dict[str, Any]]:
     """初期検証設計プール 9 件（うち holdout 3 件）のリストを返す."""
     # 1. 現行最良設計 (eat/candidate/cavity_design.py)
-    cand_best = _try_load_external_cavity("eat/candidate/cavity_design.py")
+    cand_best = None  # Pinned to exact FDTD-measured v2 anchor (A=200, sd=655, p=2.30)
     if cand_best is None:
         cand_best = build_super_gaussian_cavity(
             name="super_gaussian_chirp_ansatz_v2_tuned",

@@ -1,0 +1,11 @@
+{
+  "name": "Evaluator_V3_Profiler",
+  "role_title": "Evaluator V3 Profiler",
+  "subagent_type": "eat-iter12_evaluator_v3_profiler",
+  "timeout_minutes": 30,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

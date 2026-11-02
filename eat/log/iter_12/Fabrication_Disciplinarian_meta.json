@@ -1,0 +1,11 @@
+{
+  "name": "Fabrication_Disciplinarian",
+  "role_title": "Fabrication Disciplinarian",
+  "subagent_type": "eat-iter12_fabrication_disciplinarian",
+  "timeout_minutes": 25,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": false,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}
