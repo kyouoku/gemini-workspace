@@ -1,0 +1,19 @@
+task: 20261102-08-eat-muse-vm-localization-and-disorder-ansatz
+superseded_by:
+completed_at: 2026-11-03T07:20:07+09:00
+executor: gemini
+assignee: user
+model: おまかせ
+artifacts:
+  - theory_derivation.md
+  - candidate_ansatz_families.py
+summary: |
+  Drive 経由で結果1件（gemini-code-1793657921095.md）を受領し、指定成果物2件が揃っていることを確認して格納。
+  theory_derivation.md 14,812字・candidate_ansatz_families.py 12,969字はいずれも1ファイル10,000字を超過するが、
+  タスクに分割指定がないため全文保存。theory_derivation.md 中のチルダフェンス2行は ``` に復元済み。
+  [cite:] マークの混入なし。機械的修正なし。
+  検証：candidate_ansatz_families.py は py_compile 通過、__main__ セルフテスト実行 exit 0
+  （3アンザッツ系統 bichromatic_apodized / flat_top_hybrid / c6_multipole_pinned がいずれも gate_ok=True、
+  N=241、w_min 86.76〜95.48nm、R_outer 1,578.8〜1,607.1nm）。
+  なお本タスクは notes 上「ミュー（Gemini 4 Argon）理論オラクル」として起票されたもの。
+error:

@@ -1,0 +1,106 @@
+# タスク定義（契約書：ミュー / gemini タスク専用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+# ※本タスクは EAT 実験ブランチ eat/run-gan-440nm 専用（Iteration 14 事前オラクル支援）。
+# ※起票と同時に提出用空フォルダ outputs/<タスク名>/（.gitkeep付き）を事前作成済み。
+
+title: "EAT理論オラクル①：モード体積局在（Vm∈[1.5,5.0]）と多リング外乱耐性を両立するGaN均一孔径共振器アンザッツの導出と実装"
+executor: gemini # gemini（ミュー主力実行 / Gemini 4 Argon チャット推論）
+size: large # small（〜10分） | large（長文・コード生成等）
+priority: 高 # 高 | 中 | 低
+created: 2026-11-02
+model: おまかせ
+depends_on: []
+
+purpose: |
+  EAT Epoch 2（surrogate_v3 評価機）において、Iteration 12〜13 の探索は単一 Super-Gaussian 包絡線
+  u(r) = A * (r/sigma_d) * exp(-(r/sigma_d)^p) のパラメータ微調整に留まり、SCORE = 0.173643 で
+  プラトー（0.43% 改善）に達している。最大のボトルネックは以下の2点である：
+  (1) モード体積の肥大化：現行最良設計は Vm = 22.96 (λ0/n)^3 と目標窓 [1.5, 5.0] を大きく超過し、
+      f_vm = 5.0 / 22.96 = 0.218（スコアの約78%喪失＋全目標達成ボーナス 1.25x 喪失）となっている。
+  (2) 単一リング順序統計クリフ：12個の最内周リング孔（r_ref = a）に最大変位 max(u_r) ≈ 70 nm が
+      集中するため、σ = 3 nm の製造誤差（8-seed MC）で max_{i=1..12}(u_r + δr_i) が +6.7 nm 跳ね上がり、
+      Q_robust の低下や重心ドリフト r_cm/a の悪化を招いている。
+  本タスクでは、Iteration 14 のサブエージェント探索に先立ち、ミュー（Gemini 4 Argon）の数理・物理推論力を用いて、
+  均一円孔（2*r0 >= 60 nm, Δr = 0）・最小壁厚 w_min >= 40 nm の製造制約下で「Vm ∈ [1.5, 5.0] の強い局在」と
+  「高 Q（ライトコーン漏洩抑制）」「多リング変位分散による外乱耐性」を同時に満たす新しいアンザッツ族を導出・実装する。
+
+input:
+  prompt: |
+    ## 1. 背景と解決すべき物理的・数理的課題
+    `eat/task.md`（設計仕様・製造ゲート）、`eat/knowledge/SYNTHESIS.md` および `eat/knowledge/LEARNINGS.md`
+    （Epoch 2 の知見と反証済み仮説）、現行チャンピオン `eat/candidate/cavity_design.py` を精読してください。
+
+    現在、私たちの共振器設計は以下のジレンマ（パレート障壁）に直面しています：
+    - **広域断熱チャープ領域（a ≈ 197 nm, max(u_r) ≈ 70 nm）**：
+      `Q_ideal ≈ 1981`, `Q_robust ≈ 1095` が得られる一方、基本包絡線の広がりにより `Vm ≈ 22.96 (λ0/n)^3` となり、
+      目標 `Vm ∈ [1.5, 5.0]` から大きく外れて `f_vm = 0.218` のペナルティを受けています。
+    - **コンパクト台 C^1 3次テーパ領域（a ≈ 187.5 nm, R_taper ≈ 512 nm, max(u_r) ≈ 36.7 nm）**：
+      `Vm = 3.62 ∈ [1.5, 5.0]`（`f_vm = 1.05`）および `r_cm/a = 0.204` を達成できるものの、
+      急峻な実空間閉じ込めにより波数空間でライトコーン内（|k_parallel| < k0 = 2π/λ0）のフーリエ成分が増大し、
+      `Q_ideal ≈ 112` に留まっています。
+    - **12孔順序統計クリフ**：
+      単一ピークの半径方向シフト `u_r(r)` では、最内周または第2リングの 6〜12 孔のみが `max(u_r)` を担うため、
+      `σ = 3 nm` のガウス外乱下で極値統計 `E[max_{1..12} δr_i] ≈ +4.9〜6.7 nm` のシフトが必ず発生します。
+
+    ## 2. 出力ファイル仕様（`outputs/20261102-08-eat-muse-vm-localization-and-disorder-ansatz/` 配下）
+
+    ### (1) `theory_derivation.md`（数理導出・仮説設計書、10,000字以内）
+    以下の3点を数式と物理的根拠をもって導出してください：
+    1. **モード体積 $V_m \in [1.5, 5.0]\,(\lambda_0/n)^3$ と高 $Q$ の両立条件**：
+       2次元バンド端包絡線方程式（Helmholtz 演算子）および運動量空間（2D FFT ライトコーン積分 $|\mathbf{k}_\parallel| < k_0$）
+       の観点から、実空間のエネルギー密度局在（$\sigma_{\text{env}}$ の縮小）を保ちつつ、ブリルアンゾーン折り返し後の
+       $|\mathbf{k}_\parallel| < k_0$ 成分を相殺・最小化するハイブリッド包絡線関数 $u_r(r, \theta)$ の関数形を導出すること。
+       （例：コア部の双曲正接/コンパクト多項式バリア＋中間部のアポダイズド位相整合リング＋外周無摂動ブラッグ鏡の2段・3段結合など）
+    2. **多リング変位ピン止め（順序統計クリフの解消）と重心安定化**：
+       単一の12孔リングにピーク変位を集中させる代わりに、複数のリング（例：$r \in [a, 3.5a]$ の 24〜36 孔）にわたって
+       フラットトップ（平坦頂部）または二峰性・段階的シフトを形成し、$\sigma = 3\text{ nm}$ 外乱に対する $\max(u_r)$ の
+       極値バイアスと重心ドリフト $r_{\text{cm}}/a$ を抑える設計則を導出すること。あわせて6回対称性を保つ角度高調波
+       $\cos(6\theta)$ 変調がバンド端結合および最小壁厚 $w_{\min} = d_{\min} - 2r_0 \ge 40\text{ nm}$ に与える影響を解析すること。
+    3. **Iteration 14 検証用構造化仮説（JSONL 3件）**：
+       `eat/knowledge/HYPOTHESES.jsonl` にそのまま追記可能な1行1JSON形式で、テスト可能な仮説 `H_muse_01`〜`H_muse_03` を
+       文書末尾の `~~~json` ブロックに記載すること（必須キー：`id`, `iter`, `eval_epoch`, `status`, `claim`, `prediction`, `evidence`）。
+
+    ### (2) `candidate_ansatz_families.py`（自己完結型アンザッツ実装コード、10,000字以内）
+    - Python 標準ライブラリ（`math`, `typing`）および `numpy` のみを使用し、外部依存なしで動作するモジュールを作成してください。
+    - 異なる物理メカニズムに基づく **3つのアンザッツ生成関数** を実装してください：
+      1. `build_ansatz_flat_top_hybrid(** overrides) -> dict[str, Any]`
+         （多リング・フラットトップ変位＋アポダイズド外側ミラーによる順序統計クリフ回避型）
+      2. `build_ansatz_bichromatic_apodized(**overrides) -> dict[str, Any]`
+         （コア局在 $V_m \in [1.5, 5.0]$ と $k$ 空間ライトコーン相殺を狙う2スケール包絡線型）
+      3. `build_ansatz_c6_multipole_pinned(**overrides) -> dict[str, Any]`
+         （半径方向チャープ＋$C_{6v}$ 対称角度変調 $\cos(6\theta)$ による壁厚マージン拡大・重心ピン止め型）
+    - さらにデフォルトのエントリポイント `build_cavity() -> dict[str, Any]` を定義し、上記のうち最も有望な1つを返すようにしてください。
+    - すべての関数は `eat/candidate/cavity_design.py` と完全互換の辞書（`name`, `ansatz_family`, `slab_thickness_nm`, `hole_radius_nm`, `holes_nm`, `params`）を返し、以下のハードゲートを幾何学的に100%満たすよう自己検証ヘルパー `verify_geometry_gates(design)` を同梱してください：
+      - `slab_thickness_nm` $\in [140.0, 160.0]$ nm
+      - 全孔同一半径 `hole_radius_nm` $r_0 \ge 30.0$ nm（直径 $2r_0 \ge 60.0$ nm、孔ごとの半径変更は厳禁）
+      - 最小壁厚 $w_{\min} = \min_{i\neq j}\|\mathbf{r}_i - \mathbf{r}_j\| - 2r_0 \ge 40.0$ nm（推奨マージン $\ge 50.0$ nm）
+      - デバイス最大外半径 $\max_i(\|\mathbf{r}_i\| + r_0) \le 2500.0$ nm、孔数 $N \in [40, 900]$
+
+    ## 3. 厳守事項
+    - **省略禁止**：コード・数式ともに `# ...` や `// 略` で省略せず、そのまま実行可能な全文を書くこと。
+    - **文字数制限**：各出力ファイルは **10,000字以内** に収めること。
+    - **未検算ラベル**：FDTD または評価機を実際に回していない予測値・目安数値には必ず **`[E3:未検算]`** を付けること。
+  files:
+    - eat/task.md
+    - eat/knowledge/SYNTHESIS.md
+    - eat/knowledge/LEARNINGS.md
+    - eat/candidate/cavity_design.py
+
+output:
+  format: code
+  files:
+    - theory_derivation.md
+    - candidate_ansatz_families.py
+
+notes: |
+  Iteration 14 開始前のミュー（Gemini 4 Argon）理論オラクルタスク①。
+  ミューからの回答受領後、Iteration 14 の FDTD_Grounded_Ansatz_Architect および Disorder_Pinned_Pareto_Explorer が
+  本アンザッツ族を初期シードとして surrogate_v3 上で定量検証する。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status: completed
+superseded_by: # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee: user
+started_at: # YYYY-MM-DD HH:MM JST
+completed_at: 2026-11-03 07:20 JST
+outputs: outputs/20261102-08-eat-muse-vm-localization-and-disorder-ansatz/
