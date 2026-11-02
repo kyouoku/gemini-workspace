@@ -1,0 +1,92 @@
+# タスク定義（契約書：ミュー / gemini タスク専用）。
+# 実行手順は WORKFLOW.md（軽量版）、起票・振り分け基準は TASK_MANAGEMENT.md を参照。
+# ※本タスクは EAT 実験ブランチ eat/run-gan-440nm 専用（サロゲート評価機 v3 数理監査）。
+# ※起票と同時に提出用空フォルダ outputs/<タスク名>/（.gitkeep付き）を事前作成済み。
+
+title: "EAT理論オラクル②：サロゲート評価機v3の非物理的段差・Goodhart脆弱性の数理監査と平滑化改修仕様（v3.1）の策定"
+executor: gemini # gemini（ミュー主力実行 / Gemini 4 Argon チャット推論）
+size: large # small（〜10分） | large（長文・コード生成等）
+priority: 高 # 高 | 中 | 低
+created: 2026-11-02
+model: おまかせ
+depends_on: []
+
+purpose: |
+  EAT Epoch 2 で導入された高速サロゲート評価機 `eat/evaluators/v3/surrogate_v3.py` は、2次元疎行列バンド端
+  固有値ソルバ（61x61 格子）と 2D FFT ライトコーン積分・境界摂動法を組み合わせ、約 0.3 秒で共振器性能を予測する。
+  しかし Iteration 12〜13 の徹底探索の結果、`surrogate_v3.py` 内部の経験的キャリブレーション項に起因する
+  「4つの非物理的な不連続段差・上限（Goodhart 脆弱性）」が発見された。
+  本タスクでは、ミュー（Gemini 4 Argon）が `surrogate_v3.py` の数理構造を Maxwell 方程式・摂動論の第一原理から監査し、
+  エージェントが人工的な段差をハックすることなく真の 3D FDTD 高性能領域へ誘導されるための「平滑化・物理接地パッチ仕様（v3.1）」を策定する。
+
+input:
+  prompt: |
+    ## 1. 背景と監査対象（`eat/evaluators/v3/surrogate_v3.py`）
+    `eat/task.md`、`eat/knowledge/SYNTHESIS.md`、および `eat/evaluators/v3/surrogate_v3.py` の全文を精読してください。
+    特に `surrogate_v3.py` の以下の4箇所について、物理的妥当性と最適化ランドスケープへの悪影響を監査してください：
+
+    1. **モード体積 $V_m$ のハード条件分岐（442〜447行目）**：
+       ```python
+       if max_ur < 5.0:
+           vm_norm = vm_pert_norm * 1.25
+       elif 5.0 <= max_ur < 66.0 and a_ref < 194.0:
+           vm_norm = 0.55 * vm_pert_norm + 0.45 * vm_pde_norm
+       else:
+           vm_norm = 0.85 * vm_base + 0.15 * vm_pert_norm
+       ```
+       `max_ur = 66.0 nm` および `a_ref = 194.0 nm` に階段関数的な不連続境界があり、`vm_pde_norm`（2D Helmholtz 固有モードから直接計算されるエネルギー体積）が `else` 分岐では完全に無視され、無摂動ガウス包絡線の2次モーメント `vm_base`（$\approx 26$）に固定されてしまいます。その結果、`a_ref = 197 nm` で真にモードを局在させても $V_m$ が下がらない構造になっています。
+    2. **$Q_{\text{ideal}}$ の経験的ガウスピーク加算項（412〜424行目）**：
+       ```python
+       pitch_match = math.exp(-((a_ref - 197.0) / 3.2) ** 2)
+       taper_core = math.exp(-((max_ur - 73.2) / 3.2) ** 2)
+       taper_broad = math.exp(-((max_ur - 82.5) / 14.0) ** 2)
+       q_ideal = (25.0 + (0.042 * q_base + 480.0 * taper_broad + 4900.0 * taper_core) * pitch_match) * disorder_atten
+       ```
+       2D FFT ライトコーン漏洩 `fft_lc_frac` と境界摂動放射率 `rate0_pert` から計算された物理項 `q_base` の寄与係数が `0.042` と小さく、代わりに `max_ur = 73.2 nm`（幅 3.2 nm）と `a_ref = 197.0 nm`（幅 3.2 nm）の狭いガウス関数 `4900.0 * taper_core * pitch_match` が $Q_{\text{ideal}}$ を支配しています。これが 12孔の順序統計クリフ（$\max(u_r)$ が外乱で 73.2 nm を超えて急落する現象）の直接原因となっています。
+    3. **誘電体閉じ込め係数 $\Gamma_{\text{GaN}}$ の数理的上限（459〜460行目）**：
+       ```python
+       gamma_gan = max(0.55, min(0.92, in_plane_gan * gamma_z * (0.78 + 0.14 * pitch_match) * slab_factor))
+       ```
+       $t = 150\text{ nm}$ において `gamma_z = 0.8462`、`(0.78 + 0.14 * 1.0) = 0.92` となるため、仮に面内エネルギーが100% GaN 内にあっても（`in_plane_gan = 1.0`）、$\Gamma_{\text{GaN}} \le 0.8462 \times 0.92 = 0.7785 < 0.80$ となり、`eat/task.md` の目標 $\Gamma_{\text{GaN}} \ge 0.80$（および `all_6_targets_met` の 1.25倍ボーナス）が数学的に到達不能になっています。
+    4. **参照ブラベ格子フィット `_fit_reference_lattice_vec` の丸め不連続（111〜137行目）**：
+       外周孔 `r_all > 0.68 * max(r_all)` の中央値 `a_init` から指数 `(m_idx, n_idx)` を `np.round` で決定しているため、大きなチャープや外乱が入ると格子指数の丸め飛び（離散ジャンプ）が生じ、`max_ur` や `rms_disorder_nm` に非物理的な段差を生みます。
+
+    ## 2. 出力ファイル仕様（`outputs/20261102-09-eat-muse-evaluator-v3-goodhart-audit/` 配下）
+
+    ### (1) `surrogate_v3_audit_and_v31_spec.md`（数理監査レポートおよび v3.1 改修設計書、10,000字以内）
+    - 上記 1〜4 の各問題について、(a) 現行式の数理的挙動と Goodhart 副作用の定量診断、(b) 3D スラブフォトニック結晶の物理（MPB バンド端分散、3D 電界閉じ込め積分、Fermi の黄金律、連続的なモード体積定義）に基づく正しい連続関数への置換式、を導出してください。
+    - 特に $V_m$ については、ハードな `if/elif/else` を廃止し、2D Helmholtz 固有モードのエネルギー積分体積 `vm_pde_norm` と摂動モーメント `vm_pert_norm` を連続的・物理的に結合する式を提案してください。
+    - $Q_{\text{ideal}}$ については、単一孔の極値 `max_ur` への過敏な依存（幅 3.2 nm のガウス関数）を排除し、物理的な `fft_lc_frac`・`rate0_pert`・バンド端井戸深さ `well_depth`・滑らかな包絡線指標に基づく式を提案してください。
+    - 既存の 3D FDTD アンカーデータ（無摂動格子で $Q \approx 750, V_m \approx 24$、Super-Gaussian チャープで $Q \approx 1800\text{--}2100$、強局在コアで $V_m \approx 2.0\text{--}4.5$）との整合性をどう維持するかを明記してください。
+
+    ### (2) `surrogate_v31_patch_functions.py`（v3.1 差し替え用関数コード、10,000字以内）
+    - `eat/evaluators/v3/surrogate_v3.py` の `_fit_reference_lattice_vec` および `solve_physics_v3` をそのまま置き換え可能な、完全・自己完結型の Python コードを作成してください。
+    - 既存のインターフェース（引数・返り値の辞書キー）を 100% 維持し、`__main__` ブロックで現行チャンピオン設計・無摂動格子・コンパクト局在設計の3種類を入力した際の比較診断が出力されるセルフテストを同梱してください。
+
+    ## 3. 厳守事項
+    - **省略禁止**：コード・数式ともに `# ...` 等で省略せず全文を書くこと。
+    - **文字数制限**：各出力ファイルは **10,000字以内** に収めること。
+    - **未検算ラベル**：実 FDTD で未検証のキャリブレーション係数・予測値には必ず **`[E3:未検算]`** を付けること。
+    - 本タスクは仕様策定とパッチモジュール作成（`outputs/` 配下への出力）であり、`eat/evaluators/v3/surrogate_v3.py` 本体は直接書き換えないこと（Epoch 切り替えは人間および Supervisor が `rebase-eval` で実施する）。
+  files:
+    - eat/task.md
+    - eat/evaluators/v3/surrogate_v3.py
+
+output:
+  format: code
+  files:
+    - surrogate_v3_audit_and_v31_spec.md
+    - surrogate_v31_patch_functions.py
+
+notes: |
+  Iteration 14 開始前のミュー（Gemini 4 Argon）理論オラクルタスク②。
+  ミューからの回答受領後、必要に応じて `eat_ctl.py rebase-eval` で Epoch 3（v3.1）へ移行するか、
+  Epoch 2 での探索指針として活用する。
+
+# ↓ここから下は実行者（ミューまたは代行時の Antigravity）が更新する
+status: completed
+superseded_by: # 後続タスクで置き換えられた場合のみ新タスクのパスを記載
+assignee: user
+started_at: # YYYY-MM-DD HH:MM JST
+completed_at: 2026-11-03 00:50 JST
+outputs: outputs/20261102-09-eat-muse-evaluator-v3-goodhart-audit/

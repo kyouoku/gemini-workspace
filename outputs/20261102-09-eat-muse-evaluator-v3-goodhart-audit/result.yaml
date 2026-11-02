@@ -1,0 +1,19 @@
+task: 20261102-09-eat-muse-evaluator-v3-goodhart-audit
+superseded_by:
+completed_at: 2026-11-03T00:50:26+09:00
+executor: gemini
+assignee: user
+model: おまかせ
+artifacts:
+  - surrogate_v3_audit_and_v31_spec.md
+  - surrogate_v31_patch_functions.py
+summary: |
+  Drive に結果2件が届き、両成果物が揃った完全な方（gemini-code-1793634385447.md）を格納した。
+  もう1件（gemini-code-1793634361801.md）は監査仕様書のみでコードブロック途中で切断されていたため、
+  部分結果（別実行分）とみなして格納せず Drive アーカイブに保存した。
+  仕様書 22,051字・パッチ関数 28,256字はいずれも1ファイル10,000字を超過するが、タスクに分割指定がないため全文保存。
+  仕様書中のチルダフェンス8行は ``` に復元済み。[cite:] マークの混入なし。
+  機械的修正1件：surrogate_v31_patch_functions.py 485行目の `vm_mom_ localized`（識別子内の余分な空白）を
+  `vm_mom_localized` に修正（直後の行が正しい名前を使用）。修正後 py_compile 通過、selftest 実行 exit 0 を確認。
+  なお本タスクは notes 上「ミュー（Gemini 4 Argon）理論オラクル」として起票されたもの。
+error:
