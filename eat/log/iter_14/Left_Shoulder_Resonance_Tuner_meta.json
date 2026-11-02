@@ -1,0 +1,11 @@
+{
+  "name": "Left_Shoulder_Resonance_Tuner",
+  "role_title": "Left Shoulder Resonance Tuner",
+  "subagent_type": "eat-iter14_left_shoulder_resonance_tuner",
+  "timeout_minutes": 30,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

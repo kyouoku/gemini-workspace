@@ -1,0 +1,11 @@
+{
+  "name": "Disorder_Retention_Maximizer",
+  "role_title": "Disorder Retention Maximizer",
+  "subagent_type": "eat-iter14_disorder_retention_maximizer",
+  "timeout_minutes": 30,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

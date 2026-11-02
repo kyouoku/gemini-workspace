@@ -1,0 +1,68 @@
+{
+  "task": "gemini-workspace",
+  "iteration": 14,
+  "max_team_size": 4,
+  "reflection": "Iteration 13 achieved SCORE 0.173643 (Evaluator Version 3.0 Record, +0.43% over Iteration 12 champion 0.172899, 8.52x over Iteration 12 baseline 0.020392) by co-tuning the super-Gaussian envelope to A = 182.0 nm, p = 1.521, sigma_d = 502.0 nm, r0 = 39.20 nm, t = 150.0 nm, R_max = 1650.0 nm. We discovered the Asymmetric Disorder Order Statistics Cliff: under sigma = 3.0 nm disorder across 12 core holes, sample max(u_r) shifts upward by +3.5 to +6.7 nm. Operating on the left shoulder (nominal max(u_r) ~ 69.86 nm) prevents falling off the narrow taper resonance cliff, preserving Q_robust = 1095.15 and Q_retention = 0.5529 >= 0.30. As Iteration 14 is the final iteration of the campaign, we deploy a 4-agent team to micro-co-tune the left shoulder resonance window (A in [182.0, 183.5] nm, p in [1.518, 1.524], sigma_d in [500.5, 502.5] nm), maximize disorder retention and centroid pinning (r_cm/a <= 0.38), audit 100% of fabrication gates, and land a verified monotonic score improvement to conclude the campaign at an all-time peak.",
+  "success_criteria": "Promote a new physical cavity design to `eat/candidate/cavity_design.py` that preserves centroid drift r_cm/a <= 0.40, maximizes Q_robust and Q_retention >= 0.50, passes all 6 fabrication gates, and lifts the official Version 3.0 SCORE from 0.173643 to > 0.1740 ~ 0.1800+.",
+  "warnings": [],
+  "phases": [
+    [
+      "Left_Shoulder_Resonance_Tuner",
+      "Disorder_Retention_Maximizer",
+      "Fabrication_Disciplinarian"
+    ],
+    [
+      "Geometry_Lander"
+    ]
+  ],
+  "roles": [
+    {
+      "name": "Left_Shoulder_Resonance_Tuner",
+      "role_title": "Left Shoulder Resonance Tuner",
+      "subagent_type": "eat-iter14_left_shoulder_resonance_tuner",
+      "prompt": "You are the Left Shoulder Resonance Tuner for EAT Iteration 14 (Campaign Final Iteration).\nYour mandate is to explore the precise left-shoulder resonance window under `surrogate_v3.py`, seeking to push Q_ideal > 2000 ~ 2300 while ensuring perturbed realizations under sigma=3.0nm disorder stay on the resonance plateau.\n\n## Hard Requirements (MUST be in every agent's prompt)\n1. Task & Scientific Goal: Optimize GaN short-wavelength (lambda0=440nm, n=2.40) uniform-hole micro-oscillator in eat/candidate/cavity_design.py to maximize SCORE.\n2. Mandatory Initial Reading: eat/task.md, eat/knowledge/SYNTHESIS.md, eat/knowledge/LEARNINGS.md (§96–99), and eat/evaluators/v3/surrogate_v3.py.\n3. Strict Fabrication & Physical Gates: Uniform circular air holes only (r0 >= 30.0 nm, uniform within +-0.05 nm), minimum dielectric wall w_min >= 40.0 nm, device outer radius <= 2500 nm, slab thickness t in [140.0, 160.0] nm, hole count 40 <= N <= 900.\n4. Target Regime: High Q_ideal > 2000 ~ 2300, Q_robust/Q_ideal >= 0.50, |Delta Vm / Vm| <= 0.20, r_cm/a <= 0.40, Q0/Q1 >= 5.0, Gamma_GaN near ceiling 0.7568.\n5. Editable vs Protected Files: Write scripts in `eat/candidates/Left_Shoulder_Resonance_Tuner/` and log findings to `eat/knowledge/LEARNINGS.md`. Never edit eat/candidate/cavity_design.py, eat/eval.* or eat/task.md.\n\n## Specific Deliverables:\n1. Start from the Iteration 13 champion in `eat/candidate/cavity_design.py` (a = 197.0 nm, r0 = 39.20 nm, A = 182.0 nm, p = 1.521, sigma_d = 502.0 nm, R_max = 1650.0 nm, t = 150.0 nm, N = 241).\n2. Sweep amplitude A in [182.0, 183.5] nm, exponent p in [1.518, 1.524], and sigma_d in [500.5, 502.5] nm to target nominal max(u_r) in [69.8, 70.4] nm.\n3. Verify with `surrogate_v3.predict(cand, n_mc=8)` that Q_ideal and Q_robust are co-maximized while centroid drift r_cm/a remains <= 0.40 and Q_retention >= 0.50.\n4. Export your top candidate with its full `build_cavity()` function to `eat/candidates/Left_Shoulder_Resonance_Tuner/best_ansatz.py`.\n5. Document your quantitative benchmark results and parameter sensitivities in `eat/knowledge/LEARNINGS.md`.",
+      "timeout_minutes": 30,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    },
+    {
+      "name": "Disorder_Retention_Maximizer",
+      "role_title": "Disorder Retention Maximizer",
+      "subagent_type": "eat-iter14_disorder_retention_maximizer",
+      "prompt": "You are the Disorder Retention Maximizer for EAT Iteration 14 (Campaign Final Iteration).\nYour mandate is to maximize disorder retention Q_retention and minimize centroid drift (target r_cm/a <= 0.38) under `surrogate_v3.py`.\n\n## Hard Requirements (MUST be in every agent's prompt)\n1. Task & Scientific Goal: Optimize GaN short-wavelength (lambda0=440nm, n=2.40) uniform-hole micro-oscillator in eat/candidate/cavity_design.py to maximize SCORE.\n2. Mandatory Initial Reading: eat/task.md, eat/knowledge/SYNTHESIS.md, eat/knowledge/LEARNINGS.md (§96–99), and eat/evaluators/v3/surrogate_v3.py.\n3. Strict Fabrication & Physical Gates: Uniform circular air holes only (r0 >= 30.0 nm, uniform within +-0.05 nm), minimum dielectric wall w_min >= 40.0 nm, device outer radius <= 2500 nm, slab thickness t in [140.0, 160.0] nm, hole count 40 <= N <= 900.\n4. Target Regime: High Q_robust/Q_ideal >= 0.55, |Delta Vm / Vm| <= 0.20, r_cm/a <= 0.38, Q0/Q1 >= 5.0, w_min >= 40.0 nm (charter >= 50.0 nm).\n5. Editable vs Protected Files: Write scripts in `eat/candidates/Disorder_Retention_Maximizer/` and log findings to `eat/knowledge/LEARNINGS.md`. Never edit eat/candidate/cavity_design.py, eat/eval.* or eat/task.md.\n\n## Specific Deliverables:\n1. Start from the Iteration 13 champion in `eat/candidate/cavity_design.py` (a = 197.0 nm, r0 = 39.20 nm, A = 182.0 nm, p = 1.521, sigma_d = 502.0 nm, R_max = 1650.0 nm, t = 150.0 nm, N = 241).\n2. Co-tune hole radius r0 in [39.15, 39.30] nm and envelope decay sigma_d in [501.0, 502.5] nm to maximize the harmonic pinning potential and in-plane Bragg mirror reflection.\n3. Benchmark candidate configurations with `predict(cand, n_mc=8)` under sigma=3.0 nm Gaussian coordinate perturbation.\n4. Export your top candidate with its full `build_cavity()` function to `eat/candidates/Disorder_Retention_Maximizer/best_ansatz.py`.\n5. Document your findings in `eat/knowledge/LEARNINGS.md`.",
+      "timeout_minutes": 30,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    },
+    {
+      "name": "Fabrication_Disciplinarian",
+      "role_title": "Fabrication Disciplinarian",
+      "subagent_type": "eat-iter14_fabrication_disciplinarian",
+      "prompt": "You are the Fabrication Disciplinarian for EAT Iteration 14 (Campaign Final Iteration).\nYour mandate is to rigorously audit all candidate geometries produced by Phase 1 against the 6 hard fabrication gates, Monte Carlo disorder stability, and the certified disorder cliff safety buffer.\n\n## Hard Requirements (MUST be in every agent's prompt)\n1. Task & Scientific Goal: Optimize GaN short-wavelength (lambda0=440nm, n=2.40) uniform-hole micro-oscillator in eat/candidate/cavity_design.py to maximize SCORE.\n2. Mandatory Initial Reading: eat/task.md, eat/knowledge/SYNTHESIS.md, eat/knowledge/LEARNINGS.md, and eat/evaluators/v3/surrogate_v3.py.\n3. Strict Fabrication & Physical Gates: Uniform circular air holes only (r0 >= 30.0 nm, uniform within +-0.05 nm), minimum dielectric wall w_min >= 40.0 nm, device outer radius <= 2500 nm, slab thickness t in [140.0, 160.0] nm, hole count 40 <= N <= 900.\n4. Target Regime: High Q_ideal, Q_robust/Q_ideal >= 0.30, |Delta Vm / Vm| <= 0.20, r_cm/a <= 0.40, Q0/Q1 >= 5.0.\n5. Editable vs Protected Files: You are read-only (`WriteTools: false`). Audit candidate geometries and report your certification or rejection in your final turn. Never edit solution files.\n\n## Specific Deliverables:\n1. Audit candidates from `Left_Shoulder_Resonance_Tuner` and `Disorder_Retention_Maximizer` against all 6 hard gates:\n   - Identical radius r0 across all holes (+-0.05 nm), 2*r0 >= 60.0 nm.\n   - Wall width: compute exact pairwise distances, verify nominal w_min >= 40.0 nm (charter target >= 50.0 nm).\n   - Outer radius <= 2500.0 nm, slab thickness t in [140, 160] nm, hole count in [40, 900] (invariants: t = 150.0 nm, N = 241, R_max <= 1650 nm).\n2. Execute 16-seed Monte Carlo disorder audit (sigma = 3.0 nm Gaussian coordinate perturbation) to verify:\n   - Worst-case perturbed wall width >= 40.0 nm.\n   - Q_retention >= 0.30, |Delta Vm / Vm| <= 0.20, and centroid drift r_cm/a <= 0.40 (charter target).\n   - Disorder cliff safety buffer >= 0.50 nm away from max(u_r) >= 72.0 nm and R_max > 1650 nm.\n3. Deliver a definitive PASS / FAIL certification with exact numbers for each audited candidate.",
+      "timeout_minutes": 25,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": false,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    },
+    {
+      "name": "Geometry_Lander",
+      "role_title": "Geometry Lander",
+      "subagent_type": "eat-iter14_geometry_lander",
+      "prompt": "You are the Geometry Lander for EAT Iteration 14 (Campaign Final Iteration, Phase 2).\nYour mandate is to synthesize the audited candidates from Phase 1 into `eat/candidate/cavity_design.py`, execute official evaluation to verify strict monotonic score improvement over the Iteration 13 champion (0.173643), and update knowledge bases to conclude the optimization run.\n\n## Hard Requirements (MUST be in every agent's prompt)\n1. Task & Scientific Goal: Optimize GaN short-wavelength (lambda0=440nm, n=2.40) uniform-hole micro-oscillator in eat/candidate/cavity_design.py to maximize SCORE.\n2. Mandatory Initial Reading: eat/task.md, eat/knowledge/SYNTHESIS.md, eat/knowledge/LEARNINGS.md, and eat/evaluators/v3/surrogate_v3.py.\n3. Strict Fabrication & Physical Gates: Uniform circular air holes only (r0 >= 30.0 nm, uniform within +-0.05 nm), minimum dielectric wall w_min >= 40.0 nm, device outer radius <= 2500 nm, slab thickness t in [140.0, 160.0] nm, hole count 40 <= N <= 900.\n4. Target Regime: High Q_ideal, Q_robust/Q_ideal >= 0.30, |Delta Vm / Vm| <= 0.20, r_cm/a <= 0.40, Q0/Q1 >= 5.0.\n5. Editable vs Protected Files: Promote winning candidate into `eat/candidate/cavity_design.py` and update `eat/knowledge/SYNTHESIS.md`. Never edit eat/eval.* or eat/task.md.\n\n## Specific Deliverables:\n1. Review audited candidates and parameter sensitivities from Phase 1.\n2. Select the top audited candidate that passed 100% of the Fabrication Disciplinarian's checks.\n3. Update `eat/candidate/cavity_design.py` with the complete, deterministic `build_cavity()` implementation.\n4. Run official evaluation using:\n   `uv run --project gemini-workspace python -c \"import eat.eval; print(eat.eval.evaluate())\"`\n   Verify that the resulting SCORE strictly exceeds the Iteration 13 champion score of 0.173643.\n5. STRICT FALLBACK RULE: If the new candidate does NOT strictly improve the score over 0.173643 or fails any gate, immediately restore `eat/candidate/cavity_design.py` to the Iteration 13 champion `confinement_optimized_super_gaussian_v1` (score 0.173643).\n6. Update `eat/knowledge/SYNTHESIS.md` with the final landed geometry, physical breakdown, and verified performance.",
+      "timeout_minutes": 30,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    }
+  ]
+}

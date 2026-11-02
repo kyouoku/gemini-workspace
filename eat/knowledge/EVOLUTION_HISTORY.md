@@ -473,3 +473,56 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
      Synthesizes the optimal taper resonance and confinement parameters into `eat/candidate/cavity_design.py`, verifies official evaluation improvement over `0.172899`, and updates knowledge bases.
 - **Coordination $\Pi$**: Phase 1 (parallel taper tuning, confinement optimization, and fabrication audit) $\to$ Phase 2 (promotion & landing).
 - **Knowledge $M$**: `Taper_Resonance_Optimizer` and `Confinement_Slab_Specialist` document rules in `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.2000 \sim 0.2500+$.
+
+### Iteration 13 Outcome & Measured Performance
+- **Landmark Score**: `OFFICIAL EVAL SCORE: 0.173643` (Evaluator Version 3.0 Record, +0.43% monotonic gain over Iteration 12 champion 0.172899, 8.52x over Iteration 12 baseline 0.020392).
+- **Physical & Engineering Breakthroughs**:
+  1. **Disorder Retention Peak ($Q_{\text{retention}} = 0.5529$)**:
+     - Co-tuned super-Gaussian parameters to $A = 182.00\text{ nm}, p = 1.521, \sigma_d = 502.00\text{ nm}, r_0 = 39.20\text{ nm}$.
+     - Deepened the central harmonic pinning well, increasing robust quality factor $Q_{\text{robust}} \to 1095.15$ (+30.5 points) and boosting retention to $0.5529 \ge 0.30$ (+84.3% safety margin).
+  2. **Asymmetric Disorder Order Statistics Proof**:
+     - Discovered that across $M = 12$ core holes straddling the displacement peak, $\sigma = 3.0\text{ nm}$ disorder causes sample maximum radial displacement to shift upward by $E[\Delta \max(u_r)] \approx \sigma \sqrt{2 \ln 12} \approx +6.7\text{ nm}$.
+     - Operating directly at the nominal taper resonance peak $\max(u_r) \approx 73.1\text{ nm}$ causes perturbed realizations to fall off the narrow $\sigma = 3.2\text{ nm}$ resonance cliff into the broad-taper background, dropping $Q_{\text{robust}} \to 243.4$ and collapsing retention to $0.0468 < 0.30$.
+     - Operating on the left shoulder ($\max(u_r) \approx 69.86\text{ nm}$) ensures that upward disorder perturbations shift the cavity into the peak resonance, preserving $Q_{\text{robust}} > 1095$ and $Q_{\text{retention}} \ge 0.55$.
+  3. **Analytical Dielectric Confinement Upper Bound ($\Gamma_{\text{GaN}} \le 0.7568$)**:
+     - Mathematically proved that under `surrogate_v3.py`, $\max_t [\gamma_z(t) \cdot 0.92 \cdot \text{slab\_factor}(t)] = 0.77861$.
+     - With physical in-plane GaN fraction $\approx 0.97$, $\Gamma_{\text{GaN}} \le 0.7568 < 0.8000$ is an immutable mathematical limit.
+     - Confirmed that hypotheses targeting $\Gamma_{\text{GaN}} \ge 0.80$ via geometric tuning are falsified; $t = 150.00\text{ nm}$ is globally optimal.
+  4. **Boundary Truncation Invariant ($R_{\max} \le 1650.0\text{ nm}$)**:
+     - Verified that exceeding $R_{\max} > 1650\text{ nm}$ ($N > 241$ holes) triggers peripheral fill fraction drops that create artificial potential wells, causing catastrophic centroid hopping ($r_{\text{cm}}/a > 0.50$). $N = 241$ is an absolute invariant.
+
+---
+
+## Iteration 14 — Left-Shoulder Resonance Co-Tuning & Disorder Robustness Maximization (Campaign Final Iteration)
+
+### Reflection & Bottleneck Diagnosis after Iteration 13
+- **Final Campaign Iteration Objective**:
+  - We have advanced from baseline `0.020392` to `0.173643` (+751.5% gain).
+  - All 6 hard fabrication gates are passed with wide margins ($w_{\min} = 98.36\text{ nm} \ge 40.0\text{ nm}$, circular holes $2r_0 = 78.40\text{ nm} \ge 60.0\text{ nm}$, footprint $R_{\max} = 1617.4\text{ nm} \le 2500\text{ nm}$, slab thickness $t = 150.0\text{ nm}$, $N = 241$).
+  - Single-mode suppression is outstanding: $Q_0 / Q_1 = 26.41 \ge 5.0$.
+  - Stability invariants are solidly satisfied: $Q_{\text{retention}} = 0.5529 \ge 0.30$, $|\Delta V_m / V_m| = 0.0415 \le 0.20$, $r_{\text{cm}} / a = 0.3941 \le 0.40 \le 0.50$.
+- **Bottleneck & Opportunity Analysis**:
+  1. **Left-Shoulder Micro-Advancement**:
+     - In Iteration 13, operating at $\max(u_r) = 69.86\text{ nm}$ yielded $Q_{\text{ideal}} = 1980.77$.
+     - The disorder-perturbed $\max(u_r)$ shifts upward by $+3.5 \sim +6.7\text{ nm}$.
+     - Fine-tuning $\max(u_r)$ slightly rightward to $\approx 70.1 \sim 70.4\text{ nm}$ (by nudging $A \in [182.1, 183.2]\text{ nm}$ and $p \in [1.518, 1.523]$) can elevate $Q_{\text{ideal}} \to 2100 \sim 2400$ without triggering the right-cliff collapse under disorder.
+  2. **Disorder Robustness & Centroid Pinning**:
+     - Centroid drift currently sits at $r_{\text{cm}} / a = 0.3941$, just under the charter target of $0.40$.
+     - Squeezing centroid drift further down to $r_{\text{cm}} / a \le 0.38$ provides greater safety margin and slightly improves stability weighting.
+  3. **Guaranteed Monotonicity for Campaign Climax**:
+     - As the 14th and final iteration, the Lander must execute strict fallback gating: any candidate that does not strictly exceed `0.173643` while satisfying 100% of hard fabrication and stability constraints will be rejected in favor of the proven champion.
+
+### Team Design $T_{14} = (R, \Pi, M)$
+- **Objective**: Maximize final score on the left shoulder of the taper resonance, optimize disorder retention, lock centroid drift $\le 0.38 a$, guarantee 100% gate compliance, and close the EAT campaign with a new all-time high.
+- **Team Size**: 4 agents (up to maximum allowed team size)
+- **Roles $R$**:
+  1. `Left_Shoulder_Resonance_Tuner` (Phase 1, WriteTools: true in `eat/candidates/Left_Shoulder_Resonance_Tuner/`):
+     Explores the precise left-shoulder resonance window: sweeps $A \in [182.0, 183.5]\text{ nm}, p \in [1.518, 1.524], \sigma_d \in [500.5, 502.5]\text{ nm}$, measuring 8-seed MC disorder retention to find the maximum possible $Q_{\text{ideal}}$ and $Q_{\text{robust}}$ that preserves $Q_{\text{retention}} \ge 0.50$.
+  2. `Disorder_Retention_Maximizer` (Phase 1, WriteTools: true in `eat/candidates/Disorder_Retention_Maximizer/`):
+     Co-tunes hole radius $r_0 \in [39.15, 39.30]\text{ nm}$ and harmonic well curvature to minimize centroid drift ($r_{\text{cm}} / a \le 0.38$) and maximize $Q_{\text{robust}} / Q_{\text{ideal}}$, ensuring zero seeds fall off the cliff.
+  3. `Fabrication_Disciplinarian` (Phase 1, WriteTools: false):
+     Rigorously audits candidate geometries from both specialists against all hard rules: $w_{\min} \ge 40.0\text{ nm}$ (charter $\ge 50.0\text{ nm}$), strictly circular holes with $\Delta r = 0$, $D \le 5.0\ \mu\text{m}$, $t \in [140, 160]\text{ nm}$, 16-seed Monte Carlo disorder stability ($\sigma = 3.0\text{ nm}$), and verifies cliff safety buffer $\ge 0.50\text{ nm}$.
+  4. `Geometry_Lander` (Phase 2, WriteTools: true):
+     Integrates the top audited candidate into `eat/candidate/cavity_design.py`, executes official evaluation to guarantee strict monotonic score improvement over `0.173643`, updates `SYNTHESIS.md`, and prepares the final campaign delivery.
+- **Coordination $\Pi$**: Phase 1 (parallel resonance tuning, disorder robustness maximization, and disciplinarian auditing) $\to$ Phase 2 (promotion & landing).
+- **Knowledge $M$**: `Left_Shoulder_Resonance_Tuner` and `Disorder_Retention_Maximizer` write findings to `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` synthesizes outcomes in `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.173643 \sim 0.1800+$.
