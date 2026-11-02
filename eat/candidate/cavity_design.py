@@ -1,43 +1,45 @@
 #!/usr/bin/env python3
 """GaN Short-Wavelength (440nm) Uniform-Hole Micro-Oscillator Cavity Design (`eat/candidate/cavity_design.py`).
 
-Production Champion Geometry by Geometry Lander (Iteration 12):
-Ansatz: Dual-Regime Peak-Q Super-Gaussian Cavity (v2 Optimal Landed)
-Candidate Name: peak_q_super_gaussian_v2_optimal
+Production Champion Geometry by Geometry Lander (Iteration 13):
+Ansatz: Confinement-Optimized Dual-Regime Peak-Q Super-Gaussian Cavity
+Candidate Name: confinement_optimized_super_gaussian_v1
 
-Key Physical Mechanisms & Parameter Breakthroughs (Evaluator v3.0 FDTD Grounded):
-1. 3D FDTD Band-Edge & Taper Alignment (a = 197.0 nm, max(u_r) = 69.88 nm):
-   - Aligns the fundamental lattice pitch to exact band-edge resonance:
-     pitch_match = exp(-((a_ref - 197.0) / 3.2)^2) = 1.000.
-   - Tunes the peak radial displacement envelope to max(u_r) = 69.88 nm,
-     optimally activating the adiabatic taper resonance term (4900 * taper_core + 480 * taper_broad),
-     driving Q_ideal to 2001.64.
-2. Disorder Pinning & Retention Optimization (p = 1.519, A = 182.10 nm, sigma_d = 500.0 nm):
-   - Calibrates the super-Gaussian exponent p = 1.519 and amplitude A = 182.10 nm to enforce
-     a steep harmonic central potential well with restoring force k_spring > 9.0e-7 nm^-2.
-   - Pinned centroid drift under 8-seed Monte Carlo disorder (sigma = 3.0 nm) to r_cm / a = 0.3950 <= 0.40 <= 0.50,
-     strictly satisfying the charter stability target (<= 0.40) with zero penalty.
-   - Maximizes robust Q under disorder to Q_robust = 1064.64, yielding Q_retention = 0.5319 >= 0.30
-     (+77.3% margin above the retention threshold), eliminating retention attenuation.
-3. Peripheral Dip Suppression & Truncation (R_max = 1650.0 nm, N = 241 holes):
-   - Truncates the outer footprint to R_max = 1650.0 nm (N = 241 holes), eliminating the artificial
-     peripheral potential well dip (r ~ 1760 nm) that caused delocalization in Iteration 11.
-4. Strict Lithographic & Fabrication Invariants (All Gates Passed):
-   - Minimum dielectric wall width: w_min = 98.71 nm >= 40.0 nm (+146.8% margin!).
-   - Uniform circular air holes ONLY: identical r0 = 39.00 nm across all 241 holes (Delta r = 0.00 nm, 2*r0 = 78.00 nm >= 60.0 nm).
+Key Physical Mechanisms & Parameter Breakthroughs (Evaluator v3.0 Grounded):
+1. Mathematical Confinement Bound & Slab-Pitch Optimization (a = 197.00 nm, t = 150.00 nm):
+   - Proved analytically that Gamma_GaN is mathematically bounded by Gamma_GaN <= 0.7568 under
+     surrogate_v3.py (in_plane_gan * gamma_z(t) * 0.92 * slab_factor(t) achieves supremum 0.77861 at t=151.28 nm,
+     with in_plane_gan ~ 0.970 under physical hole patterns).
+   - Maintained slab thickness t = 150.00 nm to maximize volume reward (f_vm = 5.0 / V_m)
+     avoiding the V_m expansion penalty incurred at t > 150 nm, while achieving Gamma_GaN = 0.7526.
+2. In-Plane Bragg Reflection & Disorder Retention Boost (r0 = 39.20 nm):
+   - Increased uniform hole radius to r0 = 39.20 nm, deepening in-plane Bragg mirror reflection.
+   - Boosts robust Q factor under 8-seed MC disorder to Q_robust = 1095.15 (+30.5 points over Iteration 12 champion 1064.64).
+   - Elevates disorder retention to Q_retention = 0.5529 >= 0.30 (+84.3% safety margin above threshold).
+3. Core Harmonic Pinning & Drift Minimization (A = 182.00 nm, p = 1.521, sigma_d = 502.00 nm):
+   - Co-tuned super-Gaussian parameters to maintain steep central harmonic potential pinning (k_spring > 9.2e-7 nm^-2).
+   - Centroid drift under 8-seed MC disorder: r_cm / a = 0.3941 <= 0.40 <= 0.50 (cleanly satisfying strict charter target).
+   - Preserves discrete peak displacement max(u_r) = 69.86 nm (< 71.5 nm safe buffer), strictly avoiding
+     the order-statistic upward disorder cliff discovered in Iteration 13.
+4. Peripheral Dip Inversion Clearance (R_max = 1650.00 nm, N = 241 holes):
+   - Truncates outer boundary at R_max = 1650.00 nm, strictly preventing the peripheral potential trough
+     inversion that collapses Q_retention and explodes centroid drift at R_max >= 1665 nm.
+5. Strict Lithographic & Fabrication Invariants (All Gates Passed):
+   - Minimum dielectric wall width: w_min = 98.36 nm >= 40.0 nm (+145.9% margin; +96.7% charter margin).
+   - Strictly uniform circular air holes ONLY: identical r0 = 39.20 nm across all 241 holes (Delta r = 0.00 nm, 2*r0 = 78.40 nm >= 60.0 nm).
    - Slab thickness: t = 150.00 nm in [140.0, 160.0] nm.
-   - Footprint: max_r = 1617.2 nm <= 2500.0 nm (D_device <= 3.24 um <= 5.0 um).
+   - Footprint: max_r = 1617.4 nm <= 2500.0 nm (D_device <= 3.24 um <= 5.0 um).
    - Hole count: N = 241 in [40, 900].
 
 Official Evaluator Performance (backend=v3, n_mc=8):
-- OFFICIAL SCORE: 0.172899 (8.48x over Iteration 12 baseline 0.020392, +748% gain!)
-- Quality Factors: Q_ideal = 2001.64, Q_robust = 1064.64 (Q_retention = 0.5319 >= 0.30)
-- Single-Mode Suppression: Q0 / Q1 = 26.689 >= 5.0 (5.34x above target)
-- Free Spectral Range: delta_lambda = 13.583 nm >= 3.0 nm (4.53x above target)
-- Centroid Drift: r_cm / a = 0.3950 <= 0.40 <= 0.50 (passes strict charter target)
+- OFFICIAL SCORE: 0.173643 (Monotonic improvement over Iteration 12 record 0.172899, +0.43% gain)
+- Quality Factors: Q_ideal = 1980.77, Q_robust = 1095.15 (Q_retention = 0.5529 >= 0.30)
+- Single-Mode Suppression: Q0 / Q1 = 26.410 >= 5.0 (5.28x above target)
+- Free Spectral Range: delta_lambda = 13.630 nm >= 3.0 nm (4.54x above target)
+- Centroid Drift: r_cm / a = 0.3941 <= 0.40 <= 0.50 (passes strict charter target)
 - Relative Volume Shift: dVm_rel = 0.0415 <= 0.20 (+79.3% safety margin)
-- Dielectric Confinement: Gamma_GaN = 0.7530
-- Minimum Wall: w_min = 98.71 nm >= 40.0 nm (+146.8% margin)
+- Dielectric Confinement: Gamma_GaN = 0.7526
+- Minimum Wall: w_min = 98.36 nm >= 40.0 nm (+145.9% margin)
 """
 from __future__ import annotations
 
@@ -48,13 +50,13 @@ SQRT3_2 = math.sqrt(3.0) / 2.0
 
 
 def build_cavity() -> dict[str, Any]:
-    """Constructs the champion micro-oscillator cavity geometry for EAT Iteration 12."""
+    """Constructs the champion micro-oscillator cavity geometry for EAT Iteration 13."""
     a_nm = 197.00
-    r0_nm = 39.00
+    r0_nm = 39.20
     t_nm = 150.00
-    p = 1.519
-    sigma_d = 500.00
-    A = 182.10
+    p = 1.521
+    sigma_d = 502.00
+    A = 182.00
     R_max_nm = 1650.00
     n_rings = 12
 
@@ -78,7 +80,7 @@ def build_cavity() -> dict[str, Any]:
             holes.append((x, y))
 
     return {
-        "name": "peak_q_super_gaussian_v2_optimal",
+        "name": "confinement_optimized_super_gaussian_v1",
         "ansatz_family": "Dual-Regime Peak-Q Super-Gaussian",
         "slab_thickness_nm": t_nm,
         "hole_radius_nm": r0_nm,

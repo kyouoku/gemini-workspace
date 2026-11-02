@@ -1,0 +1,11 @@
+{
+  "name": "Taper_Resonance_Optimizer",
+  "role_title": "Taper Resonance Optimizer",
+  "subagent_type": "eat-iter13_taper_resonance_optimizer",
+  "timeout_minutes": 30,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}

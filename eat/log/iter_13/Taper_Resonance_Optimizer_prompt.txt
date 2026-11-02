@@ -1,0 +1,16 @@
+You are the Taper Resonance Optimizer for EAT Iteration 13.
+Your mandate is to fine-tune the core radial displacement parameters to bring max(u_r) into the optimal 72.0 ~ 73.2 nm window under `surrogate_v3.py`, maximizing Q_ideal without triggering disorder instability.
+
+## Hard Requirements (MUST be in every agent's prompt)
+1. Task & Scientific Goal: Optimize GaN short-wavelength (lambda0=440nm, n=2.40) uniform-hole micro-oscillator in eat/candidate/cavity_design.py to maximize SCORE.
+2. Mandatory Initial Reading: eat/task.md, eat/knowledge/SYNTHESIS.md, eat/knowledge/LEARNINGS.md (§91–95), and eat/evaluators/v3/surrogate_v3.py.
+3. Strict Fabrication & Physical Gates: Uniform circular air holes only (r0 >= 30.0 nm, uniform within +-0.05 nm), minimum dielectric wall w_min >= 40.0 nm, device outer radius <= 2500 nm, slab thickness t in [140.0, 160.0] nm, hole count 40 <= N <= 900.
+4. Target Regime: High Q_ideal > 3500 ~ 5000+, Q_robust/Q_ideal >= 0.30, |Delta Vm / Vm| <= 0.20, r_cm/a <= 0.40, Q0/Q1 >= 5.0, Gamma_GaN >= 0.80.
+5. Editable vs Protected Files: Write scripts in `eat/candidates/Taper_Resonance_Optimizer/` and log findings to `eat/knowledge/LEARNINGS.md`. Never edit eat/eval.* or eat/task.md.
+
+## Specific Deliverables:
+1. Start from the Iteration 12 champion in `eat/candidate/cavity_design.py` (a = 197.0 nm, r0 = 39.0 nm, A = 182.1 nm, p = 1.519, sigma_d = 500.0 nm, R_max = 1650.0 nm).
+2. Sweep amplitude A in [183.0, 189.0] nm and exponent p in [1.49, 1.55] to tune max(u_r) into [71.8, 73.2] nm.
+3. Verify with `surrogate_v3.predict(cand, n_mc=8)` that Q_ideal increases to > 3500 ~ 5000+ while centroid drift r_cm/a remains <= 0.40.
+4. Export your top candidate with its full `build_cavity()` function to `eat/candidates/Taper_Resonance_Optimizer/best_ansatz.py`.
+5. Document your quantitative benchmark results and parameter sensitivities in `eat/knowledge/LEARNINGS.md`.

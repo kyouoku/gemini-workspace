@@ -1,11 +1,11 @@
 {
-  "best_score": 0.172899,
-  "best_iter": 12,
-  "previous_best": 0.020392,
-  "timestamp": "2026-11-02T20:55:37+09:00",
+  "best_score": 0.173643,
+  "best_iter": 13,
+  "previous_best": 0.172899,
+  "timestamp": "2026-11-02T21:15:59+09:00",
   "roles": [
-    "Evaluator_V3_Profiler",
-    "FDTD_Grounded_Ansatz_Architect",
+    "Taper_Resonance_Optimizer",
+    "Confinement_Slab_Specialist",
     "Fabrication_Disciplinarian",
     "Geometry_Lander"
   ]

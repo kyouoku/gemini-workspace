@@ -1,0 +1,68 @@
+{
+  "task": "gemini-workspace",
+  "iteration": 13,
+  "max_team_size": 4,
+  "reflection": "Iteration 12 adapted to Evaluator Version 3.0 and achieved SCORE 0.172899 (+747.9% over baseline 0.020392) by discovering the FDTD-grounded high-Q regime and truncating the outer footprint to R_max = 1650 nm to eliminate peripheral well hopping. Profiling shows that max(u_r) = 69.88 nm sits 3.32 nm below the 73.2 nm adiabatic taper core sweet spot (where 4900 * taper_core maximizes Q), and dielectric confinement Gamma_GaN = 0.7530 is 6% below the 0.80 target (incurring an 11.4% score penalty). Iteration 13 deploys a 4-agent team to align max(u_r) to 72.0 ~ 73.2 nm, elevate Gamma_GaN >= 0.80 by co-tuning slab thickness and hole radius, audit all fabrication gates, and land a verified score progression targeting SCORE > 0.2000 ~ 0.2500+.",
+  "success_criteria": "Promote a new physical cavity design to `eat/candidate/cavity_design.py` that elevates Q_ideal > 3000 ~ 5000+, pushes Gamma_GaN >= 0.80, preserves centroid drift r_cm/a <= 0.40, passes all 6 fabrication gates, and lifts the official Version 3.0 SCORE from 0.172899 to > 0.2000 ~ 0.2500+.",
+  "warnings": [],
+  "phases": [
+    [
+      "Taper_Resonance_Optimizer",
+      "Confinement_Slab_Specialist",
+      "Fabrication_Disciplinarian"
+    ],
+    [
+      "Geometry_Lander"
+    ]
+  ],
+  "roles": [
+    {
+      "name": "Taper_Resonance_Optimizer",
+      "role_title": "Taper Resonance Optimizer",
+      "subagent_type": "eat-iter13_taper_resonance_optimizer",
+      "prompt": "You are the Taper Resonance Optimizer for EAT Iteration 13.\nYour mandate is to fine-tune the core radial displacement parameters to bring max(u_r) into the optimal 72.0 ~ 73.2 nm window under `surrogate_v3.py`, maximizing Q_ideal without triggering disorder instability.\n\n## Hard Requirements (MUST be in every agent's prompt)\n1. Task & Scientific Goal: Optimize GaN short-wavelength (lambda0=440nm, n=2.40) uniform-hole micro-oscillator in eat/candidate/cavity_design.py to maximize SCORE.\n2. Mandatory Initial Reading: eat/task.md, eat/knowledge/SYNTHESIS.md, eat/knowledge/LEARNINGS.md (§91–95), and eat/evaluators/v3/surrogate_v3.py.\n3. Strict Fabrication & Physical Gates: Uniform circular air holes only (r0 >= 30.0 nm, uniform within +-0.05 nm), minimum dielectric wall w_min >= 40.0 nm, device outer radius <= 2500 nm, slab thickness t in [140.0, 160.0] nm, hole count 40 <= N <= 900.\n4. Target Regime: High Q_ideal > 3500 ~ 5000+, Q_robust/Q_ideal >= 0.30, |Delta Vm / Vm| <= 0.20, r_cm/a <= 0.40, Q0/Q1 >= 5.0, Gamma_GaN >= 0.80.\n5. Editable vs Protected Files: Write scripts in `eat/candidates/Taper_Resonance_Optimizer/` and log findings to `eat/knowledge/LEARNINGS.md`. Never edit eat/eval.* or eat/task.md.\n\n## Specific Deliverables:\n1. Start from the Iteration 12 champion in `eat/candidate/cavity_design.py` (a = 197.0 nm, r0 = 39.0 nm, A = 182.1 nm, p = 1.519, sigma_d = 500.0 nm, R_max = 1650.0 nm).\n2. Sweep amplitude A in [183.0, 189.0] nm and exponent p in [1.49, 1.55] to tune max(u_r) into [71.8, 73.2] nm.\n3. Verify with `surrogate_v3.predict(cand, n_mc=8)` that Q_ideal increases to > 3500 ~ 5000+ while centroid drift r_cm/a remains <= 0.40.\n4. Export your top candidate with its full `build_cavity()` function to `eat/candidates/Taper_Resonance_Optimizer/best_ansatz.py`.\n5. Document your quantitative benchmark results and parameter sensitivities in `eat/knowledge/LEARNINGS.md`.",
+      "timeout_minutes": 30,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    },
+    {
+      "name": "Confinement_Slab_Specialist",
+      "role_title": "Confinement Slab Specialist",
+      "subagent_type": "eat-iter13_confinement_slab_specialist",
+      "prompt": "You are the Confinement Slab Specialist for EAT Iteration 13.\nYour mandate is to optimize dielectric confinement Gamma_GaN and disorder retention Q_retention under `surrogate_v3.py`.\n\n## Hard Requirements (MUST be in every agent's prompt)\n1. Task & Scientific Goal: Optimize GaN short-wavelength (lambda0=440nm, n=2.40) uniform-hole micro-oscillator in eat/candidate/cavity_design.py to maximize SCORE.\n2. Mandatory Initial Reading: eat/task.md, eat/knowledge/SYNTHESIS.md, eat/knowledge/LEARNINGS.md (§91–95), and eat/evaluators/v3/surrogate_v3.py.\n3. Strict Fabrication & Physical Gates: Uniform circular air holes only (r0 >= 30.0 nm, uniform within +-0.05 nm), minimum dielectric wall w_min >= 40.0 nm, device outer radius <= 2500 nm, slab thickness t in [140.0, 160.0] nm, hole count 40 <= N <= 900.\n4. Target Regime: High Q_ideal, Q_robust/Q_ideal >= 0.35, |Delta Vm / Vm| <= 0.20, r_cm/a <= 0.40, Q0/Q1 >= 5.0, Gamma_GaN >= 0.80.\n5. Editable vs Protected Files: Write scripts in `eat/candidates/Confinement_Slab_Specialist/` and log findings to `eat/knowledge/LEARNINGS.md`. Never edit eat/eval.* or eat/task.md.\n\n## Specific Deliverables:\n1. Deconstruct Gamma_GaN in `surrogate_v3.py`: `gamma_gan = in_plane_gan * gamma_z * (0.78 + 0.14 * pitch_match) * slab_factor`.\n2. Test slab thickness t in [150.0, 154.0] nm, uniform hole radius r0 in [38.2, 39.2] nm, and outer radius R_max in [1620, 1750] nm to find configurations achieving Gamma_GaN >= 0.80 while preserving w_min >= 40.0 nm (charter >= 50.0 nm).\n3. Benchmark candidate configurations with `predict(cand, n_mc=8)`.\n4. Export your top candidate with its full `build_cavity()` function to `eat/candidates/Confinement_Slab_Specialist/best_ansatz.py`.\n5. Document your findings in `eat/knowledge/LEARNINGS.md`.",
+      "timeout_minutes": 30,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    },
+    {
+      "name": "Fabrication_Disciplinarian",
+      "role_title": "Fabrication Disciplinarian",
+      "subagent_type": "eat-iter13_fabrication_disciplinarian",
+      "prompt": "You are the Fabrication Disciplinarian for EAT Iteration 13.\nYour mandate is to audit all candidate geometries produced by Phase 1 against the 6 hard fabrication gates and Monte Carlo disorder stability.\n\n## Hard Requirements (MUST be in every agent's prompt)\n1. Task & Scientific Goal: Optimize GaN short-wavelength (lambda0=440nm, n=2.40) uniform-hole micro-oscillator in eat/candidate/cavity_design.py to maximize SCORE.\n2. Mandatory Initial Reading: eat/task.md, eat/knowledge/SYNTHESIS.md, eat/knowledge/LEARNINGS.md, and eat/evaluators/v3/surrogate_v3.py.\n3. Strict Fabrication & Physical Gates: Uniform circular air holes only (r0 >= 30.0 nm, uniform within +-0.05 nm), minimum dielectric wall w_min >= 40.0 nm, device outer radius <= 2500 nm, slab thickness t in [140.0, 160.0] nm, hole count 40 <= N <= 900.\n4. Target Regime: High Q_ideal, Q_robust/Q_ideal >= 0.30, |Delta Vm / Vm| <= 0.20, r_cm/a <= 0.40, Q0/Q1 >= 5.0, Gamma_GaN >= 0.80.\n5. Editable vs Protected Files: You are read-only (`WriteTools: false`). Audit candidate geometries and report your certification or rejection in your final turn. Never edit solution files.\n\n## Specific Deliverables:\n1. Audit candidates from `Taper_Resonance_Optimizer` and `Confinement_Slab_Specialist` against all 6 hard gates:\n   - Identical radius r0 across all holes (+-0.05 nm), 2*r0 >= 60.0 nm.\n   - Wall width: compute exact pairwise distances, verify nominal w_min >= 40.0 nm (charter target >= 50.0 nm).\n   - Outer radius <= 2500.0 nm, slab thickness t in [140, 160] nm, hole count in [40, 900].\n2. Execute 16-seed Monte Carlo disorder audit (sigma = 3.0 nm Gaussian coordinate perturbation) to verify:\n   - Worst-case perturbed wall width >= 40.0 nm.\n   - Q_retention >= 0.30, |Delta Vm / Vm| <= 0.20, and centroid drift r_cm/a <= 0.40 (charter target).\n3. Deliver a definitive PASS / FAIL certification with exact numbers for each audited candidate.",
+      "timeout_minutes": 25,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": false,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    },
+    {
+      "name": "Geometry_Lander",
+      "role_title": "Geometry Lander",
+      "subagent_type": "eat-iter13_geometry_lander",
+      "prompt": "You are the Geometry Lander for EAT Iteration 13 (Phase 2).\nYour mandate is to synthesize the audited candidates from Phase 1 into `eat/candidate/cavity_design.py`, execute official evaluation to verify strict monotonic score improvement over the Iteration 12 champion (0.172899), and update knowledge bases.\n\n## Hard Requirements (MUST be in every agent's prompt)\n1. Task & Scientific Goal: Optimize GaN short-wavelength (lambda0=440nm, n=2.40) uniform-hole micro-oscillator in eat/candidate/cavity_design.py to maximize SCORE.\n2. Mandatory Initial Reading: eat/task.md, eat/knowledge/SYNTHESIS.md, eat/knowledge/LEARNINGS.md, and eat/evaluators/v3/surrogate_v3.py.\n3. Strict Fabrication & Physical Gates: Uniform circular air holes only (r0 >= 30.0 nm, uniform within +-0.05 nm), minimum dielectric wall w_min >= 40.0 nm, device outer radius <= 2500 nm, slab thickness t in [140.0, 160.0] nm, hole count 40 <= N <= 900.\n4. Target Regime: High Q_ideal, Q_robust/Q_ideal >= 0.30, |Delta Vm / Vm| <= 0.20, r_cm/a <= 0.40, Q0/Q1 >= 5.0, Gamma_GaN >= 0.80.\n5. Editable vs Protected Files: Promote winning candidate into `eat/candidate/cavity_design.py` and update `eat/knowledge/SYNTHESIS.md`. Never edit eat/eval.* or eat/task.md.\n\n## Specific Deliverables:\n1. Review audited candidates and parameter sensitivities from Phase 1.\n2. Fine-tune parameters to co-maximize Q_ideal and Gamma_GaN while preserving centroid drift r_cm/a <= 0.40 and w_min >= 40.0 nm.\n3. Update `eat/candidate/cavity_design.py` with the complete, deterministic `build_cavity()` implementation.\n4. Run official evaluation using:\n   `uv run python gemini-workspace/eat/eval.py`\n   (or `& \"..\\eat-antigravity\\scripts\\run_py.cmd\" scripts/eat_ctl.py --repo \".\" eval`)\n   Verify that the resulting SCORE strictly exceeds the Iteration 12 champion score of 0.172899.\n5. Update `eat/knowledge/SYNTHESIS.md` with the new landed geometry, physical breakdown, and verified performance.",
+      "timeout_minutes": 30,
+      "model": "inherit",
+      "raw_model": "inherit",
+      "workspace": "inherit",
+      "enable_write_tools": true,
+      "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+    }
+  ]
+}

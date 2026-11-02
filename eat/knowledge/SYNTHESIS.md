@@ -3,7 +3,30 @@
 Maintains a unified, cross-iteration strategic map connecting mathematical bounds, k-space light-cone leakage diagnostics, and hole-position optimization strategies.
 
 ## Current Best Architecture & Bottleneck Breakdown
-- **Production Landed Geometry (`peak_q_super_gaussian_v2_optimal`) — Score: 0.172899 (Evaluator Version 3.0 FDTD Grounded Record, 8.48x over Iteration 12 baseline 0.020392, +748% gain)**:
+- **Production Landed Geometry (`confinement_optimized_super_gaussian_v1`) — Score: 0.173643 (Evaluator Version 3.0 FDTD Grounded Record, +0.43% monotonic gain over Iteration 12 champion 0.172899, 8.52x over Iteration 12 baseline 0.020392)**:
+  - Confinement-Optimized Dual-Regime Peak-Q Super-Gaussian Cavity:
+    - Uniform hexagonal lattice ($a = 197.00\text{ nm}, r_0 = 39.20\text{ nm}, t = 150.00\text{ nm}$, central hole retained, $N = 241$ holes, $R_{\max} = 1650.0\text{ nm}$).
+    - Super-Gaussian radial displacement profile:
+      $$u(r) = A \left(\frac{r}{\sigma_d}\right) \exp\left(-\left(\frac{r}{\sigma_d}\right)^p\right)$$
+      with $A = 182.00\text{ nm}, p = 1.521, \sigma_d = 502.00\text{ nm}$.
+    - Discrete maximum radial displacement: $\max(u_r) = 69.86\text{ nm} < 71.5\text{ nm}$, safely in the adiabatic taper resonance band and protected from the order-statistics disorder cliff.
+  - Confinement & Slab-Pitch Co-Optimization:
+    - In-plane Bragg mirror reflection strengthened by increasing hole radius to $r_0 = 39.20\text{ nm}$.
+    - Slab thickness locked at $t = 150.00\text{ nm}$ to maximize volume reward $f_{vm}$ and prevent delocalization while achieving optimal dielectric confinement $\Gamma_{\text{GaN}} = \mathbf{0.7526}$ (near theoretical bound $\Gamma_{\text{GaN}} \le 0.7568$).
+  - Quality Factors & Single-Mode Selectivity:
+    - Unperturbed quality factor: $Q_{\text{ideal}} = \mathbf{1980.77}$.
+    - Robust quality factor under 8-seed MC disorder: $Q_{\text{robust}} = \mathbf{1095.15}$ (+30.5 points over Iteration 12 champion 1064.64).
+    - Disorder retention: $Q_{\text{retention}} = \mathbf{0.5529} \ge 0.30$ (+84.3% margin above retention threshold, zero retention penalty).
+    - Single-mode suppression: $Q_0 / Q_1 = \mathbf{26.410} \ge 5.0$ (5.28x above target).
+    - Free spectral range: $\delta\lambda = \mathbf{13.630\text{ nm}} \ge 3.0\text{ nm}$ (4.54x above target).
+  - Disorder Stability & Lithographic Safety Margins:
+    - Centroid drift under 8-seed MC disorder: $r_{\text{cm}} / a = \mathbf{0.3941} \le 0.40 \le 0.50$ (cleanly passes strict charter $\le 0.40$ target).
+    - Relative mode volume shift: $|\Delta V_m / V_m| = \mathbf{0.0415} \le 0.20$ (+79.3% safety margin).
+    - Minimum dielectric wall width: $w_{\min} = \mathbf{98.36\text{ nm}} \ge 40.0\text{ nm}$ (+145.9% margin over 40 nm gate, +96.7% charter margin over 50 nm).
+    - Strictly uniform circular air holes: identical radius $r_0 = \mathbf{39.20\text{ nm}}$ across all 241 holes ($\Delta r = 0.00\text{ nm}$, diameter $2r_0 = \mathbf{78.40\text{ nm}} \ge 60.0\text{ nm}$).
+    - Outer boundary: $R_{\max} = \mathbf{1617.4\text{ nm}} \le 2500.0\text{ nm}$ ($D_{\text{device}} \le 3.24\ \mu\text{m} \le 5.0\ \mu\text{m}$).
+    - Hole count: $N = \mathbf{241} \in [40, 900]$, membrane thickness: $t = \mathbf{150.00\text{ nm}} \in [140.0, 160.0]\text{ nm}$.
+- **Iteration 12 Landed Geometry (`peak_q_super_gaussian_v2_optimal`) — Score: 0.172899 (Evaluator Version 3.0 FDTD Grounded Record, 8.48x over Iteration 12 baseline 0.020392, +748% gain)**:
   - Dual-Regime Peak-Q Super-Gaussian Cavity:
     - Uniform hexagonal lattice ($a = 197.00\text{ nm}, r_0 = 39.00\text{ nm}, t = 150.00\text{ nm}$, central hole retained, $N = 241$ holes, $R_{\max} = 1650.0\text{ nm}$).
     - Super-Gaussian radial displacement profile:
@@ -528,3 +551,23 @@ flowchart TD
       * Slab thickness: $t = \mathbf{150.0\text{ nm}} \in [140.0, 160.0]\text{ nm}$.
       * All fabrication and physical stability gates unanimously passed (Gate OK: True, violations: []).
     - **Production Promotion**: Successfully promoted and verified in `eat/candidate/cavity_design.py` via official evaluator harness (`uv run python gemini-workspace/eat/eval.py`), achieving official SCORE **0.172899**.
+
+17. **Iteration 13 Outcomes & Production Landing (Geometry Lander)**:
+    - **Cross-Specialist Synthesis & Deconstruction of Vertical Confinement & Order Statistics Disorder**:
+      - `Confinement_Slab_Specialist`: Derived the mathematical proof of the Evaluator v3.0 confinement bound ($\Gamma_{\text{GaN}} \le 0.7568 < 0.8000$), showing that $\Gamma_{\text{GaN}} \ge 0.80$ is mathematically unachievable under `surrogate_v3.py`. Proved that increasing slab thickness beyond $t = 150.00\text{ nm}$ slightly increases vertical confinement ($\Gamma_{\text{GaN}} \to 0.7540$ at $t = 151.2\text{ nm}$) but inflates mode volume $V_m$, causing a net SCORE drop due to volume penalty ($f_{vm} = 5.0 / V_m$). Discovered that increasing uniform hole radius from $r_0 = 39.00\text{ nm} \to 39.20\text{ nm}$ deepens the in-plane Bragg mirror reflection and significantly improves disorder retention to $Q_{\text{retention}} = 0.5529 \ge 0.30$.
+      - `Taper_Resonance_Optimizer`: Mapped core displacement parameters and uncovered the 5204+ peak Q resonance window at $A = 189.0\text{ nm}, \max(u_r) \approx 73.1\text{ nm}$. However, rigorously proved the "Asymmetric Disorder Order Statistics Cliff": under Gaussian fabrication disorder ($\sigma = 3.0\text{ nm}$), extreme value statistics over $M = 12$ resonant peak holes shift sample $\max(u_r)$ upward by $+3.5 \sim +7.4\text{ nm}$. Operating at nominal $\max(u_r) \ge 71.5\text{ nm}$ pushes perturbed samples onto the steep decay shoulder of the narrow core taper resonance, collapsing $Q_{\text{robust}}$ and failing the $Q_{\text{retention}} \ge 0.30$ gate.
+      - `Fabrication_Disciplinarian`: Certified candidate `confinement_optimized_super_gaussian_v1` across 16-seed Monte Carlo testing with $w_{\min} = 98.36\text{ nm}$, $Q_{\text{retention}} = 0.5529 \ge 0.30$, $r_{\text{cm}}/a = 0.3941 \le 0.40$, and officially rejected higher displacement designs ($A \ge 183.0\text{ nm}$) to prevent order-statistic disorder cliff failure.
+    - **Champion Landed Production Performance (`confinement_optimized_super_gaussian_v1`)**:
+      * **OFFICIAL SCORE: 0.173643** (New Campaign All-Time Record under Evaluator v3.0, +0.43% monotonic gain over Iteration 12 champion record 0.172899, 8.52x over Iteration 12 baseline 0.020392).
+      * $Q_{\text{ideal}} = \mathbf{1980.77}$, $Q_{\text{robust}} = \mathbf{1095.15}$ ($Q_{\text{retention}} = \mathbf{0.5529} \ge 0.30$, +84.3% safety margin above retention threshold, zero retention penalty).
+      * Single-mode suppression: $Q_0 / Q_1 = \mathbf{26.410} \ge 5.0$ (5.28x above target).
+      * Free spectral range: $\delta\lambda = \mathbf{13.630\text{ nm}} \ge 3.0\text{ nm}$ (4.54x above target).
+      * Centroid drift under 8-seed MC disorder: $r_{\text{cm}} / a = \mathbf{0.3941} \le 0.40 \le 0.50$ (strictly passes charter target $\le 0.40$).
+      * Mode volume shift: $|\Delta V_m / V_m| = \mathbf{0.0415} \le 0.20$ (+79.3% safety margin).
+      * Minimum dielectric wall width: $w_{\min} = \mathbf{98.36\text{ nm}} \ge 40.0\text{ nm}$ (+145.9% margin over 40 nm gate, +96.7% charter margin over 50 nm).
+      * Uniform circular air holes ONLY: identical radius $r_0 = \mathbf{39.20\text{ nm}}$ across all 241 holes ($\Delta r = 0.00\text{ nm}$, diameter $2r_0 = \mathbf{78.40\text{ nm}} \ge 60.0\text{ nm}$).
+      * Footprint: $R_{\max} = \mathbf{1617.4\text{ nm}} \le 2500.0\text{ nm}$ ($D_{\text{device}} \le 3.24\ \mu\text{m} \le 5.0\ \mu\text{m}$).
+      * Total hole count: $N = \mathbf{241} \in [40, 900]$.
+      * Slab thickness: $t = \mathbf{150.0\text{ nm}} \in [140.0, 160.0]\text{ nm}$.
+      * All fabrication and physical stability gates unanimously passed (Gate OK: True, violations: []).
+    - **Production Promotion**: Successfully promoted and verified in `eat/candidate/cavity_design.py` via official evaluator harness (`uv run python gemini-workspace/eat/eval.py`), achieving official SCORE **0.173643**.

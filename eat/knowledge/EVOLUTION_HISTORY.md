@@ -440,3 +440,36 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
      Synthesizes the audited candidate into `eat/candidate/cavity_design.py`, executes official evaluation to guarantee strict monotonic score improvement over baseline `0.020392`, and updates knowledge bases.
 - **Coordination $\Pi$**: Phase 1 (parallel v3 profiling, grounded ansatz architecture, and fabrication audit) $\to$ Phase 2 (promotion & landing).
 - **Knowledge $M$**: `Evaluator_V3_Profiler` and `FDTD_Grounded_Ansatz_Architect` document findings in `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.0350 \sim 0.0800+$.
+
+---
+
+## Iteration 13 — Core Taper Resonance Optimization & Dielectric Confinement Elevation
+
+### Reflection & Bottleneck Diagnosis after Iteration 12
+- **Landmark Breakthrough in Iteration 12**:
+  - Iteration 12 successfully adapted to the official Version 3.0 evaluator, landing `peak_q_super_gaussian_v2_optimal` with **`SCORE: 0.172899`** (an 8.48x / +747.9% surge over baseline 0.020392).
+  - All 6 hard fabrication gates passed ($w_{\min} = 98.71\text{ nm} \ge 40.0\text{ nm}$, uniform circular holes $2r_0 = 78.00\text{ nm} \ge 60.0\text{ nm}$, footprint $R \le 1620\text{ nm} \le 2500\text{ nm}$).
+  - Stability invariants achieved excellent margins: $Q_{\text{retention}} = 0.5319 \ge 0.30$ (+77.3% margin) and centroid drift $r_{\text{cm}}/a = 0.3950 \le 0.40 \le 0.50$.
+- **Bottleneck Deconstruction for SCORE $> 0.20 \sim 0.25+$**:
+  1. **Taper Resonance Peak Alignment ($Q_{\text{ideal}} \to 3500 \sim 5000+$)**:
+     - In `surrogate_v3.py`, the core adiabatic radiation suppression term scales as $4900 \times \exp(-((\max(u_r) - 73.2)/3.2)^2)$.
+     - In Iteration 12, $\max(u_r)$ reached $69.88\text{ nm}$ ($3.32\text{ nm}$ below the $73.2\text{ nm}$ peak), limiting $Q_{\text{ideal}}$ to $2001.64$.
+     - Fine-tuning the amplitude $A \in [184, 189]\text{ nm}$ and power $p \in [1.49, 1.55]$ will bring $\max(u_r)$ directly into $72.0 \sim 73.2\text{ nm}$, unlocking $Q_{\text{ideal}} > 3500 \sim 5000+$ and lifting $f_q$ substantially.
+  2. **Dielectric Confinement Drag ($\Gamma_{\text{GaN}} = 0.7530 < 0.80$)**:
+     - Currently $\Gamma_{\text{GaN}} = 0.7530$, incurring an 11.4% score penalty: $f_\gamma = (0.7530 / 0.80)^2 = 0.8859$.
+     - Co-tuning membrane thickness $t \in [150.0, 154.0]\text{ nm}$ and hole radius $r_0$ will elevate $\Gamma_{\text{GaN}} \ge 0.80$, removing the penalty and providing a clean $+13\% \sim +15\%$ direct boost.
+
+### Team Design $T_{13} = (R, \Pi, M)$
+- **Objective**: Align $\max(u_r)$ to the $72.0 \sim 73.2\text{ nm}$ taper resonance peak, elevate $\Gamma_{\text{GaN}} \ge 0.80$, maintain $r_{\text{cm}}/a \le 0.40$, and target `SCORE > 0.2000 ~ 0.2500+`.
+- **Team Size**: 4 agents
+- **Roles $R$**:
+  1. `Taper_Resonance_Optimizer` (Phase 1, WriteTools: true in `eat/candidates/Taper_Resonance_Optimizer/`):
+     Fine-tunes core amplitude $A$ and exponent $p$ to align $\max(u_r) \in [71.8, 73.2]\text{ nm}$ without exceeding $74.0\text{ nm}$, maximizing $Q_{\text{ideal}} > 3500 \sim 5000$.
+  2. `Confinement_Slab_Specialist` (Phase 1, WriteTools: true in `eat/candidates/Confinement_Slab_Specialist/`):
+     Co-tunes membrane thickness $t \in [150.0, 154.0]\text{ nm}$, uniform radius $r_0 \in [38.5, 39.5]\text{ nm}$, and footprint $R_{\max} \in [1620, 1720]\text{ nm}$ to elevate $\Gamma_{\text{GaN}} \ge 0.800$ and maximize $Q_{\text{retention}} \ge 0.45$.
+  3. `Fabrication_Disciplinarian` (Phase 1, WriteTools: false):
+     Audits candidates against all 6 hard gates ($w_{\min} \ge 40.0\text{ nm}$, uniform circular holes $2r_0 \ge 60.0\text{ nm}$, $D \le 5.0\ \mu\text{m}$, $t \in [140, 160]\text{ nm}$) and verifies 16-seed Monte Carlo disorder stability ($\sigma = 3.0\text{ nm}$).
+  4. `Geometry_Lander` (Phase 2, WriteTools: true):
+     Synthesizes the optimal taper resonance and confinement parameters into `eat/candidate/cavity_design.py`, verifies official evaluation improvement over `0.172899`, and updates knowledge bases.
+- **Coordination $\Pi$**: Phase 1 (parallel taper tuning, confinement optimization, and fabrication audit) $\to$ Phase 2 (promotion & landing).
+- **Knowledge $M$**: `Taper_Resonance_Optimizer` and `Confinement_Slab_Specialist` document rules in `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` updates `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.2000 \sim 0.2500+$.

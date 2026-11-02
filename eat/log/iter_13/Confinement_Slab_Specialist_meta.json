@@ -1,0 +1,11 @@
+{
+  "name": "Confinement_Slab_Specialist",
+  "role_title": "Confinement Slab Specialist",
+  "subagent_type": "eat-iter13_confinement_slab_specialist",
+  "timeout_minutes": 30,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace"
+}
