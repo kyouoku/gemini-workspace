@@ -493,36 +493,29 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
 
 ---
 
-## Iteration 14 — Left-Shoulder Resonance Co-Tuning & Disorder Robustness Maximization (Campaign Final Iteration)
+## Iteration 14 — Structural Plateau Escape: Breaking the $V_m \approx 23$ Local Optimum via Cross-Model Challenger & Compact-Localization Exploration
 
-### Reflection & Bottleneck Diagnosis after Iteration 13
-- **Final Campaign Iteration Objective**:
-  - We have advanced from baseline `0.020392` to `0.173643` (+751.5% gain).
-  - All 6 hard fabrication gates are passed with wide margins ($w_{\min} = 98.36\text{ nm} \ge 40.0\text{ nm}$, circular holes $2r_0 = 78.40\text{ nm} \ge 60.0\text{ nm}$, footprint $R_{\max} = 1617.4\text{ nm} \le 2500\text{ nm}$, slab thickness $t = 150.0\text{ nm}$, $N = 241$).
-  - Single-mode suppression is outstanding: $Q_0 / Q_1 = 26.41 \ge 5.0$.
-  - Stability invariants are solidly satisfied: $Q_{\text{retention}} = 0.5529 \ge 0.30$, $|\Delta V_m / V_m| = 0.0415 \le 0.20$, $r_{\text{cm}} / a = 0.3941 \le 0.40 \le 0.50$.
-- **Bottleneck & Opportunity Analysis**:
-  1. **Left-Shoulder Micro-Advancement**:
-     - In Iteration 13, operating at $\max(u_r) = 69.86\text{ nm}$ yielded $Q_{\text{ideal}} = 1980.77$.
-     - The disorder-perturbed $\max(u_r)$ shifts upward by $+3.5 \sim +6.7\text{ nm}$.
-     - Fine-tuning $\max(u_r)$ slightly rightward to $\approx 70.1 \sim 70.4\text{ nm}$ (by nudging $A \in [182.1, 183.2]\text{ nm}$ and $p \in [1.518, 1.523]$) can elevate $Q_{\text{ideal}} \to 2100 \sim 2400$ without triggering the right-cliff collapse under disorder.
-  2. **Disorder Robustness & Centroid Pinning**:
-     - Centroid drift currently sits at $r_{\text{cm}} / a = 0.3941$, just under the charter target of $0.40$.
-     - Squeezing centroid drift further down to $r_{\text{cm}} / a \le 0.38$ provides greater safety margin and slightly improves stability weighting.
-  3. **Guaranteed Monotonicity for Campaign Climax**:
-     - As the 14th and final iteration, the Lander must execute strict fallback gating: any candidate that does not strictly exceed `0.173643` while satisfying 100% of hard fabrication and stability constraints will be rejected in favor of the proven champion.
+### Reflection & Bottleneck Diagnosis after Iteration 13 (Updated under EAT Integrity Protocol)
+- **Why the Previous Iteration 14 Draft Was Aborted**:
+  - An earlier draft of Iteration 14 attempted another round of third-decimal knob sweeps (`Left_Shoulder_Resonance_Tuner` + `Disorder_Retention_Maximizer` on $(A, p, \sigma_d, r_0)$) and was stopped mid-flight before `Geometry_Lander` ran. Its partial logs are archived in `eat/knowledge/raw/aborted_iter_14_knob_tuning/`.
+  - Under the new harness integrity checks, that configuration is rejected for two structural reasons: (1) supervisor prompt hint leakage (16+ explicit numeric intervals/assignments), and (2) micro-tuning stagnation (+0.43% gain from Iteration 12 `0.172899` to Iteration 13 `0.173643`, and only `+0.12%` in the aborted scratch sweep).
+- **Root-Cause Diagnosis of the `0.1736` Plateau**:
+  1. **Severe Mode-Volume Penalty ($V_m = 22.96 \gg [1.5, 5.0]$)**:
+     - The current super-Gaussian family operates in a delocalized envelope regime where $V_m \approx 23\,(\lambda_0/n)^3$, forfeiting ~78% of the mode-volume reward ($f_{vm} = 5.0 / 22.96 \approx 0.218$) and blocking the $1.25\times$ all-targets milestone bonus.
+  2. **Single-Ring Order-Statistics Disorder Cliff**:
+     - Concentrating peak radial shift on a single ring of 12 holes makes $\max(u_r)$ vulnerable to extreme-value $\sigma = 3\text{ nm}$ Gaussian perturbations, capping usable $Q_{\text{ideal}}$ and $Q_{\text{robust}}$.
 
-### Team Design $T_{14} = (R, \Pi, M)$
-- **Objective**: Maximize final score on the left shoulder of the taper resonance, optimize disorder retention, lock centroid drift $\le 0.38 a$, guarantee 100% gate compliance, and close the EAT campaign with a new all-time high.
-- **Team Size**: 4 agents (up to maximum allowed team size)
+### Team Design $T_{14} = (R, \Pi, M)$ (New Protocol — Zero Domain Hints, Black-Box Probing, Model Heterogeneity)
+- **Objective**: Escape the $V_m \approx 23$ super-Gaussian local optimum by pairing a read-only **Cross-Model Challenger** (auditing `.work/challenger_bundle.md` and `HYPOTHESES.jsonl`) with an **Orthogonal Ansatz Architect** exploring multi-scale / compactly supported localization and a **Disorder-Robustness & Gate Auditor**, followed by a **Geometry Lander**.
+- **Team Size**: 4 agents
 - **Roles $R$**:
-  1. `Left_Shoulder_Resonance_Tuner` (Phase 1, WriteTools: true in `eat/candidates/Left_Shoulder_Resonance_Tuner/`):
-     Explores the precise left-shoulder resonance window: sweeps $A \in [182.0, 183.5]\text{ nm}, p \in [1.518, 1.524], \sigma_d \in [500.5, 502.5]\text{ nm}$, measuring 8-seed MC disorder retention to find the maximum possible $Q_{\text{ideal}}$ and $Q_{\text{robust}}$ that preserves $Q_{\text{retention}} \ge 0.50$.
-  2. `Disorder_Retention_Maximizer` (Phase 1, WriteTools: true in `eat/candidates/Disorder_Retention_Maximizer/`):
-     Co-tunes hole radius $r_0 \in [39.15, 39.30]\text{ nm}$ and harmonic well curvature to minimize centroid drift ($r_{\text{cm}} / a \le 0.38$) and maximize $Q_{\text{robust}} / Q_{\text{ideal}}$, ensuring zero seeds fall off the cliff.
-  3. `Fabrication_Disciplinarian` (Phase 1, WriteTools: false):
-     Rigorously audits candidate geometries from both specialists against all hard rules: $w_{\min} \ge 40.0\text{ nm}$ (charter $\ge 50.0\text{ nm}$), strictly circular holes with $\Delta r = 0$, $D \le 5.0\ \mu\text{m}$, $t \in [140, 160]\text{ nm}$, 16-seed Monte Carlo disorder stability ($\sigma = 3.0\text{ nm}$), and verifies cliff safety buffer $\ge 0.50\text{ nm}$.
-  4. `Geometry_Lander` (Phase 2, WriteTools: true):
-     Integrates the top audited candidate into `eat/candidate/cavity_design.py`, executes official evaluation to guarantee strict monotonic score improvement over `0.173643`, updates `SYNTHESIS.md`, and prepares the final campaign delivery.
-- **Coordination $\Pi$**: Phase 1 (parallel resonance tuning, disorder robustness maximization, and disciplinarian auditing) $\to$ Phase 2 (promotion & landing).
-- **Knowledge $M$**: `Left_Shoulder_Resonance_Tuner` and `Disorder_Retention_Maximizer` write findings to `eat/knowledge/LEARNINGS.md`; `Geometry_Lander` synthesizes outcomes in `eat/knowledge/SYNTHESIS.md`. Target: SCORE $> 0.173643 \sim 0.1800+$.
+  1. `Cross_Model_Challenger` (Phase 1, `Model: pro`, `WriteTools: false`):
+     Reads `.work/challenger_bundle.md`, `eat/knowledge/SYNTHESIS.md`, and `eat/knowledge/HYPOTHESES.jsonl` (without reading evaluator internals). Identifies which geometric assumptions force the $V_m$ vs. $Q$ trade-off and proposes 2 falsifiable structural hypotheses for Phase 1/2 builders.
+  2. `Compact_Localization_Architect` (Phase 1, `Model: inherit`, `WriteTools: true` in `eat/candidates/Compact_Localization_Architect/`):
+     Explores smooth, fabrication-safe cavity modulation families that reconcile compact mode localization ($V_m$ target window) with radiative $Q$ preservation and multi-ring disorder pinning, testing candidates strictly via `eat_ctl.py probe --candidate <path>`.
+  3. `Fabrication_Disorder_Auditor` (Phase 1, `Model: flash`, `WriteTools: false`):
+     Verifies candidate geometries from `eat/candidates/*/best_*.py` and `eat/archive/` against all hard fabrication gates and black-box probe stability metrics, rejecting any brittle cliff-edge solutions.
+  4. `Geometry_Lander` (Phase 2, `Model: inherit`, `WriteTools: true`):
+     Integrates the top verified candidate into `eat/candidate/cavity_design.py` if it strictly improves the official `eat_ctl.py eval` score over `0.173643`, updates `eat/knowledge/HYPOTHESES.jsonl` and `SYNTHESIS.md` (within the 30 KB cap), and records structured raw reports.
+- **Coordination $\Pi$**: Phase 1 (`Cross_Model_Challenger`, `Compact_Localization_Architect`, `Fabrication_Disorder_Auditor` in parallel) $\to$ Phase 2 (`Geometry_Lander`).
+- **Knowledge $M$**: Structured 5-section reports in `eat/knowledge/raw/iter_14_<Role>.md` + epoch-2 entries in `eat/knowledge/HYPOTHESES.jsonl`.

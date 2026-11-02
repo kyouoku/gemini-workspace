@@ -1,0 +1,12 @@
+{
+  "name": "Cross_Model_Challenger",
+  "role_title": "Cross-Model Physics Challenger",
+  "subagent_type": "eat-iter14_cross_model_challenger",
+  "timeout_minutes": 25,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": false,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": []
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Left_Shoulder_Resonance_Tuner",
+  "role_title": "Left Shoulder Resonance Tuner",
+  "subagent_type": "eat-iter14_left_shoulder_resonance_tuner",
+  "timeout_minutes": 30,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [
+    "numeric span: `2000 ~ 2300`",
+    "parameter assignment: `sigma=3.0nm`",
+    "parameter assignment: `a = 197.0 nm`",
+    "parameter assignment: `r0 = 39.20 nm`",
+    "parameter assignment: `A = 182.0 nm`",
+    "parameter assignment: `p = 1.521`",
+    "parameter assignment: `sigma_d = 502.0 nm`",
+    "parameter assignment: `R_max = 1650.0 nm`",
+    "parameter assignment: `t = 150.0 nm`",
+    "parameter assignment: `N = 241`",
+    "numeric interval: `[182.0, 183.5]`",
+    "numeric interval: `[1.518, 1.524]`",
+    "numeric interval: `[500.5, 502.5]`",
+    "numeric interval: `[69.8, 70.4]`",
+    "sweep directive: `Sweep amplitude A in [182`",
+    "parameter assignment: `n_mc=8`"
+  ]
+}

@@ -1,6 +1,6 @@
 # プロジェクト進行管理 TODO リスト（TODO.md）
 
-> **最終更新**: `2026-10-30 20:15 JST` （更新担当: `antigravity`）  
+> **最終更新**: `2026-11-02 23:30 JST` （更新担当: `antigravity`）  
 > **運用ルール**: 本ファイルのフラグ更新は小型LLMエージェントが [`FLAG_MANAGEMENT.md`](./FLAG_MANAGEMENT.md) の手順に従って行う。タスク単体の実行状態の一次情報（正）は、ミュー系統が `tasks/{ready,doing,done}/*.yaml` ＋ `outputs/<タスク名>/`、人間計算系統が `human_tasks/{ready,doing,done}/*.yaml` ＋ `sim_runs/<タスク名>/` である（※旧 InGaAsP 1550 nm・ボウタイ前提のタスク `01`〜`11` および `01-human`〜`08-human` はすべて各 `archive/` へ退避済み）。
 
 ---
@@ -37,7 +37,7 @@
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **基盤 (Setup)** | 資料ダイジェスト化・GaN目標数値仕様策定・旧タスク退避 | 7 | — | — | — | **7 / 7** | 🟩 **完了 (`research_policy.md` rev3・旧タスクArchive済)** |
 | **P0 (構造・手法・戦略の多角的考察)** | GaN新構造の目標適合性監査・ロバスト勾配最適化設計・3ヶ月開発ストーリー構築 | 3 | **3 / 3** | 0 / 3 | 0 / 3 | **0 / 3** | 🟨 **Gタスク3件完了 (`12`〜`14` A-4検収待ち)** |
-| **EAT (アンサンブル評価機・FDTD検証)** | 多角的サロゲート評価機（E1〜E6）構築と 3D FDTD 実測検証接地 | 7 | **7 / 7** | **7 / 7** | 0 / 1 | **6 / 7** | 🟦 **FDTD検証ハーネス実走待ち (`07-human`)** |
+| **EAT (アンサンブル評価機・FDTD検証・理論オラクル)** | 多角的サロゲート評価機（E1〜E6, v3）構築、3D FDTD 実測接地、および Iteration 14 事前ミュー理論オラクル | 9 | **7 / 9** | **7 / 9** | 1 / 1 | **7 / 9** | 🟨 **新規ミューGタスク2件 (`08`, `09`) 実行待ち** |
 | **P1 (GaN基準モデル・初期構造検証)** | P0の考察に基づくGaN ($\lambda_0=440\text{ nm}$) 本命構造と従来構造の初期FDTD/MPB検証 | 3 | **0 / 3** | 0 / 3 | 0 / 3 | **0 / 3** | ⬜ **未起票 (タスク `12`〜`14` 完了後に起票)** |
 | **P2 (ロバスト勾配最適化の実装・適用)** | 均一孔径・ノイズ注入型穴位置勾配最適化による $Q_{\text{ideal}}, V_m, Q_0/Q_1, \Gamma_{\text{GaN}}$ 実証 | 3 | **0 / 3** | 0 / 3 | 0 / 3 | **0 / 3** | ⬜ **未着手 (P1 完了後)** |
 | **P3 (加工誤差・下地基板ロバスト性実証)** | $\sigma=3\text{–}5\text{ nm}$ モンテカルロ＆下地（`Sac_t` / サファイア）耐性の従来構造比較総括 | 3 | **0 / 3** | 0 / 3 | 0 / 3 | **0 / 3** | ⬜ **未着手 (P2 完了後)** |
@@ -49,6 +49,9 @@
 
 <!-- TODO-NEXT-ACTIONS-START -->
 ### 🔄 ミュー (Muse) / 小型LLMエージェントのアクション
+- [ ] **[EAT Iteration 14 事前理論オラクル Gタスク2件の実行 (`20261102-08`, `20261102-09`)]** `tasks/ready/` に起票された以下の2件（単一バンドル `.work/muse_bundles/task-08-bundle.md`, `task-09-bundle.md` 生成済み）を実行し、`outputs/<タスク名>/` へ格納する：
+  - `tasks/ready/20261102-08-eat-muse-vm-localization-and-disorder-ansatz.yaml`（$V_m \in [1.5, 5.0]$ 局在と多リング外乱ピン止めを両立する新アンザッツの導出と実装）
+  - `tasks/ready/20261102-09-eat-muse-evaluator-v3-goodhart-audit.yaml`（サロゲート評価機 `surrogate_v3.py` の非物理的段差・Goodhart 脆弱性の数理監査と v3.1 平滑化仕様策定）
 - [x] **[新規Gタスク3件の回収完了]** `tasks/ready/` に起票された GaN 短波長マイクロ発振器向けの多角的考察・設計タスク3件（`20261027-12`〜`14`）について、成果物を `outputs/<タスク名>/` へ格納し `tasks/done/` へ移動完了。
 - [x] **[EAT サロゲート評価機群（E1〜E6）および検証ハーネス（E7）の格納完了]** `tasks/done/20261030-01`〜`07` へ格納完了。
 
@@ -115,6 +118,8 @@
 | **`[ID:EAT-E5]`** | **E5: 局所散乱・多重干渉系サロゲート評価機の作成**<br>📄G: `20261030-05-eat-evaluator-e5-multiscattering` | Python 3<br>標準ライブラリ | - [x] `G:生成` (`completed`)<br>- [x] `A4:配備` (`eat/evaluators/`)<br>- [-] `H:計算`<br>- [ ] `A5:昇格` | 🟩 **完了**<br>`evaluator_e5_multiscattering.py` 配備済（py_compile / selftest OK） |
 | **`[ID:EAT-E6]`** | **E6: 物理ガイド回帰・特徴量系サロゲート評価機の作成**<br>📄G: `20261030-06-eat-evaluator-e6-regression` | Python 3<br>標準ライブラリ | - [x] `G:生成` (`completed`)<br>- [x] `A4:配備` (`eat/evaluators/`)<br>- [-] `H:計算`<br>- [ ] `A5:昇格` | 🟩 **完了**<br>`evaluator_e6_regression.py` 配備済（py_compile / selftest OK） |
 | **`[ID:EAT-H]`** | **EAT評価機のFDTD検証ハーネス実走（Z840 pmp 環境）**<br>📄G: `20261030-07-eat-fdtd-validation-harness`<br>👤H: `20261030-07-human-eat-fdtd-validation-harness` | Z840 (`pmp`)<br>3D FDTD / MPB (20コアMPI) | - [x] `G:生成` (`completed`)<br>- [x] `A4:検収` (`prepared`)<br>- [x] `H:計算` (`completed`)<br>- [x] `A5:昇格` | 🟩 **完了**<br>`validation_pool.csv` および `weights.json` 生成完了 |
+| **`[ID:EAT-M1]`** | **EAT理論オラクル①：モード体積局在（$V_m\in[1.5,5.0]$）と多リング外乱耐性を両立するGaN均一孔径共振器アンザッツの導出と実装**<br>📄G: `20261102-08-eat-muse-vm-localization-and-disorder-ansatz` | Gemini (`G-1/G-2`)<br>ミュー (Argon Chat) | - [ ] `G:生成` (`ready`)<br>- [ ] `A4:検収` (`Iter 14 投入`)<br>- [-] `H:計算`<br>- [ ] `A5:昇格` | ⬜ **ミュー実行待ち**<br>`outputs/20261102-08-.../` 空フォルダ＆ `.work/muse_bundles/task-08-bundle.md` 作成済 |
+| **`[ID:EAT-M2]`** | **EAT理論オラクル②：サロゲート評価機v3の非物理的段差・Goodhart脆弱性の数理監査と平滑化改修仕様（v3.1）の策定**<br>📄G: `20261102-09-eat-muse-evaluator-v3-goodhart-audit` | Gemini (`G-1/G-2`)<br>ミュー (Argon Chat) | - [ ] `G:生成` (`ready`)<br>- [ ] `A4:検収` (`v3.1 反映判断`)<br>- [-] `H:計算`<br>- [ ] `A5:昇格` | ⬜ **ミュー実行待ち**<br>`outputs/20261102-09-.../` 空フォルダ＆ `.work/muse_bundles/task-09-bundle.md` 作成済 |
 <!-- TODO-LIST-EAT-END -->
 
 ---

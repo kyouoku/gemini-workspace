@@ -1,0 +1,25 @@
+{
+  "name": "Disorder_Retention_Maximizer",
+  "role_title": "Disorder Retention Maximizer",
+  "subagent_type": "eat-iter14_disorder_retention_maximizer",
+  "timeout_minutes": 30,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [
+    "parameter assignment: `a = 197.0 nm`",
+    "parameter assignment: `r0 = 39.20 nm`",
+    "parameter assignment: `A = 182.0 nm`",
+    "parameter assignment: `p = 1.521`",
+    "parameter assignment: `sigma_d = 502.0 nm`",
+    "parameter assignment: `R_max = 1650.0 nm`",
+    "parameter assignment: `t = 150.0 nm`",
+    "parameter assignment: `N = 241`",
+    "numeric interval: `[39.15, 39.30]`",
+    "numeric interval: `[501.0, 502.5]`",
+    "parameter assignment: `n_mc=8`",
+    "parameter assignment: `sigma=3.0 nm`"
+  ]
+}

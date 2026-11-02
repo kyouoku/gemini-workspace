@@ -1,0 +1,12 @@
+{
+  "name": "Fabrication_Disorder_Auditor",
+  "role_title": "Fabrication & Disorder Auditor",
+  "subagent_type": "eat-iter14_fabrication_disorder_auditor",
+  "timeout_minutes": 25,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": false,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": []
+}
