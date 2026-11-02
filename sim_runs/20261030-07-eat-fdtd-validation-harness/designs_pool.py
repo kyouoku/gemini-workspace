@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EAT サロゲート接地用 FDTD 検証設計プール定義 (`designs_pool.py`).
 
-最適化の最前線付近から選んだ初期候補 9 件（うち holdout 3 件）を生成する:
+最適化の最前線付近から選んだ候補 11 件（うち holdout 4 件）を生成する:
 1. cand_v2_best         : 現行最良設計 (eat/candidate/cavity_design.py) [holdout=False]
 2. iter1_gaussian_v1    : 過去イテレーション1 復元設計 (eat/log/iter_1) [holdout=False]
 3. iter2_compact_v2     : 過去イテレーション2 前段設計 (eat/log/iter_2) [holdout=True]
@@ -11,6 +11,8 @@
 7. env_var_steep_p260   : 最良設計の包絡線変種1 (p=2.60, sigma_d=680 nm) [holdout=False]
 8. env_var_soft_p195    : 最良設計の包絡線変種2 (p=1.95, sigma_d=620 nm) [holdout=True]
 9. cand_v2_perturbed_3nm: 最良設計への sigma=3.0 nm 外乱代表1件 [holdout=True]
+10. eat2_champion_iter13 : Epoch 2 現行 champion (Iteration 13) の FDTD チェックポイント [holdout=False]
+11. eat2_compact_vm_taper: compact cubic taper (Vm 局在候補) の FDTD チェックポイント [holdout=True]
 """
 from __future__ import annotations
 
@@ -126,7 +128,7 @@ def _try_load_external_cavity(rel_path: str) -> dict[str, Any] | None:
 
 
 def get_validation_designs() -> list[dict[str, Any]]:
-    """初期検証設計プール 9 件（うち holdout 3 件）のリストを返す."""
+    """検証設計プール 11 件（うち holdout 4 件）のリストを返す."""
     # 1. 現行最良設計 (eat/candidate/cavity_design.py)
     cand_best = None  # Pinned to exact FDTD-measured v2 anchor (A=200, sd=655, p=2.30)
     if cand_best is None:
@@ -226,6 +228,27 @@ def get_validation_designs() -> list[dict[str, Any]]:
     # 9. 最良設計への sigma=3 nm 外乱代表1件 (seed=301) [holdout]
     cand_perturbed = apply_position_perturbation(cand_best, sigma_nm=3.0, seed=301)
 
+    # 10. Epoch 2 現行 champion (Iteration 13) [FDTD checkpoint 2026-11-03]
+    #     パラメータ再構成では孔配置を厳密再現できないため、実ファイルを正とする。
+    #     ロード失敗時に近似設計へ黙って差し替えることはせず、明示エラーにする。
+    cand_eat2_champion = _try_load_external_cavity("eat/candidate/cavity_design.py")
+    if cand_eat2_champion is None:
+        raise RuntimeError(
+            "eat2_champion_iter13: failed to load eat/candidate/cavity_design.py; "
+            "refusing to substitute an approximation for the FDTD checkpoint."
+        )
+
+    # 11. compact cubic taper (Vm 局在候補) [holdout] [FDTD checkpoint 2026-11-03]
+    cand_eat2_compact = _try_load_external_cavity(
+        "eat/candidates/FDTD_Grounded_Ansatz_Architect/best_ansatz.py"
+    )
+    if cand_eat2_compact is None:
+        raise RuntimeError(
+            "eat2_compact_vm_taper: failed to load "
+            "eat/candidates/FDTD_Grounded_Ansatz_Architect/best_ansatz.py; "
+            "refusing to substitute an approximation for the FDTD checkpoint."
+        )
+
     raw_entries = [
         (
             "cand_v2_best",
@@ -298,6 +321,22 @@ def get_validation_designs() -> list[dict[str, Any]]:
             True,
             "Representative sigma=3.0nm disorder realization (seed=301) on cand_v2_best",
             cand_perturbed,
+        ),
+        (
+            "eat2_champion_iter13",
+            "eat/candidate/cavity_design.py",
+            197.0,
+            False,
+            "Epoch2 champion iter13 (confinement_optimized_super_gaussian_v1, A=182, sd=502, p=1.521, N=241, r0=39.2); v3-predicted Q=1980.8, Vm=22.96, Gamma=0.7526; FDTD checkpoint 2026-11-03",
+            cand_eat2_champion,
+        ),
+        (
+            "eat2_compact_vm_taper",
+            "eat/candidates/FDTD_Grounded_Ansatz_Architect/best_ansatz.py",
+            193.8,
+            True,
+            "Compact cubic taper (gentle_adiabatic_cubic_taper_v1, A_cubic=220, R_c=1100, ellipticity=1.12, N=559, r0=39.28, t=150.5); v3-predicted Q=111.7, Vm=3.617, Gamma=0.6865; FDTD checkpoint 2026-11-03 [holdout]",
+            cand_eat2_compact,
         ),
     ]
 
