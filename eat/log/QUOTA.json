@@ -6,7 +6,7 @@
   },
   "by_model": {
     "flash": {
-      "calls": 1,
+      "calls": 2,
       "steps": 0,
       "tool_calls": 0,
       "estimated_tokens": 0,
@@ -17,11 +17,18 @@
           "roles": [
             "Fabrication_Disorder_Auditor"
           ]
+        },
+        "15": {
+          "calls": 1,
+          "estimated_tokens": 0,
+          "roles": [
+            "Fabrication_Disciplinarian"
+          ]
         }
       }
     },
     "pro": {
-      "calls": 1,
+      "calls": 2,
       "steps": 0,
       "tool_calls": 0,
       "estimated_tokens": 0,
@@ -32,11 +39,18 @@
           "roles": [
             "Cross_Model_Challenger"
           ]
+        },
+        "15": {
+          "calls": 1,
+          "estimated_tokens": 0,
+          "roles": [
+            "Light_Cone_Suppression_Specialist"
+          ]
         }
       }
     },
     "inherit": {
-      "calls": 2,
+      "calls": 4,
       "steps": 0,
       "tool_calls": 0,
       "estimated_tokens": 0,
@@ -48,16 +62,28 @@
             "Compact_Localization_Architect",
             "Geometry_Lander"
           ]
+        },
+        "15": {
+          "calls": 2,
+          "estimated_tokens": 0,
+          "roles": [
+            "Core_Volume_Tuner",
+            "Geometry_Lander"
+          ]
         }
       }
     }
   },
   "probes": {
-    "total_calls": 44,
+    "total_calls": 539,
     "by_iter": {
       "14": {
         "calls": 44,
         "best_probe_score": 0.39379
+      },
+      "15": {
+        "calls": 495,
+        "best_probe_score": 0.421606
       }
     }
   },

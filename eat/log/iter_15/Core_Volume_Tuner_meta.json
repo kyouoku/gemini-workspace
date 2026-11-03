@@ -1,0 +1,12 @@
+{
+  "name": "Core_Volume_Tuner",
+  "role_title": "Core Volume & Mode Selectivity Tuner",
+  "subagent_type": "eat-iter15_core_volume_tuner",
+  "timeout_minutes": 35,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": []
+}

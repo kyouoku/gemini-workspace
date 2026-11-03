@@ -1,6 +1,27 @@
 [
   {
     "eval_epoch": 3,
+    "iteration": 15,
+    "score": 0.416487,
+    "code_hash": "66ecfdb884e6",
+    "snapshot": "eat/archive/epoch3_iter15_66ecfdb884e6.py",
+    "descriptors": {
+      "Q_ideal": 469.49,
+      "Q_robust_sigma3": 329.13,
+      "Q_retention": 0.7011,
+      "Vm_over_lambda_n_cubed": 4.9983,
+      "dVm_rel_sigma3nm": 0.052,
+      "cm_drift_over_a": 0.0145,
+      "Q0_over_Q1": 6.24,
+      "delta_lambda_nm": 15.297,
+      "Gamma_GaN": 0.7633,
+      "SCORE": 0.416487,
+      "all_6_targets_met": false,
+      "gate_ok": true
+    }
+  },
+  {
+    "eval_epoch": 3,
     "iteration": 14,
     "score": 0.387891,
     "code_hash": "f58e36e1c94a",

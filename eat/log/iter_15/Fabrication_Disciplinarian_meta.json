@@ -1,0 +1,12 @@
+{
+  "name": "Fabrication_Disciplinarian",
+  "role_title": "Fabrication & Disorder Disciplinarian",
+  "subagent_type": "eat-iter15_fabrication_disciplinarian",
+  "timeout_minutes": 25,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": false,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": []
+}

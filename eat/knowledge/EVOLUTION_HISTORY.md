@@ -519,3 +519,44 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
      Integrates the top verified candidate into `eat/candidate/cavity_design.py` if it strictly improves the official `eat_ctl.py eval` score over `0.173643`, updates `eat/knowledge/HYPOTHESES.jsonl` and `SYNTHESIS.md` (within the 30 KB cap), and records structured raw reports.
 - **Coordination $\Pi$**: Phase 1 (`Cross_Model_Challenger`, `Compact_Localization_Architect`, `Fabrication_Disorder_Auditor` in parallel) $\to$ Phase 2 (`Geometry_Lander`).
 - **Knowledge $M$**: Structured 5-section reports in `eat/knowledge/raw/iter_14_<Role>.md` + epoch-2 entries in `eat/knowledge/HYPOTHESES.jsonl`.
+
+
+---
+
+## Iteration 15 — Advancing the C2 Compact Taper: Radiative Q Amplification and Light-Cone Suppression
+
+### Prior Behavior & Iteration 14 Outcome
+- **Landmark Score**: `OFFICIAL EVAL SCORE: 0.387891` (New Epoch 3 Record, +123.4% gain over Iteration 13 champion 0.173643, 35.4x over Epoch 3 baseline 0.010954).
+- **Physical Breakthrough**:
+  - The team successfully escaped the high-volume ($V_m \approx 23$) super-Gaussian local optimum by inventing a $C^2$-continuous compact adiabatic taper with anisotropic mode-splitting ($\eta = 1.12$).
+  - Mode volume compressed to $V_m = 4.9869\,(\lambda_0/n)^3 \in [1.5, 5.0]$, completely eliminating the -78% volume penalty.
+  - Anisotropic scaling lifted spatial dipole degeneracy, yielding $Q_0 / Q_1 = 7.716 \ge 5.0$.
+  - Multi-ring displacement distribution across rings 1-5 avoided the single-ring order-statistics cliff, achieving $Q_{\text{retention}} = 0.7120 \ge 0.30$ and near-zero centroid drift $r_{\text{cm}}/a = 0.0140 \le 0.50$.
+  - All 6 hard fabrication gates passed ($w_{\min} = 86.13\text{ nm} \ge 40.0\text{ nm}$, uniform circular holes $2r_0 = 78.56\text{ nm} \ge 60.0\text{ nm}$, $t = 150.50\text{ nm}$, $N = 661$, $R \le 2415.5\text{ nm}$).
+
+### Reflection & Bottleneck Diagnosis for Iteration 15
+- **Remaining Opportunities for Score Amplification**:
+  1. **Radiative Q Boosting via Light-Cone Suppression**:
+     - In Iteration 14, residual light-cone leakage fraction is `fft_lc_frac = 0.092265` (~9.2% of spatial Fourier power remains inside the light cone).
+     - This limits $Q_{\text{ideal}}$ to $416.76$ and $Q_{\text{robust}}$ to $296.75$.
+     - Engineering multi-scale transition apodization or impedance-matched cladding outside the core cutoff can suppress light-cone coupling (`fft_lc_frac` $\to < 0.04$), opening an analytical path toward $Q_{\text{ideal}} > 800 \sim 1500+$ without expanding mode volume.
+  2. **Mode-Volume Boundary Safety Margin**:
+     - Current $V_m = 4.9869$ sits right at the upper edge of the target window $[1.5, 5.0]$.
+     - Tuning core taper steepness can center $V_m \in [2.5, 4.5]$, providing robust margin against the volume penalty under fabrication perturbations.
+  3. **Dielectric Confinement Drag**:
+     - $\Gamma_{\text{GaN}} = 0.7689 < 0.80$, incurring an 8% score penalty. Subtle co-optimization of slab thickness and hole radius within allowed tolerances can push confinement closer to the milestone target.
+
+### Team Design $T_{15} = (R, \Pi, M)$
+- **Objective**: Amplify $Q_{\text{ideal}}$ and $Q_{\text{robust}}$ by suppressing residual light-cone Fourier leakage in the new $C^2$ compact taper family, center $V_m$ safely inside the $[1.5, 5.0]$ target window, elevate $\Gamma_{\text{GaN}}$, and target `SCORE > 0.45 ~ 0.55+`.
+- **Team Size**: 4 agents
+- **Roles $R$**:
+  1. `Light_Cone_Suppression_Specialist` (Phase 1, `Model: pro`, `WriteTools: true` in `eat/candidates/Light_Cone_Suppression_Specialist/`):
+     Explores multi-scale transition apodization and impedance matching between the $C^2$ core taper and the outer Bragg mirror to suppress spatial Fourier components inside the leaky light cone, maximizing $Q_{\text{ideal}}$ and $Q_{\text{robust}}$.
+  2. `Core_Volume_Tuner` (Phase 1, `Model: inherit`, `WriteTools: true` in `eat/candidates/Core_Volume_Tuner/`):
+     Co-tunes core displacement amplitude, aspect ratio / ellipticity, and cutoff radius to center mode volume safely inside the target regime while maintaining strong single-mode selectivity ($Q_0 / Q_1 \ge 5.0$).
+  3. `Fabrication_Disciplinarian` (Phase 1, `Model: flash`, `WriteTools: false`):
+     Read-only auditor evaluating all candidate geometries against physical gates ($w_{\min} \ge 40\text{ nm}$, uniform circular holes), Monte Carlo disorder stability ($\sigma = 3\text{ nm}$), and ranking top candidates.
+  4. `Geometry_Lander` (Phase 2, `Model: inherit`, `WriteTools: true`):
+     Integrates and verifies the best certified candidate into `eat/candidate/cavity_design.py`, runs official verification, updates knowledge bases within size caps, and logs structured hypotheses.
+- **Coordination $\Pi$**: Phase 1 (`Light_Cone_Suppression_Specialist`, `Core_Volume_Tuner`, `Fabrication_Disciplinarian` in parallel) $\to$ Phase 2 (`Geometry_Lander`).
+- **Knowledge $M$**: Structured 5-section reports in `eat/knowledge/raw/iter_15_<Role>.md` + structured entries in `eat/knowledge/HYPOTHESES.jsonl`.

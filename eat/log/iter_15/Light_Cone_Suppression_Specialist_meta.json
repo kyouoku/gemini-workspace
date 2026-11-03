@@ -1,0 +1,12 @@
+{
+  "name": "Light_Cone_Suppression_Specialist",
+  "role_title": "Light-Cone Suppression Specialist",
+  "subagent_type": "eat-iter15_light_cone_suppression_specialist",
+  "timeout_minutes": 35,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": []
+}
