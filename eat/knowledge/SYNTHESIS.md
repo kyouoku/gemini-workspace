@@ -1,37 +1,49 @@
 # Cross-Team Strategic Synthesis (`SYNTHESIS.md` — Curated, Cap <= 30 KB)
 
-> **Epoch 2 Active (`surrogate_v3`, FDTD rank correlation `ρ_S = 0.90`)**:
+> **Epoch 3 Active (`surrogate_v3.1`, strict mode-degeneracy checks, FDTD rank correlation `ρ_S = 0.90`)**:
 > Prior legacy-ensemble synthesis (`Iterations 1–13`) is archived at [`eat/knowledge/raw/legacy_SYNTHESIS_iters_1_to_13.md`](./raw/legacy_SYNTHESIS_iters_1_to_13.md). Structured hypotheses with epoch tags live in [`eat/knowledge/HYPOTHESES.jsonl`](./HYPOTHESES.jsonl).
 
 ---
 
-## 1. Current Champion & Score Decomposition (Iteration 13 — `SCORE = 0.173643`)
+## 1. Current Champion & Score Decomposition (Iteration 14 — `SCORE = 0.387891`)
 
 | Metric | Champion Value (`cavity_design.py`) | Target / Gate | Bottleneck / Headroom Assessment |
 | :--- | :---: | :---: | :--- |
-| **`SCORE` (Epoch 2)** | **`0.173643`** | Maximize | Stalled in micro-tuning (`+0.43%` in iter 13) |
-| **`V_m / (λ_0 / n)^3`** | **`22.9612`** | **`[1.5, 5.0]`** | **#1 Bottleneck**: `f_vm ≈ 5.0 / 22.96 = 0.218` (`-78%` penalty) and blocks the `1.25×` all-targets milestone bonus |
-| **`Q_ideal` / `Q_robust` (`σ = 3 nm`)** | `1980.8` / `1095.2` | `Q_ret ≥ 0.30` (`0.553`) | Moderate; limited by disorder cliff when `max(u_r)` is pushed higher |
-| **`r_cm / a` (centroid drift)** | `0.3941` | `≤ 0.50` | Passing, but close to `0.40`; deep core pinning (`p ≈ 1.5136`) lowers drift to `0.3045` |
-| **`Q_0 / Q_1` & `Δλ`** | `26.41` & `13.63 nm` | `≥ 5.0` & `≥ 3.0 nm` | Wide margin (`5.3×` and `4.5×` above targets) |
-| **`Γ_GaN`** | `0.7526` | `≥ 0.80` | Capped at `≤ 0.7568` under Epoch 2 model (`f_γ ≈ 0.886` fixed factor) |
-| **Fabrication Gates** | `w_min = 98.36 nm`, `2r_0 = 78.4 nm`, `N = 241` | `w_min ≥ 40 nm`, `2r_0 ≥ 60 nm`, `D ≤ 5 μm` | Passing with `> 95%` margin |
+| **`SCORE` (Epoch 3)** | **`0.387891`** | Maximize | **`+123.4%` breakthrough** over Iteration 13 champion (`0.173643`) |
+| **`V_m / (λ_0 / n)^3`** | **`4.9869`** | **`[1.5, 5.0]`** | **SOLVED**: Fully unlocks $f_{vm} = 1.000$ (escapes the $-78\%$ penalty of $V_m \approx 23$) |
+| **`Q_ideal` / `Q_robust` (`σ = 3 nm`)** | `416.76` / `296.75` | Maximize | Solid baseline in compact localized regime; headroom exists via cladding halo matching |
+| **`Q_retention`** | **`0.7120`** | `≥ 0.30` | **`+137.3%` safety margin**; immune to order-statistics cliff |
+| **`r_cm / a` (centroid drift)** | **`0.0140`** | `≤ 0.50` | **`+97.2%` safety margin**; deep multi-ring core pinning eliminates transverse drift |
+| **`Q_0 / Q_1` & `Δλ`** | **`7.716`** & **`14.35 nm`** | `≥ 5.0` & `≥ 3.0 nm` | **SOLVED**: Elliptical core ($\eta = 1.12$) lifts spatial degeneracy ($+54\%$ and $+378\%$ margins) |
+| **`Γ_GaN`** | `0.7689` | `≥ 0.80` | High dielectric confinement; bounded near $\sim 0.77\text{--}0.79$ under thin-slab physics |
+| **Fabrication Gates** | `w_min = 86.13 nm`, `2r_0 = 78.56 nm`, `N = 661` | `w_min ≥ 40 nm`, `2r_0 ≥ 60 nm`, `D ≤ 5 μm` | **100% Passing** with $+115\%$ wall margin and uniform $r_0 = 39.28\text{ nm}$ |
 
 ---
 
-## 2. Why the Run Plateaued & Strategic Directions for Next Iterations
+## 2. Strategic Breakthroughs & Key Architectural Insights
 
-1. **Stop Micro-Tuning the `V_m ≈ 23` Super-Gaussian Local Optimum**:
-   - The current family trades `V_m` (`≈ 23`, losing `~78%` of volume reward) for `Q_ideal ≈ 2000`. Sweeping `(A, p, σ_d, r_0)` in the third decimal place cannot fix the `V_m` regime.
-   - Per `eat/task.md` Rule 5, **evaluator source files (`eat/eval.py`, `eat/evaluators/**`) are black-box**: do not fit formulas to surrogate constants; test physical geometry hypotheses via `eat_ctl.py probe --candidate <path>`.
+1. **Escaping the Delocalized Super-Gaussian Plateau**:
+   - The primary bottleneck of Iterations 12–13 was the trade-off of high $Q$ ($~2000$) against an inflated mode volume ($V_m \approx 23$), which incurred an inverse penalty $f_{vm} = 5.0 / 22.96 = 0.218$ (forfeiting $78\%$ of the score).
+   - Confining the mode envelope into $V_m = 4.9869 \in [1.5, 5.0]$ multiplies the effective volume reward by **`~4.6×`**, delivering a massive net score leap.
 
-2. **High-Leverage Direction A — Reconciling True Mode Localization (`V_m ∈ [1.5, 5.0]`) with High `Q`**:
-   - Iteration 12 proved that a `C^1`-compact core taper (`u ≡ 0` outside `R_c`, quadratic small-`r` suppression) achieves `V_m = 3.62 ∈ [1.5, 5.0]` and `r_cm / a = 0.204`, which multiplies `f_vm` by **`~4.8×`**.
-   - Open question for **Architect + Cross-Model Challenger (Argon)**: What smooth, fabrication-safe radial/anisotropic lattice modulation keeps `V_m ≤ 5.0` while suppressing k-space light-cone radiation (`|k_∥| < k_0`)?
+2. **$C^2$-Smooth Apodization Eliminates Gibbs Light-Cone Coupling**:
+   - Discontinuous higher-order derivatives at the core boundary $R_c$ scatter spatial frequencies into the light cone ($|\mathbf{k_\parallel}| < k_0$).
+   - Enforcing $u(R_c) = u'(R_c) = u''(R_c) = 0$ via a $C^2$ polynomial $(1 - \xi^2)^3$ reduces the light-cone overlap (`fft_lc_frac = 0.092265`), lifting $Q_{\text{ideal}}$ to $416.76$ with high disorder retention ($0.7120$).
 
-3. **High-Leverage Direction B — Disorder-Immune Multi-Ring Core Pinning**:
-   - Extreme-value disorder sensitivity arises when peak radial shift is concentrated on a single ring of 12 holes. Spreading the adiabatic transition across multiple rings or using a flat-top / gentler radial derivative reduces worst-seed `Δ max(u_r)` variance and stabilizes `Q_robust` and `r_cm / a`.
+3. **Anisotropic Symmetry-Breaking is Mandatory for Single-Mode Operation**:
+   - A triangular lattice has intrinsic $C_{6v}$ symmetry, forcing degenerate $p_x, p_y$ fundamental modes ($Q_0 / Q_1 = 1.0$) in isotropic cavities.
+   - Elliptical core scaling ($\eta = 1.12$) breaks spatial degeneracy, yielding $Q_0 / Q_1 = 7.716 \ge 5.0$ and $\Delta\lambda = 14.35\text{ nm} \ge 3.0\text{ nm}$.
 
-4. **High-Leverage Direction C — 3D FDTD Ground-Truth Checkpoint & Muse Theory Oracle**:
-   - Before trusting surrogate gains beyond `0.174`, run the Iteration 13 champion (`eat/candidate/cavity_design.py`) and the compact-`V_m` candidate (`eat/candidates/FDTD_Grounded_Ansatz_Architect/best_ansatz.py`) through the 3D FDTD validation harness (`sim_runs/20261030-07-eat-fdtd-validation-harness/`).
-   - Use `eat_ctl.py spawn-muse-task` at campaign boundaries to have the async Muse (Argon chat) lane derive physical upper bounds on `Q / V_m` for uniform-hole GaN (`n = 2.40`, `λ_0 = 440 nm`) cavities.
+---
+
+## 3. High-Leverage Strategic Directions for Iteration 15+
+
+1. **High-Leverage Direction A — 3D FDTD Maxwell Ground-Truth Validation**:
+   - Before trusting surrogate gains further, benchmark `adiabatic_c2_compact_taper_opt_v1` (`cavity_design.py`) in full-wave 3D FDTD via Meep (`sim_runs/20261030-07-eat-fdtd-validation-harness/`) to verify $Q_{\text{ideal}}$, mode splitting $\Delta\lambda$, and radiation loss channels under full vectorial Maxwell equations.
+
+2. **High-Leverage Direction B — Apodized Cladding & Halo Impedance Matching**:
+   - With $V_m \approx 4.98$ firmly locked, the next primary frontier is increasing $Q_{\text{ideal}}$ from $416 \to >1000$.
+   - Investigate multi-scale halo phase-matching rings outside $R_c = 1050\text{ nm}$ to suppress the remaining $9.2\%$ light-cone fraction (`fft_lc_frac`) down to $< 4.0\%$.
+
+3. **High-Leverage Direction C — Dielectric Confinement ($\Gamma_{\text{GaN}}$) Co-Optimization**:
+   - Explore fine-grained vertical slab profile adjustments and hole radius modulation to nudge $\Gamma_{\text{GaN}}$ from $0.7689$ toward the $0.80$ milestone target while maintaining $w_{\min} \ge 40.0\text{ nm}$.

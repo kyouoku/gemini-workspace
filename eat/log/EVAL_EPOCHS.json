@@ -31,5 +31,34 @@
     "previous_best_iter": 13,
     "reason": "Evaluator Suite v3.0 (FDTD-grounded surrogate_v3)",
     "timestamp": "2026-11-02T23:15:36+09:00"
+  },
+  {
+    "epoch": 3,
+    "start_iter": 14,
+    "eval_hash": "a49b3acd384eaf63b7c524d0772cc3d42c0b40a54b83dcc2b1ff312839b50c4a",
+    "previous_eval_hash": "734b3e1cededc771dc2d77a5e19e3a10dbd4580ed633c8e067338b8c86941c89",
+    "changed_files": [
+      "~ eat/evaluators/v3/surrogate_v3.py"
+    ],
+    "eval_files": {
+      "eat/eval.ps1": "012b4c16e362bca264b46d3c01dcd2e8cd7c7363039a8733a3ac640f1e688ba8",
+      "eat/eval.py": "17c26f8d5775e080f9a3cfad5ab2cc18e518fcd64afff8c0a3075f923a8ba7ba",
+      "eat/eval.sh": "162067593b240a127fcf4893c1f28b35937e970c92d9af5b24b5595458b8b7fc",
+      "eat/evaluators/README.md": "649dbdd90337113ccb1d484ff46e5b4520bb736bf98a9d127a18d6f0d696eccd",
+      "eat/evaluators/ensemble.py": "a9ae662c9c86df9f2e9d1884a7604af19924f5819f18ed6b19cbe4d6c6be71c9",
+      "eat/evaluators/evaluator_e1_fdfd.py": "f6d5f8b4da883f3427b80dbffa8df76600058754ccf0cff53b08907b3d0b2133",
+      "eat/evaluators/evaluator_e2_coupled_mode.py": "7346586323b29b56026909d795d0f1ca347705f9899d60eca7bb4a0f8a61fc40",
+      "eat/evaluators/evaluator_e3_perturbation.py": "18a45e3c5bde2b3e63f2490d67194c2bf6c39701c984e9a3a409550e9868887d",
+      "eat/evaluators/evaluator_e4_gauss_bragg.py": "74f3f19595178c342533698f30aaf2cd31f22ed2a47fff480bca70622c4d92a8",
+      "eat/evaluators/evaluator_e5_multiscattering.py": "918b9c9eecf7503ed146fd6ff3513b2e44902ea019ddf4da025e846d331fee3b",
+      "eat/evaluators/evaluator_e6_regression.py": "2d42a4f8e5f5ace7f648bf723f9024e61c80b4db42bc3a6c76edcfdf0fa65328",
+      "eat/evaluators/v3/surrogate_v3.py": "d97c7aa02b35a2f1934dc78eb0ae8233592fc9e45eb79d25a8d8cd5a6df1a375",
+      "eat/evaluators/weights.json": "736893ba407535d4d442d8a74a8c30c741dc9a0b035b16dc5002490efadbc4fa"
+    },
+    "baseline_score": 0.010954,
+    "previous_best_score": 0.173643,
+    "previous_best_iter": 13,
+    "reason": "Upgraded evaluator to v3.1 (commit 3d5b566)",
+    "timestamp": "2026-11-03T15:00:10+09:00"
   }
 ]

@@ -1,0 +1,23 @@
+[
+  {
+    "eval_epoch": 3,
+    "iteration": 14,
+    "score": 0.387891,
+    "code_hash": "f58e36e1c94a",
+    "snapshot": "eat/archive/epoch3_iter14_f58e36e1c94a.py",
+    "descriptors": {
+      "Q_ideal": 416.76,
+      "Q_robust_sigma3": 296.75,
+      "Q_retention": 0.712,
+      "Vm_over_lambda_n_cubed": 4.9869,
+      "dVm_rel_sigma3nm": 0.0489,
+      "cm_drift_over_a": 0.014,
+      "Q0_over_Q1": 7.716,
+      "delta_lambda_nm": 14.348,
+      "Gamma_GaN": 0.7689,
+      "SCORE": 0.387891,
+      "all_6_targets_met": false,
+      "gate_ok": true
+    }
+  }
+]

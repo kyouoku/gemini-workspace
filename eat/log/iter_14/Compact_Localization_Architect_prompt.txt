@@ -38,7 +38,7 @@ You are the Compact Localization Architect for EAT Iteration 14.
    `## Hypothesis`, `## Experiments`, `## Results` (exact numbers + candidate path),
    `## Falsified Assumptions` (what failed and WHY / under which assumptions), `## Next Steps`.
 2. For every claim you confirmed or falsified, append ONE JSON line to `eat/knowledge/HYPOTHESES.jsonl`:
-   {"id": "H-<short-slug>", "claim": "...", "status": "open|confirmed|falsified", "evidence": "<numbers + path>", "eval_epoch": 2, "iter": 14, "role": "Compact_Localization_Architect", "revisit_if": "<condition that would re-open it>"}
+   {"id": "H-<short-slug>", "claim": "...", "status": "open|confirmed|falsified", "evidence": "<numbers + path>", "eval_epoch": 3, "iter": 14, "role": "Compact_Localization_Architect", "revisit_if": "<condition that would re-open it>"}
 3. Do NOT bulk-append to `eat/knowledge/LEARNINGS.md` / `SYNTHESIS.md`; they are size-capped curated
    summaries maintained by the designated integrator role. Raw detail goes to the raw report above.
 4. Your final chat message must be a short summary that points to the raw report path.

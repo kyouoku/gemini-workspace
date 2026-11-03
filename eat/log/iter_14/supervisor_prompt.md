@@ -1,4 +1,4 @@
-# EAT Supervisor Turn — Iteration 14 / 14
+# EAT Supervisor Turn — Iteration 14 / 16
 Task: gemini-workspace (repository: C:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace)
 
 CRITICAL IRON RULE: You MUST NOT modify solution files directly. Your ONLY deliverables before launching subagents are:
@@ -134,12 +134,13 @@ To prevent context bloat (e.g. a 250+ KB `LEARNINGS.md` that no agent can read i
 ## Constraints & Budget
 - **Maximum team size**: 4 agents (do NOT define more than 4 roles).
 - **Budget**: Total $800.00 | Spent $0.0000 | Remaining $800.00
-- **Evaluation Epoch**: 2 (scores comparable from iteration 12; hash `734b3e1ceded`)
-- **Best Score So Far (Epoch 2)**: 0.173643 (Iteration 13)
+- **Evaluation Epoch**: 3 (scores comparable from iteration 14; hash `a49b3acd384e`)
+- **Best Score So Far (Epoch 3)**: None (Iteration None)
 - **Knowledge Sizes**: {"LEARNINGS.md": 4.6, "SYNTHESIS.md": 3.7} KB (limits: {"LEARNINGS.md": 40, "SYNTHESIS.md": 30} KB)
-- **Automated Trajectory Diagnosis**: MICRO-TUNING WARNING [Epoch 2, iter >= 12]: Iteration 13 improved best score by only +0.43% (0.172899 -> 0.173643). Check whether the team is over-tuning a local optimum instead of exploring higher-ceiling structural designs.
+- **Automated Trajectory Diagnosis**: Early stage (<2 scored iterations [Epoch 3, iter >= 14]). Establish correctness, baseline profiling, and clean attribution.
 
 ## Harness Mandates for This Iteration
+- **EPOCH WARNING**: `HYPOTHESES.jsonl` has 5 claim(s) from an older evaluation epoch (< 3). Treat prior-epoch claims as unverified until re-tested.
 - **NO DOMAIN HINTS (`parse-config` lints prompts)**: Do NOT put numeric sweep intervals (`[a, b]`, `x ~ y`), parameter assignments (`p = 1.52`), or analytic formulas in role prompts beyond what is already in `eat/task.md`. Define *what* failure mode or hypothesis the role owns, not *which knob values* to try.
 
 ## Last Team's Output (`eat/log/TEAM_OUTPUT.md`)

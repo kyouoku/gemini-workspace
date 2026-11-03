@@ -4,13 +4,60 @@
     "muse_tasks_per_campaign": 4,
     "max_challenger_bundle_kb": 30
   },
-  "by_model": {},
+  "by_model": {
+    "flash": {
+      "calls": 1,
+      "steps": 0,
+      "tool_calls": 0,
+      "estimated_tokens": 0,
+      "by_iter": {
+        "14": {
+          "calls": 1,
+          "estimated_tokens": 0,
+          "roles": [
+            "Fabrication_Disorder_Auditor"
+          ]
+        }
+      }
+    },
+    "pro": {
+      "calls": 1,
+      "steps": 0,
+      "tool_calls": 0,
+      "estimated_tokens": 0,
+      "by_iter": {
+        "14": {
+          "calls": 1,
+          "estimated_tokens": 0,
+          "roles": [
+            "Cross_Model_Challenger"
+          ]
+        }
+      }
+    },
+    "inherit": {
+      "calls": 2,
+      "steps": 0,
+      "tool_calls": 0,
+      "estimated_tokens": 0,
+      "by_iter": {
+        "14": {
+          "calls": 2,
+          "estimated_tokens": 0,
+          "roles": [
+            "Compact_Localization_Architect",
+            "Geometry_Lander"
+          ]
+        }
+      }
+    }
+  },
   "probes": {
-    "total_calls": 1,
+    "total_calls": 44,
     "by_iter": {
       "14": {
-        "calls": 1,
-        "best_probe_score": 0.002022
+        "calls": 44,
+        "best_probe_score": 0.39379
       }
     }
   },
