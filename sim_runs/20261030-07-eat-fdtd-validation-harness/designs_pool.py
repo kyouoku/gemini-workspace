@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EAT サロゲート接地用 FDTD 検証設計プール定義 (`designs_pool.py`).
 
-最適化の最前線付近から選んだ候補 11 件（うち holdout 4 件）を生成する:
+最適化の最前線付近から選んだ候補 12 件（うち holdout 5 件）を生成する:
 1. cand_v2_best         : 現行最良設計 (eat/candidate/cavity_design.py) [holdout=False]
 2. iter1_gaussian_v1    : 過去イテレーション1 復元設計 (eat/log/iter_1) [holdout=False]
 3. iter2_compact_v2     : 過去イテレーション2 前段設計 (eat/log/iter_2) [holdout=True]
@@ -13,6 +13,7 @@
 9. cand_v2_perturbed_3nm: 最良設計への sigma=3.0 nm 外乱代表1件 [holdout=True]
 10. eat2_champion_iter13 : Epoch 2 現行 champion (Iteration 13) の FDTD チェックポイント [holdout=False]
 11. eat2_compact_vm_taper: compact cubic taper (Vm 局在候補) の FDTD チェックポイント [holdout=True]
+12. eat3_iter15_halo    : Epoch 3 iter15 champion (halo 族) の FDTD チェックポイント [holdout=True]
 """
 from __future__ import annotations
 
@@ -249,6 +250,19 @@ def get_validation_designs() -> list[dict[str, Any]]:
             "refusing to substitute an approximation for the FDTD checkpoint."
         )
 
+    # 12. Epoch 3 iter15 champion (halo 族) [holdout] [FDTD checkpoint 2026-11-03]
+    #     eat/candidate/cavity_design.py は iteration ごとに上書きされるため、
+    #     検証済み iter15 ファイルを安定パスへ固定したコピーを正とする。
+    cand_eat3_iter15 = _try_load_external_cavity(
+        "eat/candidates/epoch3_iter15_halo/cavity_design_iter15.py"
+    )
+    if cand_eat3_iter15 is None:
+        raise RuntimeError(
+            "eat3_iter15_halo: failed to load "
+            "eat/candidates/epoch3_iter15_halo/cavity_design_iter15.py; "
+            "refusing to substitute an approximation for the FDTD checkpoint."
+        )
+
     raw_entries = [
         (
             "cand_v2_best",
@@ -337,6 +351,14 @@ def get_validation_designs() -> list[dict[str, Any]]:
             True,
             "Compact cubic taper (gentle_adiabatic_cubic_taper_v1, A_cubic=220, R_c=1100, ellipticity=1.12, N=559, r0=39.28, t=150.5); v3-predicted Q=111.7, Vm=3.617, Gamma=0.6865; FDTD checkpoint 2026-11-03 [holdout]",
             cand_eat2_compact,
+        ),
+        (
+            "eat3_iter15_halo",
+            "eat/candidates/epoch3_iter15_halo/cavity_design_iter15.py",
+            193.65,
+            True,
+            "Epoch3 iter15 champion (multiscale_transition_apodized_halo_v1, A_core=254, R1=1050, A_halo=15, R2=1350, ellipticity=1.12, N=559, r0=39.28, t=150.5); v3.1-predicted Q=469.49, Vm=4.9983, Q0/Q1=6.24, Gamma=0.7633, delta_lambda=15.30; FDTD checkpoint 2026-11-03 [holdout]",
+            cand_eat3_iter15,
         ),
     ]
 
