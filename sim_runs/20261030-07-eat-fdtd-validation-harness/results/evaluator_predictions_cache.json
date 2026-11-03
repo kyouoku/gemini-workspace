@@ -50,11 +50,11 @@
       "delta_lambda": 8.5039
     },
     "surrogate_v3": {
-      "Q_ideal": 610.24,
-      "Vm": 17.9499,
-      "Q0_over_Q1": 6.683,
-      "Gamma": 0.7616,
-      "delta_lambda": 16.371
+      "Q_ideal": 353.96,
+      "Vm": 19.2023,
+      "Q0_over_Q1": 4.045,
+      "Gamma": 0.7828,
+      "delta_lambda": 9.065
     }
   },
   "iter1_gaussian_v1": {
@@ -108,11 +108,11 @@
       "delta_lambda": 8.5919
     },
     "surrogate_v3": {
-      "Q_ideal": 42.54,
-      "Vm": 3.6358,
-      "Q0_over_Q1": 1.0,
-      "Gamma": 0.654,
-      "delta_lambda": 11.772
+      "Q_ideal": 93.21,
+      "Vm": 4.0519,
+      "Q0_over_Q1": 1.277,
+      "Gamma": 0.7675,
+      "delta_lambda": 20.1
     }
   },
   "iter2_compact_v2": {
@@ -166,11 +166,11 @@
       "delta_lambda": 8.4178
     },
     "surrogate_v3": {
-      "Q_ideal": 5457.21,
-      "Vm": 23.5138,
-      "Q0_over_Q1": 72.763,
-      "Gamma": 0.7605,
-      "delta_lambda": 13.591
+      "Q_ideal": 4895.4,
+      "Vm": 17.3817,
+      "Q0_over_Q1": 60.673,
+      "Gamma": 0.7875,
+      "delta_lambda": 19.726
     }
   },
   "iter2_wide_barrier": {
@@ -224,11 +224,11 @@
       "delta_lambda": 8.6334
     },
     "surrogate_v3": {
-      "Q_ideal": 680.94,
-      "Vm": 18.5364,
-      "Q0_over_Q1": 9.079,
-      "Gamma": 0.7242,
-      "delta_lambda": 15.643
+      "Q_ideal": 521.83,
+      "Vm": 26.6584,
+      "Q0_over_Q1": 1.0,
+      "Gamma": 0.7269,
+      "delta_lambda": 29.205
     }
   },
   "unperturbed_a172": {
@@ -282,11 +282,11 @@
       "delta_lambda": 8.0321
     },
     "surrogate_v3": {
-      "Q_ideal": 145.0,
-      "Vm": 19.0001,
-      "Q0_over_Q1": 1.0,
-      "Gamma": 0.6419,
-      "delta_lambda": 5.246
+      "Q_ideal": 144.99,
+      "Vm": 19.4557,
+      "Q0_over_Q1": 2.654,
+      "Gamma": 0.6027,
+      "delta_lambda": 28.693
     }
   },
   "unperturbed_a197": {
@@ -340,11 +340,11 @@
       "delta_lambda": 7.6023
     },
     "surrogate_v3": {
-      "Q_ideal": 755.0,
-      "Vm": 24.9246,
-      "Q0_over_Q1": 1.0,
-      "Gamma": 0.7605,
-      "delta_lambda": 4.229
+      "Q_ideal": 755.74,
+      "Vm": 25.5219,
+      "Q0_over_Q1": 1.231,
+      "Gamma": 0.8111,
+      "delta_lambda": 17.073
     }
   },
   "env_var_steep_p260": {
@@ -398,11 +398,11 @@
       "delta_lambda": 8.4749
     },
     "surrogate_v3": {
-      "Q_ideal": 570.98,
-      "Vm": 17.3463,
-      "Q0_over_Q1": 5.204,
-      "Gamma": 0.7617,
-      "delta_lambda": 16.59
+      "Q_ideal": 406.47,
+      "Vm": 23.2514,
+      "Q0_over_Q1": 3.195,
+      "Gamma": 0.7242,
+      "delta_lambda": 25.821
     }
   },
   "env_var_soft_p195": {
@@ -456,11 +456,11 @@
       "delta_lambda": 8.5447
     },
     "surrogate_v3": {
-      "Q_ideal": 958.46,
-      "Vm": 19.1398,
-      "Q0_over_Q1": 12.78,
-      "Gamma": 0.7611,
-      "delta_lambda": 15.086
+      "Q_ideal": 681.02,
+      "Vm": 26.6712,
+      "Q0_over_Q1": 30.955,
+      "Gamma": 0.7883,
+      "delta_lambda": 19.886
     }
   },
   "cand_v2_perturbed_3nm": {
@@ -514,11 +514,127 @@
       "delta_lambda": 8.6665
     },
     "surrogate_v3": {
-      "Q_ideal": 146.19,
-      "Vm": 16.3509,
-      "Q0_over_Q1": 1.949,
-      "Gamma": 0.7616,
-      "delta_lambda": 17.264
+      "Q_ideal": 303.66,
+      "Vm": 21.5527,
+      "Q0_over_Q1": 1.163,
+      "Gamma": 0.782,
+      "delta_lambda": 30.508
+    }
+  },
+  "eat2_champion_iter13": {
+    "eat_eval_official": {
+      "Q_ideal": 660.6,
+      "Vm": 1.8089,
+      "Q0_over_Q1": 1.3,
+      "Gamma": 0.9132,
+      "delta_lambda": 6.992
+    },
+    "evaluator_e1_fdfd": {
+      "Q_ideal": 1268970.5074505238,
+      "Vm": 8.406800172544465,
+      "Q0_over_Q1": 2.3317299366091016,
+      "Gamma": 0.9550148628728881,
+      "delta_lambda": 124.0389098493642
+    },
+    "evaluator_e2_coupled_mode": {
+      "Q_ideal": 13643302.511769228,
+      "Vm": 10.869944352729098,
+      "Q0_over_Q1": 1.1523690243383753,
+      "Gamma": 0.9298309149659089,
+      "delta_lambda": 0.047039834407428316
+    },
+    "evaluator_e3_perturbation": {
+      "Q_ideal": 3126.6,
+      "Vm": 14.8042,
+      "Q0_over_Q1": 6.392,
+      "Gamma": 0.8396,
+      "delta_lambda": 4.3694
+    },
+    "evaluator_e4_gauss_bragg": {
+      "Q_ideal": 333.41,
+      "Vm": 3.137677,
+      "Q0_over_Q1": 1.6142,
+      "Gamma": 0.852427,
+      "delta_lambda": 2.498
+    },
+    "evaluator_e5_multiscattering": {
+      "Q_ideal": 120183.13,
+      "Vm": 0.6422,
+      "Q0_over_Q1": 8.9613,
+      "Gamma": 0.9242,
+      "delta_lambda": 10.5007
+    },
+    "evaluator_e6_regression": {
+      "Q_ideal": 58923.7,
+      "Vm": 3.9194,
+      "Q0_over_Q1": 5.2247,
+      "Gamma": 0.9045,
+      "delta_lambda": 8.8774
+    },
+    "surrogate_v3": {
+      "Q_ideal": 109.03,
+      "Vm": 3.2599,
+      "Q0_over_Q1": 1.0,
+      "Gamma": 0.7898,
+      "delta_lambda": 35.0
+    }
+  },
+  "eat2_compact_vm_taper": {
+    "eat_eval_official": {
+      "Q_ideal": 1392.5,
+      "Vm": 3.1563,
+      "Q0_over_Q1": 2.553,
+      "Gamma": 0.9099,
+      "delta_lambda": 4.849
+    },
+    "evaluator_e1_fdfd": {
+      "Q_ideal": 630373.2707906553,
+      "Vm": 11.82144779664337,
+      "Q0_over_Q1": 0.8292619412547384,
+      "Gamma": 0.9424238040874676,
+      "delta_lambda": 40.73849146170611
+    },
+    "evaluator_e2_coupled_mode": {
+      "Q_ideal": 16271188.314690195,
+      "Vm": 23.996697080192202,
+      "Q0_over_Q1": 0.8366396915961896,
+      "Gamma": 0.9283327820748499,
+      "delta_lambda": 0.026161843473573754
+    },
+    "evaluator_e3_perturbation": {
+      "Q_ideal": 3872.68,
+      "Vm": 5.5793,
+      "Q0_over_Q1": 6.949,
+      "Gamma": 0.8401,
+      "delta_lambda": 3.9439
+    },
+    "evaluator_e4_gauss_bragg": {
+      "Q_ideal": 482.57,
+      "Vm": 3.271696,
+      "Q0_over_Q1": 1.618,
+      "Gamma": 0.839821,
+      "delta_lambda": 2.3892
+    },
+    "evaluator_e5_multiscattering": {
+      "Q_ideal": 79646.04,
+      "Vm": 1.1074,
+      "Q0_over_Q1": 4.8703,
+      "Gamma": 0.9196,
+      "delta_lambda": 6.9509
+    },
+    "evaluator_e6_regression": {
+      "Q_ideal": 166899.67,
+      "Vm": 1.6745,
+      "Q0_over_Q1": 3.3046,
+      "Gamma": 0.9047,
+      "delta_lambda": 8.6592
+    },
+    "surrogate_v3": {
+      "Q_ideal": 367.7,
+      "Vm": 4.7351,
+      "Q0_over_Q1": 3.875,
+      "Gamma": 0.7599,
+      "delta_lambda": 16.157
     }
   }
 }

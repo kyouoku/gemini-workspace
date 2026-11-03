@@ -2,10 +2,10 @@
 """EAT サロゲート接地用 FDTD/MPB 実測ドライバ (`run.py`).
 
 機能:
-1. `designs_pool.py` の検証設計群 (8〜10件) を Meep 3D ジオメトリへ変換。
-2. MPB により単位胞のバンド端周波数を同定し、FDTD 励振帯域を設定。
-3. 3D FDTD + Harminv (減衰全区間を観測) で基本モード波長 lambda_0, Q_ideal、および第2モードとの比 Q0/Q1, delta_lambda を取得。
-4. 同定された基本モード周波数 f0 における単一周波数 DFT 電界エネルギー密度積分（フォールバック時は瞬間場）からモード体積 Vm [(lambda_0/n_GaN)^3] と閉じ込め係数 Gamma_GaN を算出。
+1. `designs_pool.py` の検証設計群 (11件) を Meep 3D ジオメトリへ変換。
+2. 案A (Plan A) 標準仕様: 全設計でターゲット波長 lambda_0 = 440.0 nm (FREQ0_MEEP = 2.2727 um^-1) の固定中心周波数で一貫励振（`--use-mpb` 指定時のみ MPB バンド端事前同定を使用）。
+3. 3D FDTD + Harminv (減衰全区間を観測、正のQ値・最小振幅フィルタ・統一周波数窓 [1.80, 2.75] um^-1) で基本モード波長 lambda_0, Q_ideal、および第2モードとの比 Q0/Q1, delta_lambda を取得。
+4. 同定された基本モード周波数 f0 における単一周波数 DFT 電界エネルギー密度積分（低Q減衰時は f0 狭帯域再励振を自動適用、クラッド比も同一周波数 DFT から算出）からモード体積 Vm [(lambda_0/n_GaN)^3] と閉じ込め係数 Gamma_GaN を算出。
 5. 大型 .h5 ファイルは縮約量算出直後に自動削除し、`results/summary.csv` と `validation_pool.csv` を出力。
 6. `--convergence` でアンカー設計1件の解像度収束確認 (32, 48, 64 px/um) を実行。
 7. `--robust` 指定時のみ Q_robust を実測（sigma=3.0 nm・最大3 seed に厳格限定）。
@@ -40,8 +40,12 @@ XY_PAD_UM = 0.55                  # [um] 最外孔端から PML 内縁までの 
 Z_PAD_UM = 0.70                   # [um] スラブ表面から PML 内縁までの Z 余白
 DECAY_TIME_MEEP = 200.0           # [um/c] パルス終了後の Harminv 全区間減衰観測時間
 DFT_ACCUM_TIME_MEEP = 40.0        # [um/c] Harminv 同定周波数 f0 での単一モード DFT 電界積分時間
-MIN_HARMINV_Q = 25.0              # [-] 有効共振モードとみなす最小 Q 値
+MIN_HARMINV_Q = 25.0              # [-] 有効共振モードとみなす最小 Q 値（正の減衰モード Q > 0）
 MAX_HARMINV_ERR = 5.0e-2          # [-] Harminv 複素周波数推定誤差の許容上限
+MIN_HARMINV_FREQ = 1.80           # [1/um] 有効モード周波数下限（MPB・Harminv・DFT で完全統一; ~555.6 nm）
+MAX_HARMINV_FREQ = 2.75           # [1/um] 有効モード周波数上限（MPB・Harminv・DFT で完全統一; ~363.6 nm）
+MIN_HARMINV_AMP_RATIO = 0.015     # [-] プローブ内最大振幅に対する有効モードの最小相対振幅比
+LOW_Q_REEXCITE_THRESH = 450.0     # [-] 減衰後に DFT 再励振を行う Q_ideal 閾値（200 Meep 時間での散逸補償）
 FREQ_CLUSTER_TOL = 1.5e-3         # [1/um] 複数プローブ間で同一モードと統合する周波数差
 DEFAULT_SINGLE_MODE_Q_RATIO = 25.0  # [-] 第2モードが検出限界以下の場合の Q0/Q1 上限代表値
 DEFAULT_SINGLE_MODE_DLAMBDA_NM = 18.0  # [nm] 第2モード未検出時の波長間隔代表値
@@ -93,7 +97,7 @@ def cleanup_h5_files(directory: Path) -> None:
 
 
 def identify_band_edge_mpb(a_nm: float, r0_nm: float, t_nm: float) -> float:
-    """MPB を用いて三角格子スラブの K/M 点付近の TE モード周波数を同定する."""
+    """MPB を用いて三角格子スラブの K 点付近の TE モード周波数を同定する (`--use-mpb` 指定時のみ使用)."""
     try:
         from meep import mpb
 
@@ -124,11 +128,19 @@ def identify_band_edge_mpb(a_nm: float, r0_nm: float, t_nm: float) -> float:
         ms.run_zeven()
         freqs_norm = list(ms.all_freqs[0])
         if len(freqs_norm) >= 2:
-            # 誘電体バンド端とエアバンド端の中央付近を共振探索中心に設定
             f_mid_norm = 0.5 * (float(freqs_norm[0]) + float(freqs_norm[1]))
             fcen_meep = f_mid_norm / a_um
-            if 1.80 <= fcen_meep <= 2.75:
+            if MIN_HARMINV_FREQ <= fcen_meep <= MAX_HARMINV_FREQ:
+                log_master(
+                    f"[MPB-OK] a={a_nm:.1f}nm -> f_mid_norm={f_mid_norm:.4f}, "
+                    f"fcen={fcen_meep:.4f} um^-1 (lambda={UM_SCALE / fcen_meep:.1f}nm)"
+                )
                 return fcen_meep
+            log_master(
+                f"[MPB-WARN] MPB K-point fcen={fcen_meep:.4f} um^-1 (lambda={UM_SCALE / fcen_meep:.1f}nm) "
+                f"outside [{MIN_HARMINV_FREQ:.2f}, {MAX_HARMINV_FREQ:.2f}]; "
+                f"falling back to target FREQ0_MEEP={FREQ0_MEEP:.4f} um^-1 ({LAMBDA0_NM:.1f}nm)"
+            )
     except Exception as exc:
         log_master(f"[MPB-INFO] Fallback to target f0={FREQ0_MEEP:.4f} (reason: {exc})")
     return FREQ0_MEEP
@@ -177,17 +189,48 @@ def extract_primary_and_secondary_modes(
     harminv_probes: list[mp.Harminv],
     fcen: float,
 ) -> tuple[float, float, float, float]:
-    """複数 Harminv プローブ結果から (lambda0_nm, Q_ideal, Q0/Q1, delta_lambda_nm) を算出する."""
-    candidates: list[tuple[float, float]] = []
+    """複数 Harminv プローブ結果から (lambda0_nm, Q_ideal, Q0/Q1, delta_lambda_nm) を算出する.
+
+    改修点:
+    - 物理的な減衰モード (raw_q >= MIN_HARMINV_Q > 0) を優先採用し、非物理な増大解 (Q < 0) の混入を防止。
+    - 微小な数値ノイズピークを除外するためプローブ内最大振幅に対する相対振幅比 `MIN_HARMINV_AMP_RATIO` を適用。
+    - 周波数許容窓を `[MIN_HARMINV_FREQ, MAX_HARMINV_FREQ]` ([1.80, 2.75] um^-1) に統一し、デッドゾーンを解消。
+    """
+    candidates_pos: list[tuple[float, float]] = []
+    candidates_abs_fallback: list[tuple[float, float]] = []
+
     for probe in harminv_probes:
-        for m in probe.modes:
-            freq = float(getattr(m, "freq", 0.0).real if hasattr(getattr(m, "freq", 0.0), "real") else getattr(m, "freq", 0.0))
-            q_val = float(abs(getattr(m, "Q", 0.0)))
+        modes = list(getattr(probe, "modes", []))
+        if not modes:
+            continue
+        amps = [abs(getattr(m, "amp", 1.0)) for m in modes]
+        max_amp = max(amps) if amps else 1.0
+        amp_thresh = MIN_HARMINV_AMP_RATIO * max_amp
+
+        for m, amp_val in zip(modes, amps):
+            freq_attr = getattr(m, "freq", 0.0)
+            freq = float(freq_attr.real if hasattr(freq_attr, "real") else freq_attr)
+            raw_q = float(getattr(m, "Q", 0.0))
             err = float(abs(getattr(m, "err", getattr(m, "error", 0.0))))
-            if q_val >= MIN_HARMINV_Q and err <= MAX_HARMINV_ERR and 1.85 <= freq <= 2.70:
-                candidates.append((freq, q_val))
+            if not (MIN_HARMINV_FREQ <= freq <= MAX_HARMINV_FREQ and err <= MAX_HARMINV_ERR):
+                continue
+            if amp_val < amp_thresh:
+                continue
+            if raw_q >= MIN_HARMINV_Q:
+                candidates_pos.append((freq, raw_q))
+            elif abs(raw_q) >= MIN_HARMINV_Q:
+                candidates_abs_fallback.append((freq, abs(raw_q)))
+
+    candidates = candidates_pos
+    if not candidates and candidates_abs_fallback:
+        log_master("[HARMINV-WARN] No positive-Q modes above threshold; using |Q| fallback candidates.")
+        candidates = candidates_abs_fallback
 
     if not candidates:
+        log_master(
+            f"[HARMINV-WARN] No valid modes in [{MIN_HARMINV_FREQ:.2f}, {MAX_HARMINV_FREQ:.2f}] um^-1; "
+            f"returning floor Q={MIN_HARMINV_Q:.1f} at lambda0={LAMBDA0_NM:.1f}nm."
+        )
         return LAMBDA0_NM, MIN_HARMINV_Q, 1.0, DEFAULT_SINGLE_MODE_DLAMBDA_NM
 
     # 周波数が近接する同一モードをクラスタリングし最大 Q を採用
@@ -211,9 +254,17 @@ def extract_primary_and_secondary_modes(
         lambda1_nm = UM_SCALE / f1
         q0_over_q1 = q0 / max(q1, 1.0)
         delta_lambda_nm = abs(lambda0_nm - lambda1_nm)
+        log_master(
+            f"  [HARMINV-MODES] Mode0: f0={f0:.5f} ({lambda0_nm:.2f}nm, Q0={q0:.1f}) | "
+            f"Mode1: f1={f1:.5f} ({lambda1_nm:.2f}nm, Q1={q1:.1f}) -> Q0/Q1={q0_over_q1:.2f}, dLambda={delta_lambda_nm:.2f}nm"
+        )
     else:
         q0_over_q1 = DEFAULT_SINGLE_MODE_Q_RATIO
         delta_lambda_nm = DEFAULT_SINGLE_MODE_DLAMBDA_NM
+        log_master(
+            f"  [HARMINV-MODES] Mode0: f0={f0:.5f} ({lambda0_nm:.2f}nm, Q0={q0:.1f}) | "
+            f"Mode1: none detected -> single-mode fallback Q0/Q1={q0_over_q1:.1f}, dLambda={delta_lambda_nm:.1f}nm"
+        )
 
     return lambda0_nm, q0, q0_over_q1, delta_lambda_nm
 
@@ -223,12 +274,17 @@ def compute_vm_and_gamma(
     t_um: float,
     cell_size: mp.Vector3,
     f0_meep: float | None = None,
+    q_ideal: float | None = None,
+    pt_core: mp.Vector3 | None = None,
 ) -> tuple[float, float]:
     """電界エネルギー密度分布から Vm [(lambda0/n_GaN)^3] と Gamma_GaN を積分計算する.
 
-    `f0_meep` が与えられた場合、Harminv で同定された基本モード周波数 `f0_meep` の単一周波数 DFT 場を
-    `DFT_ACCUM_TIME_MEEP` だけ蓄積して固有モード純粋なエネルギー密度 `0.5 * eps * |E_dft(f0)|^2` を計算する
-    （最終時刻の多モード干渉スナップショットによる Vm 過大評価を防止）。
+    改修点:
+    1. 低Qモード (Q_ideal < LOW_Q_REEXCITE_THRESH) または減衰後のスラブ内残存エネルギーが枯渇している場合、
+       同定された基本モード周波数 `f0_meep` の狭帯域パルスで短時間再励振してから DFT を蓄積し、
+       200 Meep 時間減衰後の数値ノイズ支配を防止する。
+    2. スラブ領域 (`slab_vol`) と全物理領域 (`phys_vol`) の双方で `f0_meep` の単一周波数 DFT 電界を積分し、
+       クラッドエネルギー比 `clad_ratio` も同一周波数 `f0_meep` の DFT 場から一貫算出する。
     """
     phys_vol = mp.Volume(
         center=mp.Vector3(0.0, 0.0, 0.0),
@@ -252,13 +308,61 @@ def compute_vm_and_gamma(
     ex_arr = None
     ey_arr = None
     ez_arr = None
-    if f0_meep is not None and 1.80 <= f0_meep <= 2.75:
+    clad_ratio_dft: float | None = None
+
+    if f0_meep is not None and MIN_HARMINV_FREQ <= f0_meep <= MAX_HARMINV_FREQ:
         try:
+            slab_e_now = float(sim.electric_energy_in_box(box=slab_vol))
+            need_reexcite = (q_ideal is not None and q_ideal < LOW_Q_REEXCITE_THRESH) or (slab_e_now < 1e-10)
+            if need_reexcite and pt_core is not None:
+                df_re = max(0.04 * f0_meep, f0_meep / max(q_ideal or 50.0, MIN_HARMINV_Q))
+                log_master(
+                    f"  [DFT-REEXCITE] Low residual field (Q0={q_ideal or 0.0:.1f}, E_slab={slab_e_now:.2e}); "
+                    f"re-exciting narrowband source at f0={f0_meep:.4f} (df={df_re:.4f})"
+                )
+                sim.change_sources(
+                    [
+                        mp.Source(
+                            mp.GaussianSource(frequency=f0_meep, fwidth=df_re, start_time=sim.meep_time()),
+                            component=mp.Hz,
+                            center=pt_core,
+                            amplitude=1.0,
+                        )
+                    ]
+                )
+
             dft_slab = sim.add_dft_fields([mp.Ex, mp.Ey, mp.Ez], f0_meep, 0.0, 1, where=slab_vol)
+            dft_phys = sim.add_dft_fields([mp.Ex, mp.Ey, mp.Ez], f0_meep, 0.0, 1, where=phys_vol)
             sim.run(until=DFT_ACCUM_TIME_MEEP)
+
             ex_arr = np.asarray(sim.get_dft_array(dft_slab, mp.Ex, 0))
             ey_arr = np.asarray(sim.get_dft_array(dft_slab, mp.Ey, 0))
             ez_arr = np.asarray(sim.get_dft_array(dft_slab, mp.Ez, 0))
+
+            # 全物理領域の単一周波数 DFT から上下空気クラッドを含むエネルギー比 clad_ratio を一貫算出
+            eps_phys = np.asarray(sim.get_array(vol=phys_vol, component=mp.Dielectric))
+            ex_p = np.asarray(sim.get_dft_array(dft_phys, mp.Ex, 0))
+            ey_p = np.asarray(sim.get_dft_array(dft_phys, mp.Ey, 0))
+            ez_p = np.asarray(sim.get_dft_array(dft_phys, mp.Ez, 0))
+            if eps_phys.shape == ex_p.shape and eps_arr.shape == ex_arr.shape:
+                u_slab_raw = float(
+                    np.sum(0.5 * eps_arr * (np.abs(ex_arr) ** 2 + np.abs(ey_arr) ** 2 + np.abs(ez_arr) ** 2))
+                )
+                u_phys_raw = float(
+                    np.sum(0.5 * eps_phys * (np.abs(ex_p) ** 2 + np.abs(ey_p) ** 2 + np.abs(ez_p) ** 2))
+                )
+                dv_slab = (
+                    (slab_vol.size.x / max(eps_arr.shape[0], 1))
+                    * (slab_vol.size.y / max(eps_arr.shape[1], 1))
+                    * (slab_vol.size.z / max(eps_arr.shape[2], 1))
+                )
+                dv_phys = (
+                    (phys_vol.size.x / max(eps_phys.shape[0], 1))
+                    * (phys_vol.size.y / max(eps_phys.shape[1], 1))
+                    * (phys_vol.size.z / max(eps_phys.shape[2], 1))
+                )
+                if u_slab_raw * dv_slab > 1e-18:
+                    clad_ratio_dft = (u_phys_raw * dv_phys) / (u_slab_raw * dv_slab)
         except Exception as exc:
             log_master(f"[DFT-INFO] Fallback to instantaneous fields (reason: {exc})")
             ex_arr = None
@@ -268,9 +372,6 @@ def compute_vm_and_gamma(
         ey_arr = np.asarray(sim.get_array(vol=slab_vol, component=mp.Ey))
         ez_arr = np.asarray(sim.get_array(vol=slab_vol, component=mp.Ez))
 
-    total_energy = float(sim.electric_energy_in_box(box=phys_vol))
-    slab_box_energy = float(sim.electric_energy_in_box(box=slab_vol))
-
     e_sq = np.abs(ex_arr) ** 2 + np.abs(ey_arr) ** 2 + np.abs(ez_arr) ** 2
     u_density = 0.5 * eps_arr * e_sq
 
@@ -278,14 +379,18 @@ def compute_vm_and_gamma(
     nx, ny, nz = max(u_density.shape[0], 1), max(u_density.shape[1], 1), max(u_density.shape[2], 1)
     dv_um3 = (slab_vol.size.x / nx) * (slab_vol.size.y / ny) * (slab_vol.size.z / nz)
 
-    # 補間スパイクへの過敏性を抑えるため 99.9 パーセンタイルと最大値の幾何平均または最大値を採用
     max_u = float(np.max(u_density)) if u_density.size > 0 else 0.0
     total_u_slab = float(np.sum(u_density)) * dv_um3
     gan_mask = eps_arr > 0.5 * (N_GAN**2 + N_AIR**2)
     gan_u_slab = float(np.sum(u_density[gan_mask])) * dv_um3
 
-    # 全領域エネルギー（上下空気クラッド分を補正）
-    clad_ratio = total_energy / max(slab_box_energy, 1e-18) if slab_box_energy > 0 else 1.08
+    # 全領域エネルギー（上下空気クラッド分を補正: DFT クラッド比を優先し、未取得時のみ瞬間場ボックス比へフォールバック）
+    if clad_ratio_dft is not None and math.isfinite(clad_ratio_dft):
+        clad_ratio = clad_ratio_dft
+    else:
+        total_energy = float(sim.electric_energy_in_box(box=phys_vol))
+        slab_box_energy = float(sim.electric_energy_in_box(box=slab_vol))
+        clad_ratio = total_energy / max(slab_box_energy, 1e-18) if slab_box_energy > 0 else 1.08
     clad_ratio = min(max(clad_ratio, 1.0), 1.35)
     total_u_all = total_u_slab * clad_ratio
     vm_um3 = total_u_all / max(max_u, 1e-18)
@@ -301,9 +406,13 @@ def compute_vm_and_gamma(
 def run_single_fdtd(
     entry: dict[str, Any],
     resolution: int,
-    use_mpb: bool = True,
+    use_mpb: bool = False,
 ) -> dict[str, Any]:
-    """1件の設計に対して MPB + FDTD を実行し、全物理量辞書を返す."""
+    """1件の設計に対して FDTD を実行し、全物理量辞書を返す.
+
+    案A (Plan A): デフォルトは `use_mpb=False` とし、全設計でターゲット周波数 `FREQ0_MEEP = 2.2727 um^-1`
+    (lambda0 = 440.0 nm) を中心に一貫励振する。
+    """
     t_start = time.time()
     design_id = str(entry["design_id"])
     cavity = entry["cavity"]
@@ -354,11 +463,11 @@ def run_single_fdtd(
     total_sim_time = src_cutoff + DECAY_TIME_MEEP
 
     log_master(
-        f"[FDTD-START] design={design_id} | res={resolution} px/um | fcen={fcen:.4f} | total_t={total_sim_time:.1f}"
+        f"[FDTD-START] design={design_id} | res={resolution} px/um | fcen={fcen:.4f} "
+        f"(use_mpb={use_mpb}) | total_t={total_sim_time:.1f}"
     )
 
     # パルス終了後に Harminv を減衰全区間 (DECAY_TIME_MEEP) にわたって連続記録する
-    # （以前の chunk_dt ループで dec_idx==1 のみ Harminv を渡していたため 1/10 区間しか観測していなかったバグを修正）
     sim.run(
         mp.after_sources(h_core),
         mp.after_sources(h_ring),
@@ -370,7 +479,9 @@ def run_single_fdtd(
         [h_core, h_ring], fcen
     )
     f0_meep = UM_SCALE / lambda0_nm if lambda0_nm > 0 else fcen
-    vm_fdtd, gamma_fdtd = compute_vm_and_gamma(sim, t_um, cell_size, f0_meep=f0_meep)
+    vm_fdtd, gamma_fdtd = compute_vm_and_gamma(
+        sim, t_um, cell_size, f0_meep=f0_meep, q_ideal=q_ideal, pt_core=pt_core
+    )
     runtime_min = (time.time() - t_start) / 60.0
 
     log_master(
@@ -423,8 +534,18 @@ def main() -> None:
         help="Optional: measure Q_robust on anchor/target design (strictly limited to sigma=3nm, max 3 seeds)",
     )
     parser.add_argument("--robust-seeds", type=int, default=MAX_ROBUST_SEEDS, help="Number of seeds for --robust (<=3)")
-    parser.add_argument("--skip-mpb", action="store_true", help="Skip MPB band-edge pre-identification")
+    parser.add_argument(
+        "--use-mpb",
+        action="store_true",
+        help="Optional: use MPB K-point band-edge pre-identification instead of fixed target FREQ0_MEEP=2.2727 um^-1",
+    )
+    parser.add_argument(
+        "--skip-mpb",
+        action="store_true",
+        help="Backwards-compatible flag: keep fixed target frequency FREQ0_MEEP=2.2727 um^-1 (default under Plan A)",
+    )
     args = parser.parse_args()
+    use_mpb = bool(args.use_mpb and not args.skip_mpb)
 
     pool_entries = get_validation_designs()
 
@@ -432,7 +553,7 @@ def main() -> None:
         anchor = next((e for e in pool_entries if e["design_id"] == ANCHOR_DESIGN_ID), pool_entries[0])
         conv_rows: list[dict[str, Any]] = []
         for res in CONVERGENCE_RESOLUTIONS:
-            res_dict = run_single_fdtd(anchor, resolution=res, use_mpb=not args.skip_mpb)
+            res_dict = run_single_fdtd(anchor, resolution=res, use_mpb=use_mpb)
             res_dict["notes"] = f"convergence_study_res{res}"
             conv_rows.append(res_dict)
         write_csv_master(SUMMARY_CSV_PATH, POOL_COLUMNS, conv_rows, append=False)
@@ -446,7 +567,7 @@ def main() -> None:
 
     results: list[dict[str, Any]] = []
     for entry in pool_entries:
-        row = run_single_fdtd(entry, resolution=args.resolution, use_mpb=not args.skip_mpb)
+        row = run_single_fdtd(entry, resolution=args.resolution, use_mpb=use_mpb)
         if args.robust:
             # Q_robust の実測は任意機能とし、行う場合は sigma=3 nm・最大 3 seed に厳格限定する
             n_seeds = min(max(args.robust_seeds, 1), MAX_ROBUST_SEEDS)
