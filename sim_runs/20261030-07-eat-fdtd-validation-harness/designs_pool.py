@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """EAT サロゲート接地用 FDTD 検証設計プール定義 (`designs_pool.py`).
 
-最適化の最前線付近から選んだ候補 12 件（うち holdout 5 件）を生成する:
-1. cand_v2_best         : 現行最良設計 (eat/candidate/cavity_design.py) [holdout=False]
-2. iter1_gaussian_v1    : 過去イテレーション1 復元設計 (eat/log/iter_1) [holdout=False]
-3. iter2_compact_v2     : 過去イテレーション2 前段設計 (eat/log/iter_2) [holdout=True]
-4. iter2_wide_barrier   : 過去イテレーション2 広帯域バリア設計 (eat/log/iter_2) [holdout=False]
-5. unperturbed_a172     : 無摂動三角格子 (a=172 nm) [holdout=False]
-6. unperturbed_a197     : 無摂動三角格子 (a=197 nm) [holdout=False]
-7. env_var_steep_p260   : 最良設計の包絡線変種1 (p=2.60, sigma_d=680 nm) [holdout=False]
-8. env_var_soft_p195    : 最良設計の包絡線変種2 (p=1.95, sigma_d=620 nm) [holdout=True]
-9. cand_v2_perturbed_3nm: 最良設計への sigma=3.0 nm 外乱代表1件 [holdout=True]
-10. eat2_champion_iter13 : Epoch 2 現行 champion (Iteration 13) の FDTD チェックポイント [holdout=False]
-11. eat2_compact_vm_taper: compact cubic taper (Vm 局在候補) の FDTD チェックポイント [holdout=True]
-12. eat3_iter15_halo    : Epoch 3 iter15 champion (halo 族) の FDTD チェックポイント [holdout=True]
+5 族 15 件の候補（うち holdout 7 件）を生成する:
+1.  cand_v2_best         : 現行最良設計 (super_gaussian_chirp) [holdout=False]
+2.  iter1_gaussian_v1    : 過去イテレーション1 復元設計 (eat/log/iter_1) [holdout=False]
+3.  iter2_compact_v2     : 過去イテレーション2 前段設計 (eat/log/iter_2) [holdout=True]
+4.  iter2_wide_barrier   : 過去イテレーション2 広帯域バリア設計 (eat/log/iter_2) [holdout=False]
+5.  unperturbed_a172     : 無摂動三角格子 (a=172 nm, r0=36 nm) [holdout=False]
+6.  unperturbed_a197     : 無摂動三角格子 (a=197 nm, r0=38.7 nm) [holdout=False]
+7.  env_var_steep_p260   : 最良設計の包絡線変種1 (p=2.60, sigma_d=680 nm) [holdout=False]
+8.  env_var_soft_p195    : 最良設計の包絡線変種2 (p=1.95, sigma_d=620 nm) [holdout=True]
+9.  cand_v2_perturbed_3nm: 最良設計への sigma=3.0 nm 外乱代表1件 [holdout=True]
+10. eat2_champion_iter13 : Epoch 2 champion (Iteration 13) 固定チェックポイント [holdout=False]
+11. eat2_compact_vm_taper: compact cubic taper (Vm 局在候補) チェックポイント [holdout=True]
+12. eat3_iter15_halo     : Epoch 3 iter15 champion (halo 族) チェックポイント [holdout=True]
+13. unperturbed_a172_r48 : 第1フォトニックバンドギャップ参照用 無摂動格子 (a=172 nm, r0=48 nm) [holdout=False]
+14. h1_defect_a172_r48   : 第1フォトニックバンドギャップ H1 点欠陥共振器 (a=172 nm, r0=48 nm) [holdout=True]
+15. l3_defect_a172_r48   : 第1フォトニックバンドギャップ L3 線欠陥共振器 (a=172 nm, r0=48 nm) [holdout=True]
 """
 from __future__ import annotations
 
@@ -25,6 +28,21 @@ from typing import Any
 
 SQRT3_2 = math.sqrt(3.0) / 2.0
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _iter_triangular_lattice(
+    a_nm: float,
+    max_radius_nm: float = 2000.0,
+    n_rings: int = 12,
+):
+    """半径制限内の三角格子点 (m, n, x0, y0, r_center) を順次生成する."""
+    for m in range(-n_rings, n_rings + 1):
+        for n in range(-n_rings, n_rings + 1):
+            x0 = a_nm * (m + 0.5 * n)
+            y0 = a_nm * (SQRT3_2 * n)
+            r_center = math.hypot(x0, y0)
+            if r_center <= max_radius_nm:
+                yield m, n, x0, y0, r_center
 
 
 def build_super_gaussian_cavity(
@@ -40,24 +58,18 @@ def build_super_gaussian_cavity(
 ) -> dict[str, Any]:
     """Super-Gaussian 包絡線変位を持つ均一孔径フォトニック結晶共振器を生成する."""
     holes: list[tuple[float, float]] = []
-    for m in range(-n_rings, n_rings + 1):
-        for n in range(-n_rings, n_rings + 1):
-            x0 = a_nm * (m + 0.5 * n)
-            y0 = a_nm * (SQRT3_2 * n)
-            r_center = math.hypot(x0, y0)
-            if r_center > max_radius_nm:
-                continue
-            if r_center > 1e-4 and A_nm != 0.0:
-                ur = (
-                    A_nm
-                    * (r_center / sigma_d_nm)
-                    * math.exp(-((r_center / sigma_d_nm) ** p_power))
-                )
-                x = x0 + ur * (x0 / r_center)
-                y = y0 + ur * (y0 / r_center)
-            else:
-                x, y = x0, y0
-            holes.append((round(x, 4), round(y, 4)))
+    for _m, _n, x0, y0, r_center in _iter_triangular_lattice(a_nm, max_radius_nm, n_rings):
+        if r_center > 1e-4 and A_nm != 0.0:
+            ur = (
+                A_nm
+                * (r_center / sigma_d_nm)
+                * math.exp(-((r_center / sigma_d_nm) ** p_power))
+            )
+            x = x0 + ur * (x0 / r_center)
+            y = y0 + ur * (y0 / r_center)
+        else:
+            x, y = x0, y0
+        holes.append((round(x, 4), round(y, 4)))
 
     return {
         "name": name,
@@ -70,6 +82,41 @@ def build_super_gaussian_cavity(
             "sigma_d_nm": float(sigma_d_nm),
             "p_power": float(p_power),
         },
+    }
+
+
+def build_point_defect_cavity(
+    name: str,
+    a_nm: float,
+    r0_nm: float,
+    t_nm: float,
+    defect_type: str = "H1",
+    max_radius_nm: float = 2000.0,
+    n_rings: int = 13,
+) -> dict[str, Any]:
+    """三角格子から中心孔群を除去した点/線欠陥共振器 (unperturbed / H1 / L3) を生成する."""
+    kind = defect_type.strip().upper()
+    if kind in ("NONE", "UNPERTURBED"):
+        omit: set[tuple[int, int]] = set()
+    elif kind == "H1":
+        omit = {(0, 0)}
+    elif kind == "L3":
+        omit = {(-1, 0), (0, 0), (1, 0)}
+    else:
+        raise ValueError(f"Unsupported defect_type: {defect_type!r} (expected NONE, H1, or L3)")
+
+    holes = [
+        (round(x0, 4), round(y0, 4))
+        for m, n, x0, y0, _r in _iter_triangular_lattice(a_nm, max_radius_nm, n_rings)
+        if (m, n) not in omit
+    ]
+    return {
+        "name": name,
+        "slab_thickness_nm": float(t_nm),
+        "hole_radius_nm": float(r0_nm),
+        "holes_nm": holes,
+        "lattice_constant_nm": float(a_nm),
+        "defect_type": kind,
     }
 
 
@@ -129,7 +176,7 @@ def _try_load_external_cavity(rel_path: str) -> dict[str, Any] | None:
 
 
 def get_validation_designs() -> list[dict[str, Any]]:
-    """検証設計プール 11 件（うち holdout 4 件）のリストを返す."""
+    """5 族 15 件（うち holdout 7 件）の検証設計プールリストを返す."""
     # 1. 現行最良設計 (eat/candidate/cavity_design.py)
     cand_best = None  # Pinned to exact FDTD-measured v2 anchor (A=200, sd=655, p=2.30)
     if cand_best is None:
@@ -230,12 +277,15 @@ def get_validation_designs() -> list[dict[str, Any]]:
     cand_perturbed = apply_position_perturbation(cand_best, sigma_nm=3.0, seed=301)
 
     # 10. Epoch 2 現行 champion (Iteration 13) [FDTD checkpoint 2026-11-03]
-    #     パラメータ再構成では孔配置を厳密再現できないため、実ファイルを正とする。
-    #     ロード失敗時に近似設計へ黙って差し替えることはせず、明示エラーにする。
-    cand_eat2_champion = _try_load_external_cavity("eat/candidate/cavity_design.py")
+    #     eat/candidate/cavity_design.py は Epoch 進行で上書きされるため、
+    #     git commit 78b0e61 から固定保存した不変チェックポイントを正とする。
+    cand_eat2_champion = _try_load_external_cavity(
+        "eat/candidates/epoch2_iter13_champion/cavity_design_iter13.py"
+    )
     if cand_eat2_champion is None:
         raise RuntimeError(
-            "eat2_champion_iter13: failed to load eat/candidate/cavity_design.py; "
+            "eat2_champion_iter13: failed to load "
+            "eat/candidates/epoch2_iter13_champion/cavity_design_iter13.py; "
             "refusing to substitute an approximation for the FDTD checkpoint."
         )
 
@@ -263,9 +313,36 @@ def get_validation_designs() -> list[dict[str, Any]]:
             "refusing to substitute an approximation for the FDTD checkpoint."
         )
 
+    # 13-15. 第1フォトニックバンドギャップ参照・点/線欠陥族 (a=172 nm, r0=48 nm, t=150 nm)
+    cand_unpert_172_r48 = build_point_defect_cavity(
+        name="unperturbed_lattice_a172_r48",
+        a_nm=172.0,
+        r0_nm=48.0,
+        t_nm=150.0,
+        defect_type="UNPERTURBED",
+        n_rings=13,
+    )
+    cand_h1_defect_172_r48 = build_point_defect_cavity(
+        name="h1_defect_a172_r48",
+        a_nm=172.0,
+        r0_nm=48.0,
+        t_nm=150.0,
+        defect_type="H1",
+        n_rings=13,
+    )
+    cand_l3_defect_172_r48 = build_point_defect_cavity(
+        name="l3_defect_a172_r48",
+        a_nm=172.0,
+        r0_nm=48.0,
+        t_nm=150.0,
+        defect_type="L3",
+        n_rings=13,
+    )
+
     raw_entries = [
         (
             "cand_v2_best",
+            "super_gaussian_chirp",
             "eat/candidate/cavity_design.py",
             197.0,
             False,
@@ -274,6 +351,7 @@ def get_validation_designs() -> list[dict[str, Any]]:
         ),
         (
             "iter1_gaussian_v1",
+            "super_gaussian_chirp",
             "eat/log/iter_1",
             192.0,
             False,
@@ -282,6 +360,7 @@ def get_validation_designs() -> list[dict[str, Any]]:
         ),
         (
             "iter2_compact_v2",
+            "super_gaussian_chirp",
             "eat/log/iter_2",
             197.0,
             True,
@@ -290,6 +369,7 @@ def get_validation_designs() -> list[dict[str, Any]]:
         ),
         (
             "iter2_wide_barrier",
+            "super_gaussian_chirp",
             "eat/log/iter_2",
             195.0,
             False,
@@ -298,6 +378,7 @@ def get_validation_designs() -> list[dict[str, Any]]:
         ),
         (
             "unperturbed_a172",
+            "unperturbed_lattice",
             "baseline_unperturbed_a172",
             172.0,
             False,
@@ -306,6 +387,7 @@ def get_validation_designs() -> list[dict[str, Any]]:
         ),
         (
             "unperturbed_a197",
+            "unperturbed_lattice",
             "baseline_unperturbed_a197",
             197.0,
             False,
@@ -314,6 +396,7 @@ def get_validation_designs() -> list[dict[str, Any]]:
         ),
         (
             "env_var_steep_p260",
+            "super_gaussian_chirp",
             "envelope_variant_p260_sd680",
             197.0,
             False,
@@ -322,6 +405,7 @@ def get_validation_designs() -> list[dict[str, Any]]:
         ),
         (
             "env_var_soft_p195",
+            "super_gaussian_chirp",
             "envelope_variant_p195_sd620",
             197.0,
             True,
@@ -330,6 +414,7 @@ def get_validation_designs() -> list[dict[str, Any]]:
         ),
         (
             "cand_v2_perturbed_3nm",
+            "disordered_chirp",
             "cand_v2_perturbed_sigma3nm_s301",
             197.0,
             True,
@@ -338,35 +423,66 @@ def get_validation_designs() -> list[dict[str, Any]]:
         ),
         (
             "eat2_champion_iter13",
-            "eat/candidate/cavity_design.py",
+            "super_gaussian_chirp",
+            "eat/candidates/epoch2_iter13_champion/cavity_design_iter13.py",
             197.0,
             False,
-            "Epoch2 champion iter13 (confinement_optimized_super_gaussian_v1, A=182, sd=502, p=1.521, N=241, r0=39.2); v3-predicted Q=1980.8, Vm=22.96, Gamma=0.7526; FDTD checkpoint 2026-11-03",
+            "Epoch2 champion iter13 pinned from 78b0e61 (confinement_optimized_super_gaussian_v1, A=182, sd=502, p=1.521, N=241, r0=39.2)",
             cand_eat2_champion,
         ),
         (
             "eat2_compact_vm_taper",
+            "cubic_halo_taper",
             "eat/candidates/FDTD_Grounded_Ansatz_Architect/best_ansatz.py",
             193.8,
             True,
-            "Compact cubic taper (gentle_adiabatic_cubic_taper_v1, A_cubic=220, R_c=1100, ellipticity=1.12, N=559, r0=39.28, t=150.5); v3-predicted Q=111.7, Vm=3.617, Gamma=0.6865; FDTD checkpoint 2026-11-03 [holdout]",
+            "Compact cubic taper (gentle_adiabatic_cubic_taper_v1, A_cubic=220, R_c=1100, ellipticity=1.12, N=559, r0=39.28, t=150.5) [holdout]",
             cand_eat2_compact,
         ),
         (
             "eat3_iter15_halo",
+            "cubic_halo_taper",
             "eat/candidates/epoch3_iter15_halo/cavity_design_iter15.py",
             193.65,
             True,
-            "Epoch3 iter15 champion (multiscale_transition_apodized_halo_v1, A_core=254, R1=1050, A_halo=15, R2=1350, ellipticity=1.12, N=559, r0=39.28, t=150.5); v3.1-predicted Q=469.49, Vm=4.9983, Q0/Q1=6.24, Gamma=0.7633, delta_lambda=15.30; FDTD checkpoint 2026-11-03 [holdout]",
+            "Epoch3 iter15 champion (multiscale_transition_apodized_halo_v1, A_core=254, R1=1050, A_halo=15, R2=1350, ellipticity=1.12, N=559, r0=39.28, t=150.5) [holdout]",
             cand_eat3_iter15,
+        ),
+        (
+            "unperturbed_a172_r48",
+            "unperturbed_lattice",
+            "baseline_unperturbed_a172_r48",
+            172.0,
+            False,
+            "Unperturbed high-fill triangular lattice reference for 1st-bandgap defect cavities (a=172nm, r0=48nm)",
+            cand_unpert_172_r48,
+        ),
+        (
+            "h1_defect_a172_r48",
+            "point_defect",
+            "point_defect_h1_a172_r48",
+            172.0,
+            True,
+            "1st-bandgap H1 single-missing-hole point defect cavity (a=172nm, r0=48nm) [holdout]",
+            cand_h1_defect_172_r48,
+        ),
+        (
+            "l3_defect_a172_r48",
+            "point_defect",
+            "point_defect_l3_a172_r48",
+            172.0,
+            True,
+            "1st-bandgap L3 three-missing-hole linear defect cavity (a=172nm, r0=48nm) [holdout]",
+            cand_l3_defect_172_r48,
         ),
     ]
 
     pool: list[dict[str, Any]] = []
-    for design_id, source, a_nm, holdout, notes, cav in raw_entries:
+    for design_id, family, source, a_nm, holdout, notes, cav in raw_entries:
         pool.append(
             {
                 "design_id": design_id,
+                "family": family,
                 "source": source,
                 "a_nm": float(a_nm),
                 "r0_nm": float(cav["hole_radius_nm"]),
@@ -382,9 +498,10 @@ def get_validation_designs() -> list[dict[str, Any]]:
 
 if __name__ == "__main__":
     designs = get_validation_designs()
-    print(f"Loaded {len(designs)} validation designs:")
+    families = sorted({d["family"] for d in designs})
+    print(f"Loaded {len(designs)} validation designs across {len(families)} families:")
     for d in designs:
         print(
-            f"  - {d['design_id']:22s} | a={d['a_nm']:5.1f}nm | r0={d['r0_nm']:5.2f}nm "
+            f"  - {d['design_id']:22s} | fam={d['family']:20s} | a={d['a_nm']:6.2f}nm | r0={d['r0_nm']:5.2f}nm "
             f"| n_holes={d['n_holes']:3d} | holdout={str(d['holdout']):5s} | {d['source']}"
         )
