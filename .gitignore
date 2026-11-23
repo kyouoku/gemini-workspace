@@ -55,9 +55,10 @@ Desktop.ini
 .work/
 eat/log/.supervisor_*
 eat/PAUSE
-# EAT candidate scratch (keep only best_*.py and REPORT.md)
+# EAT candidate scratch (keep only best_*.py, REPORT.md, and pinned cavity_design_*.py checkpoints)
 eat/candidates/*/*
 !eat/candidates/*/best_*.py
 !eat/candidates/*/REPORT.md
+!eat/candidates/*/cavity_design_*.py
 
 
