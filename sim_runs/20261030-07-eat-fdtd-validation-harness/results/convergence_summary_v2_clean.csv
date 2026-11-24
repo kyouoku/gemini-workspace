@@ -1,0 +1,3 @@
+design_id,family,source,a_nm,r0_nm,t_nm,n_holes,holdout,lambda0_fdtd_nm,Q_ideal_fdtd,Vm_fdtd,Q0_over_Q1_fdtd,Gamma_fdtd,clad_ratio_fdtd,delta_lambda_fdtd,Q_robust_fdtd,mode_status,fdtd_resolution,fdtd_runtime_min,harness_version,notes
+cand_v2_best,super_gaussian_chirp,eat/candidate/cavity_design.py,197.0,38.7,150.0,379,False,413.965,106.01,63.7124,1.008,0.6172,1.4478,6.671,,ok,48,41.215,v2.0_clean,"convergence_study_res48 | Current best super-Gaussian chirp v2 (A=200, sd=655, p=2.30)"
+cand_v2_best,super_gaussian_chirp,eat/candidate/cavity_design.py,197.0,38.7,150.0,379,False,427.326,380.85,55.2321,1.113,0.6472,1.3623,5.58,,ok,64,123.051,v2.0_clean,"convergence_study_res64 | Current best super-Gaussian chirp v2 (A=200, sd=655, p=2.30)"
