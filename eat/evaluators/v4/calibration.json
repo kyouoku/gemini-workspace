@@ -1,0 +1,22 @@
+{
+  "version": "v4.0_clean20261124",
+  "ng_calibrated": 201,
+  "parameter_count": 6,
+  "params": {
+    "c_eps_eff": 0.99501,
+    "c_rad": 1.13515,
+    "c_lat": 0.75,
+    "c_vm": 1.22036,
+    "c_clad": 1.56909,
+    "c_scat": 1.0
+  },
+  "trust_region": {
+    "f_air_min": 0.1394,
+    "f_air_max": 0.2825,
+    "lambda0_min_nm": 406.94,
+    "lambda0_max_nm": 472.42,
+    "vm_log_min": 0.0105,
+    "vm_log_max": 2.0852
+  },
+  "source_csv": "sim_runs/20261030-07-eat-fdtd-validation-harness/validation_pool_v2_clean.csv"
+}

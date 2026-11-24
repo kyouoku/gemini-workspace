@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Official Evaluator for GaN 440nm Uniform-Hole Micro-Oscillator (`gemini-workspace/eat/eval.py`) — Version 3.0 (Sparse 2D FFT & FDTD Grounded).
+"""Official Evaluator for GaN 440nm Uniform-Hole Micro-Oscillator (`gemini-workspace/eat/eval.py`) — Version 4.0.
 
-Supports evaluation backends via `$EAT_EVAL_BACKEND` (`v3` [default] | `ensemble` | `surrogate` | `wsl_pmp`):
-  1. `v3` (default formal backend):
-     Vectorized 2D Sparse Band-Edge Envelope + Full 2D FFT Light-Cone + Boundary Perturbation Surrogate (<0.5s, high FDTD rank correlation).
-  2. `ensemble`:
-     Legacy EAT surrogate evaluator suite (E1~E6) calibrated against 3D FDTD ground-truth data (~60s).
-  3. `surrogate`:
-     Legacy v2 local surrogate (pure Python stdlib, analytical Fourier on 2D envelope moments).
-  4. `wsl_pmp`: Invokes full Meep/MPB evaluation inside the `pmp` Conda environment (for HP Z840 runs)
-     when `eat/candidate/fdtd_results.json` or live `conda run -n pmp` FDTD driver is configured.
+Supports evaluation backends via `$EAT_EVAL_BACKEND` (`v4` [default] | `v3` | `ensemble` | `surrogate` | `wsl_pmp`):
+  1. `v4` (default official backend):
+     First-principles 2.5D Stretched-Coordinate PML TE Maxwell + 3D Slab Radiation Green Integral
+     + 2-Layer Hybrid Manufacturing Disorder Monte Carlo (`ng=201` default, `EAT_EVAL_V4_NG=241` optional).
+  2. `v3` / `ensemble` / `surrogate` / `wsl_pmp`: explicit legacy or external FDTD backends.
 """
 from __future__ import annotations
+
+import os
+
+for _env_var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_env_var, "2")
 
 import importlib.util
 import json
 import math
-import os
 import random
 import subprocess
 import sys
@@ -495,9 +495,36 @@ def evaluate_surrogate(design: dict[str, Any], geom_meta: dict[str, float]) -> t
     return score, metrics
 
 
+METRICS_JSON_KEYS_V4 = (
+    "SCORE",
+    "Q_ideal",
+    "Q_rad",
+    "Q_lat",
+    "Q_robust_sigma3",
+    "Q_retention",
+    "Vm_over_lambda_n_cubed",
+    "dVm_rel_sigma3nm",
+    "cm_drift_over_a",
+    "Q0_over_Q1",
+    "delta_lambda_nm",
+    "lambda0_nm",
+    "detuning_nm",
+    "Gamma_GaN",
+    "w_min_nm",
+    "all_6_targets_met",
+    "trust_region_status",
+    "ood_distance",
+    "solver_converged",
+    "elapsed_sec",
+    "peak_ram_mb",
+)
+
+
 def main() -> int:
     repo = Path(__file__).resolve().parent.parent
-    backend = os.environ.get("EAT_EVAL_BACKEND", "v3").lower()
+    if str(repo) not in sys.path:
+        sys.path.insert(0, str(repo))
+    backend = os.environ.get("EAT_EVAL_BACKEND", "v4").lower()
 
     try:
         design = load_candidate(repo)
@@ -505,6 +532,42 @@ def main() -> int:
         print(f"[eval] Candidate Load Error: {exc}", file=sys.stderr)
         print("SCORE: 0")
         return 1
+
+    if backend in ("v4", "default", "auto"):
+        try:
+            from eat.evaluators.v4 import evaluate_cavity_v4
+
+            ng = int(os.environ.get("EAT_EVAL_V4_NG", "201"))
+            seed_offset = int(os.environ.get("EAT_EVAL_SEED_OFFSET", "0"))
+            res = evaluate_cavity_v4(
+                design,
+                ng=ng,
+                n_mc=16,
+                n_direct_mc=2,
+                seed_offset=seed_offset,
+            )
+            compact = {k: res[k] for k in METRICS_JSON_KEYS_V4 if k in res}
+            if not res.get("gate_ok", True):
+                print(f"[eval] FABRICATION GATE VIOLATION: {res.get('gate_reason', 'invalid')}")
+                print("METRICS_JSON: " + json.dumps(compact, separators=(",", ":")))
+                print("SCORE: 0")
+                return 0
+            if res.get("trust_region_status") == "ood":
+                print(
+                    f"[eval] WARN: Candidate entered OOD region (ood_distance={res.get('ood_distance')}); "
+                    "HP Z840 3D FDTD checkpoint validation recommended (FR-CAL-04).",
+                    file=sys.stderr,
+                )
+            score = float(res.get("SCORE", 0.0))
+            print(f"=== GaN 440nm Uniform-Hole Micro-Oscillator Official Eval (backend=v4, ng={ng}) ===")
+            print("METRICS_JSON: " + json.dumps(compact, separators=(",", ":")))
+            print(json.dumps(compact, indent=2))
+            print(f"SCORE: {score:.6f}")
+            return 0
+        except Exception as exc:
+            print(f"[eval] V4 FAIL-CLOSED ERROR: {exc}", file=sys.stderr)
+            print("SCORE: 0")
+            return 1
 
     ok, msg, geom_meta = check_fabrication_gates(design)
     if not ok:
@@ -525,7 +588,7 @@ def main() -> int:
         sys.stdout.write(proc.stdout + proc.stderr)
         return proc.returncode
 
-    if backend in ("v3", "default", "auto"):
+    if backend == "v3":
         try:
             v3_py = repo / "eat" / "evaluators" / "v3" / "surrogate_v3.py"
             if v3_py.is_file():
