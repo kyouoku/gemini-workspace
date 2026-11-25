@@ -1,0 +1,35 @@
+{
+  "64c2ab0f-f08a-4f4a-b5f1-a63e7478ea30": {
+    "role": "Plateau_Challenger_Analyst",
+    "iteration": 19,
+    "conv_id": "64c2ab0f-f08a-4f4a-b5f1-a63e7478ea30",
+    "enable_write_tools": false,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_19_Plateau_Challenger_Analyst.md",
+    "registered_at": "2026-11-25T15:17:42+09:00"
+  },
+  "2780f4bc-f95f-4322-92ca-bf9b224b060c": {
+    "role": "Disorder_Shielded_Cavity_Architect",
+    "iteration": 19,
+    "conv_id": "2780f4bc-f95f-4322-92ca-bf9b224b060c",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_19_Disorder_Shielded_Cavity_Architect.md",
+    "registered_at": "2026-11-25T15:17:42+09:00"
+  },
+  "3a379345-e0a2-42e9-b8ee-3f4dac2925d9": {
+    "role": "Breakthrough_Synthesizer_Lander",
+    "iteration": 19,
+    "conv_id": "3a379345-e0a2-42e9-b8ee-3f4dac2925d9",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_19_Breakthrough_Synthesizer_Lander.md",
+    "registered_at": "2026-11-25T17:04:56+09:00"
+  }
+}

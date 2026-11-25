@@ -1,0 +1,15 @@
+{
+  "name": "Plateau_Challenger_Analyst",
+  "role_title": "Plateau Challenger Analyst",
+  "subagent_type": "eat-iter19_plateau_challenger_analyst",
+  "timeout_minutes": 25,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": false,
+  "base_commit": "head",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}

@@ -1,11 +1,11 @@
 {
-  "best_score": 1.590301,
-  "best_iter": 18,
-  "previous_best": 1.572325,
-  "timestamp": "2026-11-25T15:13:22+09:00",
+  "best_score": 1.604009,
+  "best_iter": 19,
+  "previous_best": 1.590301,
+  "timestamp": "2026-11-25T17:58:53+09:00",
   "roles": [
-    "Bandgap_Qlat_Scaling_Explorer",
-    "Deep_C2v_Qrad_Robust_Optimizer",
-    "Stability_Auditor_Lander"
+    "Plateau_Challenger_Analyst",
+    "Disorder_Shielded_Cavity_Architect",
+    "Breakthrough_Synthesizer_Lander"
   ]
 }

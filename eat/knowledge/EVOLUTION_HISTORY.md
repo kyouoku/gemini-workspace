@@ -644,3 +644,30 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   3. `Stability_Auditor_Lander` (Phase 2, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Independently probes and audits all Phase 1 candidates for hard gates, determinism, shell-gap cutoff safety, and local neighborhood cliff-freedom; tests clean cross-synthesis between Phase 1 breakthroughs; promotes the verified winner to `eat/candidate/cavity_design.py`; and updates curated knowledge.
 - **Coordination $\Pi$**: Two-phase pipeline — Phase 1 parallel orthogonal attacks on the `Q_lat` bandgap/cladding ceiling vs. correlated multi-shell `Q_rad`/`Q_robust` scaling → Phase 2 rigorous stability audit, optional synthesis, landing, and knowledge curation.
 - **Knowledge $M$**: 5-section raw reports in `eat/knowledge/raw/iter_18_<Role>.md`, Epoch-7 claims in `eat/knowledge/HYPOTHESES.jsonl`, and compact updates to `LEARNINGS.md` and `SYNTHESIS.md`.
+
+---
+
+## Iteration 19 — Breaking the Disorder-Scattering (`Q_disorder`) Wall via Read-Only Challenger Forensics & Sidewall-Shielded Cavity Architecture
+
+### Prior Behavior & Iteration 18 Outcome
+- **Score Progression**: `OFFICIAL EVAL v4 SCORE = 1.590301` (`+1.143%` over Iteration 17 `1.572325`, `149.41×` over v4 baseline `0.010644`, commit `5516c409`, team cost `$0.1533`).
+- **Promoted Champion (`c2v_scaled_deep_n7_l3_v1`)**:
+  - `Q_ideal = 9852.971` (`Q_rad = 37637.855`, `Q_lat = 13346.994`), `Q_robust_sigma3 = 4190.564` (`Q_retention = 0.4253`).
+  - `Vm = 2.0441`, `dVm_rel = 0.0786`, `cm_drift/a = 0.2307`, `Q0/Q1 = 17.245`, `delta_lambda = 11.713 nm`, `lambda0 = 441.804 nm` (`detuning = 1.804 nm`), `Gamma_GaN = 0.8074`, `w_min = 48.927 nm`, `R_max = 2105.549 nm`, `N = 790`, `in_domain`, and `41/41` stress/5-axis corner audit pass.
+
+### Reflection & Diagnosis of Approaching Plateau (`+1.14%` after 300+ probes)
+1. **The Hidden Physical Ceiling — Constant Disorder-Scattering Rate ($Q_{\text{dis}} \approx 6.7\text{k–}7.3\text{k}$)**:
+   - Across every Iteration 16–18 `N = 790` L3 variant (`Iter 16`, `Iter 17`, `p3a`, `s_2375`, `Iter 18`), the implied disorder-scattering quality factor $Q_{\text{dis}} = (1/Q_{\text{robust}} - 1/Q_{\text{ideal}})^{-1}$ stayed rigidly pinned around `6,700–7,300`!
+   - Because $Q_{\text{retention}} = Q_{\text{robust}}/Q_{\text{ideal}} \approx (1 + Q_{\text{ideal}}/Q_{\text{dis}})^{-1}$, lifting `Q_ideal` above `10k` on the current `Vm ~ 2.0` L3 core (e.g. `p3a` at `Q_ideal = 13,123`, `Q_robust = 4,445`) actively degrades `Q_retention` (`0.3387`) and drops `SCORE` (`1.5432`).
+   - Continuing local `C2v` coordinate tuning around `a ~ 140.4 nm, r0 ~ 32.8 nm, N = 790, Vm ~ 2.0` cannot break this ceiling.
+2. **Untested Structural Levers & Unaudited Black-Box Sensitivities**:
+   - **Empirical Metric Leverage**: Over 500 black-box probes are now logged in `eat/candidates/*/probe_history.jsonl` and `eat/knowledge/raw/`, yet no read-only Challenger has empirically decomposed which physical metrics (`Q_dis`, `Q_retention`, `Vm` centering in `[1.5, 5.0]`, `Gamma_GaN`, `detuning_nm`, `dVm_rel`) carry the largest untapped `SCORE` headroom or which "closed" families were abandoned before `C2v` optimization.
+   - **Sidewall Field Shielding**: Reducing $\oint_{\text{sidewalls}} |\mathbf{E}|^2 dS / \int \varepsilon |\mathbf{E}|^2 dV$ to double $Q_{\text{dis}}$ requires structurally shifting field energy into solid GaN — via a broader solid dielectric core (`Vm ~ 2.4–4.0`), smaller uniform hole radius (toward `r0 = 30 nm`) paired with larger mirror ring count (`N -> 850–900`, `R_max -> 2450 nm`), or re-opened wider defect cavities (`L4`, enlarged-core `L3`, diamond/oval cores) with `C2v` mode-splitting optimization.
+
+### Team Design $T_{19} = (R, \Pi, M)$ (Orchestrator Mode, Max Team Size = 3, Pinned `Model: flash`)
+- **Roles $R$**:
+  1. `Plateau_Challenger_Analyst` (Phase 1, `Model: flash`, `Workspace: inherit`, `WriteTools: false`): Strictly read-only Challenger/Contrarian auditing logged black-box probe histories and knowledge files (never evaluator source code) to quantify implied `Q_dis`, empirically decompose `SCORE` sensitivities across metrics, challenge prematurely closed assumptions, and issue concrete falsifiable structural prescriptions for Phase 2.
+  2. `Disorder_Shielded_Cavity_Architect` (Phase 1, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Explores structural departures from the `Vm ~ 2.0, N = 790` L3 local optimum specifically designed to multiply `Q_dis` and `Q_robust` (broader solid-GaN dielectric cores, smaller uniform hole radius with extended mirror rings up to the hole-count cap, or re-opened wider defect families with `C2v` optimization).
+  3. `Breakthrough_Synthesizer_Lander` (Phase 2, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Reads both the Challenger's empirical leverage diagnosis and the Architect's structural results, executes targeted black-box synthesis exploiting the highest-leverage unlocked axis, runs full gate + shell-gap + 5-axis corner + dense-pitch stability audits, promotes only if strictly beating `1.590301`, and updates curated knowledge.
+- **Coordination $\Pi$**: Two-phase pipeline — Phase 1 parallel read-only Challenger forensics + structural `Q_dis`-breakthrough exploration → Phase 2 synthesis, stress auditing, landing, and knowledge curation.
+- **Knowledge $M$**: Full Challenger report captured automatically into `eat/knowledge/raw/iter_19_Plateau_Challenger_Analyst.md` (via `record-agent` without `--summary`), plus raw reports for Architect & Lander, Epoch-7 entries in `HYPOTHESES.jsonl`, and compact updates to `LEARNINGS.md` and `SYNTHESIS.md`.

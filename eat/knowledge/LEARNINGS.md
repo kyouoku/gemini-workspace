@@ -2,51 +2,52 @@
 
 > **Archive & Evaluator Epoch Notice**:
 > - **Evaluator v4 Active (Epochs 4–7, Iterations 16+)**: First-principles 2.5D PML Maxwell eigensolver (`ng = 201`) + 3D Green's function radiation + hybrid Monte Carlo disorder (`sigma = 3 nm`) + trust-region/convergence checks.
-> - **Historical Epochs 1–3 (Iterations 1–15, Unverified for v4)**: Archived in [`eat/knowledge/raw/legacy_LEARNINGS_iters_1_to_14.md`](./raw/legacy_LEARNINGS_iters_1_to_14.md) and [`eat/knowledge/raw/iter_15_Geometry_Lander.md`](./raw/iter_15_Geometry_Lander.md). Epoch-3 optimal geometries (`0.416487` in v3.1) score `0.010644` under v4.
+> - **Historical Epochs 1–3 (Iterations 1–15, Unverified for v4)**: Archived in [`eat/knowledge/raw/legacy_LEARNINGS_iters_1_to_14.md`](./raw/legacy_LEARNINGS_iters_1_to_14.md) and [`eat/knowledge/raw/iter_15_Geometry_Lander.md`](./raw/iter_15_Geometry_Lander.md).
 > - Structured hypotheses with `eval_epoch` tags live in [`eat/knowledge/HYPOTHESES.jsonl`](./HYPOTHESES.jsonl).
 
 ---
 
 ## 1. Verified Empirical Observations (Evaluator v4 Grounded)
 
-1. **Iteration 18 Promoted Champion (`c2v_scaled_deep_n7_l3_v1`, `eat/candidate/cavity_design.py` — `SCORE = 1.590301`)**:
-   - **Architecture**: Cross-synthesized deep $C_{2v}$ co-scaled `n=7` tapered L3 cavity (`N = 790`, `R_max = 2105.549 nm` with exact symmetric `±4.754 nm` shell-gap margin, `a = 140.386 nm`, `r0 = 32.7801 nm` / `2r0 = 65.5602 nm`, `r0/a = 0.23350`, `t = 160.0 nm`).
+1. **Iteration 19 Promoted Champion (`shielded_c2v_n7_l3_v2`, `eat/candidate/cavity_design.py` — `SCORE = 1.604009`)**:
+   - **Architecture**: Window-centered disorder-shielded $C_{2v}$ `n=7` tapered L3 cavity (`N = 790`, `R_max = 2119.754 nm` with exact symmetric `±4.785 nm` shell-gap margin, `a = 141.30 nm`, `r0 = 33.49 nm` / `2r0 = 66.980 nm`, `r0/a = 0.23701`, `t = 160.0 nm`).
    - **Multi-Shell $C_{2v}$ Orbits (`n=0..7`)**:
-     - Axial $\Gamma\text{–}K$ (`n = 0, |m| = 2..7`): `(dx_0_2..7) = (41.885637, 15.987005, 9.911125, 8.17, 0.7, 0.42) nm`.
-     - Unlocked 2D core (`|n| = 1, 2`): `dy_1 = (7.30849, 6.56947, 8.012446, 0.699107) nm`, `dx_1 = (-0.917384, 0.0, -1.435268, 0.0) nm`; `dy_2 = (5.692498, 5.053654, 4.844086, 5.648926, 2.232714) nm`, `dx_2 = (0.0, 3.078807, 0.0, 0.0, 0.0) nm`.
-     - Alternating transverse barrier (`|n| = 3, 4`): `dy_3 = (1.2, -11.249858, 1.5, -1.2) nm`, `dx_3_05 = 1.2 nm`; `dy_4 = (-2.515799, -5.058992, -3.9, 0.3) nm`.
-     - Smooth outer transition shells (`|n| = 5..7`): `dy_5 = (-2.481166, -2.481166, -1.741816, -0.5) nm`; `dy_6 = (-1.2, -1.2, -0.84) nm`; `dy_7 = (-0.4, -0.5, -0.4) nm`.
+     - Axial (`n=0, |m|=2..7`): `dx_0 = (42.61247, 19.49772, 9.87738, 8.4, 0.9, 0.5) nm`.
+     - Core (`|n|=1, 2`): `dy_1 = (9.55285, 6.46807, 8.68032, 0.34131) nm`, `dx_1 = (-1.14886, 0.0, -1.26086, 0.0) nm`; `dy_2 = (6.71163, 4.75299, 4.3064, 4.33721, 2.19196) nm`, `dx_2_10 = 3.30666 nm`.
+     - Barrier (`|n|=3, 4`): `dy_3 = (-0.2883, -11.74059, 0.41006, -2.92389) nm`, `dx_3_05 = 0.2971 nm`; `dy_4 = (-2.30269, -4.78672, -3.63346, 0.3) nm`.
+     - Transition shells (`|n|=5..7`): `dy_5 = (-3.6987, -3.6987, -2.74344, -0.5) nm`; `dy_6 = (-1.7, -1.7, -1.2) nm`; `dy_7 = (-0.7, -0.8, -0.7) nm`.
    - **Official `eat_ctl.py eval` Metrics**:
-     - `SCORE = 1.590301` (**`149.41x`** over v4 baseline `0.010644`; **`+1.143%`** over Iter 17 `1.572325`).
-     - `Q_ideal = 9,852.971` (`Q_rad = 37,637.855`, `Q_lat = 13,346.994`), `Q_robust_sigma3 = 4,190.564`, `Q_retention = 0.4253 >= 0.30`.
-     - `Vm_over_lambda_n_cubed = 2.0441` (in `[1.5, 5.0]`), `dVm_rel_sigma3nm = 0.0786 <= 0.20`, `cm_drift_over_a = 0.2307 <= 0.50`.
-     - `Q0_over_Q1 = 17.245 >= 5.0`, `delta_lambda_nm = 11.713 >= 3.0 nm`, `lambda0_nm = 441.804` (`detuning_nm = 1.804`).
-     - `Gamma_GaN = 0.8074 >= 0.80`, `w_min_nm = 48.927 >= 40.0 nm`, `max_r = 2100.795 nm <= 2500.0 nm`, `in_domain` (`ood = 0.0`), `solver_converged = true`, exact $C_{2v}$ symmetry, deterministic.
-   - **41-Point Neighborhood, Tolerance & 5-Axis Corner Audit**: Passes `41/41` perturbations (`min delta_lambda = 11.605 nm`, `min Q0/Q1 = 16.57`, `min Gamma_GaN = 0.8069`, `min Q_ret = 0.3442`, `SCORE = [1.474077, 1.590994]`, and `[1.589430, 1.590994]` on `34/36` single-axis checks including `r0 ± 0.05 nm`, `a ± 0.05 nm`, `dy_* ± 0.3..0.5 nm`, `dx_3_05 ± 0.5 nm`, plus 5-axis `corner_cliff = 1.518382` and `corner_opp = 1.496500`).
+     - `SCORE = 1.604009` (**`+0.862%`** over Iter 18 `1.590301`; **`+0.329%`** over Phase 1 `1.598747`).
+     - `Q_ideal = 9,665.132` (`Q_rad = 29,410.446`, `Q_lat = 14,396.117`), `Q_robust_sigma3 = 4,259.949`, `Q_retention = 0.4408 >= 0.30`, **Implied `Q_dis = 7,617.34`** (`+4.46%` over Iter 18's `7,291.9`).
+     - `Vm_over_lambda_n_cubed = 2.0488`, `dVm_rel_sigma3nm = 0.0748 <= 0.20`, `cm_drift_over_a = 0.2316 <= 0.50`.
+     - `Q0_over_Q1 = 17.660 >= 5.0`, `delta_lambda_nm = 11.563 >= 3.0 nm`, `lambda0_nm = 443.307` (`detuning_nm = 3.307`).
+     - `Gamma_GaN = 0.8072 >= 0.80`, `w_min_nm = 51.205 >= 40.0 nm`, `max_r = 2114.969 nm <= 2500.0 nm`, `in_domain` (`ood = 0.0`), `solver_converged = true`, exact $C_{2v}$ symmetry, deterministic.
+   - **37-Point Neighborhood, Tolerance, Dense-Pitch & 5-Axis Corner Audit**: Passes `37/37` checks (`SCORE = [1.492994, 1.604920]`, `[1.602817, 1.604920]` across all 28 non-odd-half-hundredth single-axis perturbations; `dl = [11.463, 11.659] nm`; `Q_ret = [0.3613, 0.4499]`; `Q0/Q1 = [16.961, 18.373]`; `Gamma_GaN = [0.8068, 0.8074]`; `dVm_rel = [0.0698, 0.1123]`; `cm/a = [0.2300, 0.4259]`).
 
-2. **Deep $C_{2v}$ Correlated Powell + Cliff-Buffered Nelder-Mead Breakthrough (`Deep_C2v_Qrad_Robust_Optimizer/best_ansatz.py` — `SCORE = 1.587150`)**:
-   - Activating frozen 2D orbits (`dx_3_05=1.20`, `dy_1_35=0.699`, `dy_2_40=2.233`, `dy_3_35=-1.20`) and `n=5, 6` transition rows at `a = 140.17 nm`, `r0 = 32.61 nm` boosts `Q_rad` by `+22.5%` (`32,939 -> 40,336.5`), `Q_robust` (`4,124 -> 4,166.7`), and `delta_lambda` (`11.37 -> 11.63 nm`), passing `42/42` combined single-axis (`26/26`) and stress/5-axis corner (`16/16`: `corner_cliff = 1.553187`, `corner_opp = 1.532441`) checks.
+2. **Breaking the Iteration 18 `Q_dis ~ 7,292` Ceiling & Additive Loss Law**:
+   - Under `1/Q_robust = 1/Q_ideal + 1/Q_dis`, pushing `Q_ideal` alone (`9.85k -> 13.1k`) at fixed `Q_dis` lowers `Q_retention` (`0.425 -> 0.339`) and lowers `SCORE` (`1.5903 -> 1.5432`). Evaluator v4 rewards raising `Q_dis` (`7,292 -> 7,617–7,675`) so `Q_robust` and `Q_retention` (`0.425 -> 0.441`) climb together.
+   - Moving into the disorder-shielded manifold (elevated fill `r0/a = 0.2367–0.2370`, widened inner core `dy_1_05 = 9.3–9.6 nm`, `dy_2_00 = 6.7–7.4 nm`, buffered `dy_2_30 = 3.8–4.3 nm`, `w_min = 50.3–51.2 nm`, inward `n=5..7` transition shells, and unlocked `n=3, 4` barrier tuning) lifted `Q_dis` to `7,567–7,675` (`Disorder_Shielded_Cavity_Architect/best_ansatz.py`: `1.598747`, `Q_dis = 7,567.3`; `Breakthrough_Synthesizer_Lander/best_ansatz.py`: `1.604009`, `Q_dis = 7,617.3`).
 
-3. **Deeper-Bandgap `(r0/a, a)` Co-Scaling & `n=7` Matching (`Bandgap_Qlat_Scaling_Explorer/best_ansatz.py` — `SCORE = 1.584193`)**:
-   - Co-scaling `(r0/a, a)` with `N = 790` shell-gap centering lifts `Q_lat` monotonically from `9,485` (`r0/a=0.230`) to `14,736` (`0.23574`, `best_ansatz.py`), `18,086` (`0.2378`, `best_7a.py`), `27,423` (`0.242`), and `55,769` (`0.260`), remaining `in_domain`.
-   - Adding `n=7` (`dy_7 = -0.4, -0.5, -0.4`, `dy_5_35 = -0.5`) widens `delta_lambda` and strengthens 5-axis `corner_opp` robustness (`1.4623 -> 1.4911` on `ra=0.2335`).
-   - Isolating Iter 17 $C_{2v}$ groups showed `dy_2_30 = +5.5 nm` alone drives the `Q_lat` drop (`29,703 -> 2,547` at `r0/a=0.239`), whereas `dy_3_15 = -9.0 nm` raises both `Q_lat` (`29,703 -> 31,026`) and `Q_rad` (`9,820 -> 12,982`).
+3. **Two-Sided Single-Mode Spectral Corridor on the Shielded L3 Manifold**:
+   - On `shielded_c2v_n7_l3`, clean `Q0/Q1 >= 17, dl >= 11.4 nm` operation is bounded **both below** (`lam <= ~443.03 nm`, lower `M2` crossing collapsing `dl -> 0.93–1.02 nm`, seen on `b16_cc/rp05/am05`, `bsl3_26_cc`) and **above** (`lam >= ~443.54–443.60 nm`, upper competing mode collapsing `Q0/Q1 -> 3.13–3.37` and `dl -> 14.67–14.73 nm`, seen on `buf1_nom/ap05`, `buf3_co/ap05`, `j3_wc3_mod_ap05`). Centering `lambda0` near `443.31 nm` guarantees full `±0.05 nm` and 5-axis corner clearance.
 
-4. **Shell-Gap Cutoff Centering (`N = 790`) & Earlier Pareto Benchmarks**:
-   - Centering `R_max` midway inside the `~9.5 nm` radial shell gap (`R_max = 2105.549 nm` for `a=140.386, r0=32.7801` -> `±4.754 nm` margin) prevents boundary hole-drop artifacts under `±0.05 nm` pitch tolerances.
-   - `High_Q_Robust_Architect/best_ansatz.py` (`SCORE = 1.500888`, `Q_ret = 0.4719`, `dVm_rel = 0.0489`, `Q_lat = 16,607.5`) and `Envelope_Topology_Architect/best_ansatz.py` (`SCORE = 1.037057`, `Q_ret = 0.8644`, `cm_drift/a = 0.0379`, `w_min = 128.13 nm`, `TR = boundary`) remain the top orthogonal stability benchmarks.
+4. **Iteration 18 Benchmarks Preserved**:
+   - `c2v_scaled_deep_n7_l3_v1` (`1.590301`, `Q_rad = 37,638`, `detuning = 1.804 nm`), `deep_c2v_qrad_robust_v1` (`1.587150`, `Q_rad = 40,337`), `High_Q_Robust_Architect/best_ansatz.py` (`1.500888`, `Q_ret = 0.4719`), and `Envelope_Topology_Architect/best_ansatz.py` (`1.037057`, `Q_ret = 0.8644`, `TR = boundary`).
 
 ---
 
 ## 2. Falsified Assumptions & Dead Ends (Evaluator v4)
 
-1. **That Passing 18/18 Single-Axis Checks Guarantees Multi-Axis Corner Safety (`Bandgap_Qlat_Scaling_Explorer/best_ansatz.py`)**:
-   - **Falsified (Iter 18 Phase 2)**: Although `Bandgap_Qlat/best_ansatz.py` (`r0/a = 0.23574`, `SCORE = 1.584193`) passed 18/18 single-axis checks, the combined 5-axis corner `band_corner_cliff` (`r0+0.025, a-0.025, dy_1_05+0.25, dy_2_10+0.25, dy_3_15-0.35`) collapsed `delta_lambda` from `12.032 nm` to `0.698 nm` (`SCORE = 0.615442`). Unbuffered peaks `best_10.py` (`1.585027`) and `nm2_best.py` (`1.589523`, only `7/18` pass) were similarly cliff-bound.
-2. **That Maximizing `Q_ideal` and `Q_lat` (`> 21k`) Automatically Maximizes Evaluator v4 `SCORE`**:
-   - **Falsified (Iter 18)**: `p3a_r32.55_a140.2_s1.0` lifted `Q_ideal` (`9,835 -> 13,123`), `Q_lat` (`14,022 -> 21,364`), and `Q_robust` (`4,124 -> 4,445`) with `dl = 11.76 nm`, yet `SCORE` dropped (`1.5723 -> 1.5432`) because `Q_retention` fell (`0.4193 -> 0.3387`). Pushing `r0/a >= 0.242` similarly drops `Gamma_GaN` below `0.800` (`0.7985` at `0.250`) and lowers `Q_retention` (`0.354–0.388`).
-3. **That `Q_robust` Is Smooth Across Exact-Zero `dx` Steps and Odd Half-Hundredth `a_nm` Increments**:
-   - **Falsified (Iter 18)**: Stepping exact-zero orbits (`dx_3_15`, `dx_2_20`, `dx_0_10`) by `±0.05 nm` triggers discrete `Q_robust` jumps (`4,123.6 -> 3,443.8/3,394.2`), and odd half-hundredth pitch shifts (`da = ±0.005, ±0.015, ±0.035 nm`) trigger discrete `Q_robust` dips (`4,190 -> 3,391–3,672`, `SCORE = 1.472–1.518`) on both `Deep_C2v` and `c2v_scaled_deep_n7_l3_v1` while `Q_ideal` and `delta_lambda` remain smooth.
-4. **That Extending `dx_0_8..9` Onto `Deep_C2v`, Fixed `R_max = 2100 nm` at Higher `a_nm`, or Global Outer Radial Chirps Help**:
-   - **Falsified (Iter 18)**: Adding `dx_0_8..9` onto `Deep_C2v` lowered `SCORE` (`1.587150 -> 1.585587`); fixed `R_max = 2100 nm` at `a >= 141.67 nm` drops `N` (`790 -> 766/754`, `SCORE = 1.137–1.207`); global radial chirps (`outer_dr_amp`, `chirp_amp`) collapse `delta_lambda` (`0.35–0.80 nm`) or `Q_retention` (`0.327–0.380`).
-5. **Closed Pre-Iter-18 Branches (Verified Invalid / Inferior Under v4)**:
-   - Unbuffered Iter 17 `Multi_Hole_C2v_Optimizer/best_ansatz.py` (`9/14` cliff collapses), uncompensated pitch downscaling (`a <= 140.0 nm` on widened core), anisotropic outer envelopes (`ellipses/stadiums/hexagons/R_max >= 2105 nm`), unwindowed `exp(-|x0|/560)` (`SCORE = 0.0068`), pinned `L5/L7/W0.92` & photonic molecules (`dl <= 2.75 nm`, `cm >= 0.77`), `H0` shifted pockets (`Vm <= 1.45`, `Gamma <= 0.699`), in-domain `tanh*sech` solitons (`Q0/Q1 <= 1.52`), corner-split `dx1` (`Q_ret = 0.399`), period-`2a` modulation (`Q_rad = 97`), and Epoch-3 halo (`0.010644`).
+1. **FALSIFIED — "L4 / Stretched-Core L3->L4 (`V_m in [2.3, 3.3]`) Breaks `Q_dis > 8,200` Under $C_{2v}$ Optimization"**:
+   - Stretched-core L3 (`dx_0_2 = 46 -> 58 nm`, 4 probes) degraded `Q_dis` monotonically (`7,567 -> 7,352 -> 6,839 -> 5,250`) and collapsed `Q_rad` (`30k -> 2.8k`, `SCORE = 0.138–0.828`).
+   - Full $C_{2v}$ multi-shell L4 (`14` probes across `r0/a = 0.232–0.242`) peaked at `l4_c2v_r33.8` (`SCORE = 1.533511`, `Q0/Q1 = 14.80`, `dl = 11.75 nm`, `Vm = 2.265`, `Gamma_GaN = 0.7979`, `Q_dis = 5,860.7`); even pushing `Gamma_GaN >= 0.800` (`l4_dy1_wide`, `l4_ax42_dy13`) kept `Q_dis <= 6,113.1` and `Q_rad <= 13,724.5` (`SCORE = 0.240–0.841`), >1,500 below shielded L3.
+2. **FALSIFIED — "Low-Fill `r0/a <= 0.230` + Extended Shells (`N = 802–898`) Raises `Q_dis` Once $C_{2v}$ Core Is Applied"**:
+   - Even with `shielded_c2v_n7_l3` core orbits (`lf_c2v_N856`, `lf_c2v_N886`) and across Architect's `A1..A4`, `C1_WinExp` (`N=886`), and `CSL3_N802..856`, lowering `r0/a` weakened bandgap confinement (`Gamma_GaN = 0.774–0.782`, `dl = 3.13–3.26 nm`, `Q_dis = 4,445–5,630`) and `N >= 802` induced boundary/corner mixing (`cm_drift = 0.53–0.79a`, `Q0/Q1 = 1.76–4.21`).
+3. **FALSIFIED — "Uniformly Widening L3 `|n|=1,2` Rows to `Vm >= 2.20` Preserves High `Q_lat` & `delta_lambda`"**:
+   - Lifts `Q_dis` (`7,970–8,506`) and `Gamma_GaN` (`0.8087–0.8096`) but turns `|x| >= 1.5a` into a leaky waveguide segment (`dl = 0.05–0.88 nm`, `Q_lat = 1,387–6,915`).
+4. **FALSIFIED — "Pushing `Q_ideal > 10.5k` at Fixed `Q_dis` or `t = 155 nm` Helps `SCORE`"**:
+   - `p3a` (`Q_ideal = 13,123`, `Q_ret = 0.3387`, `SCORE = 1.5432`) and `c6_t155` (`Gamma = 0.8026`, `Q_dis = 7,326`, `SCORE = 1.5674`) both dropped `SCORE`.
+5. **FALSIFIED — "Unbuffered Nelder-Mead Peaks (`bsl3_26_exp = 1.605592`, `nm2_28_exp = 1.600832`) Are Safe Across 5-Axis Corners"**:
+   - Both sat within `0.03–0.05 nm` of the `lam ~ 443.03–443.12 nm` `M2` crossing (`dl` collapsed to `0.91–1.00 nm` at `cc`/`rp05`/`am05`); window-centering to `shielded_c2v_n7_l3_v2` (`1.604009`) restored `37/37` stability.
+6. **FALSIFIED — "Closed Pre-Iter-19 Branches"**:
+   - Non-L3 `Diamond-4`/`H2`/`L2`/`Parabolic-2D` (`Q_dis = 3,881–5,997`, `Q0/Q1 <= 2.92`), odd half-hundredth `a_nm` / exact-zero `dx` MC-bin sensitivity (`H-E7-half-hundredth-pitch-mc-sensitivity`), unbuffered Iter 17 `best_ansatz`, fixed `R_max = 2100 nm` at high `a`, global radial chirps, and Epoch-3 halo (`0.010644`).
