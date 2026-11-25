@@ -1,56 +1,29 @@
 #!/usr/bin/env python3
-"""GaN Short-Wavelength (440nm) Uniform-Hole Micro-Oscillator Cavity Design (`eat/candidate/cavity_design.py`).
+"""GaN Short-Wavelength (440nm) Uniform-Hole Micro-Oscillator Cavity Design (`best_ansatz.py`).
 
-Production Champion Geometry by Geometry Lander (Iteration 15):
-Ansatz: Multi-Scale Transition Apodization & Impedance-Matching Halo Cavity
-Candidate Name: multiscale_transition_apodized_halo_v1
+Promoted Champion Geometry by Geometry_Lander_Curator (Iteration 16, Evaluator v4):
+Ansatz: Bandgap-Centered 5-Hole Axial & 4-Row Transverse Tapered L3 Cavity
+Candidate Name: bandgap_tapered_l3_5x4y_v1
 
-Key Physical Mechanisms & Parameter Breakthroughs (Evaluator v3.1 Grounded):
-1. Multi-Scale Transition Apodization (Fourier Light-Cone Leakage Suppression):
-   - Integrates a C2-continuous core taper u_core(xi) = A_core * xi * (1 - xi^2)^3 (xi = r_sc / R1 < 1.0)
-     with an exterior impedance-matching transition halo between R1 = 1050.0 nm and R2 = 1350.0 nm.
-   - The halo profile u_halo(tau) = A_halo * sin^3(pi * tau) (tau = (r_sc - R1) / (R2 - R1))
-     provides C2 boundary derivative matching (u = 0, u' = 0, u'' = 0) at both R1 and R2,
-     eliminating Gibbs scattering and high-k Fourier leakage into the leaky light cone (|k_parallel| < k0).
-   - Suppresses fft_lc_frac from 0.092265 down to 0.088669 (-3.90% Fourier leakage reduction).
-   - Boosts Q_ideal from 416.76 to 469.49 (+12.65% gain) and Q_robust from 296.75 to 329.13 (+10.91% gain).
-
-2. Mode Volume Localization (Vm in [1.5, 5.0]):
-   - Co-tunes core amplitude A_core = 254.00 nm, halo amplitude A_halo = 15.00 nm, and background
-     lattice pitch a = 193.65 nm to lock the mode volume at Vm = 4.9983 (lambda0 / n)^3.
-   - Fully unlocks the maximum volume multiplier f_vm = 1.000 without incurring boundary penalties.
-   - Advances scalar SCORE from 0.387891 (Iteration 14 champion) to 0.416487 (+7.37% breakthrough).
-
-3. Anisotropic Elliptical Core (Mode-Degeneracy Splitting):
-   - Ellipticity eta = 1.12 lifts spatial dipole degeneracy of the fundamental hexagonal cavity mode.
-   - Achieves single-mode suppression Q0 / Q1 = 6.240 >= 5.0 (+24.8% above target) with
-     free spectral range delta_lambda = 15.297 nm >= 3.0 nm (+410% margin).
-
-4. Multi-Ring Disorder Pinning:
-   - Spreads radial displacements smoothly across rings 1 to 7 with peak displacement
-     max(u) = 62.78 nm (safely below the order-statistics cliff at 71.5 nm).
-   - Under 8-seed MC Gaussian disorder (sigma = 3.0 nm):
-     * Q_retention = 0.7011 >= 0.30 (+133.7% above requirement)
-     * Mode volume stability dVm_rel = 0.0520 <= 0.20 (+74.0% safety margin)
-     * Centroid drift r_cm / a = 0.0145 <= 0.50 (virtually zero drift, +97.1% safety margin)
-
-5. Strict Lithographic & Fabrication Invariants (All Gates Passed with Wide Margins):
-   - Uniform circular air holes ONLY: identical r0 = 39.28 nm (2*r0 = 78.56 nm >= 60.0 nm).
-   - Dielectric wall width: w_min = 86.83 nm >= 40.0 nm (+117.1% margin above charter minimum).
-   - Slab thickness: t = 150.50 nm in [140.0, 160.0] nm.
-   - Device footprint: outer radius max_r = 2419.5 nm <= 2500.0 nm (D_device <= 4.84 um <= 5.0 um).
-   - Hole count: N = 661 in [40, 900].
-
-Official Evaluator Performance (backend=v3, n_mc=8):
-- OFFICIAL SCORE: 0.416487 (+7.37% gain over Iteration 14 champion 0.387891)
-- Quality Factors: Q_ideal = 469.49, Q_robust = 329.13 (Q_retention = 0.7011 >= 0.30)
-- Mode Volume: Vm = 4.9983 (lambda0 / n)^3 in [1.5, 5.0]
-- Single-Mode Suppression: Q0 / Q1 = 6.240 >= 5.0
-- Free Spectral Range: delta_lambda = 15.297 nm >= 3.0 nm
-- Centroid Drift: r_cm / a = 0.0145 <= 0.50
-- Relative Volume Shift: dVm_rel = 0.0520 <= 0.20
-- Dielectric Confinement: Gamma_GaN = 0.7633
-- Minimum Wall: w_min = 86.83 nm >= 40.0 nm
+Key Physical Mechanisms (Evaluator v4 Grounded — 2.5D PML Maxwell + 3D Green's Function):
+1. TE Photonic Bandgap Centering (r0/a = 0.2311, a = 140.00 nm, r0 = 32.35 nm, t = 160.0 nm):
+   - Legacy Epoch-3 design (a = 193.65 nm, r0 = 39.28 nm) was blue-detuned by 28.06 nm
+     (lambda0 = 411.938 nm) and laterally unbound (Q_lat = 159.1, SCORE = 0.010644).
+   - Centering the L3 defect inside the GaN TE photonic bandgap at lambda0 = 440.538 nm
+     (detuning = 0.538 nm) raises Q_lat by 112x to 17,866.97.
+2. Smooth 5-Hole Axial & 4-Row Transverse Apodization:
+   - Removing 3 central holes along Gamma-K breaks C_6v symmetry to C_2v, locking
+     Vm = 1.9496 (lambda0/n)^3 in [1.5, 5.0] and lifting dipole degeneracy
+     (Q0/Q1 = 12.807 >= 5.0, delta_lambda = 9.651 nm >= 3.0 nm).
+   - Extending the axial Gamma-K taper to 5 holes (s1=0.275a, s2=0.105a, s3=0.038a,
+     s4=0.014a, s5=0.005a) and refining the 4-row transverse y-taper (dy1=7.2 nm,
+     dy2=2.8 nm, dy3=1.2 nm, dy4=0.45 nm) suppresses light-cone radiation (Q_rad = 13,935.63),
+     improves sigma=3nm volume stability (dVm_rel = 0.0507 vs 0.0840 in 4-hole Phase 1 best),
+     and achieves Q_robust = 3,615.62 (Q_retention = 0.4618 >= 0.30, cm_drift/a = 0.2086 <= 0.50).
+3. Fabrication & Trust-Region Compliance (in_domain, ood_distance = 0.0):
+   - Uniform circular air holes ONLY: r0 = 32.35 nm (2*r0 = 64.70 nm >= 60.0 nm).
+   - Minimum dielectric wall width: w_min = 51.500 nm >= 40.0 nm.
+   - Slab thickness t = 160.0 nm in [140.0, 160.0] nm, R_max = 2096.0 nm <= 2500.0 nm, N = 790.
 """
 from __future__ import annotations
 
@@ -61,53 +34,59 @@ SQRT3_2: float = math.sqrt(3.0) / 2.0
 
 
 def build_cavity(
-    a_nm: float = 193.65,
-    r0_nm: float = 39.28,
-    t_nm: float = 150.50,
-    A_core: float = 254.00,
-    R1_nm: float = 1050.00,
-    A_halo: float = 15.00,
-    R2_nm: float = 1350.00,
-    ellipticity: float = 1.12,
-    R_max_nm: float = 2450.00,
-    n_rings: int = 14,
+    a_nm: float = 140.00,
+    r0_nm: float = 32.35,
+    t_nm: float = 160.0,
+    s1_frac: float = 0.275,
+    s2_frac: float = 0.105,
+    s3_frac: float = 0.038,
+    s4_frac: float = 0.014,
+    s5_frac: float = 0.005,
+    dy1_nm: float = 7.2,
+    dy2_nm: float = 2.8,
+    dy3_nm: float = 1.2,
+    dy4_nm: float = 0.45,
+    R_max_nm: float = 2096.0,
 ) -> dict[str, Any]:
-    """Constructs the multi-scale transition-apodized micro-oscillator cavity geometry."""
+    """Construct the bandgap-centered 5-hole axial & 4-row transverse tapered L3 cavity."""
     holes: list[tuple[float, float]] = []
-    max_u_nm: float = 0.0
+    n_rings = int(R_max_nm / (SQRT3_2 * a_nm)) + 2
 
-    for m in range(-n_rings, n_rings + 1):
-        for n in range(-n_rings, n_rings + 1):
+    for n in range(-n_rings, n_rings + 1):
+        y0 = a_nm * SQRT3_2 * n
+        for m in range(-n_rings, n_rings + 1):
             x0 = a_nm * (m + 0.5 * n)
-            y0 = a_nm * (SQRT3_2 * n)
-            r0 = math.hypot(x0, y0)
-            if r0 + r0_nm > R_max_nm:
+            if n == 0 and abs(m) <= 1:
                 continue
 
-            if r0 > 1e-4:
-                r_sc = math.hypot(x0 / ellipticity, y0)
-                xi = r_sc / R1_nm
-                if xi < 1.0:
-                    u = A_core * xi * ((1.0 - xi * xi) ** 3)
-                elif r_sc < R2_nm:
-                    tau = (r_sc - R1_nm) / (R2_nm - R1_nm)
-                    u = A_halo * (math.sin(math.pi * tau) ** 3)
-                else:
-                    u = 0.0
+            x, y = x0, y0
+            if n == 0:
+                if abs(m) == 2:
+                    x += math.copysign(s1_frac * a_nm, m)
+                elif abs(m) == 3:
+                    x += math.copysign(s2_frac * a_nm, m)
+                elif abs(m) == 4:
+                    x += math.copysign(s3_frac * a_nm, m)
+                elif abs(m) == 5:
+                    x += math.copysign(s4_frac * a_nm, m)
+                elif abs(m) == 6:
+                    x += math.copysign(s5_frac * a_nm, m)
+            elif abs(n) == 1 and abs(x0) <= 1.6 * a_nm:
+                y += math.copysign(dy1_nm, n)
+            elif abs(n) == 2 and abs(x0) <= 2.1 * a_nm:
+                y += math.copysign(dy2_nm, n)
+            elif abs(n) == 3 and abs(x0) <= 2.6 * a_nm:
+                y += math.copysign(dy3_nm, n)
+            elif abs(n) == 4 and abs(x0) <= 3.1 * a_nm:
+                y += math.copysign(dy4_nm, n)
 
-                if u > max_u_nm:
-                    max_u_nm = u
-
-                x = x0 + u * (x0 / r0)
-                y = y0 + u * (y0 / r0)
-            else:
-                x, y = x0, y0
-
+            if math.hypot(x, y) + r0_nm > R_max_nm:
+                continue
             holes.append((x, y))
 
     return {
-        "name": "multiscale_transition_apodized_halo_v1",
-        "ansatz_family": "Multi-Scale Transition Apodization & Impedance-Matching Halo Cavity",
+        "name": "bandgap_tapered_l3_5x4y_v1",
+        "ansatz_family": "Bandgap-Centered 5-Hole Axial & 4-Row Transverse Tapered L3 Cavity",
         "slab_thickness_nm": t_nm,
         "hole_radius_nm": r0_nm,
         "holes_nm": holes,
@@ -115,14 +94,17 @@ def build_cavity(
             "a_nm": a_nm,
             "r0_nm": r0_nm,
             "t_nm": t_nm,
-            "A_core": A_core,
-            "R1_nm": R1_nm,
-            "A_halo": A_halo,
-            "R2_nm": R2_nm,
-            "ellipticity": ellipticity,
+            "s1_frac": s1_frac,
+            "s2_frac": s2_frac,
+            "s3_frac": s3_frac,
+            "s4_frac": s4_frac,
+            "s5_frac": s5_frac,
+            "dy1_nm": dy1_nm,
+            "dy2_nm": dy2_nm,
+            "dy3_nm": dy3_nm,
+            "dy4_nm": dy4_nm,
             "R_max_nm": R_max_nm,
             "n_holes": len(holes),
-            "max_u_nm": round(max_u_nm, 4),
         },
     }
 
@@ -130,5 +112,4 @@ def build_cavity(
 if __name__ == "__main__":
     cand = build_cavity()
     print(f"=== {cand['name']} ===")
-    print(f"Ansatz: {cand['ansatz_family']}")
-    print(f"Holes: N = {len(cand['holes_nm'])}, max_u = {cand['params']['max_u_nm']} nm")
+    print(f"Holes: N = {cand['params']['n_holes']}, r0 = {cand['hole_radius_nm']} nm, t = {cand['slab_thickness_nm']} nm")

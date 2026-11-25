@@ -1,0 +1,15 @@
+{
+  "name": "Geometry_Lander_Curator",
+  "role_title": "Geometry Lander and Curator",
+  "subagent_type": "eat-iter16_geometry_lander_curator",
+  "timeout_minutes": 30,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "base_commit": "head",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}

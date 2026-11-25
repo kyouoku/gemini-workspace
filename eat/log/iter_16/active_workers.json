@@ -1,0 +1,35 @@
+{
+  "3c588237-f0a7-4483-8a8d-a75f0f18805a": {
+    "role": "Bandgap_Localization_Explorer",
+    "iteration": 16,
+    "conv_id": "3c588237-f0a7-4483-8a8d-a75f0f18805a",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_16_Bandgap_Localization_Explorer.md",
+    "registered_at": "2026-11-25T10:08:23+09:00"
+  },
+  "d5541418-6b75-4f82-958d-d9dda62b7ce8": {
+    "role": "Envelope_Topology_Architect",
+    "iteration": 16,
+    "conv_id": "d5541418-6b75-4f82-958d-d9dda62b7ce8",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_16_Envelope_Topology_Architect.md",
+    "registered_at": "2026-11-25T10:08:23+09:00"
+  },
+  "61f6d8cf-63d4-4ada-9f43-ba463662e063": {
+    "role": "Geometry_Lander_Curator",
+    "iteration": 16,
+    "conv_id": "61f6d8cf-63d4-4ada-9f43-ba463662e063",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_16_Geometry_Lander_Curator.md",
+    "registered_at": "2026-11-25T11:20:28+09:00"
+  }
+}

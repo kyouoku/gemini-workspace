@@ -1,12 +1,11 @@
 {
-  "best_score": 0.416487,
-  "best_iter": 15,
-  "previous_best": 0.387891,
-  "timestamp": "2026-11-03T16:08:23+09:00",
+  "best_score": 1.470217,
+  "best_iter": 16,
+  "previous_best": 0.010644,
+  "timestamp": "2026-11-25T11:28:52+09:00",
   "roles": [
-    "Light_Cone_Suppression_Specialist",
-    "Core_Volume_Tuner",
-    "Fabrication_Disciplinarian",
-    "Geometry_Lander"
+    "Bandgap_Localization_Explorer",
+    "Envelope_Topology_Architect",
+    "Geometry_Lander_Curator"
   ]
 }

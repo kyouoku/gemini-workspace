@@ -560,3 +560,31 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
      Integrates and verifies the best certified candidate into `eat/candidate/cavity_design.py`, runs official verification, updates knowledge bases within size caps, and logs structured hypotheses.
 - **Coordination $\Pi$**: Phase 1 (`Light_Cone_Suppression_Specialist`, `Core_Volume_Tuner`, `Fabrication_Disciplinarian` in parallel) $\to$ Phase 2 (`Geometry_Lander`).
 - **Knowledge $M$**: Structured 5-section reports in `eat/knowledge/raw/iter_15_<Role>.md` + structured entries in `eat/knowledge/HYPOTHESES.jsonl`.
+
+---
+
+## Iteration 16 — Evaluator v4 (First-Principles 2.5D PML Maxwell) Transition & Physical Bandgap Re-Centering
+
+### Prior Behavior & Baseline Status under Evaluator v4
+- **Transition Context**: Following Iteration 15 (`SCORE = 0.416487` under Epoch 3 `surrogate_v3.1`), the official evaluator was upgraded to **Evaluator v4** (first-principles 2.5D PML Maxwell + 3D Green's function radiation + hybrid Monte Carlo disorder). This 10-iteration Orchestrator Mode campaign runs Iterations 16–25 with `max_team_size = 3` and workers pinned to `flash`.
+- **Official v4 Baseline on Iteration 15 Champion (`multiscale_transition_apodized_halo_v1`)**:
+  - `SCORE = 0.010644` (39× drop vs. Epoch 3 surrogate score), `solver_converged = true`, `trust_region_status = "boundary"`.
+  - `lambda0_nm = 411.938` vs. target `440.0 nm` (`detuning_nm = 28.062 nm` severe blue detuning).
+  - `Q_ideal = 125.34` (`Q_lat = 159.081` lateral leakage dominates `Q_rad = 590.955` vertical radiation by 3.7×).
+  - `Vm_over_lambda_n_cubed = 25.8932` (massively delocalized vs. `[1.5, 5.0]` target window).
+  - `Q0_over_Q1 = 1.265` (far below `>= 5.0`), `delta_lambda_nm = 4.781 nm`, `Gamma_GaN = 0.6409` (below `>= 0.80`), `w_min_nm = 86.827 nm`.
+
+### Reflection & Diagnosis
+1. **Complete Regime Reset (Epoch 3 Knowledge Stale)**: Every Epoch 3 claim (`Vm = 4.998`, `Q0/Q1 = 6.24`, `Gamma_GaN` ceiling) was an artifact of `surrogate_v3.1`. Under first-principles 2.5D Maxwell (v4), the current geometry is blue-detuned by 28 nm and laterally unbound (`Q_lat = 159`, `Vm = 25.89`).
+2. **Primary Physical Bottlenecks**:
+   - **Lateral Confinement & Bandgap Centering**: The current low air-filling fraction (`r0/a ~ 0.203`) and broad outward core shift fail to place a strongly bound defect state deep inside the GaN TE photonic bandgap at `440 nm`.
+   - **Mode Localization & Single-Mode Selectivity**: Both `Vm` (`25.89`) and `Q0/Q1` (`1.265`) require an authentic photonic-crystal cavity defect architecture (compact defect/heterostructure vs. continuous/anisotropic envelope modulation) grounded by black-box Evaluator v4 probing (~6 s/probe).
+3. **Knowledge Hygiene**: `LEARNINGS.md` and `SYNTHESIS.md` still describe Epoch 3 and must be re-baselined to Evaluator v4 immediately so Iterations 17–25 build on true Maxwell empirical facts.
+
+### Team Design $T_{16} = (R, \Pi, M)$ (Orchestrator Mode, Max Team Size = 3, Pinned `Model: flash`)
+- **Roles $R$**:
+  1. `Bandgap_Localization_Explorer` (Phase 1, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Probes compact photonic-crystal defect and heterostructure mode-gap architectures under black-box Evaluator v4 to center resonance at target wavelength, eliminate lateral leakage, and localize mode volume.
+  2. `Envelope_Topology_Architect` (Phase 1, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Explores orthogonal continuous/anisotropic lattice-modulation and topological/bichromatic envelope architectures in an isolated candidate folder to reconcile compact mode volume, vertical radiation suppression, and dipole degeneracy lifting.
+  3. `Geometry_Lander_Curator` (Phase 2, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Audits and compares all Phase 1 candidates via black-box probing, promotes the highest-scoring gate-compliant design to `eat/candidate/cavity_design.py`, verifies via official `eat_ctl.py eval`, and re-baselines `eat/knowledge/LEARNINGS.md` and `SYNTHESIS.md` to Evaluator v4.
+- **Coordination $\Pi$**: Two-phase pipeline — Phase 1 parallel orthogonal architecture exploration in separate `eat/candidates/<role>/` directories → Phase 2 unified audit, landing, and knowledge curation.
+- **Knowledge $M$**: Structured 5-section raw reports in `eat/knowledge/raw/iter_16_<Role>.md`, Epoch-5 entries in `eat/knowledge/HYPOTHESES.jsonl`, and re-baselined curated summaries in `LEARNINGS.md` and `SYNTHESIS.md`.

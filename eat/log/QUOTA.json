@@ -6,10 +6,10 @@
   },
   "by_model": {
     "flash": {
-      "calls": 2,
-      "steps": 0,
-      "tool_calls": 0,
-      "estimated_tokens": 0,
+      "calls": 5,
+      "steps": 501,
+      "tool_calls": 256,
+      "estimated_tokens": 124218,
       "by_iter": {
         "14": {
           "calls": 1,
@@ -23,6 +23,15 @@
           "estimated_tokens": 0,
           "roles": [
             "Fabrication_Disciplinarian"
+          ]
+        },
+        "16": {
+          "calls": 3,
+          "estimated_tokens": 124218,
+          "roles": [
+            "Bandgap_Localization_Explorer",
+            "Envelope_Topology_Architect",
+            "Geometry_Lander_Curator"
           ]
         }
       }
@@ -75,7 +84,7 @@
     }
   },
   "probes": {
-    "total_calls": 541,
+    "total_calls": 805,
     "by_iter": {
       "14": {
         "calls": 44,
@@ -84,6 +93,10 @@
       "15": {
         "calls": 497,
         "best_probe_score": 0.421606
+      },
+      "16": {
+        "calls": 264,
+        "best_probe_score": 1.470217
       }
     }
   },
@@ -97,6 +110,26 @@
       "task_id": "20261102-09-eat-muse-evaluator-v3-goodhart-audit",
       "path": "tasks/ready/20261102-09-eat-muse-evaluator-v3-goodhart-audit.yaml",
       "created_at": "2026-11-02T23:30:00+09:00"
+    }
+  ],
+  "bandit": {
+    "flash": {
+      "pulls": 1,
+      "reward_sum": 137.126362,
+      "tokens": 124218,
+      "gain_per_100k_tok_sum": 110.3917
+    }
+  },
+  "bandit_recorded_iters": [
+    16
+  ],
+  "probe_calibration": [
+    {
+      "iter": 16,
+      "eval_epoch": 7,
+      "probe_score": 1.470217,
+      "official_score": 1.470217,
+      "recorded_at": "2026-11-25T11:28:52+09:00"
     }
   ]
 }
