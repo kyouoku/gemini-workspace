@@ -588,3 +588,31 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   3. `Geometry_Lander_Curator` (Phase 2, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Audits and compares all Phase 1 candidates via black-box probing, promotes the highest-scoring gate-compliant design to `eat/candidate/cavity_design.py`, verifies via official `eat_ctl.py eval`, and re-baselines `eat/knowledge/LEARNINGS.md` and `SYNTHESIS.md` to Evaluator v4.
 - **Coordination $\Pi$**: Two-phase pipeline — Phase 1 parallel orthogonal architecture exploration in separate `eat/candidates/<role>/` directories → Phase 2 unified audit, landing, and knowledge curation.
 - **Knowledge $M$**: Structured 5-section raw reports in `eat/knowledge/raw/iter_16_<Role>.md`, Epoch-5 entries in `eat/knowledge/HYPOTHESES.jsonl`, and re-baselined curated summaries in `LEARNINGS.md` and `SYNTHESIS.md`.
+
+---
+
+## Iteration 17 — Scaling Radiative & Lateral Q via Automated $C_{2v}$ Multi-Hole Optimization and High-Retention Orthogonal Cavities
+
+### Prior Behavior & Iteration 16 Outcome
+- **Landmark Score**: `OFFICIAL EVAL v4 SCORE = 1.470217` (138.13× over v4 baseline `0.010644`, commit `1d7ac81d`, cost `$0.1242`).
+- **Promoted Champion (`bandgap_tapered_l3_5x4y_v1`)**:
+  - `Q_ideal = 7829.156` (`Q_rad = 13935.63`, `Q_lat = 17866.974`), `Q_robust_sigma3 = 3615.621` (`Q_retention = 0.4618 >= 0.30`).
+  - `Vm = 1.9496` (inside `[1.5, 5.0]`), `dVm_rel = 0.0507`, `cm_drift/a = 0.2086`, `Q0/Q1 = 12.807`, `delta_lambda = 9.651 nm`, `lambda0 = 440.538 nm` (`detuning = 0.538 nm`), `Gamma_GaN = 0.7993`, `w_min = 51.500 nm`, `N = 790`, `trust_region_status = "in_domain"`.
+- **Orthogonal Runner-Up (`sech_soliton_phase_slip_x_v1`)**: `SCORE = 1.037057` with exceptional disorder retention (`Q_retention = 0.8644`, `dVm_rel = 0.0146`, `cm_drift/a = 0.0379`, `w_min = 128.134 nm`) but low `Q_ideal = 1019.7`.
+
+### Reflection & Diagnosis
+1. **Dual-Channel Q Bottleneck (`Q_rad = 13.9k`, `Q_lat = 17.9k` → `Q_ideal = 7.8k`, `Q_robust = 3.6k`)**:
+   - The Iteration 16 L3 champion only tuned manual 1D axial shifts (`s1..s5`) and uniform constant row shifts (`dy1..dy4`), leaving most of the 2D symmetry-unique inner-shell $(dx, dy)$ Fourier-suppression degrees of freedom untouched.
+   - Similarly, `Q_lat` is limited at `17.9k` with 110 unused holes below the `N = 900` cap because only circular truncation at `R_max = 2096 nm` was tested (whereas anisotropic/elliptical mirror envelopes matching directional decay lengths can suppress lateral leakage without inducing boundary mode drift).
+2. **Disorder-Retention vs. Mode-Volume Trade-Off**:
+   - Small-volume L3 (`Vm = 1.95`) concentrates field energy on a small cluster of inner hole sidewalls, yielding `Q_retention = 0.46`. Exploring slightly larger-volume cavities inside `[1.5, 5.0]` — such as pinned mode-gap heterostructures, gentle-confinement multi-step cavities, or bandgap-centered topological/soliton cavities — may unlock simultaneously higher `Q_rad` and higher `Q_retention`, pushing `Q_robust` sharply upward.
+3. **Near-Threshold Dielectric Confinement (`Gamma_GaN = 0.7993` vs. `0.8000`) & Residual Detuning (`0.538 nm`)**:
+   - Clearing `Gamma_GaN >= 0.8000` and eliminating the residual `0.54 nm` detuning is immediately accessible alongside Q scaling.
+
+### Team Design $T_{17} = (R, \Pi, M)$ (Orchestrator Mode, Max Team Size = 3, Pinned `Model: flash`)
+- **Roles $R$**:
+  1. `Multi_Hole_C2v_Optimizer` (Phase 1, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Parameterizes symmetry-unique 2D $(dx, dy)$ positions of the inner cavity rings/shells and anisotropic outer-mirror boundary on the L3 family, running systematic derivative-free black-box optimization via `eat_ctl.py probe` to dramatically raise `Q_rad`, `Q_lat`, and `Q_robust` while clearing `Gamma_GaN` and minimizing detuning.
+  2. `High_Q_Robust_Architect` (Phase 1, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Explores orthogonal larger-mode-volume high-$Q_{\text{robust}}$ architectures inside the target mode-volume window (strongly pinned mode-gap heterostructures, gentle-confinement / bichromatic-clad / shifted-hole H0 or multi-defect cavities, or bandgap-recentered phase-slip solitons) to break the L3 disorder-retention trade-off.
+  3. `Verification_Lander_Curator` (Phase 2, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Independently audits all Phase 1 candidates via black-box probes, verifies all fabrication gates and disorder robustness, optionally tests clean hybrid refinements, promotes the highest-scoring verified champion to `eat/candidate/cavity_design.py`, verifies via `eat_ctl.py eval`, and updates curated knowledge.
+- **Coordination $\Pi$**: Two-phase pipeline — Phase 1 parallel exploitation (automated 2D $C_{2v}$ optimization on L3) + orthogonal exploration (high-retention larger-$V_m$ architectures) in isolated `eat/candidates/<role>/` directories → Phase 2 verification, landing, and knowledge curation.
+- **Knowledge $M$**: 5-section raw reports in `eat/knowledge/raw/iter_17_<Role>.md`, Epoch-7 claims in `eat/knowledge/HYPOTHESES.jsonl`, and compact updates to `LEARNINGS.md` and `SYNTHESIS.md`.

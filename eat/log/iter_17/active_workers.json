@@ -1,0 +1,35 @@
+{
+  "9847484e-3619-4f02-8440-ba28a4f78083": {
+    "role": "Multi_Hole_C2v_Optimizer",
+    "iteration": 17,
+    "conv_id": "9847484e-3619-4f02-8440-ba28a4f78083",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_17_Multi_Hole_C2v_Optimizer.md",
+    "registered_at": "2026-11-25T11:32:06+09:00"
+  },
+  "0237bada-413c-4edf-9f81-b922dfcfef6a": {
+    "role": "High_Q_Robust_Architect",
+    "iteration": 17,
+    "conv_id": "0237bada-413c-4edf-9f81-b922dfcfef6a",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_17_High_Q_Robust_Architect.md",
+    "registered_at": "2026-11-25T11:32:06+09:00"
+  },
+  "759c1d1e-d303-4cd6-9785-bc61c43e8276": {
+    "role": "Verification_Lander_Curator",
+    "iteration": 17,
+    "conv_id": "759c1d1e-d303-4cd6-9785-bc61c43e8276",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_17_Verification_Lander_Curator.md",
+    "registered_at": "2026-11-25T12:28:56+09:00"
+  }
+}

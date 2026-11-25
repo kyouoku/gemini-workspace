@@ -1,0 +1,15 @@
+{
+  "name": "Multi_Hole_C2v_Optimizer",
+  "role_title": "Multi Hole C2v Optimizer",
+  "subagent_type": "eat-iter17_multi_hole_c2v_optimizer",
+  "timeout_minutes": 35,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "base_commit": "head",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}

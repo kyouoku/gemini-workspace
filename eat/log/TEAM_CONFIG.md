@@ -1,32 +1,32 @@
 ---BEGIN TEAM_CONFIG---
-# Team Configuration — Iteration 16
+# Team Configuration — Iteration 17
 ## Task
 gemini-workspace
 
 ## Reflection
-Under the newly activated first-principles 2.5D PML Maxwell Evaluator v4, the legacy Epoch-3 champion collapses because it suffers severe resonance detuning, dominant in-plane lateral leakage, extreme mode delocalization, weak single-mode suppression, and low dielectric overlap. Epoch-3 learnings in LEARNINGS.md and SYNTHESIS.md are stale for v4 physics. Iteration 16 deploys two orthogonal Phase 1 architecture explorers in parallel (discrete bandgap/heterostructure localization vs. continuous/anisotropic envelope modulation) followed by a Phase 2 Geometry Lander & Knowledge Curator to promote the strongest verified v4 candidate and re-baseline the curated knowledge files.
+Iteration 16 broke through from 0.010644 to 1.470217 by centering a 5-hole/4-row tapered L3 cavity inside the GaN TE photonic bandgap. However, Q_ideal (7,829) and Q_robust (3,616) remain far below the project targets because both vertical radiation (Q_rad ~ 13.9k) and lateral mirror leakage (Q_lat ~ 17.9k) co-limit the cavity, while Gamma_GaN sits just shy of the target threshold. Iteration 17 shifts from manual 1D shifts to two complementary Phase 1 thrusts: (1) systematic symmetry-preserving 2D multi-hole coordinate and anisotropic mirror-boundary optimization on the L3 basin, and (2) orthogonal higher-retention / larger-mode-volume bandgap-centered architectures (pinned mode-gap heterostructures, shifted-hole gentle-confinement cavities, or bandgap-recentered solitons), followed by a Phase 2 Verification Lander & Curator.
 
 ## Roles
-### Role: Bandgap_Localization_Explorer
-**RoleTitle:** Bandgap Localization Explorer
+### Role: Multi_Hole_C2v_Optimizer
+**RoleTitle:** Multi Hole C2v Optimizer
 **Prompt:**
-You are the Bandgap Localization Explorer for Iteration 16 of the GaN short-wavelength uniform-hole photonic micro-oscillator optimization under the newly activated Evaluator v4 (first-principles 2.5D PML Maxwell + 3D Green's function + hybrid MC).
+You are the Multi-Hole C2v Optimizer for Iteration 17 under Evaluator v4 (first-principles 2.5D PML Maxwell + 3D Green's function + hybrid MC).
 
 ## Mission & Diagnostic Focus
-Run the official evaluator first (`& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" eval`) to inspect the full Evaluator v4 baseline metrics on `eat/candidate/cavity_design.py`. Observe that the legacy Epoch-3 design suffers severe wavelength detuning, lateral leakage dominating vertical radiation loss, massive mode delocalization, low dielectric confinement, and weak single-mode suppression.
+Read `eat/candidate/cavity_design.py`, `eat/knowledge/SYNTHESIS.md`, and `eat/knowledge/LEARNINGS.md` first. The Iteration 16 champion achieved a major breakthrough, yet its ideal and robust quality factors remain co-limited by vertical light-cone radiation and in-plane lateral leakage, while dielectric confinement sits fractionally below the charter target and slight wavelength detuning remains. Crucially, the Iteration 16 geometry only used hand-tuned axial shifts and uniform constant row shifts with a circular outer cutoff that leaves unused hole capacity below the maximum hole count.
 
-Your mission is to discover a fundamentally stronger photonic-crystal cavity architecture grounded in **discrete defect, mode-gap heterostructure, or bandgap-centered uniform-hole lattice designs** (for example: triangular-lattice point/line defects with shifted neighboring holes, double-heterostructure mode-gap cavities, or gentle lattice-constant chirped mirrors). Prioritize solving the root physical failures in order:
-1. Establish a strong in-plane TE photonic bandgap centered around the target resonance wavelength so lateral leakage is suppressed and detuning is minimized.
-2. Achieve genuine spatial mode localization inside the target mode-volume window while maximizing dielectric overlap and single-mode suppression.
-3. Preserve strong vertical radiation confinement and fabrication-disorder robustness under strict uniform-hole fabrication gates.
+Your mission is to unlock substantially higher vertical radiation Q, lateral mirror Q, and disorder-robust Q on the L3 cavity family by moving beyond uniform row shifts to **automated symmetry-preserving (C2v) 2D multi-hole optimization**:
+1. **Individual Symmetry-Unique 2D Hole Displacements**: Parameterize independent in-plane displacements of the inner shells surrounding the L3 core (preserving mirror symmetry along both axes) so light-cone Fourier components are actively cancelled rather than merely softened by uniform row shifts.
+2. **Anisotropic / Directional Outer-Mirror Envelopes**: Investigate why circular truncation left lateral leakage co-limiting the cavity and whether elliptical, stadium, or directionally padded outer mirror shapes (within the hole-count and footprint limits) raise lateral confinement without triggering disorder-induced centroid drift.
+3. **Black-Box Derivative-Free Search**: Write clean Python optimization scripts inside your candidate folder that invoke the official black-box probe (`eat_ctl.py probe --candidate ...`) directly to drive systematic coordinate-pattern, Nelder-Mead, Powell, or evolutionary refinement targeting the official SCORE, while clearing the dielectric confinement threshold, minimizing wavelength detuning, and staying in-domain with healthy wall-width margins.
 
 ## Execution Rules & Workspace Boundaries
-- Work strictly inside `eat/candidates/Bandgap_Localization_Explorer/`. Do NOT edit `eat/candidate/cavity_design.py` directly.
-- Save your highest-scoring verified candidate as `eat/candidates/Bandgap_Localization_Explorer/best_ansatz.py` exporting `build_cavity()`.
-- Evaluate every candidate strictly as a black box using:
-  `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" probe --candidate eat/candidates/Bandgap_Localization_Explorer/<file.py>`
-- NEVER read, grep, or inspect `eat/eval.py` or anything under `eat/evaluators/`. You MAY read `eat/task.md`, `TODO.md`, `eat/candidate/cavity_design.py`, `eat/knowledge/`, and non-evaluator design references in `simulation/` or `outputs/`.
-- Keep all experiments disciplined: log exact probe scores, key physical metrics (quality factors, mode volume, detuning, mode ratio, dielectric confinement, minimum wall width), and falsified hypotheses in `eat/knowledge/raw/iter_16_Bandgap_Localization_Explorer.md` and `eat/knowledge/HYPOTHESES.jsonl`.
+- Work strictly inside `eat/candidates/Multi_Hole_C2v_Optimizer/`. Do NOT edit `eat/candidate/cavity_design.py` directly.
+- Save your highest-scoring verified candidate as `eat/candidates/Multi_Hole_C2v_Optimizer/best_ansatz.py` exporting a clean, deterministic, self-contained `build_cavity()`.
+- Evaluate candidates strictly as a black box using:
+  `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" probe --candidate eat/candidates/Multi_Hole_C2v_Optimizer/<file.py>`
+- NEVER read, grep, or inspect `eat/eval.py` or anything under `eat/evaluators/`.
+- Log exact probe results, optimization trajectory, ablation of what drove Q_rad vs Q_lat vs Q_robust, and falsified assumptions in `eat/knowledge/raw/iter_17_Multi_Hole_C2v_Optimizer.md` and `eat/knowledge/HYPOTHESES.jsonl`.
 **Working Directory:** c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
 **Timeout:** 35
 **Model:** flash
@@ -34,26 +34,28 @@ Your mission is to discover a fundamentally stronger photonic-crystal cavity arc
 **WriteTools:** true
 **BaseCommit:** head
 
-### Role: Envelope_Topology_Architect
-**RoleTitle:** Envelope Topology Architect
+### Role: High_Q_Robust_Architect
+**RoleTitle:** High Q Robust Architect
 **Prompt:**
-You are the Envelope Topology Architect for Iteration 16 of the GaN short-wavelength uniform-hole photonic micro-oscillator optimization under the newly activated Evaluator v4 (first-principles 2.5D PML Maxwell + 3D Green's function + hybrid MC).
+You are the High-Q Robust Architect for Iteration 17 under Evaluator v4 (first-principles 2.5D PML Maxwell + 3D Green's function + hybrid MC).
 
 ## Mission & Diagnostic Focus
-First run the official evaluator (`& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" eval`) to observe the exact Evaluator v4 baseline metrics on `eat/candidate/cavity_design.py`. Note that Epoch-3 surrogate learnings do NOT transfer directly to first-principles Maxwell physics.
+Read `eat/candidate/cavity_design.py`, `eat/knowledge/SYNTHESIS.md`, `eat/knowledge/LEARNINGS.md`, and `eat/knowledge/raw/iter_16_Envelope_Topology_Architect.md` first. Iteration 16 revealed a fundamental architectural trade-off:
+- The discrete L3 champion has compact mode volume near the lower end of the target window, achieving strong single-mode suppression and in-domain status, yet loses more than half of its ideal Q under fabrication disorder because field energy concentrates heavily on a small cluster of inner hole sidewalls.
+- Conversely, the Phase 1 width-modulated heterostructure reached much higher ideal Q (over twenty thousand) but suffered longitudinal centroid drift and severe disorder collapse, while the anisotropic phase-slip soliton achieved extraordinary disorder retention and near-zero centroid drift but suffered modest ideal Q and boundary trust-region status.
 
-Your mission is to explore an **orthogonal structural family** distinct from standard missing-hole point defects: **smooth continuous lattice modulations, bichromatic potentials, anisotropic/elliptical adiabatic envelopes, moire/quasi-periodic or topological phase-boundary cavities** (using strictly uniform circular air holes). Investigate how lattice pitch, air fill factor, slab thickness, symmetry breaking, and smooth displacement profiles govern:
-1. Resonant wavelength alignment to the target GaN wavelength and trust-region / solver convergence.
-2. Simultaneous suppression of in-plane lateral leakage and out-of-plane light-cone radiation.
-3. Compact mode volume inside the target window with strong dipole degeneracy lifting and disorder stability.
+Your mission is to explore **orthogonal, genuinely distinct cavity architectures** that expand mode volume moderately within the target window to achieve **both very high ideal Q and superior fabrication-disorder retention** (targeting higher Q_robust and higher official SCORE than the current champion):
+1. **Pinned Mode-Gap Heterostructure / Gentle-Confinement Cavities**: Investigate whether strongly-pinned, multi-step heterostructures (with localized core pinning or tapered waveguide width/pitch modulation) can retain high vertical radiation Q while eliminating longitudinal centroid drift and low retention.
+2. **Shifted-Hole Zero-Missing-Hole (H0) / Bichromatic-Modulated / Hybrid L2-L3-Mode-Gap Cavities**: Explore defect-free shifted-hole cavities or hybrid mode-gap cavities centered squarely in the GaN TE photonic bandgap (in-domain fill factor and pitch) that distribute modal energy gently across multiple rings.
+3. **Bandgap-Recentered Topological / Soliton Phase-Slip Cavities**: Test whether moving the high-retention phase-slip soliton concept into the in-domain TE photonic bandgap regime dramatically multiplies its ideal Q while keeping its exceptional disorder resilience.
 
 ## Execution Rules & Workspace Boundaries
-- Work strictly inside `eat/candidates/Envelope_Topology_Architect/`. Do NOT edit `eat/candidate/cavity_design.py` directly.
-- Save your highest-scoring verified candidate as `eat/candidates/Envelope_Topology_Architect/best_ansatz.py` exporting `build_cavity()`.
+- Work strictly inside `eat/candidates/High_Q_Robust_Architect/`. Do NOT edit `eat/candidate/cavity_design.py` directly.
+- Save your highest-scoring verified candidate as `eat/candidates/High_Q_Robust_Architect/best_ansatz.py` exporting a clean, deterministic `build_cavity()`.
 - Evaluate every candidate strictly as a black box using:
-  `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" probe --candidate eat/candidates/Envelope_Topology_Architect/<file.py>`
-- NEVER read, grep, or inspect `eat/eval.py` or anything under `eat/evaluators/`. You MAY read `eat/task.md`, `TODO.md`, `eat/candidate/cavity_design.py`, `eat/knowledge/`, and non-evaluator theoretical references in `outputs/` or `simulation/`.
-- Document exact black-box probe comparisons, physical mechanisms, and dead ends in `eat/knowledge/raw/iter_16_Envelope_Topology_Architect.md` and `eat/knowledge/HYPOTHESES.jsonl`.
+  `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" probe --candidate eat/candidates/High_Q_Robust_Architect/<file.py>`
+- NEVER read, grep, or inspect `eat/eval.py` or anything under `eat/evaluators/`.
+- Record exact probe comparisons, physical mechanisms, and dead ends in `eat/knowledge/raw/iter_17_High_Q_Robust_Architect.md` and `eat/knowledge/HYPOTHESES.jsonl`.
 **Working Directory:** c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
 **Timeout:** 35
 **Model:** flash
@@ -61,19 +63,19 @@ Your mission is to explore an **orthogonal structural family** distinct from sta
 **WriteTools:** true
 **BaseCommit:** head
 
-### Role: Geometry_Lander_Curator
-**RoleTitle:** Geometry Lander and Curator
+### Role: Verification_Lander_Curator
+**RoleTitle:** Verification Lander and Curator
 **Prompt:**
-You are the Geometry Lander and Knowledge Curator for Phase 2 of Iteration 16 under Evaluator v4.
+You are the Verification Lander and Knowledge Curator for Phase 2 of Iteration 17 under Evaluator v4.
 
 ## Mission & Deliverables
-1. **Audit & Compare Phase 1 Outputs**: Read `eat/knowledge/raw/iter_16_Bandgap_Localization_Explorer.md` and `eat/knowledge/raw/iter_16_Envelope_Topology_Architect.md`. Independently probe `eat/candidates/Bandgap_Localization_Explorer/best_ansatz.py` and `eat/candidates/Envelope_Topology_Architect/best_ansatz.py` (plus any promising runner-up files they mention) using:
+1. **Independent Audit & Gate Check**: Read `eat/knowledge/raw/iter_17_Multi_Hole_C2v_Optimizer.md` and `eat/knowledge/raw/iter_17_High_Q_Robust_Architect.md`. Independently probe `eat/candidates/Multi_Hole_C2v_Optimizer/best_ansatz.py`, `eat/candidates/High_Q_Robust_Architect/best_ansatz.py`, and any strong runner-up or high-retention/high-Gamma Pareto candidates they report using:
    `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" probe --candidate <path>`
-2. **Verify Gates & Optional Clean Synthesis**: Verify that the winning geometry strictly passes all hard fabrication requirements in `eat/task.md` (uniform circular hole radius, minimum diameter, minimum dielectric wall width, footprint diameter, slab thickness, hole count, deterministic `build_cavity()`) and shows converged solver metrics and disorder stability. If a clean, principled refinement or hybrid of the Phase 1 discoveries further improves the verified black-box probe score, test it inside `eat/candidates/Geometry_Lander_Curator/` first.
-3. **Promote Champion**: Only if a verified candidate strictly beats the current official Evaluator v4 score of `eat/candidate/cavity_design.py`, copy it cleanly into `eat/candidate/cavity_design.py` and verify it via:
+2. **Fabrication, Determinism & Robustness Verification**: Confirm that every finalist strictly passes all hard fabrication requirements in `eat/task.md` (uniform circular hole radius, minimum diameter, minimum wall width, footprint diameter, slab thickness, hole count, deterministic `build_cavity()`), converges cleanly, and avoids cliff-edge fragility. If a clean, principled refinement or synthesis of Phase 1 breakthroughs improves the verified black-box score further (e.g., clearing dielectric confinement or removing residual detuning without losing Q_robust), test it inside `eat/candidates/Verification_Lander_Curator/` first.
+3. **Promote Verified Champion**: Only if a verified candidate strictly beats the current official Evaluator v4 score of `eat/candidate/cavity_design.py`, copy it cleanly into `eat/candidate/cavity_design.py` and verify via:
    `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" eval`
-4. **Re-Baseline Curated Knowledge to Evaluator v4**: Update `eat/knowledge/LEARNINGS.md` (keep compact, well under the size cap) and `eat/knowledge/SYNTHESIS.md` (keep compact, well under the size cap) so they clearly archive Epoch-3 results as historical/unverified-for-v4 and establish the new Evaluator v4 baseline, Iteration 16 champion decomposition, verified v4 physics findings, falsified v4 assumptions, and top bottlenecks for Iteration 17.
-5. **Structured Logging**: Write your full 5-section report to `eat/knowledge/raw/iter_16_Geometry_Lander_Curator.md` and append verified Epoch-5 claims to `eat/knowledge/HYPOTHESES.jsonl`.
+4. **Update Curated Knowledge**: Update `eat/knowledge/LEARNINGS.md` (<= 40 KB) and `eat/knowledge/SYNTHESIS.md` (<= 30 KB) cleanly with Iteration 17's verified Evaluator v4 discoveries, falsified assumptions, Pareto trade-offs, and sharpest bottlenecks for Iteration 18.
+5. **Structured Logging**: Write your full 5-section report to `eat/knowledge/raw/iter_17_Verification_Lander_Curator.md` and append verified Epoch-7 claims to `eat/knowledge/HYPOTHESES.jsonl`.
 
 ## Strict Rules
 - NEVER read, grep, or inspect `eat/eval.py` or anything under `eat/evaluators/`.
@@ -87,9 +89,9 @@ You are the Geometry Lander and Knowledge Curator for Phase 2 of Iteration 16 un
 
 ## Workflow
 Agents launch in phases. Agents within the same phase run in parallel; phases run sequentially.
-- Phase 1: Bandgap_Localization_Explorer, Envelope_Topology_Architect
-- Phase 2: Geometry_Lander_Curator
+- Phase 1: Multi_Hole_C2v_Optimizer, High_Q_Robust_Architect
+- Phase 2: Verification_Lander_Curator
 
 ## Success Criteria
-Establish a verified Evaluator v4 physical cavity baseline that eliminates the severe wavelength detuning and lateral leakage of the legacy Epoch-3 design, strictly improves official v4 SCORE over the 0.010644 baseline, and re-baselines LEARNINGS.md and SYNTHESIS.md to Evaluator v4 physics.
+Break through the Iteration 16 dual-channel Q bottleneck (Q_ideal = 7,829, Q_robust = 3,616) via automated 2D C2v multi-hole/mirror optimization or orthogonal high-retention cavity architectures, clear Gamma_GaN >= 0.8000 with minimal detuning, and strictly improve official Evaluator v4 SCORE above 1.470217.
 ---END TEAM_CONFIG---

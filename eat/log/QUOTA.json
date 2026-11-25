@@ -6,10 +6,10 @@
   },
   "by_model": {
     "flash": {
-      "calls": 5,
-      "steps": 501,
-      "tool_calls": 256,
-      "estimated_tokens": 124218,
+      "calls": 8,
+      "steps": 892,
+      "tool_calls": 445,
+      "estimated_tokens": 245465,
       "by_iter": {
         "14": {
           "calls": 1,
@@ -32,6 +32,15 @@
             "Bandgap_Localization_Explorer",
             "Envelope_Topology_Architect",
             "Geometry_Lander_Curator"
+          ]
+        },
+        "17": {
+          "calls": 3,
+          "estimated_tokens": 121247,
+          "roles": [
+            "High_Q_Robust_Architect",
+            "Multi_Hole_C2v_Optimizer",
+            "Verification_Lander_Curator"
           ]
         }
       }
@@ -84,7 +93,7 @@
     }
   },
   "probes": {
-    "total_calls": 805,
+    "total_calls": 1324,
     "by_iter": {
       "14": {
         "calls": 44,
@@ -97,6 +106,10 @@
       "16": {
         "calls": 264,
         "best_probe_score": 1.470217
+      },
+      "17": {
+        "calls": 519,
+        "best_probe_score": 1.572676
       }
     }
   },
@@ -114,14 +127,15 @@
   ],
   "bandit": {
     "flash": {
-      "pulls": 1,
-      "reward_sum": 137.126362,
-      "tokens": 124218,
-      "gain_per_100k_tok_sum": 110.3917
+      "pulls": 2,
+      "reward_sum": 146.719372,
+      "tokens": 245465,
+      "gain_per_100k_tok_sum": 118.303657
     }
   },
   "bandit_recorded_iters": [
-    16
+    16,
+    17
   ],
   "probe_calibration": [
     {
@@ -130,6 +144,13 @@
       "probe_score": 1.470217,
       "official_score": 1.470217,
       "recorded_at": "2026-11-25T11:28:52+09:00"
+    },
+    {
+      "iter": 17,
+      "eval_epoch": 7,
+      "probe_score": 1.572676,
+      "official_score": 1.572325,
+      "recorded_at": "2026-11-25T12:48:47+09:00"
     }
   ]
 }

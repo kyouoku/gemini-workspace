@@ -1,0 +1,15 @@
+{
+  "name": "Verification_Lander_Curator",
+  "role_title": "Verification Lander and Curator",
+  "subagent_type": "eat-iter17_verification_lander_curator",
+  "timeout_minutes": 30,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "base_commit": "head",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}
