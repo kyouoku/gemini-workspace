@@ -6,10 +6,10 @@
   },
   "by_model": {
     "flash": {
-      "calls": 8,
-      "steps": 892,
-      "tool_calls": 445,
-      "estimated_tokens": 245465,
+      "calls": 11,
+      "steps": 1380,
+      "tool_calls": 654,
+      "estimated_tokens": 398669,
       "by_iter": {
         "14": {
           "calls": 1,
@@ -41,6 +41,15 @@
             "High_Q_Robust_Architect",
             "Multi_Hole_C2v_Optimizer",
             "Verification_Lander_Curator"
+          ]
+        },
+        "18": {
+          "calls": 3,
+          "estimated_tokens": 153204,
+          "roles": [
+            "Bandgap_Qlat_Scaling_Explorer",
+            "Deep_C2v_Qrad_Robust_Optimizer",
+            "Stability_Auditor_Lander"
           ]
         }
       }
@@ -93,7 +102,7 @@
     }
   },
   "probes": {
-    "total_calls": 1324,
+    "total_calls": 2434,
     "by_iter": {
       "14": {
         "calls": 44,
@@ -110,6 +119,10 @@
       "17": {
         "calls": 519,
         "best_probe_score": 1.572676
+      },
+      "18": {
+        "calls": 1110,
+        "best_probe_score": 1.590994
       }
     }
   },
@@ -127,15 +140,16 @@
   ],
   "bandit": {
     "flash": {
-      "pulls": 2,
-      "reward_sum": 146.719372,
-      "tokens": 245465,
-      "gain_per_100k_tok_sum": 118.303657
+      "pulls": 3,
+      "reward_sum": 148.408211,
+      "tokens": 398669,
+      "gain_per_100k_tok_sum": 119.406003
     }
   },
   "bandit_recorded_iters": [
     16,
-    17
+    17,
+    18
   ],
   "probe_calibration": [
     {
@@ -151,6 +165,13 @@
       "probe_score": 1.572676,
       "official_score": 1.572325,
       "recorded_at": "2026-11-25T12:48:47+09:00"
+    },
+    {
+      "iter": 18,
+      "eval_epoch": 7,
+      "probe_score": 1.590994,
+      "official_score": 1.590301,
+      "recorded_at": "2026-11-25T15:13:22+09:00"
     }
   ]
 }

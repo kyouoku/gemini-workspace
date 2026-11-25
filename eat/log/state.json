@@ -6,16 +6,16 @@
   "orchestrator_mode": true,
   "worker_model": "flash",
   "supervisor_conversation_id": "3d0f7980-f2f7-43fa-a9e6-e99572d04ac9",
-  "current_iter": 18,
+  "current_iter": 19,
   "max_iters": 25,
   "max_team_size": 3,
   "budget": 800.0,
   "token_budget": null,
-  "cumulative_cost": 0.2454,
+  "cumulative_cost": 0.3987,
   "baseline_score": 0.010644,
-  "best_score": 1.572325,
-  "best_iter": 17,
-  "best_commit_sha": "1d7ac81d32ab0105e50842acc48116bf49796a1e",
+  "best_score": 1.590301,
+  "best_iter": 18,
+  "best_commit_sha": "dc58d380ba106639eeee6541dc1835483dfe8633",
   "target_score": null,
   "disallowed_tools": [],
   "eval_epoch": 7,
@@ -68,21 +68,21 @@
   "phase_state": "awaiting_planner_review",
   "consecutive_forced_continues": 0,
   "started_at": "2026-11-25T10:06:57+09:00",
-  "updated_at": "2026-11-25T12:48:47+09:00",
+  "updated_at": "2026-11-25T15:13:22+09:00",
   "active_roles": [
-    "Multi_Hole_C2v_Optimizer",
-    "High_Q_Robust_Architect",
-    "Verification_Lander_Curator"
+    "Bandgap_Qlat_Scaling_Explorer",
+    "Deep_C2v_Qrad_Robust_Optimizer",
+    "Stability_Auditor_Lander"
   ],
   "active_phases": [
     [
-      "Multi_Hole_C2v_Optimizer",
-      "High_Q_Robust_Architect"
+      "Bandgap_Qlat_Scaling_Explorer",
+      "Deep_C2v_Qrad_Robust_Optimizer"
     ],
     [
-      "Verification_Lander_Curator"
+      "Stability_Auditor_Lander"
     ]
   ],
-  "last_completed_iter": 17,
-  "last_score": 1.572325
+  "last_completed_iter": 18,
+  "last_score": 1.590301
 }

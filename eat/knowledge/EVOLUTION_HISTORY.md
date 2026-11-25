@@ -616,3 +616,31 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   3. `Verification_Lander_Curator` (Phase 2, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Independently audits all Phase 1 candidates via black-box probes, verifies all fabrication gates and disorder robustness, optionally tests clean hybrid refinements, promotes the highest-scoring verified champion to `eat/candidate/cavity_design.py`, verifies via `eat_ctl.py eval`, and updates curated knowledge.
 - **Coordination $\Pi$**: Two-phase pipeline — Phase 1 parallel exploitation (automated 2D $C_{2v}$ optimization on L3) + orthogonal exploration (high-retention larger-$V_m$ architectures) in isolated `eat/candidates/<role>/` directories → Phase 2 verification, landing, and knowledge curation.
 - **Knowledge $M$**: 5-section raw reports in `eat/knowledge/raw/iter_17_<Role>.md`, Epoch-7 claims in `eat/knowledge/HYPOTHESES.jsonl`, and compact updates to `LEARNINGS.md` and `SYNTHESIS.md`.
+
+---
+
+## Iteration 18 — Breaking the Lateral-Leakage (`Q_lat`) Bottleneck via Bandgap Deepening & Extended Correlated $C_{2v}$ Optimization
+
+### Prior Behavior & Iteration 17 Outcome
+- **Landmark Score**: `OFFICIAL EVAL v4 SCORE = 1.572325` (`+6.95%` over Iteration 16 `1.470217`, `147.72×` over v4 baseline `0.010644`, commit `dc58d380`, team cost `$0.1212`).
+- **Promoted Champion (`c2v_multi_hole_6ax_l3_v1`)**:
+  - `Q_ideal = 9835.415` (`Q_rad = 32939.432` [2.36× gain], `Q_lat = 14022.366`), `Q_robust_sigma3 = 4123.610` (`Q_retention = 0.4193`).
+  - `Vm = 2.0151`, `dVm_rel = 0.0574`, `cm_drift/a = 0.1984`, `Q0/Q1 = 17.356`, `delta_lambda = 11.373 nm`, `lambda0 = 441.496 nm` (`detuning = 1.496 nm`), `Gamma_GaN = 0.8071 >= 0.80` (gate cleared!), `w_min = 49.120 nm`, `R_max = 2100.0 nm`, `N = 790`, `in_domain`, and `14/14` neighborhood cliff-free.
+- **Orthogonal Runner-Up (`windowed_exp_bloch_l3_v1`)**: `SCORE = 1.500888` with higher `Q_retention = 0.4719`, tighter `dVm_rel = 0.0489`, and higher `Q_lat = 16607.5`.
+
+### Reflection & Diagnosis
+1. **Regime Flip — Lateral Leakage (`Q_lat = 14.0k`) Now Dominates 70% of Total Loss**:
+   - In Iteration 17, 30-DOF $C_{2v}$ optimization multiplied `Q_rad` by `2.36×` (`13.9k -> 32.9k`), but `Q_lat` dropped from `17.9k` to `14.0k`. Further `Q_rad` gains alone face diminishing returns unless `Q_lat` scales from `14k` to `30k–100k+`.
+   - **Root Cause**: The current design remains anchored at the narrow-bandgap fill ratio `r0/a = 0.2330` (inherited from Iteration 16 when simple 1D L3 failed `Gamma_GaN >= 0.80` at higher `r0/a`), and inward-compressed barrier rows (`n = 3, 4`) transition abruptly into an unshifted outer cladding (`n >= 5`).
+   - Now that the alternating-sign $C_{2v}$ core provides `+0.008` dielectric confinement headroom (`Gamma_GaN = 0.8071`), re-opening **higher fill-ratio (`r0/a`) co-scaled bandgap regimes** and **outer transition-shell impedance matching (`n = 5, 6`)** can simultaneously multiply `Q_lat`, eliminate the `1.50 nm` red detuning, and shift the secondary mode away from `440 nm`.
+2. **Untapped Correlated 2D Degrees of Freedom & Robustness Regularization**:
+   - Numerous inner and transition-shell tangential coordinates (`dx_1_15`, `dx_1_35`, `dx_2_20`, `dx_2_30`, `dx_3_*`, `dx_4_*`, plus `n = 5, 6` shells) remain frozen at zero, and Iteration 17 relied solely on axis-aligned Hooke-Jeeves search.
+   - Unlocking correlated multi-shell 2D optimization (Powell / Nelder-Mead / differential evolution / random-direction search) with explicit stability checks around sensitive coordinates (`dx_2_20`, `a`, `r0`) can push `Q_rad`, `Q_lat`, and `Q_robust` upward together without creating knife-edge `delta_lambda` cliffs.
+
+### Team Design $T_{18} = (R, \Pi, M)$ (Orchestrator Mode, Max Team Size = 3, Pinned `Model: flash`)
+- **Roles $R$**:
+  1. `Bandgap_Qlat_Scaling_Explorer` (Phase 1, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Explores deeper-bandgap higher air-fill regimes (co-scaling pitch and hole radius along the target resonance contour) and outer transition-shell impedance matching on the $C_{2v}$ multi-hole L3 family to break the `Q_lat` ceiling while preserving `Gamma_GaN >= 0.80`, `in_domain` status, and single-mode stability.
+  2. `Deep_C2v_Qrad_Robust_Optimizer` (Phase 1, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Expands the $C_{2v}$ search space to previously zero-frozen 2D tangential coordinates and outer transition shells around the Iteration 17 champion, running correlated black-box derivative-free optimization targeting simultaneous `Q_ideal` and `Q_robust` amplification with cliff avoidance.
+  3. `Stability_Auditor_Lander` (Phase 2, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Independently probes and audits all Phase 1 candidates for hard gates, determinism, shell-gap cutoff safety, and local neighborhood cliff-freedom; tests clean cross-synthesis between Phase 1 breakthroughs; promotes the verified winner to `eat/candidate/cavity_design.py`; and updates curated knowledge.
+- **Coordination $\Pi$**: Two-phase pipeline — Phase 1 parallel orthogonal attacks on the `Q_lat` bandgap/cladding ceiling vs. correlated multi-shell `Q_rad`/`Q_robust` scaling → Phase 2 rigorous stability audit, optional synthesis, landing, and knowledge curation.
+- **Knowledge $M$**: 5-section raw reports in `eat/knowledge/raw/iter_18_<Role>.md`, Epoch-7 claims in `eat/knowledge/HYPOTHESES.jsonl`, and compact updates to `LEARNINGS.md` and `SYNTHESIS.md`.

@@ -1,0 +1,15 @@
+{
+  "name": "Deep_C2v_Qrad_Robust_Optimizer",
+  "role_title": "Deep C2v Qrad Robust Optimizer",
+  "subagent_type": "eat-iter18_deep_c2v_qrad_robust_optimizer",
+  "timeout_minutes": 35,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "base_commit": "head",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}

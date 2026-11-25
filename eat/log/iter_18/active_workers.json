@@ -1,0 +1,35 @@
+{
+  "3517b883-d50f-43da-84a0-b0590b2c7af5": {
+    "role": "Bandgap_Qlat_Scaling_Explorer",
+    "iteration": 18,
+    "conv_id": "3517b883-d50f-43da-84a0-b0590b2c7af5",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_18_Bandgap_Qlat_Scaling_Explorer.md",
+    "registered_at": "2026-11-25T12:52:13+09:00"
+  },
+  "98fa58f6-3f77-4b78-bab3-1f057e28208c": {
+    "role": "Deep_C2v_Qrad_Robust_Optimizer",
+    "iteration": 18,
+    "conv_id": "98fa58f6-3f77-4b78-bab3-1f057e28208c",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_18_Deep_C2v_Qrad_Robust_Optimizer.md",
+    "registered_at": "2026-11-25T12:52:13+09:00"
+  },
+  "3368a44d-9045-43f2-9347-4ce789708ca8": {
+    "role": "Stability_Auditor_Lander",
+    "iteration": 18,
+    "conv_id": "3368a44d-9045-43f2-9347-4ce789708ca8",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_18_Stability_Auditor_Lander.md",
+    "registered_at": "2026-11-25T14:46:21+09:00"
+  }
+}
