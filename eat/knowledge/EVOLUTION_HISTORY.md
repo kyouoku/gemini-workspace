@@ -671,3 +671,34 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   3. `Breakthrough_Synthesizer_Lander` (Phase 2, `Model: flash`, `Workspace: inherit`, `WriteTools: true`): Reads both the Challenger's empirical leverage diagnosis and the Architect's structural results, executes targeted black-box synthesis exploiting the highest-leverage unlocked axis, runs full gate + shell-gap + 5-axis corner + dense-pitch stability audits, promotes only if strictly beating `1.590301`, and updates curated knowledge.
 - **Coordination $\Pi$**: Two-phase pipeline — Phase 1 parallel read-only Challenger forensics + structural `Q_dis`-breakthrough exploration → Phase 2 synthesis, stress auditing, landing, and knowledge curation.
 - **Knowledge $M$**: Full Challenger report captured automatically into `eat/knowledge/raw/iter_19_Plateau_Challenger_Analyst.md` (via `record-agent` without `--summary`), plus raw reports for Architect & Lander, Epoch-7 entries in `HYPOTHESES.jsonl`, and compact updates to `LEARNINGS.md` and `SYNTHESIS.md`.
+
+
+---
+
+## Iteration 20 — Joint `Q_rad`/`Q_lat` Recovery, Two-Sided Spectral Corridor Widening & Orthogonal Structural Exploration (5-Agent Native Team)
+
+### Prior Behavior & Iteration 19 Outcome
+- **Score Progression**: `OFFICIAL EVAL v4 SCORE = 1.604009` (`+0.862%` over Iteration 18 `1.590301`, `150.70×` over v4 baseline `0.010644`, commit `cf7bb9ca`, team cost `$0.2280`).
+- **Promoted Champion (`shielded_c2v_n7_l3_v2`)**:
+  - `Q_ideal = 9,665.132` (`Q_rad = 29,410.446`, `Q_lat = 14,396.117`), `Q_robust_sigma3 = 4,259.949` (`Q_retention = 0.4408`).
+  - Implied `Q_dis = 7,617.34` (`+4.46%` over Iteration 18 `7,291.9`).
+  - `Vm = 2.0488`, `dVm_rel = 0.0748`, `cm_drift/a = 0.2316`, `Q0/Q1 = 17.660`, `delta_lambda = 11.563 nm`, `lambda0 = 443.307 nm` (`detuning = 3.307 nm`), `Gamma_GaN = 0.8072`, `w_min = 51.205 nm`, `R_max = 2119.754 nm`, `N = 790`, `in_domain`, and `37/37` stress/5-axis corner audit pass.
+
+### Reflection & Diagnosis of Micro-Tuning Warning (`+0.862%`, `G_t = 0.0158`)
+1. **`Q_rad` & `Q_lat` Regression Masked `Q_dis` Breakthrough**:
+   - Iteration 19 broke the Iteration 18 `Q_dis ~ 7,292` ceiling (`7,292 -> 7,617.3`), lifting `Q_retention` to `0.4408`, **but** left `Q_rad = 29,410` (below Iteration 18's `37,638` and `Deep_C2v`'s `40,337`) and `Q_lat = 14,396` (below `CSL3`'s `21,260`), compressing net `SCORE` gain to `+0.862%`.
+   - Furthermore, the current champion sits inside a narrow `~0.52 nm` two-sided single-mode spectral corridor (`[443.03, 443.55] nm`) with `3.307 nm` red detuning, preventing downward pitch scaling toward `440.0 nm`.
+2. **Untapped Structural Axes & Under-Tested Orthogonal Geometries**:
+   - **Anisotropic Outer Mirror Envelopes & Smooth Pitch Grading**: Every recent candidate uses a circular truncation (`N = 790`, leaving 110 holes unused below `N = 900`) and a uniform background lattice constant perturbed only by discrete row shifts. Extending the mirror preferentially along the leaky direction (elliptical/anisotropic envelope) or smoothly grading local lattice pitch (`a_x` / `a_y` heterostructure mode-gap) could dramatically raise `Q_lat` without inducing circular-boundary corner modes.
+   - **Wide-Core Mode-Splitting Rescue**: In Iteration 19, widened-core L3 (`BC2v`) achieved `Q_dis = 8,104.7` (far above `7,617`), failing solely due to competing-mode crossing (`dl = 0.17 nm`) and `Q_lat` drop (`3,708`). It was never co-optimized with barrier mode-splitting rows (`n = 3..7`) and corridor guards.
+   - **Worker Execution Hygiene**: Trace digests showed Iteration 19's Challenger hit 38 path errors looking at wrong relative paths; prompts must specify exact repository-relative paths.
+
+### Team Design $T_{20} = (R, \Pi, M)$ (5-Agent Native Mode, Max Team Size = 5, Model Heterogeneity `pro` + `inherit` + `flash`)
+- **Roles $R$**:
+  1. `Corridor_And_Mode_Challenger` (Phase 1, `Model: pro`, `Workspace: inherit`, `WriteTools: false`, `BaseCommit: head`): Read-only cross-model Challenger diagnosing exact geometric drivers of the lower/upper competing modes, `Q_rad` regression, `Q_dis` scaling beyond `7,617`, and issuing falsifiable Phase 2 prescriptions.
+  2. `C2v_Spectral_Q_Optimizer` (Phase 1, `Model: inherit`, `Workspace: inherit`, `WriteTools: true`, `BaseCommit: pareto:0`): High-capability optimizer targeting simultaneous `Q_rad`, `Q_lat`, and `Q_dis` amplification plus spectral-corridor widening and detuning reduction using multi-point corner/corridor-guarded optimization.
+  3. `Anisotropic_Mirror_And_Grading_Explorer` (Phase 1, `Model: flash`, `Workspace: inherit`, `WriteTools: true`, `BaseCommit: pareto:0`): Explores directional/elliptical outer-mirror envelopes up to the allowed hole-count limit and smooth continuous lattice-pitch grading (heterostructure mode-gap) rather than circular fixed-pitch truncation.
+  4. `Wide_Core_Disorder_Shield_Explorer` (Phase 1, `Model: flash`, `Workspace: inherit`, `WriteTools: true`, `BaseCommit: pareto:1`): Starts from `pareto:1` and high-`Q_dis` wide-core findings to test whether widened solid-GaN cores (with barrier mode-splitting and cladding matching) can rescue `Q_lat` and single-mode separation while keeping elevated `Q_dis`.
+  5. `Synthesis_Auditor_Lander` (Phase 2, `Model: inherit`, `Workspace: inherit`, `WriteTools: true`, `BaseCommit: head`): Absorbs Phase 1 Challenger forensics and all three Phase 1 candidate streams, runs independent black-box stress audits (hard gates, determinism, $C_{2v}$, shell-gap centering, dense pitch, multi-axis corners), synthesizes winning mechanisms, promotes strictly better verified candidates to `eat/candidate/cavity_design.py`, verifies via `eat_ctl.py eval`, and curates `LEARNINGS.md` / `SYNTHESIS.md` / `HYPOTHESES.jsonl`.
+- **Coordination $\Pi$**: Phase 1 (4 parallel orthogonal roles: 1 `pro` read-only Challenger + 1 `inherit` Optimizer + 2 `flash` Explorers in isolated `eat/candidates/<role>/` directories) $\to$ Phase 2 (`inherit` Synthesis Auditor & Lander).
+- **Knowledge $M$**: Structured 5-section raw reports in `eat/knowledge/raw/iter_20_<Role>.md`, Epoch-7 entries in `eat/knowledge/HYPOTHESES.jsonl`, and size-capped updates to `LEARNINGS.md` and `SYNTHESIS.md`.

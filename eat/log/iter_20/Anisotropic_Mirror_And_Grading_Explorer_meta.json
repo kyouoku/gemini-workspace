@@ -1,0 +1,15 @@
+{
+  "name": "Anisotropic_Mirror_And_Grading_Explorer",
+  "role_title": "Anisotropic Mirror and Grading Explorer",
+  "subagent_type": "eat-iter20_anisotropic_mirror_and_grading_explorer",
+  "timeout_minutes": 35,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "base_commit": "pareto:0",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "cf7bb9ca7d4ff44deaadd6c0c776707cf3204e56",
+  "base_commit_label": "pareto:0 (e7_i19_3c909b18)"
+}

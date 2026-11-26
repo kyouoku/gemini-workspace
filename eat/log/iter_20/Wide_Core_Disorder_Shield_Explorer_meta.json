@@ -1,0 +1,15 @@
+{
+  "name": "Wide_Core_Disorder_Shield_Explorer",
+  "role_title": "Wide Core Disorder Shield Explorer",
+  "subagent_type": "eat-iter20_wide_core_disorder_shield_explorer",
+  "timeout_minutes": 35,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "base_commit": "pareto:1",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "5516c4095ae33e2cb1fdd396922c561cb6f0e991",
+  "base_commit_label": "pareto:1 (e7_i18_b7010a83)"
+}

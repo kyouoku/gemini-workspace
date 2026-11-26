@@ -1,4 +1,4 @@
-# EAT Supervisor Turn — Iteration 20 / 25
+# EAT Supervisor Turn — Iteration 20 / 24
 Task: gemini-workspace (repository: C:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace)
 
 CRITICAL IRON RULE: You MUST NOT modify solution files directly. Your ONLY deliverables before launching subagents are:
@@ -140,7 +140,7 @@ To prevent context bloat (e.g. a 250+ KB `LEARNINGS.md` that no agent can read i
 
 
 ## Constraints & Budget
-- **Maximum team size**: 3 agents (do NOT define more than 3 roles).
+- **Maximum team size**: 5 agents (do NOT define more than 5 roles).
 - **Budget**: Total $800.00 | Spent $0.6267 | Remaining $799.37
 - **Evaluation Epoch**: 7 (scores comparable from iteration 16; hash `7f4a8c6a4e4c`)
 - **Best Score So Far (Epoch 7)**: 1.604009 (Iteration 19)
@@ -157,7 +157,7 @@ To prevent context bloat (e.g. a 250+ KB `LEARNINGS.md` that no agent can read i
 - Dead/failed hashes tracked for novelty rejection in Epoch 7: 0
 ## Adaptive Exploration Context
 - **Improvement Signal (`G_t`)**: 0.0158 | Regime: `micro_tuning` | Recommended explore ratio: 0.55
-- **Worker Model Policy**: pinned to `flash` (all subagents MUST use `Model: flash`; subagent model-heterogeneity mandate waived)
+- **Model Bandit Recommendation** (respecting `pro` limit=1/iter): primary=`pro`, secondary=`inherit`
 - **Estimated Tokens Used**: 733,392
 - **Probe vs Official Calibration** (n=4): Spearman rho=1.000 [OK]
 ## Uncompressed Trace Anomaly Digest (inspect cited `transcript.jsonl` lines directly via `read_file`)
@@ -176,13 +176,8 @@ To prevent context bloat (e.g. a 250+ KB `LEARNINGS.md` that no agent can read i
 ... [trace digest clipped] ...
 
 ## Harness Mandates for This Iteration
-- **PINNED WORKER MODEL**: Every role MUST set `**Model:** flash` (enforced by `parse-config` and the `PreToolUse` hook on `invoke_subagent`).
 - **EPOCH WARNING**: `HYPOTHESES.jsonl` has 19 claim(s) from an older evaluation epoch (< 7). Treat prior-epoch claims as unverified until re-tested.
 - **NO DOMAIN HINTS (`parse-config` lints prompts)**: Do NOT put numeric sweep intervals (`[a, b]`, `x ~ y`), parameter assignments (`p = 1.52`), or analytic formulas in role prompts beyond what is already in `eat/task.md`. Define *what* failure mode or hypothesis the role owns, not *which knob values* to try.
-
-## Orchestrator Handoff Protocol (Plan Mode -> Execution Mode)
-1. **Layer 1 — Planner (Plan Mode ON, Read-Only)**: Perform `REFLECT` and `EVOLVE` only. Include BOTH the verbatim `eat/knowledge/EVOLUTION_HISTORY.md` append block AND the verbatim `---BEGIN TEAM_CONFIG--- ... ---END TEAM_CONFIG---` block inside `exit_plan_mode(plan=...)`.
-2. **Layer 2 — Executor (Plan Mode OFF, Supervisor Iron Rule active)**: Write those exact verbatim blocks, run `eat_ctl.py parse-config` (if exit code 3, hand back immediately to Planner via `enter_plan_mode` without altering the team design), invoke & register every worker subagent with explicit `Model="flash"`, record reports via `record-agent`, run `close-iter` (which pre-generates `eat/log/iter_21/supervisor_prompt.md` and sets `phase_state="awaiting_planner_review"`), and immediately hand back to Planner (`enter_plan_mode`) — NEVER design Iteration 21 in an Execution turn.
 
 ## Last Team's Output (`eat/log/TEAM_OUTPUT.md`)
 # Team Output — Iteration 19
@@ -522,7 +517,7 @@ gemini-workspace
 <full self-contained mandate for this subagent, INCLUDING the Hard Requirements from eat/task.md, exact files in eat/knowledge/ to read & update, ownership boundaries, and verification commands>
 **Working Directory:** C:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
 **Timeout:** <minutes, e.g. 45>
-**Model:** flash
+**Model:** <inherit | pro | flash | flash_lite>
 **Workspace:** <inherit | share | branch>
 **WriteTools:** <true | false>
 **BaseCommit:** <head | best | pareto:0 | archive_id>
