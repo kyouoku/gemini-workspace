@@ -6,16 +6,16 @@
   "orchestrator_mode": false,
   "worker_model": null,
   "supervisor_conversation_id": "5d32bbea-279c-464a-ac3a-1335e5dbfc5c",
-  "current_iter": 21,
+  "current_iter": 22,
   "max_iters": 24,
   "max_team_size": 5,
   "budget": 800.0,
   "token_budget": null,
-  "cumulative_cost": 2.742,
+  "cumulative_cost": 4.4306,
   "baseline_score": 0.010644,
-  "best_score": 1.622585,
-  "best_iter": 20,
-  "best_commit_sha": "cf7bb9ca7d4ff44deaadd6c0c776707cf3204e56",
+  "best_score": 1.627787,
+  "best_iter": 21,
+  "best_commit_sha": "08998b8ccbff0ff499888d86b061eda35733d22e",
   "target_score": null,
   "disallowed_tools": [],
   "eval_epoch": 7,
@@ -68,26 +68,26 @@
   "phase_state": "ready_for_next_iter",
   "consecutive_forced_continues": 0,
   "started_at": "2026-11-25T10:06:57+09:00",
-  "updated_at": "2026-11-26T21:02:08+09:00",
+  "updated_at": "2026-12-01T12:24:40+09:00",
   "active_roles": [
-    "Corridor_And_Mode_Challenger",
-    "C2v_Spectral_Q_Optimizer",
-    "Anisotropic_Mirror_And_Grading_Explorer",
-    "Wide_Core_Disorder_Shield_Explorer",
+    "Gradient_And_Ceiling_Challenger",
+    "Joint_Core_Barrier_Q_Optimizer",
+    "Detuning_And_Fill_Coscaler",
+    "Outer_Cladding_And_Qdis_Explorer",
     "Synthesis_Auditor_Lander"
   ],
   "active_phases": [
     [
-      "Corridor_And_Mode_Challenger",
-      "C2v_Spectral_Q_Optimizer",
-      "Anisotropic_Mirror_And_Grading_Explorer",
-      "Wide_Core_Disorder_Shield_Explorer"
+      "Gradient_And_Ceiling_Challenger",
+      "Joint_Core_Barrier_Q_Optimizer",
+      "Detuning_And_Fill_Coscaler",
+      "Outer_Cladding_And_Qdis_Explorer"
     ],
     [
       "Synthesis_Auditor_Lander"
     ]
   ],
-  "last_completed_iter": 20,
-  "last_score": 1.622585,
+  "last_completed_iter": 21,
+  "last_score": 1.627787,
   "stop_reason": "Configure +5 iters (20..24), max_team_size=5, Native Mode"
 }

@@ -1,0 +1,15 @@
+{
+  "name": "Joint_Core_Barrier_Q_Optimizer",
+  "role_title": "Joint Core Barrier Q Optimizer",
+  "subagent_type": "eat-iter21_joint_core_barrier_q_optimizer",
+  "timeout_minutes": 35,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "base_commit": "pareto:0",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "08998b8ccbff0ff499888d86b061eda35733d22e",
+  "base_commit_label": "pareto:0 (e7_i20_45826240)"
+}

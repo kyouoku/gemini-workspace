@@ -5,41 +5,41 @@
 
 ---
 
-## 1. Current Champion & Score Decomposition (Iteration 20 — `SCORE = 1.622585`)
+## 1. Current Champion & Score Decomposition (Iteration 21 — `SCORE = 1.627787`)
 
-| Metric | Iter 19 Champion | Iter 20 Ph1 (`C2v_Spectral_Q`) | Iter 20 Champion (`synthesized_c2v_n7_l3_v1`) | Target / Gate | Bottleneck / Headroom Assessment |
+| Metric | Iter 20 Champion | Iter 21 Ph1 Best (`c2_outer_apodized`) | Iter 21 Champion (`synthesized_c2_outer_apod_c2v_n7_l3_v1`) | Target / Gate | Bottleneck / Headroom Assessment |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **`SCORE` (Evaluator v4)** | `1.604009` | `1.613690` | **`1.622585`** | Maximize | **`+1.158%` over Iter 19** (`+0.551%` over Phase 1) |
-| **`Q_ideal`** | `9,665.13` | `9,882.76` | **`10,053.36`** | `5e4–2e5` | **`Q_rad = 32,867.9` (`+11.8%` vs Iter 19)**, **`Q_lat = 14,483.4`** |
-| **`Q_robust` (`σ = 3 nm`)** | `4,259.95` | `4,365.58` | **`4,400.50`** | `≥ 1.5e4` | **Implied `Q_dis = 7,826.1` (`+2.74%` over Iter 19 `7,617.3`)** |
-| **`Q_retention`** | `0.4408` | `0.4417` | **`0.4377`** | `≥ 0.30` | **PASS** (`+45.9%` margin; `[0.3527, 0.4471]` across all 48 checks) |
-| **`V_m / (λ_0 / n)^3`** | `2.0488` | `2.0594` | **`2.0726`** | `[1.5, 5.0]` | **SOLVED**: Centered inside `[1.5, 5.0]` |
-| **`dVm_rel` / `cm_drift/a`** | `0.0748` / `0.2316` | `0.0887` / `0.1972` | **`0.0931` / `0.2001`** | `≤ 0.20` / `≤ 0.50` | **PASS**: `dVm <= 0.1564`, `cm/a <= 0.4489` across all 48 checks |
-| **`Q_0 / Q_1` & `Δλ`** | `17.660` & `11.563 nm` | `17.349` & `11.480 nm` | **`16.840` & `12.400 nm`** | `≥ 5.0` & `≥ 3.0 nm` | **48/48 CLIFF-FREE**: `Δλ ∈ [12.293, 12.494]`, `Q_0/Q_1 ∈ [16.334, 17.348]` |
-| **`λ_0` (`detuning`)** | `443.307` (`3.307 nm`) | `442.869` (`2.869 nm`) | **`442.741` (`2.741 nm`)** | `440.0 nm` | Cleared `±0.05 nm` & `±0.06 nm` 5-axis corners (`[442.38, 443.11] nm`) |
-| **`Γ_GaN`** | `0.8072` | `0.8075` | **`0.8072`** | `≥ 0.80` | **PASS**: `[0.8069, 0.8075]` across all 48 checks |
-| **Fabrication & Trust Region** | `w_min = 51.21 nm` | `w_min = 49.04 nm` | **`w_min = 48.634 nm`**, `N = 790` | `w_min ≥ 40 nm`, `2r_0 ≥ 60 nm` | **100% PASS** (`2r_0 = 67.06 nm`, `t = 160 nm`, `R_max = 2119.4987 nm` `±4.7844 nm`, `in_domain`) |
+| **`SCORE` (Evaluator v4)** | `1.622585` | `1.625159` | **`1.627787`** | Maximize | **`+0.321%` over Iter 20** (`+0.002628` over Phase 1) |
+| **`Q_ideal`** | `10,053.36` | `10,299.15` | **`10,418.84`** | `5e4–2e5` | **`Q_rad = 32,641.6`**, **`Q_lat = 15,303.6` (`+5.66%` vs Iter 20)** |
+| **`Q_robust` (`σ = 3 nm`)** | `4,400.50` | `4,444.86` | **`4,468.88`** | `≥ 1.5e4` | **Implied `Q_dis = 7,825.4`** (preserved alongside `+365.5 Q_ideal`) |
+| **`Q_retention`** | `0.4377` | `0.4316` | **`0.4289`** | `≥ 0.30` | **PASS** (`[0.3479, 0.4409]` across all 48 checks) |
+| **`V_m / (λ_0 / n)^3`** | `2.0726` | `2.0698` | **`2.0819`** | `[1.5, 5.0]` | **SOLVED**: Centered inside `[1.5, 5.0]` |
+| **`dVm_rel` / `cm_drift/a`** | `0.0931` / `0.2001` | `0.0941` / `0.2000` | **`0.1055` / `0.1930`** | `≤ 0.20` / `≤ 0.50` | **PASS**: `dVm <= 0.1921`, `cm/a <= 0.4347` across all 48 checks |
+| **`Q_0 / Q_1` & `Δλ`** | `16.840` & `12.400 nm` | `17.162` & `12.625 nm` | **`16.925` & `12.732 nm`** | `≥ 5.0` & `≥ 3.0 nm` | **48/48 CLIFF-FREE**: `Δλ ∈ [12.669, 12.790]`, `Q_0/Q_1 ∈ [16.398, 17.311]` |
+| **`λ_0` (`detuning`)** | `442.741` (`2.741 nm`) | `442.690` (`2.690 nm`) | **`442.534` (`2.534 nm`)** | `440.0 nm` | Cleared `±0.05 nm` & `±0.06 nm` 5-axis corners (`[442.179, 442.896] nm`) |
+| **`Γ_GaN`** | `0.8072` | `0.8072` | **`0.8068`** | `≥ 0.80` | **PASS**: `[0.8063, 0.8072]` across all 48 checks |
+| **Fabrication & Trust Region** | `w_min = 48.634 nm` | `w_min = 49.258 nm` | **`w_min = 49.880 nm`**, `N = 790` | `w_min ≥ 40 nm`, `2r_0 ≥ 60 nm` | **100% PASS** (`2r_0 = 67.06 nm`, `t = 160 nm`, `R_max = 2119.4987 nm` `±4.7844 nm`, `in_domain`) |
 
 ---
 
-## 2. Verified Evaluator v4 Frontier & Iteration 20 Paradigm Shift
+## 2. Verified Evaluator v4 Frontier & Iteration 21 Paradigm Shift
 
-1. **Corridor Widening + Deep `n=3..7` Mode-Splitting Barrier Cross-Synthesis (`synthesized_c2v_n7_l3_v1`, `SCORE = 1.622585`)**:
-   - Iteration 20 broke the `~0.52 nm` (`[443.03, 443.55] nm`) two-sided spectral corridor that trapped Iteration 19 below `±0.05 nm` 5-axis corner clearance: moving `dy_2_10` inward (`4.75 -> 2.88 -> 2.0187 nm`) decoupled the lower `M2` mode crossing below `442.38 nm`, widening the clean corridor past `>= 0.92 nm` and dropping nominal detuning (`3.307 -> 2.741 nm`).
-   - Synthesizing `C2v_Spectral_Q_Optimizer`'s widened core/axial taper (`dx_0_2 = 43.612`, `dx_0_3 = 18.025`, `dx_0_4 = 7.624`, `a = 141.28`, `r0 = 33.53`) with `Wide_Core_Disorder_Shield_Explorer`'s deep alternating-sign `n=3..7` barriers (`dy_3 = (-5.366, -14.611, 0.129, -4.059)`, `dy_4 = (-4.163, -9.743, -2.764, 0.3, 0.5)`, `dy_5 = (-5.564, -5.003, -3.753, -0.5)`) under corner-guarded Nelder-Mead (`nom + cc05 + co05` checked per step, plus `cc06` buffering) lifted `Q_rad` (`29.4k -> 32.87k`, `+11.8%`), `Q_dis` (`7,617 -> 7,826`), `Q_robust` (`4,260 -> 4,401`), and `delta_lambda` (`11.56 -> 12.40 nm`), passing `48/48` audit checks (`non_half SCORE in [1.620470, 1.623235]`).
-2. **Boundary & Structural Branches Closed in Iteration 20**:
-   - **Anisotropic / Extended Outer Mirrors (`N > 790`, `max_r >= 2143 nm`) & Axial Ellipses (`Rx > 2140, Ry = 2120`)**: Even with full `n=0..7` barriers and unclipped `|n| <= 17` vertical rows (`t2_ellx_2160/2240` + outer `dy` apodization), extending past the `N = 790` shell gap excites the `428.9–431.2 nm` cladding/band-edge mode (`Gamma_GaN = 0.778–0.782`, `SCORE = 0.769–1.156`); trimming inside `R <= 2120 nm` drops `Q_lat` and `Q_dis`.
-   - **Pure Continuous Pitch Grading & Non-L3 Solid Cores (`H0`, `L1_Flared`, `L2_Flared`)**: `H0`/`L1`/`L2` fail `Gamma_GaN >= 0.80` (`0.711–0.796`) and `Q_rad` (`<= 13.9k`); pure $C^2$ DoG L3 (`csg_1_p3`) peaks at `1.556626` (`Q_dis = 7,402`); smooth Gaussian outer grading only stays `M2`-clean when restricted strictly to `|n|=5..7` (`g_nmax = 7`, `1.619996`), not `|n|=8,9`.
-3. **Retained Orthogonal Pareto Benchmarks**:
-   - `Wide_Core_Disorder_Shield_Explorer/best_ansatz.py` (`1.611536`, `Q_ideal = 11,009.6`, `Q_lat = 16,783.8`, **`Q_robust = 4,510.3`**, `Q0/Q1 = 18.921`), `C2v_Spectral_Q_Optimizer/best_ansatz.py` (`1.613690`, `Gamma = 0.8075`), `c2v_scaled_deep_n7_l3_v1` (`1.590301`, `Q_rad = 37,638`), and `Envelope_Topology_Architect/best_ansatz.py` (`1.037057`, `Q_ret = 0.8644`).
+1. **Compact $C^2$ Outer Apodization + Unlocked Core/Barrier Synthesis + Inward `dy_2_10` Buffering (`synthesized_c2_outer_apod_c2v_n7_l3_v1`, `SCORE = 1.627787`)**:
+   - **Three-Stream Synthesis**: Combined `Outer_Cladding_And_Qdis_Explorer`'s compactly supported $C^2$ `(1 - u^2)_+^3` outer-transition apodization across `|n|=5..7` (`g_amp = -7.28`, `g_nc = 4.8`, `g_sn = 3.20545`, `g_sx = 4.07133`, `g_axcut = 4.6`), `Joint_Core_Barrier_Q_Optimizer`'s unlocked core/barrier Q-recovery orbits (`dx_0_3 = 19.38`, `dx_1_25 = -1.0703`, `dx_2_10 = 3.70044`, `dy_1_15 = 6.7965`, `dy_2_20 = 3.44912`, `dy_3_05 = -5.96604`, `dy_3_25 = -0.45074`, `dy_4_10 = -10.24298`), and Challenger Rank #1/#3 smooth refinements (`dy_1_25 = 9.74079`, `dy_2_30 = 3.0989`, `dy_4_20 = -3.36426`, `dy_4_30 = -0.40`).
+   - **Corridor Cliff Resolution**: `OCQ`'s `dy_2_10 = 1.36 nm` sat on the `cc06` `M2` boundary (`r1_combo_v1 = 1.627194 nom` failed `cc06` at `dl = 1.14 nm`). Pulling `dy_2_10` inward (`1.36 -> 0.54 -> 0.04 nm`) inside 5-corner-guarded (`nom + cc06 + co06 + cc05 + co05`) Nelder-Mead unlocked **`48/48` audit passes** (`non_half SCORE in [1.624448, 1.630428]`, `cc06 = 1.630428`, `co06 = 1.624448`, `w_min = 49.880 nm`).
+2. **Co-Scaled Low-Detuning Transfer (`d_dafc_c2_synth`, `SCORE = 1.626158`, `lam0 = 442.184 nm`)**:
+   - Transferring compact $C^2$ outer apodization and unlocked core/barrier orbits onto `Detuning_And_Fill_Coscaler`'s `(a_nm = 141.02, r0_nm = 33.37, r0/a = 0.23663)` scaffold lifted `DAFC` from `1.622970` to **`1.626158`** (`cc06 = 1.627623`, `co06 = 1.623631`, `Q_rad = 35,487.2`, `detuning = 2.184 nm`).
+3. **Retained Orthogonal Pareto Benchmarks & Closed Branches**:
+   - **Pareto Set**: `synthesized_c2_outer_apod_c2v_n7_l3_v1` (`1.627787`, `48/48 PASS`), `d_dafc_c2_synth` (`1.626158`, `Q_rad = 35,487`, `detuning = 2.184 nm`), `c2_outer_apodized_c2v_n7_l3_v1` (`1.625159`), `joint_core_barrier_shell_c2v_n7_l3_v1` (`1.624951`), `coscaled_c2v_n7_l3_v1` (`1.622970`), and `wide_core_barrier_c2v_n7_l3_v1` (`1.611536`, `Q_ideal = 11,009.6`, `Q_robust = 4,510.3`).
+   - **Closed in Iter 21**: Non-compact Gaussian/super-Gaussian/`cos(2*theta)` outer apodization (`cc05` `M2` cliffs), `wide_core` flank tightening (`dy_1_25 <= 8.0`, `dx_1_05 <= -1.6`: `Q_dis` drop `-186 to -332`), `|n|=8` outer tails & nonzero tangential `dx` on `|n|=1..5` (even at `±0.6–1.2 nm` finite steps: `Q_dis = 5,578–6,487`), and un-buffered upward `r0_nm` expansion (`33.54–33.62`) / `a <= 140.88 nm` (`lam0 <= 441.55 nm` `M2` wall).
 
 ---
 
-## 3. Sharpest Bottlenecks & Strategic Directions for Iteration 21
+## 3. Sharpest Bottlenecks & Strategic Directions for Iteration 22
 
-1. **Bottleneck 1 — Simultaneous `Q_rad` (`32.9k -> 38k–45k`) & `Q_lat` (`14.5k -> 17k+`) Push Above `Q_dis >= 7,830–8,000`**:
-   - Positive gradients remain immediately around `synthesized_c2v_n7_l3_v1` (`aud_dy505-0.5 = 1.622918`, `aud_dy315-0.5 = 1.622932`, `aud_dx210+0.3 = 1.622731` with `Q_rad = 33,188`, `Q_lat = 14,895`, `Q_rob = 4,436.5`). Corner-guarded joint optimization unlocking `dx_0_3..5`, `dx_1_05`, `dx_1_25`, `dx_2_10`, `dx_3_05`, and `dy_1_15..25` alongside smooth `n=5..7` outer grading can target `SCORE >= 1.626–1.630+`.
-2. **Bottleneck 2 — Downward `(a_nm, r0_nm)` Co-Scaling (`detuning: 2.74 -> < 2.0 nm`)**:
-   - Lowering `a_nm` alone at `r0/a = 0.2373` hits `M2` (`t1_blue_a1409_r44`, `dl = 1.09 nm`); co-stepping `a_nm` (`141.28 -> 140.4–140.8 nm`) together with reduced `r0/a` (`0.2373 -> 0.2355–0.2365`) and `dy_2_10 <= 2.0 nm` inside a corner-guarded loop is the clean path to `< 2.0 nm` detuning.
-3. **Bottleneck 3 — Full-Wave 3D FDTD (Meep) & Out-of-Sample $\sigma = 3\text{–}5\text{ nm}$ Verification**:
-   - Benchmark `synthesized_c2v_n7_l3_v1` (`1.622585`), `wide_core_barrier_c2v_n7_l3_v1` (`1.611536`, `Q_robust = 4,510.3`), and `c2v_scaled_deep_n7_l3_v1` (`1.590301`) in 3D FDTD + multi-seed $\sigma = 3\text{–}5\text{ nm}$ MC free of evaluator odd-half-hundredth MC-bin sensitivity.
+1. **Bottleneck 1 — Full-Wave 3D FDTD (Meep) & Out-of-Sample $\sigma = 3\text{–}5\text{ nm}$ Verification (Highest Priority)**:
+   - Benchmark `synthesized_c2_outer_apod_c2v_n7_l3_v1` (`1.627787`, `w_min = 49.88 nm`), `d_dafc_c2_synth` (`1.626158`, `Q_rad = 35,487`, `lam0 = 442.184 nm`), and `wide_core_barrier_c2v_n7_l3_v1` (`1.611536`, `Q_robust = 4,510.3`) in full 3D FDTD + multi-seed $\sigma = 3\text{–}5\text{ nm}$ Monte Carlo to verify whether Evaluator v4's zero-`dx` `Q_dis` penalty and harmonic `Q_retention` weighting match physical 3D FDTD robustness.
+2. **Bottleneck 2 — Residual 5-Corner Polish (`1.627787 -> 1.6285+`)**:
+   - Positive clean gradients remain in the 48-point audit (`aud_dy210+0.2 = 1.628305`, `aud_dx02+0.2 = 1.628214`, `aud_dx210+0.2 = 1.628218`, `aud_dy315-0.3 = 1.628121`, `aud_gamp-0.2 = 1.628074`, `aud_dy125+0.2 = 1.628042`) with `~0.15 nm` `dy_2_10` corner headroom (`0.04 -> -0.10 nm`) at `cc06 = 1.630428`.
+3. **Bottleneck 3 — Physical `Q_ideal >= 5e4` Regime Gap**:
+   - Within the `N=790` `n=7` L3 Evaluator v4 trust region, `Q_ideal` (`~10.4k–11.0k`) and `Q_robust` (`~4.47k–4.51k`) remain constrained by `Q_retention` harmonic dilution (`Q_dis ~ 7.8k`). Breaking toward `5e4` requires either substrate/airbridge 3D FDTD validation or a new topological core/envelope basin outside `n=7` L3 that simultaneously raises `Q_rad`, `Q_lat`, and `Q_dis`.

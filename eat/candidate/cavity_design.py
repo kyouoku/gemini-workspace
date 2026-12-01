@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""GaN Short-Wavelength (440 nm) Uniform-Hole Micro-Oscillator Cavity (`synthesized_c2v_n7_l3_v1`).
+"""GaN Short-Wavelength (440 nm) Uniform-Hole Micro-Oscillator Cavity (`synthesized_c2_outer_apod_c2v_n7_l3_v1`).
 
-Phase 2 Cross-Synthesis & Stress-Audited Champion (Synthesis_Auditor_Lander, EAT Iteration 20, Evaluator v4).
-Synthesizes C2v_Spectral_Q_Optimizer's corridor-widened C2v n=7 core/taper (m1_d288) with
-Wide_Core_Disorder_Shield_Explorer's deep mode-splitting n=3..7 barrier engineering
-(dy_3_05=-5.366, dy_3_15=-14.611, dy_4=(-4.163,-9.743,-2.764), dy_5=(-5.564,-5.003,-3.753,-0.5)),
-refined axial taper (dx_0_2=43.612, dx_0_3=18.025, dx_0_4=7.624 nm), and widened M2 decoupling
-(dy_2_10=2.019 nm) at a_nm=141.28 nm, r0_nm=33.53 nm, t_nm=160.0 nm, inside the symmetric N=790
-shell-gap cutoff R_max_nm=2119.4987 nm (+-4.7844 nm margin).
+Phase 2 Cross-Synthesis & Stress-Audited Champion (Synthesis_Auditor_Lander, EAT Iteration 21, Evaluator v4).
+Synthesizes:
+  1) Outer_Cladding_And_Qdis_Explorer's compactly supported C^2 outer-transition apodization (|n|=5..7),
+  2) Joint_Core_Barrier_Q_Optimizer's unlocked core/barrier Q-recovery orbits (dx_0_3, dx_1_25, dx_2_10, dy_1_15, dy_2_20, dy_3_05, dy_3_25, dy_4_10),
+  3) Challenger Rank #1 & #3 smooth outer-barrier and core-taper refinements (dy_2_30, dy_1_25, dy_4_20, dy_4_30),
+under full +-0.05/+-0.06 nm 5-axis corner guarding inside the symmetric N=790 shell-gap cutoff
+R_max_nm=2119.4987 nm (+-4.7844 nm margin).
 """
 from __future__ import annotations
 
@@ -16,54 +16,51 @@ from typing import Any
 
 SQRT3_2: float = math.sqrt(3.0) / 2.0
 
-PARAMS: dict[str, float] = {
+PARAMS: dict[str, Any] = {
     "R_max_nm": 2119.4987,
     "a_nm": 141.28,
-    "dx_0_2": 43.61187,
-    "dx_0_3": 18.02546,
+    "dx_0_2": 43.72,
+    "dx_0_3": 19.38,
     "dx_0_4": 7.62375,
     "dx_0_5": 8.4,
     "dx_0_6": 0.9,
     "dx_0_7": 0.5,
     "dx_1_05": -1.02015,
-    "dx_1_25": -1.16879,
-    "dx_2_10": 3.27067,
+    "dx_1_25": -1.0703,
+    "dx_2_10": 3.70044,
     "dx_3_05": 0.49089,
     "dy_1_05": 10.33144,
-    "dy_1_15": 6.74029,
-    "dy_1_25": 9.25737,
+    "dy_1_15": 6.7965,
+    "dy_1_25": 9.74079,
     "dy_1_35": 0.34131,
-    "dy_2_00": 5.6542,
-    "dy_2_10": 2.0187,
-    "dy_2_20": 3.97935,
-    "dy_2_30": 3.69319,
+    "dy_2_00": 5.55,
+    "dy_2_10": 0.04,
+    "dy_2_20": 3.44912,
+    "dy_2_30": 3.0989,
     "dy_2_40": 2.19196,
-    "dy_3_05": -5.36604,
-    "dy_3_15": -14.61069,
-    "dy_3_25": 0.12926,
+    "dy_3_05": -5.96604,
+    "dy_3_15": -15.3,
+    "dy_3_25": -0.45074,
     "dy_3_35": -4.05869,
-    "dy_4_00": -4.16342,
-    "dy_4_10": -9.74298,
-    "dy_4_20": -2.76426,
-    "dy_4_30": 0.3,
+    "dy_4_00": -4.65,
+    "dy_4_10": -10.24298,
+    "dy_4_20": -3.36426,
+    "dy_4_30": -0.4,
     "dy_4_40": 0.5,
-    "dy_5_05": -5.56394,
-    "dy_5_15": -5.00348,
-    "dy_5_25": -3.75261,
-    "dy_5_35": -0.5,
-    "dy_6_00": -2.1,
-    "dy_6_10": -1.89134,
-    "dy_6_20": -1.34212,
-    "dy_6_30": -1.0,
-    "dy_7_05": -0.93475,
-    "dy_7_15": -1.35,
-    "dy_7_25": -0.85475,
+    "g_amp": -7.28,
+    "g_axcut": 4.6,
+    "g_mode": 'c2_compact',
+    "g_nc": 4.8,
+    "g_nmax": 7,
+    "g_nmin": 5,
+    "g_sn": 3.20545,
+    "g_sx": 4.07133,
     "r0_nm": 33.53,
     "t_nm": 160.0,
 }
 
 
-def _build_disp_map(p: dict[str, float]) -> dict[tuple[int, float], tuple[float, float]]:
+def _build_disp_map(p: dict[str, Any]) -> dict[tuple[int, float], tuple[float, float]]:
     orbits: dict[tuple[int, float], list[float]] = {}
     for k, v in p.items():
         if not (k.startswith("dx_") or k.startswith("dy_")):
@@ -85,13 +82,21 @@ def _build_disp_map(p: dict[str, float]) -> dict[tuple[int, float], tuple[float,
 
 
 def build_cavity() -> dict[str, Any]:
-    """Construct the deterministic synthesized C2v n=7 L3 cavity."""
+    """Construct the deterministic cross-synthesized C^2 outer-apodized C2v n=7 L3 cavity."""
     p = PARAMS
     a_nm = float(p["a_nm"])
     r0_nm = float(p["r0_nm"])
     t_nm = float(p.get("t_nm", 160.0))
     R_max_nm = float(p["R_max_nm"])
     disp_map = _build_disp_map(p)
+
+    g_amp = float(p["g_amp"])
+    g_nc = float(p["g_nc"])
+    g_sn = float(p["g_sn"])
+    g_sx = float(p["g_sx"])
+    g_nmin = int(p["g_nmin"])
+    g_nmax = int(p["g_nmax"])
+    g_axcut = float(p["g_axcut"])
 
     holes: list[tuple[float, float]] = []
     n_rings = int(R_max_nm / (SQRT3_2 * a_nm)) + 2
@@ -102,8 +107,15 @@ def build_cavity() -> dict[str, Any]:
             if n == 0 and abs(m) <= 1:
                 continue
             x0 = a_nm * (m + 0.5 * n)
-            key = (abs(n), round(abs(x0) / a_nm, 2))
+            ax_oa = abs(x0) / a_nm
+            key = (abs(n), round(ax_oa, 2))
             dx_mag, dy_mag = disp_map.get(key, (0.0, 0.0))
+
+            if g_nmin <= abs(n) <= g_nmax and ax_oa <= g_axcut:
+                ux = min(1.0, ax_oa / g_sx)
+                un = min(1.0, abs(abs(n) - g_nc) / g_sn)
+                dy_mag = g_amp * ((1.0 - ux * ux) ** 3) * ((1.0 - un * un) ** 3)
+
             sx = 0.0 if abs(x0) < 1e-9 else (1.0 if x0 > 0 else -1.0)
             sy = 0.0 if n == 0 else (1.0 if n > 0 else -1.0)
             x = x0 + sx * dx_mag
@@ -113,8 +125,8 @@ def build_cavity() -> dict[str, Any]:
             holes.append((x, y))
 
     return {
-        "name": "synthesized_c2v_n7_l3_v1",
-        "ansatz_family": "Cross-Synthesized Barrier-Shielded & Corridor-Widened C2v n=7 L3 Cavity",
+        "name": "synthesized_c2_outer_apod_c2v_n7_l3_v1",
+        "ansatz_family": "Cross-Synthesized C^2 Outer-Apodized & Barrier-Shielded C2v n=7 L3 Cavity",
         "slab_thickness_nm": t_nm,
         "hole_radius_nm": r0_nm,
         "holes_nm": holes,

@@ -1,0 +1,15 @@
+{
+  "name": "Gradient_And_Ceiling_Challenger",
+  "role_title": "Gradient and Ceiling Challenger",
+  "subagent_type": "eat-iter21_gradient_and_ceiling_challenger",
+  "timeout_minutes": 25,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": false,
+  "base_commit": "head",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}

@@ -702,3 +702,32 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   5. `Synthesis_Auditor_Lander` (Phase 2, `Model: inherit`, `Workspace: inherit`, `WriteTools: true`, `BaseCommit: head`): Absorbs Phase 1 Challenger forensics and all three Phase 1 candidate streams, runs independent black-box stress audits (hard gates, determinism, $C_{2v}$, shell-gap centering, dense pitch, multi-axis corners), synthesizes winning mechanisms, promotes strictly better verified candidates to `eat/candidate/cavity_design.py`, verifies via `eat_ctl.py eval`, and curates `LEARNINGS.md` / `SYNTHESIS.md` / `HYPOTHESES.jsonl`.
 - **Coordination $\Pi$**: Phase 1 (4 parallel orthogonal roles: 1 `pro` read-only Challenger + 1 `inherit` Optimizer + 2 `flash` Explorers in isolated `eat/candidates/<role>/` directories) $\to$ Phase 2 (`inherit` Synthesis Auditor & Lander).
 - **Knowledge $M$**: Structured 5-section raw reports in `eat/knowledge/raw/iter_20_<Role>.md`, Epoch-7 entries in `eat/knowledge/HYPOTHESES.jsonl`, and size-capped updates to `LEARNINGS.md` and `SYNTHESIS.md`.
+
+
+---
+
+## Iteration 21 — Joint Core-Barrier-Cladding Q Amplification, Downward `(a, r0)` Detuning Co-Scaling & Continuous `n=5..7` Cladding Integration
+
+### Prior Behavior & Iteration 20 Outcome
+- **Landmark Score**: `OFFICIAL EVAL v4 SCORE = 1.622585` (`+1.158%` over Iteration 19 `1.604009`, `152.44×` over v4 baseline `0.010644`, commit `08998b8c`, team cost `$2.1153`).
+- **Promoted Champion (`synthesized_c2v_n7_l3_v1`)**:
+  - `Q_ideal = 10,053.36` (`Q_rad = 32,867.942` [`+11.8%`], `Q_lat = 14,483.424`), `Q_robust_sigma3 = 4,400.495` (`Q_retention = 0.4377`), implied `Q_dis = 7,826.08`.
+  - `Vm = 2.0726`, `dVm_rel = 0.0931`, `cm_drift/a = 0.2001`, `Q0/Q1 = 16.840`, `delta_lambda = 12.400 nm`, `lambda0 = 442.741 nm` (`detuning = 2.741 nm`), `Gamma_GaN = 0.8072`, `w_min = 48.634 nm`, `N = 790`, `in_domain`, and `48/48` audit pass.
+- **Orthogonal Pareto Benchmarks Uncovered in Phase 1**:
+  - `wide_core_barrier_c2v_n7_l3_v1`: `SCORE = 1.611536`, `Q_ideal = 11,009.6`, `Q_lat = 16,783.8`, **`Q_robust = 4,510.3`**, `Q0/Q1 = 18.921`.
+  - `tri_bar_g55_n57`: `SCORE = 1.619996` with smooth 2D Gaussian outer grading (`g_nmax = 7`) achieving **`Q_dis = 7,844.1`** before joint corner-guarded polishing.
+
+### Reflection & Diagnosis (`G_t = 0.0137`, Regime = `exploiting`, 30% Explore)
+1. **Unexhausted `Q_rad`, `Q_lat`, and `Q_dis` Headroom**:
+   - `synthesized_c2v_n7_l3_v1` trails `wide_core` on `Q_lat` (`14.48k` vs `16.78k`) and `Q_robust` (`4,400` vs `4,510`), trails Iteration 18 on `Q_rad` (`32.87k` vs `37.64k`), and still has immediate positive gradients (`aud_dy505-0.5`, `aud_dy315-0.5`, `aud_dx210+0.3`) plus frozen outer/tangential `dx` orbits (`dx_0_5..7`, `dx_1_15/35`, `dx_2_20..40`, `dx_3_15..35`, `dx_4_*`) and continuous `|n|=5..7` cladding grading (`tri_bar_g55_n57`, `Q_dis = 7,844.1`).
+2. **Residual `2.741 nm` Red Detuning & `r0/a` Trade-Off**:
+   - Lowering `a_nm` alone at `r0/a = 0.23733` hits `M2`; coordinated downward co-scaling of `(a_nm, r0_nm)` with lower `r0/a` and `dy_2_10` buffering can simultaneously reduce detuning (`2.741 -> < 2.0 nm`) and recover `Q_rad` (`33k -> 38k+`).
+
+### Team Design $T_{21} = (R, \Pi, M)$ (5-Agent Native Mode)
+- **Phase 1 (4 parallel specialists)**:
+  1. `Gradient_And_Ceiling_Challenger` (`Model: pro`, `WriteTools: false`, `BaseCommit: head`): Read-only cross-model analyst quantifying remaining `Q_rad`/`Q_lat`/`Q_dis`/`detuning` score leverage across Iter 20's Pareto frontier (`synthesized_c2v_n7_l3_v1`, `wide_core_barrier`, `tri_bar_g55_n57`, `c2v_scaled_deep`), auditing frozen tangential `dx` and outer `|n|>=5` symmetries, and issuing 3 ranked prescriptions for Phase 2.
+  2. `Joint_Core_Barrier_Q_Optimizer` (`Model: inherit`, `WriteTools: true`, `BaseCommit: pareto:0`): High-capability corner-guarded optimizer unlocking remaining tangential `dx` and outer `n=3..7` barrier/transition degrees of freedom on `synthesized_c2v_n7_l3_v1` to jointly raise `Q_rad`, `Q_lat`, and `Q_dis`.
+  3. `Detuning_And_Fill_Coscaler` (`Model: flash`, `WriteTools: true`, `BaseCommit: pareto:0`): Dedicated explorer co-scaling pitch and uniform hole radius downward (`r0/a` compensation + `dy_1..4` re-balancing) under corner guards to slash wavelength detuning and recover `Q_rad` without `M2` crossing.
+  4. `Outer_Cladding_And_Qdis_Explorer` (`Model: flash`, `WriteTools: true`, `BaseCommit: pareto:0`): Explores smooth continuous `|n|=5..7` (and radial-angular `N=790`-preserving) outer cladding apodization plus cross-pollination with `wide_core_barrier_c2v_n7_l3_v1`'s high-`Q_lat` / high-`Q_robust` (`4,510.3`) regime.
+- **Phase 2 (1 Lander/Integrator)**:
+  5. `Synthesis_Auditor_Lander` (`Model: inherit`, `WriteTools: true`, `BaseCommit: head`): Audits Phase 1 candidates, executes Challenger prescriptions and multi-stream cross-synthesis, runs full multi-axis corner/dense-pitch/shell-gap stress audits, promotes strictly better verified candidates with `eat_ctl.py eval`, and curates knowledge files.

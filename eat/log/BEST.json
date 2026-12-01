@@ -1,13 +1,13 @@
 {
-  "best_score": 1.622585,
-  "best_iter": 20,
-  "previous_best": 1.604009,
-  "timestamp": "2026-11-26T21:02:08+09:00",
+  "best_score": 1.627787,
+  "best_iter": 21,
+  "previous_best": 1.622585,
+  "timestamp": "2026-12-01T12:24:40+09:00",
   "roles": [
-    "Corridor_And_Mode_Challenger",
-    "C2v_Spectral_Q_Optimizer",
-    "Anisotropic_Mirror_And_Grading_Explorer",
-    "Wide_Core_Disorder_Shield_Explorer",
+    "Gradient_And_Ceiling_Challenger",
+    "Joint_Core_Barrier_Q_Optimizer",
+    "Detuning_And_Fill_Coscaler",
+    "Outer_Cladding_And_Qdis_Explorer",
     "Synthesis_Auditor_Lander"
   ]
 }

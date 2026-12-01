@@ -1,0 +1,15 @@
+{
+  "name": "Synthesis_Auditor_Lander",
+  "role_title": "Synthesis Auditor and Lander",
+  "subagent_type": "eat-iter21_synthesis_auditor_lander",
+  "timeout_minutes": 35,
+  "model": "inherit",
+  "raw_model": "inherit",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "base_commit": "head",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}

@@ -6,10 +6,10 @@
   },
   "by_model": {
     "flash": {
-      "calls": 17,
-      "steps": 2467,
-      "tool_calls": 1269,
-      "estimated_tokens": 837577,
+      "calls": 19,
+      "steps": 2980,
+      "tool_calls": 1505,
+      "estimated_tokens": 970794,
       "by_iter": {
         "14": {
           "calls": 1,
@@ -68,14 +68,22 @@
             "Anisotropic_Mirror_And_Grading_Explorer",
             "Wide_Core_Disorder_Shield_Explorer"
           ]
+        },
+        "21": {
+          "calls": 2,
+          "estimated_tokens": 133217,
+          "roles": [
+            "Outer_Cladding_And_Qdis_Explorer",
+            "Detuning_And_Fill_Coscaler"
+          ]
         }
       }
     },
     "pro": {
-      "calls": 4,
-      "steps": 320,
-      "tool_calls": 258,
-      "estimated_tokens": 273638,
+      "calls": 5,
+      "steps": 424,
+      "tool_calls": 344,
+      "estimated_tokens": 363817,
       "by_iter": {
         "14": {
           "calls": 1,
@@ -97,14 +105,21 @@
           "roles": [
             "Corridor_And_Mode_Challenger"
           ]
+        },
+        "21": {
+          "calls": 1,
+          "estimated_tokens": 90179,
+          "roles": [
+            "Gradient_And_Ceiling_Challenger"
+          ]
         }
       }
     },
     "inherit": {
-      "calls": 6,
-      "steps": 402,
-      "tool_calls": 165,
-      "estimated_tokens": 128589,
+      "calls": 8,
+      "steps": 844,
+      "tool_calls": 357,
+      "estimated_tokens": 259300,
       "by_iter": {
         "14": {
           "calls": 2,
@@ -129,12 +144,20 @@
             "C2v_Spectral_Q_Optimizer",
             "Synthesis_Auditor_Lander"
           ]
+        },
+        "21": {
+          "calls": 2,
+          "estimated_tokens": 130711,
+          "roles": [
+            "Joint_Core_Barrier_Q_Optimizer",
+            "Synthesis_Auditor_Lander"
+          ]
         }
       }
     }
   },
   "probes": {
-    "total_calls": 4735,
+    "total_calls": 6148,
     "by_iter": {
       "14": {
         "calls": 44,
@@ -163,6 +186,10 @@
       "20": {
         "calls": 1787,
         "best_probe_score": 1.624338
+      },
+      "21": {
+        "calls": 1413,
+        "best_probe_score": 1.630428
       }
     }
   },
@@ -180,22 +207,22 @@
   ],
   "bandit": {
     "flash": {
-      "pulls": 5,
-      "reward_sum": 150.055118,
-      "tokens": 837577,
-      "gain_per_100k_tok_sum": 120.135379
+      "pulls": 6,
+      "reward_sum": 150.238979,
+      "tokens": 970794,
+      "gain_per_100k_tok_sum": 120.273395
     },
     "pro": {
-      "pulls": 1,
-      "reward_sum": 0.943018,
-      "tokens": 273638,
-      "gain_per_100k_tok_sum": 0.344622
+      "pulls": 2,
+      "reward_sum": 1.06748,
+      "tokens": 363817,
+      "gain_per_100k_tok_sum": 0.482638
     },
     "inherit": {
-      "pulls": 1,
-      "reward_sum": 0.443146,
-      "tokens": 128589,
-      "gain_per_100k_tok_sum": 0.344622
+      "pulls": 2,
+      "reward_sum": 0.623549,
+      "tokens": 259300,
+      "gain_per_100k_tok_sum": 0.482638
     }
   },
   "bandit_recorded_iters": [
@@ -203,7 +230,8 @@
     17,
     18,
     19,
-    20
+    20,
+    21
   ],
   "probe_calibration": [
     {
@@ -240,6 +268,13 @@
       "probe_score": 1.624338,
       "official_score": 1.622585,
       "recorded_at": "2026-11-26T21:02:08+09:00"
+    },
+    {
+      "iter": 21,
+      "eval_epoch": 7,
+      "probe_score": 1.630428,
+      "official_score": 1.627787,
+      "recorded_at": "2026-12-01T12:24:40+09:00"
     }
   ]
 }

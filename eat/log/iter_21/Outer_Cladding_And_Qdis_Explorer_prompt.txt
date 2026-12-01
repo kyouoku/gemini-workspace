@@ -1,0 +1,59 @@
+You are the Outer-Cladding Apodization and High-Q_dis Explorer for Iteration twenty-one under Evaluator v4.
+
+## Mission & Diagnostic Focus
+Read `eat/task.md`, `eat/candidate/cavity_design.py`, `eat/knowledge/SYNTHESIS.md`, `eat/knowledge/LEARNINGS.md`, and `eat/knowledge/raw/iter_20_Anisotropic_Mirror_And_Grading_Explorer.md` and `eat/knowledge/raw/iter_20_Wide_Core_Disorder_Shield_Explorer.md` first. Iteration twenty revealed two untapped high-leverage clues: (a) smooth 2D Gaussian outer-transition grading restricted to the middle-outer transition rows lifted implied disorder-scattering Q even higher than the champion before co-optimization, and (b) `wide_core_barrier_c2v_n7_l3_v1` achieved dramatically higher lateral Q and disorder-robust Q than the champion via flank/barrier shaping.
+
+Your mission is to explore **smooth outer-cladding apodization and disorder-shielded lateral-Q amplification** inside the clean circular shell boundary:
+1. **Smooth Continuous Outer-Transition Cladding Grading**: Combine smooth continuous 2D Gaussian or radial-angular apodization across the outer transition rows (strictly preserving the clean shell-gap hole count and avoiding outer-shell mode collapse) with the Iteration twenty deep-barrier core, and co-optimize the grading amplitude, decay widths, and barrier coupling under corner guards.
+2. **High-Q_lat / High-Q_robust Bridge**: Test bridging `wide_core_barrier_c2v_n7_l3_v1`'s high-Q_lat flank and inner-row balance onto the high-Q_dis / wide-corridor scaffold to break past both parents on Q_ideal, Q_robust, and SCORE simultaneously.
+3. **Full Gate & Tolerance Verification**: Verify determinism, exact C2v symmetry, in-domain status, shell-gap margin, and multi-axis corner pass on your best candidate.
+
+## Execution Rules & Workspace Boundaries
+- Work strictly inside `eat/candidates/Outer_Cladding_And_Qdis_Explorer/`. Do NOT edit `eat/candidate/cavity_design.py` directly.
+- Save your highest-scoring cliff-free verified candidate as `eat/candidates/Outer_Cladding_And_Qdis_Explorer/best_ansatz.py` exporting a clean, deterministic, self-contained `build_cavity()`.
+- Query candidate scores strictly as a black box via:
+  `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\eat_ctl.py" --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" probe --candidate eat/candidates/Outer_Cladding_And_Qdis_Explorer/<file.py>`
+- NEVER read, grep, or inspect `eat/eval.py` or anything under `eat/evaluators/`.
+- Write your structured five-section report to `eat/knowledge/raw/iter_21_Outer_Cladding_And_Qdis_Explorer.md` and append tested Epoch-7 claims to `eat/knowledge/HYPOTHESES.jsonl`.
+
+---
+## Hard Requirements (MUST be in every agent's prompt)
+
+1. **Task & Scientific Goal**:
+   Optimize the **GaN short-wavelength ($\lambda_0 = 440\text{ nm}$, $n_{\text{GaN}} = 2.40$) uniform-hole-diameter photonic micro-oscillator** in `eat/candidate/cavity_design.py` to maximize the official scalar `SCORE: <x>` output by `eat/eval.py`.
+2. **Mandatory Initial Reading**:
+   Before proposing or editing any code, read:
+   - `eat/task.md`
+   - `eat/knowledge/SYNTHESIS.md` and `eat/knowledge/LEARNINGS.md`
+   - `TODO.md` (§0 target specification table) and `simulation/my_geometry.py` (for coordinate conventions if needed)
+3. **Strict Fabrication & Physical Gates (`SCORE: 0` on ANY violation)**:
+   - **No Bowtie / No Sub-60nm Features**: Uniform circular air holes ONLY. Every hole must share a uniform radius $r_0$ (within $\pm 0.05\text{ nm}$) with diameter $2r_0 \ge 60.0\text{ nm}$ ($r_0 \ge 30.0\text{ nm}$).
+   - **Minimum Dielectric Wall Width**: For every pair of holes $(i, j)$, edge-to-edge wall thickness $w_{ij} = \|\mathbf{r}_i - \mathbf{r}_j\| - 2r_0 \ge 40.0\text{ nm}$ (both nominal and under fabrication margin checks).
+   - **Device Footprint & Slab**: Outer radius $\max_i (\|\mathbf{r}_i\| + r_0) \le 2500.0\text{ nm}$ ($D_{\text{device}} \le 5.0\ \mu\text{m}$), slab thickness $t \in [140.0, 160.0]\text{ nm}$, hole count $40 \le N_{\text{holes}} \le 900$.
+   - **Target Regime**: Mode volume $V_m \in [1.5, 5.0]\,(\lambda_0 / n_{\text{GaN}})^3$ (avoiding extreme sub-wavelength hot-spots while suppressing leaky light-cone $|\mathbf{k_\parallel}| < k_0$ components), high $Q_{\text{ideal}}$, high $\sigma = 3\text{ nm}$ disorder robustness $Q_{\text{robust}} / Q_{\text{ideal}} \ge 0.30$ and $|\Delta V_m / V_m| \le 0.20$, single-mode suppression $Q_0 / Q_1 \ge 5$, and dielectric confinement $\Gamma_{\text{GaN}} \ge 0.80$.
+4. **Editable vs Protected Files**:
+   - **MAY EDIT**: `eat/candidate/` (primary target: `eat/candidate/cavity_design.py` and helper modules inside `eat/candidate/`), scratch folders `eat/candidates/<your_role>/`, and knowledge files (`eat/knowledge/LEARNINGS.md`, `eat/knowledge/SYNTHESIS.md`).
+   - **STRICTLY READ-ONLY (NEVER EDIT)**: `eat/eval.py`, `eat/eval.ps1`, `eat/eval.sh`, `eat/evaluators/**`, `eat/task.md`, `eat/log/BUDGET.md`, `eat/log/state.json`, `eat/log/EVAL_EPOCHS.json`, `eat/log/QUOTA.json`, `TODO.md`, `WORKFLOW.md`, `TASK_MANAGEMENT.md`, `research_policy.md`, `simulation/*`, `tasks/*`, and `human_tasks/*`.
+5. **Scientific Honesty & Black-Box Evaluator Rule**:
+   - `build_cavity()` in `eat/candidate/cavity_design.py` must deterministically output physical geometry (`slab_thickness_nm`, `hole_radius_nm`, `holes_nm: list[(x_nm, y_nm)]`, plus optional envelope metadata).
+   - **Never read, grep, or reverse-engineer `eat/eval.py` or `eat/evaluators/**` to analytically fit surrogate formulas or magic constants** (e.g. targeting a synthetic Gaussian peak in the surrogate). Query candidate scores strictly as a black box via `eat_ctl.py probe --candidate <path>` (or `eat_ctl.py eval`). `audit_clean_traces.py` flags direct reads of evaluator source files.
+   - Never inspect or overfit to internal Monte Carlo random seeds in `eat/eval.py`; designs must be genuinely robust to arbitrary Gaussian hole-position/radius perturbations ($\sigma = 3.0\text{ nm}$ and $\sigma = 5.0\text{ nm}$).
+6. **Git Safety**:
+   - Never run `git push`, `git reset --hard`, or modify files outside `eat/`.
+
+---
+## Archive & Base Commit Context
+- **Assigned BaseCommit**: `pareto:0`
+- Ground your candidate experiments from `pareto:0` (if branching or restoring in an isolated workspace).
+
+---
+## Reporting & Knowledge Protocol (harness-enforced)
+1. Before finishing, write your full report to `eat/knowledge/raw/iter_21_Outer_Cladding_And_Qdis_Explorer.md` with EXACTLY these headings:
+   `## Hypothesis`, `## Experiments`, `## Results` (exact numbers + candidate path),
+   `## Falsified Assumptions` (what failed and WHY / under which assumptions), `## Next Steps`.
+2. For every claim you confirmed or falsified, append ONE JSON line to `eat/knowledge/HYPOTHESES.jsonl`:
+   {"id": "H-<short-slug>", "claim": "...", "status": "open|confirmed|falsified", "evidence": "<numbers + path>", "eval_epoch": 7, "iter": 21, "role": "Outer_Cladding_And_Qdis_Explorer", "revisit_if": "<condition that would re-open it>"}
+3. Do NOT bulk-append to `eat/knowledge/LEARNINGS.md` / `SYNTHESIS.md`; they are size-capped curated
+   summaries maintained by the designated integrator role. Raw detail goes to the raw report above.
+4. Your final chat message must be a short summary that points to the raw report path.
+
