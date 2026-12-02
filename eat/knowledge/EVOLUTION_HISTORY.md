@@ -731,3 +731,31 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   4. `Outer_Cladding_And_Qdis_Explorer` (`Model: flash`, `WriteTools: true`, `BaseCommit: pareto:0`): Explores smooth continuous `|n|=5..7` (and radial-angular `N=790`-preserving) outer cladding apodization plus cross-pollination with `wide_core_barrier_c2v_n7_l3_v1`'s high-`Q_lat` / high-`Q_robust` (`4,510.3`) regime.
 - **Phase 2 (1 Lander/Integrator)**:
   5. `Synthesis_Auditor_Lander` (`Model: inherit`, `WriteTools: true`, `BaseCommit: head`): Audits Phase 1 candidates, executes Challenger prescriptions and multi-stream cross-synthesis, runs full multi-axis corner/dense-pitch/shell-gap stress audits, promotes strictly better verified candidates with `eat_ctl.py eval`, and curates knowledge files.
+
+
+---
+
+## Iteration 22 — Dual-Basin `1.63+` Optimization, `dVm_rel` Corner Guarding & `Q_dis > 8,000` Structural Pocket/Axial-$C^2$ Exploration
+
+### Prior Behavior & Iteration 21 Outcome
+- **Score Progression**: `OFFICIAL EVAL v4 SCORE = 1.627787` (`+0.321%` over Iteration 20 `1.622585`, `152.93×` over v4 baseline `0.010644`, commit `9132e898`, team cost `$1.6886`).
+- **Promoted Champion (`synthesized_c2_outer_apod_c2v_n7_l3_v1`)**:
+  - `Q_ideal = 10,418.84` (`Q_rad = 32,641.564`, `Q_lat = 15,303.582` [`+5.66%`]), `Q_robust_sigma3 = 4,468.884` (`Q_retention = 0.4289`), implied `Q_dis = 7,825.37`.
+  - `Vm = 2.0819`, `dVm_rel = 0.1055` (`<= 0.1921` across 48 checks), `cm_drift/a = 0.1930`, `Q0/Q1 = 16.925`, `delta_lambda = 12.732 nm`, `lambda0 = 442.534 nm` (`detuning = 2.534 nm`), `Gamma_GaN = 0.8068`, `w_min = 49.880 nm`, `N = 790`, `in_domain`, and `48/48` audit pass.
+
+### Reflection & Diagnosis (`G_t = 0.0085`, `MICRO-TUNING WARNING`, 3 Iterations Remaining: 22–24)
+1. **Unexploited `cc06 = 1.630428` Ridge & Untuned Low-Detuning Basin B (`d_dafc_c2_synth = 1.626158`)**:
+   - In the 48-point audit of `synthesized_c2_outer_apod_c2v_n7_l3_v1`, `cc06` climbed to `1.630428` (`+0.00264` above nominal) while preserving `dl = 12.68 nm`, and 7 single-axis gradients (`aud_dy210+0.2`, `aud_dx02+0.2`, `aud_dx210+0.2`, `aud_dy315-0.3`, `aud_gamp-0.2`, `aud_dy125+0.2`, `aud_dy400-0.3`) remain positive.
+   - Simultaneously, `d_dafc_c2_synth` (`a = 141.02, r0 = 33.37, Q_rad = 35,487.2, lam0 = 442.184 nm`) achieved `1.626158` from a direct parameter transplant with zero Nelder-Mead polish in the low-detuning basin.
+2. **Rising `dVm_rel` Gate Risk (`0.1055` Nominal / `0.1921` Worst-Corner vs. `<= 0.20`) & `Q_dis` Ceiling (`~7,825`)**:
+   - `dVm_rel` crept from `0.0748` (Iter 19) to `0.1055` nominal and `0.1921` worst-case across 48 checks; future optimization must guard `dVm_rel` explicitly in corner checks.
+   - Meanwhile, `Q_dis` stayed near `7,825` (whereas `wc_pocket_med` previously reached `Q_dis = 8,462.8`), and compact $C^2$ apodization has only been applied to `dy` on `|n|=5..7`, leaving smooth axial `dx` apodization and inner-pocket `Q_dis` shielding untested on the Iter 21 scaffold.
+
+### Team Design $T_{22} = (R, \Pi, M)$ (5-Agent Native Mode)
+- **Phase 1 (4 parallel specialists)**:
+  1. `Basin_And_Disorder_Challenger` (`Model: pro`, `WriteTools: false`, `BaseCommit: head`): Read-only cross-model Challenger dissecting the `cc06 = 1.630428` ridge vs. `dVm_rel` gate proximity, Basin A vs. Basin B trade-offs, and `Q_dis > 8,000` pocket/axial-$C^2$ mechanisms, issuing 3 ranked prescriptions for Phase 2.
+  2. `BasinA_Corner_Trajectory_Optimizer` (`Model: inherit`, `WriteTools: true`, `BaseCommit: pareto:0`): Follows the `cc06` climbing direction and full unaliased core/barrier/$C^2$-parameter optimization from `synthesized_c2_outer_apod_c2v_n7_l3_v1` with explicit `dVm_rel` and `cc06`/`co06` corner guards.
+  3. `LowDetuning_BasinB_Optimizer` (`Model: flash`, `WriteTools: true`, `BaseCommit: pareto:0`): Polishes and extends the `d_dafc_c2_synth` low-detuning, high-`Q_rad` basin under corner guards to test whether low-detuning co-scaling overtakes Basin A.
+  4. `Axial_C2_And_Pocket_Qdis_Explorer` (`Model: flash`, `WriteTools: true`, `BaseCommit: pareto:0`): Explores smooth compact $C^2$ axial `dx` apodization (along `n=0` / `|n|=5..7`) and `Q_dis > 8,000` pocket-shielded core geometries paired with `n=3..7` mode-splitting barriers.
+- **Phase 2 (1 Lander/Integrator)**:
+  5. `Synthesis_Auditor_Lander` (`Model: inherit`, `WriteTools: true`, `BaseCommit: head`): Audits all Phase 1 candidates, executes Challenger prescriptions and cross-basin synthesis, runs full 48+ point stress audits (including `dVm_rel` margin), promotes strictly better verified candidates with `eat_ctl.py eval`, and curates `LEARNINGS.md`, `SYNTHESIS.md`, and `HYPOTHESES.jsonl`.

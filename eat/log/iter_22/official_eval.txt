@@ -1,0 +1,26 @@
+=== GaN 440nm Uniform-Hole Micro-Oscillator Official Eval (backend=v4, ng=201) ===
+METRICS_JSON: {"SCORE":1.632149,"Q_ideal":10495.478,"Q_rad":33695.476,"Q_lat":15243.541,"Q_robust_sigma3":4483.229,"Q_retention":0.4272,"Vm_over_lambda_n_cubed":2.1032,"dVm_rel_sigma3nm":0.105,"cm_drift_over_a":0.1981,"Q0_over_Q1":16.749,"delta_lambda_nm":12.732,"lambda0_nm":442.599,"detuning_nm":2.599,"Gamma_GaN":0.8066,"w_min_nm":48.66,"all_6_targets_met":false,"trust_region_status":"in_domain","ood_distance":0.0,"solver_converged":true,"elapsed_sec":3.4502,"peak_ram_mb":211.61}
+{
+  "SCORE": 1.632149,
+  "Q_ideal": 10495.478,
+  "Q_rad": 33695.476,
+  "Q_lat": 15243.541,
+  "Q_robust_sigma3": 4483.229,
+  "Q_retention": 0.4272,
+  "Vm_over_lambda_n_cubed": 2.1032,
+  "dVm_rel_sigma3nm": 0.105,
+  "cm_drift_over_a": 0.1981,
+  "Q0_over_Q1": 16.749,
+  "delta_lambda_nm": 12.732,
+  "lambda0_nm": 442.599,
+  "detuning_nm": 2.599,
+  "Gamma_GaN": 0.8066,
+  "w_min_nm": 48.66,
+  "all_6_targets_met": false,
+  "trust_region_status": "in_domain",
+  "ood_distance": 0.0,
+  "solver_converged": true,
+  "elapsed_sec": 3.4502,
+  "peak_ram_mb": 211.61
+}
+SCORE: 1.632149

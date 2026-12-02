@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""GaN Short-Wavelength (440 nm) Uniform-Hole Micro-Oscillator Cavity (`synthesized_c2_outer_apod_c2v_n7_l3_v1`).
+"""GaN Short-Wavelength (440 nm) Uniform-Hole Micro-Oscillator Cavity (`synthesized_c2_axial_pocket_outer_c2v_n7_l3_v1`).
 
-Phase 2 Cross-Synthesis & Stress-Audited Champion (Synthesis_Auditor_Lander, EAT Iteration 21, Evaluator v4).
-Synthesizes:
-  1) Outer_Cladding_And_Qdis_Explorer's compactly supported C^2 outer-transition apodization (|n|=5..7),
-  2) Joint_Core_Barrier_Q_Optimizer's unlocked core/barrier Q-recovery orbits (dx_0_3, dx_1_25, dx_2_10, dy_1_15, dy_2_20, dy_3_05, dy_3_25, dy_4_10),
-  3) Challenger Rank #1 & #3 smooth outer-barrier and core-taper refinements (dy_2_30, dy_1_25, dy_4_20, dy_4_30),
-under full +-0.05/+-0.06 nm 5-axis corner guarding inside the symmetric N=790 shell-gap cutoff
-R_max_nm=2119.4987 nm (+-4.7844 nm margin).
+Phase 2 Cross-Synthesis & Stress-Audited Champion (Synthesis_Auditor_Lander, EAT Iteration 22, Evaluator v4).
+Synthesizes all three Phase 1 breakthroughs:
+  1) Axial_C2_And_Pocket_Qdis_Explorer's smooth compact C^2 axial dx modulation (n=0, |m|=4..7),
+     compact C^2 inner-pocket dy shielding (|n|=1..2), and compact C^2 outer-transition dy apodization (|n|=5..7),
+  2) LowDetuning_BasinB_Optimizer's outward axial taper (dx_0_2=44.76 nm) paired with M2/Q01-opening
+     dx_0_3=19.18 nm and balanced n=3 barrier tuning (dy_3_05, dy_3_25),
+  3) BasinA_Corner_Trajectory_Optimizer's Q_dis-recovery outer orbits (dy_2_40, dx_3_05, dy_4_40), widened
+     outer C^2 support (g_sx=4.2), and pitch-aliasing-safe grid centering (a_nm=141.25, r0_nm=33.505)
+     inside the symmetric N=790 shell-gap cutoff R_max_nm=2119.0308 nm (+-4.7833 nm margin),
+passing 54/54 corner, dense-pitch, and odd-half-hundredth dVm_rel stress checks.
 """
 from __future__ import annotations
 
@@ -17,47 +20,66 @@ from typing import Any
 SQRT3_2: float = math.sqrt(3.0) / 2.0
 
 PARAMS: dict[str, Any] = {
-    "R_max_nm": 2119.4987,
-    "a_nm": 141.28,
-    "dx_0_2": 43.72,
-    "dx_0_3": 19.38,
+    "R_max_nm": 2119.0308,
+    "a_nm": 141.25,
+    "ax_dx_amp": 1.72,
+    "ax_dx_mmax": 7,
+    "ax_dx_mmin": 4,
+    "ax_dx_mode": 'c2_add',
+    "ax_dx_sx": 3.5,
+    "ax_dx_x0": 4.0,
+    "dx_0_2": 44.76,
+    "dx_0_3": 19.18,
     "dx_0_4": 7.62375,
     "dx_0_5": 8.4,
     "dx_0_6": 0.9,
     "dx_0_7": 0.5,
-    "dx_1_05": -1.02015,
+    "dx_1_05": -1.29188,
     "dx_1_25": -1.0703,
-    "dx_2_10": 3.70044,
-    "dx_3_05": 0.49089,
+    "dx_2_10": 4.06225,
+    "dx_3_05": 0.56,
     "dy_1_05": 10.33144,
     "dy_1_15": 6.7965,
-    "dy_1_25": 9.74079,
+    "dy_1_25": 10.20918,
     "dy_1_35": 0.34131,
     "dy_2_00": 5.55,
-    "dy_2_10": 0.04,
+    "dy_2_10": -0.96,
     "dy_2_20": 3.44912,
     "dy_2_30": 3.0989,
-    "dy_2_40": 2.19196,
-    "dy_3_05": -5.96604,
-    "dy_3_15": -15.3,
-    "dy_3_25": -0.45074,
+    "dy_2_40": 2.45,
+    "dy_3_05": -6.15,
+    "dy_3_15": -15.60735,
+    "dy_3_25": -0.55,
     "dy_3_35": -4.05869,
-    "dy_4_00": -4.65,
-    "dy_4_10": -10.24298,
+    "dy_4_00": -4.9,
+    "dy_4_10": -10.55,
     "dy_4_20": -3.36426,
     "dy_4_30": -0.4,
-    "dy_4_40": 0.5,
-    "g_amp": -7.28,
+    "dy_4_40": 0.35,
+    "g_amp": -7.39322,
     "g_axcut": 4.6,
     "g_mode": 'c2_compact',
     "g_nc": 4.8,
     "g_nmax": 7,
     "g_nmin": 5,
     "g_sn": 3.20545,
-    "g_sx": 4.07133,
-    "r0_nm": 33.53,
+    "g_sx": 4.2,
+    "poc_amp": 0.48,
+    "poc_mode": 'c2_add',
+    "poc_sn": 2.0,
+    "poc_sx": 2.2,
+    "r0_nm": 33.505,
     "t_nm": 160.0,
 }
+
+
+def _c2_window(u: float) -> float:
+    if u >= 1.0:
+        return 0.0
+    if u <= 0.0:
+        return 1.0
+    t = 1.0 - u * u
+    return t * t * t
 
 
 def _build_disp_map(p: dict[str, Any]) -> dict[tuple[int, float], tuple[float, float]]:
@@ -82,7 +104,7 @@ def _build_disp_map(p: dict[str, Any]) -> dict[tuple[int, float], tuple[float, f
 
 
 def build_cavity() -> dict[str, Any]:
-    """Construct the deterministic cross-synthesized C^2 outer-apodized C2v n=7 L3 cavity."""
+    """Construct the deterministic cross-synthesized C^2 axial/pocket/outer C2v n=7 L3 cavity."""
     p = PARAMS
     a_nm = float(p["a_nm"])
     r0_nm = float(p["r0_nm"])
@@ -98,8 +120,19 @@ def build_cavity() -> dict[str, Any]:
     g_nmax = int(p["g_nmax"])
     g_axcut = float(p["g_axcut"])
 
+    ax_dx_amp = float(p.get("ax_dx_amp", 0.0))
+    ax_dx_x0 = float(p.get("ax_dx_x0", 4.0))
+    ax_dx_sx = float(p.get("ax_dx_sx", 3.5))
+    ax_dx_mmin = int(p.get("ax_dx_mmin", 4))
+    ax_dx_mmax = int(p.get("ax_dx_mmax", 7))
+
+    poc_amp = float(p.get("poc_amp", 0.0))
+    poc_sx = float(p.get("poc_sx", 2.2))
+    poc_sn = float(p.get("poc_sn", 2.0))
+    poc_nmax = int(p.get("poc_nmax", 2))
+
     holes: list[tuple[float, float]] = []
-    n_rings = int(R_max_nm / (SQRT3_2 * a_nm)) + 2
+    n_rings = int(R_max_nm / (SQRT3_2 * a_nm)) + 3
 
     for n in range(-n_rings, n_rings + 1):
         y0 = a_nm * SQRT3_2 * n
@@ -112,9 +145,18 @@ def build_cavity() -> dict[str, Any]:
             dx_mag, dy_mag = disp_map.get(key, (0.0, 0.0))
 
             if g_nmin <= abs(n) <= g_nmax and ax_oa <= g_axcut:
-                ux = min(1.0, ax_oa / g_sx)
-                un = min(1.0, abs(abs(n) - g_nc) / g_sn)
-                dy_mag = g_amp * ((1.0 - ux * ux) ** 3) * ((1.0 - un * un) ** 3)
+                ux = ax_oa / g_sx
+                un = abs(abs(n) - g_nc) / g_sn
+                dy_mag = g_amp * _c2_window(ux) * _c2_window(un)
+
+            if n == 0 and ax_dx_mmin <= abs(m) <= ax_dx_mmax and abs(ax_dx_amp) > 0.0:
+                u_ax = max(0.0, (ax_oa - ax_dx_x0) / ax_dx_sx)
+                dx_mag = dx_mag + ax_dx_amp * _c2_window(u_ax)
+
+            if 1 <= abs(n) <= poc_nmax and abs(poc_amp) > 0.0:
+                upx = ax_oa / poc_sx
+                upn = (abs(n) - 1.0) / poc_sn
+                dy_mag = dy_mag + poc_amp * _c2_window(upx) * _c2_window(upn)
 
             sx = 0.0 if abs(x0) < 1e-9 else (1.0 if x0 > 0 else -1.0)
             sy = 0.0 if n == 0 else (1.0 if n > 0 else -1.0)
@@ -125,8 +167,8 @@ def build_cavity() -> dict[str, Any]:
             holes.append((x, y))
 
     return {
-        "name": "synthesized_c2_outer_apod_c2v_n7_l3_v1",
-        "ansatz_family": "Cross-Synthesized C^2 Outer-Apodized & Barrier-Shielded C2v n=7 L3 Cavity",
+        "name": "synthesized_c2_axial_pocket_outer_c2v_n7_l3_v1",
+        "ansatz_family": "Cross-Synthesized C^2 Axial/Pocket/Outer-Apodized C2v n=7 L3 Cavity",
         "slab_thickness_nm": t_nm,
         "hole_radius_nm": r0_nm,
         "holes_nm": holes,

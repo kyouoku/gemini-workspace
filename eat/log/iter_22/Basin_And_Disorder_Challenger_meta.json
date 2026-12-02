@@ -1,0 +1,15 @@
+{
+  "name": "Basin_And_Disorder_Challenger",
+  "role_title": "Basin and Disorder Challenger",
+  "subagent_type": "eat-iter22_basin_and_disorder_challenger",
+  "timeout_minutes": 25,
+  "model": "pro",
+  "raw_model": "pro",
+  "workspace": "inherit",
+  "enable_write_tools": false,
+  "base_commit": "head",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}

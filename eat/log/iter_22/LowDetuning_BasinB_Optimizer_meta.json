@@ -1,0 +1,15 @@
+{
+  "name": "LowDetuning_BasinB_Optimizer",
+  "role_title": "Low Detuning Basin B Optimizer",
+  "subagent_type": "eat-iter22_lowdetuning_basinb_optimizer",
+  "timeout_minutes": 35,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "base_commit": "pareto:0",
+  "working_directory": "c:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "9132e898889f3c85a04f2e563fb26f2429a8d318",
+  "base_commit_label": "pareto:0 (e7_i21_a00efc05)"
+}

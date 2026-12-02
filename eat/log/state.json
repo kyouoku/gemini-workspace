@@ -6,16 +6,16 @@
   "orchestrator_mode": false,
   "worker_model": null,
   "supervisor_conversation_id": "5d32bbea-279c-464a-ac3a-1335e5dbfc5c",
-  "current_iter": 22,
+  "current_iter": 23,
   "max_iters": 24,
   "max_team_size": 5,
   "budget": 800.0,
   "token_budget": null,
-  "cumulative_cost": 4.4306,
+  "cumulative_cost": 6.4484,
   "baseline_score": 0.010644,
-  "best_score": 1.627787,
-  "best_iter": 21,
-  "best_commit_sha": "08998b8ccbff0ff499888d86b061eda35733d22e",
+  "best_score": 1.632149,
+  "best_iter": 22,
+  "best_commit_sha": "9132e898889f3c85a04f2e563fb26f2429a8d318",
   "target_score": null,
   "disallowed_tools": [],
   "eval_epoch": 7,
@@ -68,26 +68,26 @@
   "phase_state": "ready_for_next_iter",
   "consecutive_forced_continues": 0,
   "started_at": "2026-11-25T10:06:57+09:00",
-  "updated_at": "2026-12-01T12:24:40+09:00",
+  "updated_at": "2026-12-02T22:40:45+09:00",
   "active_roles": [
-    "Gradient_And_Ceiling_Challenger",
-    "Joint_Core_Barrier_Q_Optimizer",
-    "Detuning_And_Fill_Coscaler",
-    "Outer_Cladding_And_Qdis_Explorer",
+    "Basin_And_Disorder_Challenger",
+    "BasinA_Corner_Trajectory_Optimizer",
+    "LowDetuning_BasinB_Optimizer",
+    "Axial_C2_And_Pocket_Qdis_Explorer",
     "Synthesis_Auditor_Lander"
   ],
   "active_phases": [
     [
-      "Gradient_And_Ceiling_Challenger",
-      "Joint_Core_Barrier_Q_Optimizer",
-      "Detuning_And_Fill_Coscaler",
-      "Outer_Cladding_And_Qdis_Explorer"
+      "Basin_And_Disorder_Challenger",
+      "BasinA_Corner_Trajectory_Optimizer",
+      "LowDetuning_BasinB_Optimizer",
+      "Axial_C2_And_Pocket_Qdis_Explorer"
     ],
     [
       "Synthesis_Auditor_Lander"
     ]
   ],
-  "last_completed_iter": 21,
-  "last_score": 1.627787,
+  "last_completed_iter": 22,
+  "last_score": 1.632149,
   "stop_reason": "Configure +5 iters (20..24), max_team_size=5, Native Mode"
 }

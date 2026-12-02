@@ -1,13 +1,13 @@
 {
-  "best_score": 1.627787,
-  "best_iter": 21,
-  "previous_best": 1.622585,
-  "timestamp": "2026-12-01T12:24:40+09:00",
+  "best_score": 1.632149,
+  "best_iter": 22,
+  "previous_best": 1.627787,
+  "timestamp": "2026-12-02T22:40:45+09:00",
   "roles": [
-    "Gradient_And_Ceiling_Challenger",
-    "Joint_Core_Barrier_Q_Optimizer",
-    "Detuning_And_Fill_Coscaler",
-    "Outer_Cladding_And_Qdis_Explorer",
+    "Basin_And_Disorder_Challenger",
+    "BasinA_Corner_Trajectory_Optimizer",
+    "LowDetuning_BasinB_Optimizer",
+    "Axial_C2_And_Pocket_Qdis_Explorer",
     "Synthesis_Auditor_Lander"
   ]
 }

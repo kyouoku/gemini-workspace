@@ -1,0 +1,57 @@
+{
+  "0343768d-ed30-4875-9290-c017c93165d2": {
+    "role": "Basin_And_Disorder_Challenger",
+    "iteration": 22,
+    "conv_id": "0343768d-ed30-4875-9290-c017c93165d2",
+    "enable_write_tools": false,
+    "model": "pro",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_22_Basin_And_Disorder_Challenger.md",
+    "registered_at": "2026-12-01T12:27:35+09:00"
+  },
+  "df9ab339-c73c-4af2-91f4-1688e78d170f": {
+    "role": "BasinA_Corner_Trajectory_Optimizer",
+    "iteration": 22,
+    "conv_id": "df9ab339-c73c-4af2-91f4-1688e78d170f",
+    "enable_write_tools": true,
+    "model": "inherit",
+    "workspace": "inherit",
+    "base_commit_sha": "9132e898889f3c85a04f2e563fb26f2429a8d318",
+    "expected_raw_report": "eat/knowledge/raw/iter_22_BasinA_Corner_Trajectory_Optimizer.md",
+    "registered_at": "2026-12-01T12:27:36+09:00"
+  },
+  "085fb815-c0fd-452c-a735-b9e7396d210e": {
+    "role": "LowDetuning_BasinB_Optimizer",
+    "iteration": 22,
+    "conv_id": "085fb815-c0fd-452c-a735-b9e7396d210e",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "9132e898889f3c85a04f2e563fb26f2429a8d318",
+    "expected_raw_report": "eat/knowledge/raw/iter_22_LowDetuning_BasinB_Optimizer.md",
+    "registered_at": "2026-12-01T12:27:37+09:00"
+  },
+  "f539122f-5c81-4e73-948f-6cce65c130c3": {
+    "role": "Axial_C2_And_Pocket_Qdis_Explorer",
+    "iteration": 22,
+    "conv_id": "f539122f-5c81-4e73-948f-6cce65c130c3",
+    "enable_write_tools": true,
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "9132e898889f3c85a04f2e563fb26f2429a8d318",
+    "expected_raw_report": "eat/knowledge/raw/iter_22_Axial_C2_And_Pocket_Qdis_Explorer.md",
+    "registered_at": "2026-12-01T12:27:38+09:00"
+  },
+  "6f08a9c5-f31d-4680-a117-7a230bd99612": {
+    "role": "Synthesis_Auditor_Lander",
+    "iteration": 22,
+    "conv_id": "6f08a9c5-f31d-4680-a117-7a230bd99612",
+    "enable_write_tools": true,
+    "model": "inherit",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_22_Synthesis_Auditor_Lander.md",
+    "registered_at": "2026-12-02T20:19:39+09:00"
+  }
+}

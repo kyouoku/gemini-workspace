@@ -6,10 +6,10 @@
   },
   "by_model": {
     "flash": {
-      "calls": 19,
-      "steps": 2980,
-      "tool_calls": 1505,
-      "estimated_tokens": 970794,
+      "calls": 21,
+      "steps": 3470,
+      "tool_calls": 1709,
+      "estimated_tokens": 1103963,
       "by_iter": {
         "14": {
           "calls": 1,
@@ -76,14 +76,22 @@
             "Outer_Cladding_And_Qdis_Explorer",
             "Detuning_And_Fill_Coscaler"
           ]
+        },
+        "22": {
+          "calls": 2,
+          "estimated_tokens": 133169,
+          "roles": [
+            "Axial_C2_And_Pocket_Qdis_Explorer",
+            "LowDetuning_BasinB_Optimizer"
+          ]
         }
       }
     },
     "pro": {
-      "calls": 5,
-      "steps": 424,
-      "tool_calls": 344,
-      "estimated_tokens": 363817,
+      "calls": 6,
+      "steps": 578,
+      "tool_calls": 472,
+      "estimated_tokens": 493854,
       "by_iter": {
         "14": {
           "calls": 1,
@@ -112,14 +120,21 @@
           "roles": [
             "Gradient_And_Ceiling_Challenger"
           ]
+        },
+        "22": {
+          "calls": 1,
+          "estimated_tokens": 130037,
+          "roles": [
+            "Basin_And_Disorder_Challenger"
+          ]
         }
       }
     },
     "inherit": {
-      "calls": 8,
-      "steps": 844,
-      "tool_calls": 357,
-      "estimated_tokens": 259300,
+      "calls": 10,
+      "steps": 1246,
+      "tool_calls": 526,
+      "estimated_tokens": 376150,
       "by_iter": {
         "14": {
           "calls": 2,
@@ -152,12 +167,20 @@
             "Joint_Core_Barrier_Q_Optimizer",
             "Synthesis_Auditor_Lander"
           ]
+        },
+        "22": {
+          "calls": 2,
+          "estimated_tokens": 116850,
+          "roles": [
+            "BasinA_Corner_Trajectory_Optimizer",
+            "Synthesis_Auditor_Lander"
+          ]
         }
       }
     }
   },
   "probes": {
-    "total_calls": 6148,
+    "total_calls": 8260,
     "by_iter": {
       "14": {
         "calls": 44,
@@ -190,6 +213,10 @@
       "21": {
         "calls": 1413,
         "best_probe_score": 1.630428
+      },
+      "22": {
+        "calls": 2112,
+        "best_probe_score": 1.634459
       }
     }
   },
@@ -207,22 +234,22 @@
   ],
   "bandit": {
     "flash": {
-      "pulls": 6,
-      "reward_sum": 150.238979,
-      "tokens": 970794,
-      "gain_per_100k_tok_sum": 120.273395
+      "pulls": 7,
+      "reward_sum": 150.382573,
+      "tokens": 1103963,
+      "gain_per_100k_tok_sum": 120.381223
     },
     "pro": {
-      "pulls": 2,
-      "reward_sum": 1.06748,
-      "tokens": 363817,
-      "gain_per_100k_tok_sum": 0.482638
+      "pulls": 3,
+      "reward_sum": 1.207697,
+      "tokens": 493854,
+      "gain_per_100k_tok_sum": 0.590466
     },
     "inherit": {
-      "pulls": 2,
-      "reward_sum": 0.623549,
-      "tokens": 259300,
-      "gain_per_100k_tok_sum": 0.482638
+      "pulls": 3,
+      "reward_sum": 0.749546,
+      "tokens": 376150,
+      "gain_per_100k_tok_sum": 0.590466
     }
   },
   "bandit_recorded_iters": [
@@ -231,7 +258,8 @@
     18,
     19,
     20,
-    21
+    21,
+    22
   ],
   "probe_calibration": [
     {
@@ -275,6 +303,13 @@
       "probe_score": 1.630428,
       "official_score": 1.627787,
       "recorded_at": "2026-12-01T12:24:40+09:00"
+    },
+    {
+      "iter": 22,
+      "eval_epoch": 7,
+      "probe_score": 1.634459,
+      "official_score": 1.632149,
+      "recorded_at": "2026-12-02T22:40:45+09:00"
     }
   ]
 }
