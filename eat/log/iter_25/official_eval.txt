@@ -1,0 +1,38 @@
+=== GaN 440nm Uniform-Hole Micro-Oscillator Official Eval (backend=v4.2, ng=201, regime=A_airbridge) ===
+METRICS_JSON: {"SCORE":2.583487,"Q_ideal":358935.984,"Q_rad":394547.13,"Q_lat":3992642.861,"Q_sub":1000000000.0,"Q_robust_sigma3":15844.248,"Q_sys_min":255135.857,"Q_worst":15844.248,"Q_retention":0.0441,"Vm_over_lambda_n_cubed":3.1955,"dVm_rel_sigma3nm":0.0118,"dVm_sys_max":0.0743,"cm_drift_over_a":0.1351,"Q0_over_Q1":100.0,"Q0_over_Q1_sys_min":100.0,"delta_lambda_nm":8.937,"delta_lambda_sys_min":5.537,"lambda0_nm":444.18,"detuning_nm":4.18,"Gamma_GaN":0.8425,"S_wall":1.4425,"w_min_nm":58.347,"aspect_ratio":2.7276,"slab_shape":"nanobeam","regime":"A_airbridge","all_6_targets_met":true,"trust_region_status":"ood","ood_distance":0.4186,"solver_converged":true,"elapsed_sec":5.0456,"peak_ram_mb":284.7}
+{
+  "SCORE": 2.583487,
+  "Q_ideal": 358935.984,
+  "Q_rad": 394547.13,
+  "Q_lat": 3992642.861,
+  "Q_sub": 1000000000.0,
+  "Q_robust_sigma3": 15844.248,
+  "Q_sys_min": 255135.857,
+  "Q_worst": 15844.248,
+  "Q_retention": 0.0441,
+  "Vm_over_lambda_n_cubed": 3.1955,
+  "dVm_rel_sigma3nm": 0.0118,
+  "dVm_sys_max": 0.0743,
+  "cm_drift_over_a": 0.1351,
+  "Q0_over_Q1": 100.0,
+  "Q0_over_Q1_sys_min": 100.0,
+  "delta_lambda_nm": 8.937,
+  "delta_lambda_sys_min": 5.537,
+  "lambda0_nm": 444.18,
+  "detuning_nm": 4.18,
+  "Gamma_GaN": 0.8425,
+  "S_wall": 1.4425,
+  "w_min_nm": 58.347,
+  "aspect_ratio": 2.7276,
+  "slab_shape": "nanobeam",
+  "regime": "A_airbridge",
+  "all_6_targets_met": true,
+  "trust_region_status": "ood",
+  "ood_distance": 0.4186,
+  "solver_converged": true,
+  "elapsed_sec": 5.0456,
+  "peak_ram_mb": 284.7
+}
+SCORE: 2.583487
+
+[eval] WARN: Candidate entered OOD region (ood_distance=0.4186); Colab GPU / HP Z840 3D FDTD checkpoint validation recommended (FR-CAL-04).

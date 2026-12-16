@@ -1,13 +1,13 @@
 {
-  "best_score": 1.983745,
-  "best_iter": 24,
-  "previous_best": 1.946303,
-  "timestamp": "2026-12-17T00:25:47+09:00",
+  "best_score": 2.583487,
+  "best_iter": 25,
+  "previous_best": 1.983745,
+  "timestamp": "2026-12-17T02:29:44+09:00",
   "roles": [
-    "MultiTrack_Bottleneck_Challenger",
-    "Track2_Envelope_And_Detuning_Optimizer",
-    "Track2_Topology_And_Shielding_Explorer",
-    "Track1_Track3_Speciation_Architect",
-    "Synthesis_And_Promotion_Lander"
+    "Iter25_Gradient_And_Ceiling_Challenger",
+    "Track2_SmoothBasis_Deep_Optimizer",
+    "Track2_HighQworst_Nx34_Synthesis_Explorer",
+    "Track1_Smooth_W1_InDomain_Optimizer",
+    "Final_Synthesis_And_Verification_Lander"
   ]
 }

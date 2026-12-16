@@ -1,0 +1,67 @@
+{
+  "4a796375-10ed-49d4-8743-f1c5fb9f5e57": {
+    "role": "Iter25_Gradient_And_Ceiling_Challenger",
+    "iteration": 25,
+    "conv_id": "4a796375-10ed-49d4-8743-f1c5fb9f5e57",
+    "enable_write_tools": false,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_25_Iter25_Gradient_And_Ceiling_Challenger.md",
+    "registered_at": "2026-12-17T00:29:31+09:00"
+  },
+  "7f3083f9-43a1-4883-acd3-f7728a85fe22": {
+    "role": "Track2_SmoothBasis_Deep_Optimizer",
+    "iteration": 25,
+    "conv_id": "7f3083f9-43a1-4883-acd3-f7728a85fe22",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "fbb5a7c9126762e4d725504726d268a782bca5d3",
+    "expected_raw_report": "eat/knowledge/raw/iter_25_Track2_SmoothBasis_Deep_Optimizer.md",
+    "registered_at": "2026-12-17T00:29:31+09:00"
+  },
+  "47a3508c-ced5-42a9-b2a2-2fc83ac75be2": {
+    "role": "Track2_HighQworst_Nx34_Synthesis_Explorer",
+    "iteration": 25,
+    "conv_id": "47a3508c-ced5-42a9-b2a2-2fc83ac75be2",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "fbb5a7c9126762e4d725504726d268a782bca5d3",
+    "expected_raw_report": "eat/knowledge/raw/iter_25_Track2_HighQworst_Nx34_Synthesis_Explorer.md",
+    "registered_at": "2026-12-17T00:29:32+09:00"
+  },
+  "51a6e0f6-2ff6-4879-b10a-efb4b7c44cdf": {
+    "role": "Track1_Smooth_W1_InDomain_Optimizer",
+    "iteration": 25,
+    "conv_id": "51a6e0f6-2ff6-4879-b10a-efb4b7c44cdf",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_25_Track1_Smooth_W1_InDomain_Optimizer.md",
+    "registered_at": "2026-12-17T00:29:32+09:00"
+  },
+  "f4141ba0-bedf-4ef1-959d-ddc7752c2447": {
+    "role": "Final_Synthesis_And_Verification_Lander",
+    "iteration": 25,
+    "conv_id": "f4141ba0-bedf-4ef1-959d-ddc7752c2447",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_25_Final_Synthesis_And_Verification_Lander.md",
+    "registered_at": "2026-12-17T01:59:46+09:00"
+  }
+}

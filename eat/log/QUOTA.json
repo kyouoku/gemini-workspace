@@ -6,10 +6,10 @@
   },
   "by_model": {
     "flash": {
-      "calls": 31,
-      "steps": 5041,
-      "tool_calls": 2463,
-      "estimated_tokens": 1593609,
+      "calls": 36,
+      "steps": 5681,
+      "tool_calls": 2782,
+      "estimated_tokens": 1820535,
       "by_iter": {
         "14": {
           "calls": 1,
@@ -105,6 +105,17 @@
             "Track2_Topology_And_Shielding_Explorer",
             "Track1_Track3_Speciation_Architect",
             "Synthesis_And_Promotion_Lander"
+          ]
+        },
+        "25": {
+          "calls": 5,
+          "estimated_tokens": 226926,
+          "roles": [
+            "Iter25_Gradient_And_Ceiling_Challenger",
+            "Track2_HighQworst_Nx34_Synthesis_Explorer",
+            "Track1_Smooth_W1_InDomain_Optimizer",
+            "Track2_SmoothBasis_Deep_Optimizer",
+            "Final_Synthesis_And_Verification_Lander"
           ]
         }
       }
@@ -202,7 +213,7 @@
     }
   },
   "probes": {
-    "total_calls": 9460,
+    "total_calls": 10151,
     "by_iter": {
       "14": {
         "calls": 44,
@@ -247,6 +258,10 @@
       "24": {
         "calls": 362,
         "best_probe_score": 1.983745
+      },
+      "25": {
+        "calls": 691,
+        "best_probe_score": 2.583855
       }
     }
   },
@@ -264,10 +279,10 @@
   ],
   "bandit": {
     "flash": {
-      "pulls": 9,
-      "reward_sum": 170.105514,
-      "tokens": 1593609,
-      "gain_per_100k_tok_sum": 127.497402
+      "pulls": 10,
+      "reward_sum": 176.370643,
+      "tokens": 1820535,
+      "gain_per_100k_tok_sum": 130.258271
     },
     "pro": {
       "pulls": 3,
@@ -291,7 +306,8 @@
     21,
     22,
     23,
-    24
+    24,
+    25
   ],
   "probe_calibration": [
     {
@@ -356,6 +372,13 @@
       "probe_score": 1.983745,
       "official_score": 1.983745,
       "recorded_at": "2026-12-17T00:25:47+09:00"
+    },
+    {
+      "iter": 25,
+      "eval_epoch": 8,
+      "probe_score": 2.583855,
+      "official_score": 2.583487,
+      "recorded_at": "2026-12-17T02:29:44+09:00"
     }
   ]
 }

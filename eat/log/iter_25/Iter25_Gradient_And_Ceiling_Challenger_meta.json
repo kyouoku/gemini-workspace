@@ -1,0 +1,17 @@
+{
+  "name": "Iter25_Gradient_And_Ceiling_Challenger",
+  "role_title": "Iter25 Gradient And Ceiling",
+  "subagent_type": "eat-iter25_iter25_gradient_and_ceiling_challenger",
+  "timeout_minutes": 30,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": false,
+  "enable_mcp_tools": false,
+  "colab_role": "none",
+  "base_commit": "head",
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}

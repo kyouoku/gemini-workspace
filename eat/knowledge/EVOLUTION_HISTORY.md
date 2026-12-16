@@ -799,3 +799,25 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   4. `Track1_Track3_Speciation_Architect` (`Model: flash`, `WriteTools: true`, `BaseCommit: head`): Advances Track 1 (`in_domain` 2D single-lattice mode-gap, fixing `cm_drift` and `Gamma_GaN`) and Track 3 (`MPL-WGM` disk, fixing `Vm` and `delta_lambda_sys_min` while keeping ultra-low `S_wall`) to protect and elevate orthogonal non-nanobeam Pareto tracks.
 - **Phase 2 (1 Cross-Synthesis Auditor & Lander)**:
   5. `Synthesis_And_Promotion_Lander` (`Model: flash`, `WriteTools: true`, `BaseCommit: head`): Audits all Phase 1 candidates, executes the Challenger's top prescriptions and cross-stream Track 2 synthesis, promotes strictly better verified non-L3 designs to `eat/candidate/cavity_design.py`, confirms via `eat_ctl.py eval`, and curates `SYNTHESIS.md`, `LEARNINGS.md`, and `HYPOTHESES.jsonl`.
+
+---
+
+## Iteration 25 — Final Campaign Push: Smooth Multi-Term Envelope Deepening, High-`Q_worst` Higher-`N_x` Cross-Synthesis & Smooth `in_domain` Track 1 Transfer
+
+### Prior Behavior & Iteration 24 Outcome
+- **Strong Score Advance**: `OFFICIAL EVAL v4.2 SCORE = 1.983745` (**`+1.92%` / `+0.037442`** over Iteration 23 `1.946303`, **`20.72x`** frozen Epoch 7 L3 baseline `0.095727`, commit `fbb5a7c9`, team cost `$0.2106`).
+- **Promoted Champion (`dfm1d_nx32_2erf_hermite_y_endtap_v1`)**: Cross-synthesized two-stage `erf` axial compression, Gaussian-Hermite transverse shaping (`dy_m = -2.05, dy2 = +1.95, L_y = 600`), quadratic outer-mirror end-tap (`n >= 28`), and co-tuned `(r0 = 31.24, t = 170.6, AR = 2.7305)`, lifting **`Q_worst = 12,679.228`** (`+293.3`), `Q_ideal = 249,569.8`, **`delta_lambda_sys_min = 5.804 nm`** (`+0.244 nm`, only `0.196 nm` below `6.0 nm`), and **`S_wall = 1.5224`** (`-28.1%` vs L3), verified cliff-free across an 8-point local neighborhood.
+- **Key Iter 24 Structural Findings**:
+  1. Smooth multi-scale envelopes (`2-stage erf` + `Hermite-Y` + quadratic end-tap) broke Track 2's Iter 23 plateau cleanly, whereas discontinuous 1–2 hole core shifts and glide-staggered rows degraded adiabatic Bloch matching.
+  2. `exp7_final_peak.py` was still climbing monotonically at the end of Phase 2 (`1.9744 -> 1.9769 -> 1.9786 -> 1.9813 -> 1.9829 -> 1.983745`), leaving unexhausted smooth-basis headroom (`dy_m, dy2, dy4`, 2-stage `erf`, end-tap, `(r0, t, W, y0)`).
+  3. Meanwhile, Phase 1's higher-period variant (`e2_nx34_L9600_a1318_t170_dc100_Lm640`) reached **`Q_worst = 14,082.9`** at `lambda0 = 441.18 nm`, and `e2_w543` reached **`S_wall = 1.4603`** (`Q_worst = 13,555.3`) — neither has yet been cross-synthesized with Iter 24's `2-stage erf` + `Hermite-Y` + quadratic end-tap to recover `delta_lambda_sys_min >= 5.8–6.2 nm`.
+  4. On Track 1 (`in_domain` W1), discrete outer pinching broke `Q0/Q1_sys_min`, leaving smooth multi-scale axial/transverse heterostructure grading untested.
+
+### Team Design $T_{25} = (R, \Pi, M)$ (5-Agent Orchestrator Mode, Workers Pinned to `flash`)
+- **Phase 1 (4 parallel specialists — 1 Read-Only Challenger + 2 Orthogonal Track 2 `2.0+` Builders + 1 Smooth `in_domain` Track 1 Optimizer)**:
+  1. `Iter25_Gradient_And_Ceiling_Challenger` (`Model: flash`, `WriteTools: false`): Read-only forensic analyst dissecting Iter 24 probe logs around `1.983745` and `e2_nx34` (`Q_worst = 14,083`), mapping remaining `(Q_worst, dl_sys_min, S_wall, detuning)` leverage and issuing 3 ranked prescriptions for Phase 2.
+  2. `Track2_SmoothBasis_Deep_Optimizer` (`Model: flash`, `WriteTools: true`, `BaseCommit: pareto:0`): Continues the unconverged `dfm1d_nx32_2erf_hermite_y_endtap_v1` trajectory using higher-order smooth Hermite/polynomial envelopes, refined multi-scale `erf` + end-tap, and `(r0, t, a0, W, y0)` co-scaling to push cleanly past `SCORE > 2.00+` and `dl_sys_min >= 6.0 nm`.
+  3. `Track2_HighQworst_Nx34_Synthesis_Explorer` (`Model: flash`, `WriteTools: true`, `BaseCommit: pareto:0`): Transplants the `2-stage erf` + `Hermite-Y` + quadratic end-tap architecture onto higher-period (`N_x > 32`) and wider-core low-`S_wall` scaffolds to combine `Q_worst >= 14,000–15,000+` with recovered `dl_sys_min` and centered `lambda0`.
+  4. `Track1_Smooth_W1_InDomain_Optimizer` (`Model: flash`, `WriteTools: true`, `BaseCommit: head`): Transfers Track 2's smooth multi-scale axial `erf` + transverse Hermite shaping to `in_domain` Track 1 W1 heterostructures to close `cm_drift` and `Gamma_GaN` without breaking `Q0/Q1_sys_min`.
+- **Phase 2 (1 Final Cross-Synthesis, Stress-Audit & Campaign Closure Lander)**:
+  5. `Final_Synthesis_And_Verification_Lander` (`Model: flash`, `WriteTools: true`, `BaseCommit: head`): Audits all Phase 1 candidates, executes Challenger prescriptions and Track 2 cross-synthesis, runs multi-axis neighborhood stress auditing, promotes the highest-scoring verified non-L3 champion to `eat/candidate/cavity_design.py` via `eat_ctl.py eval`, and curates the final Epoch 8 Campaign Summary in `SYNTHESIS.md`, `LEARNINGS.md`, and `HYPOTHESES.jsonl`.

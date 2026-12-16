@@ -1,0 +1,17 @@
+{
+  "name": "Track2_SmoothBasis_Deep_Optimizer",
+  "role_title": "Track2 Smoothbasis Deep Optimizer",
+  "subagent_type": "eat-iter25_track2_smoothbasis_deep_optimizer",
+  "timeout_minutes": 45,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "enable_mcp_tools": false,
+  "colab_role": "none",
+  "base_commit": "pareto:0",
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "fbb5a7c9126762e4d725504726d268a782bca5d3",
+  "base_commit_label": "pareto:0 (e8_i24_2b7b1428)"
+}

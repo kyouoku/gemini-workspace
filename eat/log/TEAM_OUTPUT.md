@@ -1,43 +1,44 @@
-# Team Output — Iteration 24
+# Team Output — Iteration 25
 Task: gemini-workspace
-Date: 2026-12-17T00:25:47+09:00
-Agents: MultiTrack_Bottleneck_Challenger Track2_Envelope_And_Detuning_Optimizer Track2_Topology_And_Shielding_Explorer Track1_Track3_Speciation_Architect Synthesis_And_Promotion_Lander
-Team cost: $0.2106 (Cumulative: $6.9379)
-New Best: YES (Best so far: 1.983745 at iter 24)
+Date: 2026-12-17T02:29:44+09:00
+Agents: Iter25_Gradient_And_Ceiling_Challenger Track2_SmoothBasis_Deep_Optimizer Track2_HighQworst_Nx34_Synthesis_Explorer Track1_Smooth_W1_InDomain_Optimizer Final_Synthesis_And_Verification_Lander
+Team cost: $0.2269 (Cumulative: $7.1648)
+New Best: YES (Best so far: 2.583487 at iter 25)
 
 ## Current Score (official eval run by the harness after the team finished)
-  "Q_robust_sigma3": 12679.228,
-  "Q_sys_min": 128527.711,
-  "Q_worst": 12679.228,
-  "Q_retention": 0.0508,
-  "Vm_over_lambda_n_cubed": 3.1372,
-  "dVm_rel_sigma3nm": 0.035,
-  "dVm_sys_max": 0.0792,
-  "cm_drift_over_a": 0.0875,
+  "Q_robust_sigma3": 15844.248,
+  "Q_sys_min": 255135.857,
+  "Q_worst": 15844.248,
+  "Q_retention": 0.0441,
+  "Vm_over_lambda_n_cubed": 3.1955,
+  "dVm_rel_sigma3nm": 0.0118,
+  "dVm_sys_max": 0.0743,
+  "cm_drift_over_a": 0.1351,
   "Q0_over_Q1": 100.0,
   "Q0_over_Q1_sys_min": 100.0,
-  "delta_lambda_nm": 6.872,
-  "delta_lambda_sys_min": 5.804,
-  "lambda0_nm": 444.208,
-  "detuning_nm": 4.208,
-  "Gamma_GaN": 0.8361,
-  "S_wall": 1.5224,
-  "w_min_nm": 58.32,
-  "aspect_ratio": 2.7305,
+  "delta_lambda_nm": 8.937,
+  "delta_lambda_sys_min": 5.537,
+  "lambda0_nm": 444.18,
+  "detuning_nm": 4.18,
+  "Gamma_GaN": 0.8425,
+  "S_wall": 1.4425,
+  "w_min_nm": 58.347,
+  "aspect_ratio": 2.7276,
   "slab_shape": "nanobeam",
   "regime": "A_airbridge",
-  "all_6_targets_met": false,
+  "all_6_targets_met": true,
   "trust_region_status": "ood",
-  "ood_distance": 0.4451,
+  "ood_distance": 0.4186,
   "solver_converged": true,
-  "elapsed_sec": 5.0655,
-  "peak_ram_mb": 282.54
+  "elapsed_sec": 5.0456,
+  "peak_ram_mb": 284.7
 }
-SCORE: 1.983745
+SCORE: 2.583487
 
-[eval] WARN: Candidate entered OOD region (ood_distance=0.4451); Colab GPU / HP Z840 3D FDTD checkpoint validation recommended (FR-CAL-04).
+[eval] WARN: Candidate entered OOD region (ood_distance=0.4186); Colab GPU / HP Z840 3D FDTD checkpoint validation recommended (FR-CAL-04).
 
 ## Git Log (recent commits)
+fbb5a7c iter 24: task=gemini-workspace cost=$0.2106 cumulative=$6.9379 score=1.983745
 78c8b2e iter 23: task=gemini-workspace cost=$0.2789 cumulative=$6.7273 score=1.946303
 06ed012 Adopt Research Policy rev4 and Evaluator v4.2 (Epoch 8)
 fe0d070 iter 22: task=gemini-workspace cost=$2.0178 cumulative=$6.4484 score=1.632149
@@ -47,445 +48,453 @@ fc4be87 iteration19_finish
 cf7bb9c iter 19: task=gemini-workspace cost=$0.2280 cumulative=$0.6267 score=1.604009
 5516c40 iter 18: task=gemini-workspace cost=$0.1533 cumulative=$0.3987 score=1.590301
 dc58d38 iter 17: task=gemini-workspace cost=$0.1212 cumulative=$0.2454 score=1.572325
-1d7ac81 iter 16: task=gemini-workspace cost=$0.1242 cumulative=$0.1242 score=1.470217
 
-## Agent: MultiTrack_Bottleneck_Challenger
-Cost: $0.0612 | Duration: 320s | Steps: 73 | Tool Calls: 58 | Est Tokens: 61245
+## Agent: Iter25_Gradient_And_Ceiling_Challenger
+Cost: $0.0314 | Duration: 209s | Steps: 39 | Tool Calls: 29 | Est Tokens: 31382
 
-| **`delta_lambda_sys_min`** | `< 3.0 nm` gate (`nm_init_y0_nm` L156 $\to$ `nm_r_12` L163, $Q_w: 12.52\text{k}\to 12.61\text{k}$) | `1.843 -> 2.486 nm` (`+0.643 nm`) | `1.310429 -> 1.498930` (`+0.188501`) | **`+0.293 SCORE/nm`** (steep gate recovery) |
-| **`delta_lambda_sys_min`** | Mid-band (`nm_r_18` L169 $\to$ `nm_r_23` L174, $Q_w: 12.53\text{k}\to 12.49\text{k}$) | `3.154 -> 3.981 nm` (`+0.827 nm`) | `1.646406 -> 1.784913` (`+0.138507`) | **`+0.167 SCORE/nm`** |
-| **`delta_lambda_sys_min`** | Upper-band (`f6` L180 $\to$ `f3` L177, $Q_w: 12.40\text{k}\to 12.39\text{k}$) | `4.669 -> 5.560 nm` (`+0.891 nm`) | `1.866090 -> 1.946303` (`+0.080213`) | **`+0.090 SCORE/nm`** |
-| **`delta_lambda_sys_min`** | Pure `dl_sys` pair (`r7_enddy+2` vs `f3`; `lam, Vm, Gamma, S_wall` identical to 4 dec.) | `5.494 -> 5.560 nm` (`+0.066 nm`, $Q_w +6.3$) | `1.940545 -> 1.946303` (`+0.005758`) | **`<= +0.087 SCORE/nm`** near `5.5 nm` |
-| **`delta_lambda_sys_min`** | Track 3 (`opt_seed_001` L107 vs `opt_c_700_r36p5_010` L116) | `2.544 -> 3.192 nm` (`+0.648 nm`) while $Q_w -23.6\%$ | `0.764254 -> 0.758486` (`-0.005768`) | `+0.648 nm` across `3.0 nm` nearly offsets `-23.6%` $Q_w$ |
-| **`Q_worst`** | Track 2 fixed-`dl_sys` (`s7_dxn1_+15` L149 vs `nm_oc_17` L168; `dl_sys` `5.183` vs `5.241`) | `9,698.5 -> 12,414.8` (`+28.0%`) | `1.721935 -> 1.921744` (`+11.6%`) | Elasticity $\partial\ln\text{SCORE}/\partial\ln Q_w \approx \mathbf{+0.45\text{ to }+0.50}$ (`~+0.008` per `+100` $Q_w$ at peak) |
-| **`Q_worst`** | Track 2 fixed-`dl_sys` (`opt_dx_core_nm_-1.00` L82 vs `f4` L178; `dl_sys` `5.417` vs `5.441`) | `10,436.2 -> 12,402.5` (`+18.8%`) | `1.785501 -> 1.937738` (`+8.53%`) | Elasticity $\approx \mathbf{+0.49}$ (`10436/12402 = 0.8415`, $\sqrt{0.8415}=0.9173 \approx 1.7855/1.9377 = 0.9214$) |
-| **`Q_ideal`** | `r3_Ly600` vs `s5_Ly500` vs `f3` (`Q_worst ~ 12,380`) | `213.1k -> 224.8k` (`+5.5%`) | `1.946303 -> 1.944136` (`-0.0022`) | **`~0` independent gain** once $Q_{\text{worst}}$ is disorder-limited |
-| **`S_wall` & `Gamma_GaN`** | Track 2 (`nm_r_18` L169 $\to$ `c6` L104; `dl_sys` `+0.063 nm`, $Q_w +4.81\%$) | `S_wall: 1.5290 -> 1.4201` (`-7.1%`), `Gamma: +0.0064` | `1.646406 -> 1.665633` (`+0.0192`, `+1.17%`) | Small direct `SCORE` slope vs `dl_sys`; **dominant indirect lever** on $Q_{\text{dis}}$ (`+9.16%`) |
-| **`detuning_nm`** | Track 2 $t$-sweep (`L78 -> L153 -> L175 -> L151`, `dl_sys ~ 5.56`) | `3.569 -> 4.214 nm` (`+0.645 nm`, $Q_w +8.0$) | `1.944241 -> 1.945455` (`+0.0012`) | **Near-zero slope inside `[0, 4.3] nm`**; mild drag only when breaching `445.0 nm` (`L72`, `L117`) |
-| **`Vm_over_lambda_n_cubed`** | Track 2 inside `[3.09, 3.14]` vs Track 3 (`6.017`) / Track 4 (`5.860`) | Inside `[2.0, 3.5]` vs `> 5.0` gate failure | `< 0.02 / unit` inside vs `~2.5x` ceiling cap on Track 3 | Flat inside `[2.0, 3.5]`; heavy penalty outside `[1.5, 5.0]` |
-| **`dVm_sys_max`** | Track 2 (`0.066–0.075`) & Track 3 (`0.0135`) vs Track 4 `opt5_23` (`0.2505`) & `opt5_07` (`0.5813`) | `<= 0.10` vs `> 0.20` hard gate failure | Track 4 `SCORE = 0.083850` despite $Q_w = 1,752.5 >$ Track 3's `1,515.3` | **Flat inside `<= 0.10–0.20`; catastrophic ~9x cliff above `0.20`** |
 
-**Why Iter 23 perturbations raising `Q_worst` and lowering `S_wall` lost overall `SCORE`**:
-- **`r6_um05` vs `f3`** (`refine_t2_log.jsonl` L6): `Q_worst` rose `+139.0` (`12,385.9 -> 12,524.9`, `+1.12%`) and `S_wall` improved `-0.0047` (`1.5332 -> 1.5285`), yet **`SCORE` dropped `-0.076130` (`1.946303 -> 1.870173`)** because `u_m = 0.5` compressed `delta_lambda_sys_min` by **`-0.914 nm`** (`5.560 -> 4.646 nm`), worth `~ -0.082 SCORE` at `~0.09/nm` vs only `+0.011` from `+1.12%` $Q_{\text{worst}}$.
-- **`c4_a1324_t169_y101_dy-18` vs `f3`** (Track 2 L102): `Q_worst` rose **`+498.5`** (`12,884.4`, `+4.02%`) and `S_wall` fell **`-0.0535`** (`1.4797`), yet **`SCORE` dropped `-0.141584` (`1.804719`)** because `dl_sys_min` fell **`-1.549 nm`** (`4.011 nm`).
-- **`c6_a1322_t168_w545_y100` vs `f3`** (Track 2 L104): `Q_worst` rose **`+749.7`** (`13,135.6`, `+6.05%`), `S_wall` fell **`-0.1131`** (`1.4201`, `-7.38%`), and `Gamma_GaN` rose to `0.8428`, yet **`SCORE` fell `-0.280670` (`1.665633`)** because `dl_sys_min` plunged **`-2.343 nm`** (`3.217 nm`).
-- **Track 3 (`opt_nm_s3_2_023` L129 & `opt_nm_init0_011` L117 vs `best_ansatz` L107)**: Lifting `Q_worst` `+6.47%` (`1,515.3 -> 1,613.3`) and `+12.3%` (`1,702.2`) while cutting `S_wall` (`0.9576 -> 0.9459 / 0.9146`) STILL lost `SCORE` (`0.764254 -> 0.763550 / 0.760706`) because `R_disk = 698 / 700 nm` narrowed `dl_sys_min` (`2.544 -> 2.424 / 2.309 nm`) and pushed `detuning` (`2.041 -> 3.562 / 5.062 nm`).
+Matched single- and co-scaled perturbation pairs from `Synthesis_And_Promotion_Lander/probe_log.jsonl` (`L49–L112`) expose which axes are exhausted versus still positively sloped around `L110` (`SCORE = 1.983745`, `Q_worst = 12,679.228`, `dl_sys_min = 5.804 nm`, `S_wall = 1.5224`, `lambda0 = 444.208 nm`):
 
----
+| Axis / Perturbation (Exact Probe Pair) | Parameter Delta | $\Delta\text{SCORE}$ | $\Delta Q_{\text{worst}}$ | $\Delta (\Delta\lambda_{\text{sys,min}})$ | $\Delta S_{\text{wall}}$ | Marginal Slope & Status |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **Downward `r0` (`L101 -> L102`)** | `r0: 31.30 -> 31.26` (`-0.04 nm`) | `+0.000289` | `+12.56` | `-0.005 nm` | `-0.0012` | **`-0.0072 SCORE/nm`**, **`-314 Qw/nm`**, **`+0.030 Sw/nm`** (**UNEXHAUSTED**) |
+| **Co-scaled `(r0, t)` (`L107 -> L108`)** | `(31.26, 170.8) -> (31.24, 170.7)` | `+0.000606` | `+6.42` | `+0.005 nm` | `-0.0005` | **Positive on ALL 4 metrics** (`lam: 444.243 -> 444.236`) (**UNEXHAUSTED**) |
+| **Co-scaled `(r0, t)` + `hy` (`L110 -> L112`)** | `(31.24, 170.6, -2.05/1.95) -> (31.22, 170.5, -2.04/1.94)` | `-0.000413` | **`+2.75` (`12,682.0`)** | `-0.007 nm` | **`-0.0003` (`1.5221`)** | `Q_w` & `S_wall` still improving at `r0=31.22`; `SCORE` dipped only via weaker `hy` |
+| **Pure `t` downward (`L95 -> L104`)** | `t: 170.8 -> 170.3` (`-0.50 nm`) | `-0.000879` | `-0.52` | `-0.007 nm` | `+0.0006` | Blue-shifts `lam` `-0.162 nm` (`444.217 -> 444.055`), cuts `AR` `-0.0080` (`2.7222`) |
+| **Pure `t` upward (`L95 -> L103`)** | `t: 170.8 -> 171.3` (`+0.50 nm`) | **`-0.011677`** | `+0.48` | **`-0.170 nm`** | `-0.0005` | **Red-side `dl_sys` cliff** above `lam >= 444.25 nm` (`lam = 444.378`) |
+| **Quadratic `end_tap` (`L91 -> L96`)** | `end_dx/dy: (-4.0, 1.5) -> (-4.3, 1.6)` | **`+0.000306`** | `-0.33` | **`+0.005 nm`** | `0.0000` | Monotonic climb from `0/0` (`1.974843`) to `-4.3/1.6` (`1.982475`) (**UNEXHAUSTED**) |
+| **`Hermite-Y` at fixed `L_y=600` (`L108 -> L110`)** | `t: -0.1 nm`; `dy_m/dy2: (-2.02,1.92) -> (-2.05,1.95)` | **`+0.000595`** | **`+8.91`** | **`+0.005 nm`** | **`-0.0004`** | `|dy_m| > dy2` (`-2.05/+1.95`) at `L_y=600` lifts all 4 metrics (**UNEXHAUSTED**) |
+| **`Hermite-Y` tightening `L_y` (`L72 -> L73 -> L74`)** | `(-2.0,1.9,600) -> (-2.1,2.1,590)` | `-0.001030` | **`+22.09`** | `-0.036 nm` | **`-0.0009`** | `L_y < 600` and `dy2 = |dy_m|` cuts `S_wall` (`1.5244`) but shrinks `dl_sys` |
+| **2-Stage `erf` shift (`L37 -> L60`)** | `(0.085, 0.006) -> (0.0855, 0.0055)` | `-0.000023` | `-4.48` | **`+0.008 nm` (`5.802`)** | `+0.0006` | Extends `dl_sys_min` (`+0.008 nm`) to offset downward `(r0, t)` `dl_sys` drag |
+| **`a0` perturbation (`L100 <- L95 -> L99`)** | `132.83 <- 132.85 -> 132.87` | `-0.00123 / -0.00800` | `-6.09 / +4.02` | `-0.024 / -0.106 nm` | `-0.0003 / +0.0004` | `dl_sys` ridge at `132.845–132.850`; `132.83` boosts `Q_sys` `+3,412` (`131.5k`) |
+| **`W_beam` upward (`L71 -> L90`)** | `W_beam: 540.0 -> 540.2` (`+0.2 nm`) | **`-0.012954`** | **`+30.46`** | **`-0.201 nm`** | **`-0.0016`** | High `Q_w`/`S_wall` slope (`+152 Qw/nm`) blocked by `lam=444.295` red-side `dl_sys` drop |
+| **`y0` inward (`L95 -> L106`)** | `y0: 102.0 -> 101.9` (`-0.1 nm`) | **`-0.023311`** | **`+32.18`** | **`-0.336 nm`** | **`-0.0029`** | Strong `Q_w`/`S_wall` slope (`+322 Qw/nm`) blocked by `dl_sys` drop (`5.801 -> 5.465`) |
 
-### 2. Track 2 `DFM-1D` Hidden Self-Imposed Architectural Assumptions (`eat/candidate/cavity_design.py`)
-
-Inspecting `eat/candidate/cavity_design.py` alongside `probe_log.jsonl` identifies **four self-imposed ansatz constraints** blocking `Q_robust_sigma3 >= 15,000`, `lambda0_nm` centering, and `all_6_targets_met = true`:
-
-1. **Global 11-Parameter `M0`–`M1` Coupling**: Both `x_pos = x0 - delta_c*(sqrt(pi)/2)*L_m*erf(x0/L_m)` and `y_abs = y0 + dy_m*exp(-0.5*(x0/L_y)^2)` lock all `128` holes across a single uniform row (`y0 = 102.0 nm`) with `u_m = 0` and `L_m = L_y = 700.0 nm`. Widening the nanobeam (`W_beam > 540 nm`), lowering `y0`, or deepening `dy_m` everywhere inside `|x0| <= 700 nm` pulls the higher-order mode `M1` toward the fundamental mode `M0`, capping `S_wall >= 1.5332` whenever `dl_sys_min >= 5.5 nm`.
-2. **94.2% Disorder-Scattering Cap on `Q_robust_sigma3`**: By harmonic decomposition $1/Q_{\text{robust}} \approx 1/Q_{\text{ideal}} + 1/Q_{\text{dis}}$, `f3` (`Q_ideal = 213,095`, `Q_robust = 12,385.9`) has implied disorder-limited $Q_{\text{dis}} \approx 13,150$ (`94.19%` of total loss). In `c6` (`S_wall: 1.5332 -> 1.4201`), $Q_{\text{dis}}$ immediately jumps $+9.16\%$ to $\approx 14,355$ (`Q_robust = 13,135.6`). Reaching `Q_worst >= 15,000` at $Q_{\text{ideal}} \ge 150\text{k}$ requires $Q_{\text{dis}} \ge 16,670$ ($\implies S_{\text{wall}} \le 1.32\text{--}1.36$), which is **unreachable inside the `y0 + dy_m*exp(...)` ansatz without collapsing `dl_sys_min`**. Moreover, `N_x = 32` (`L_beam = 9600 nm`) already over-confines laterally (`Q_lat = 2.44e6 = 10.4x Q_rad`), burning hole budget on outer Bragg mirrors (`|n| = 24..32`) instead of local core-sidewall shaping (`|n| = 1..8`).
-3. **Why `lambda0_nm = 444.183 nm` Hovers Near `445.0 nm`**: At `a_center = 132.85*(1 - 0.09) = 120.89 nm`, `t = 171.5 nm` (`AR = 2.7309`, only `0.069` below `2.80`), and `2r0 = 62.80 nm` (`2.80 nm` above `60.0 nm`), blue-shifting `lambda0` via `a0` (`opt_a0_-0.45`: `dl_sys: 5.555 -> 5.120`) or `W_beam` (`opt_W_-0.45`: `dl_sys -> 3.241`) breaks the `M0`–`M1` dispersion balance. Meanwhile, pure slab-thinning (`t: 171.5 -> 170.5 nm` in `opt_t_nm_-1.00`, `lam = 443.569`, `dl_sys = 5.563`) DOES blue-shift cleanly, yet the greedy optimizer resisted lowering `t` because `S_wall` ticked up `+0.0022` and `Q_worst` dipped `-8` (`SCORE -0.0012`).
-4. **Why `all_6_targets_met = false`**: Benchmarking `best_ansatz.py` against Policy rev4 Table 2.2-1 Tier-2 Stretch targets shows 3 unmet targets: **`Q_worst = 12,385.9 < 15,000`** (`-17.4%`), **`dl_sys_min = 5.560 < 6.0 nm`** (`-0.440 nm`), and **`Gamma_GaN = 0.8361 < 0.85`** (`-0.0139`), while `Vm = 3.1207`, `dVm_sys = 0.0747`, and `Q0/Q1 = 100.0` already pass Tier-2.
+**Key Finding for Mandate 1**: The promoted champion has **not** exhausted four smooth axes: (1) co-scaled downward `(r0, t)` below `(31.24, 170.6)` toward `(30.85–31.20, 169.5–170.4) nm` (already verified in `L112` to raise `Q_worst = 12,682.0` and cut `S_wall = 1.5221`), (2) stronger quadratic outer end-taper (`end_dx in [-4.5, -5.8] nm`, `end_dy in [1.55, 1.75] nm`, `end_p in [1.6, 2.6]`), (3) asymmetric `Hermite-Y` (`dy_m = -2.08..-2.25 nm`, `dy2 = +1.92..+2.05 nm` with `L_y >= 600 nm` fixed), and (4) `2-stage erf` (`delta_c in [0.0852, 0.0860]`, `delta_c2 in [0.0052, 0.0058]`) to supply `+0.008–0.015 nm` `dl_sys_min` headroom.
 
 ---
 
-### 3. Highest-Leverage Structural Fixes for Track 1 & Track 3
+### 2. Three-Way Basin Comparison (`Champion` vs. `N_x=34` High-`Q_worst` vs. `W=543/cx2` Low-`S_wall`)
 
-#### Track 1 (`pinned_w1_modegap_hetero_c2v_t1_v1`, `SCORE = 0.660059`, `in_domain`, `N = 728`)
-- **Quantified Gaps**: `cm_drift_over_a = 0.5597` (`> 0.50` FAIL), `Gamma_GaN = 0.7349` (`< 0.75` FAIL), `Q_rad = 5,481` (`Q_worst = 1,510.0`), `S_wall = 2.9192`.
-- **Empirical Evidence & Root Causes**:
-  1. Steepening transverse decay (`mg_ny_decay: 1.85 -> 1.65 / 1.50` in `e16_ny165 / e16_ny150`, L199–200) fixes `cm_drift_over_a` (`0.5597 -> 0.2638 / 0.2713`), and narrowing the outer W1 channel (`w1_dy0 = -12 nm, mg_dy = +36 nm` in `w1C`, L78/L91) fixes BOTH `cm_drift` (`0.1320–0.2642`) and `Gamma_GaN` (`0.7699–0.7701`, `S_wall = 2.487–2.526`) plus lifts `Q_rad` (`10,832`) — but global `mg_dy = 36, mg_lx = 450` pulls `M1` into the well (`Q0/Q1_sys = 2.455`, `dVm_rel = 0.374`).
-  2. Thickening the slab (`t: 166.8 -> 172.0 nm` in `e16_t172_a1430`, L203) lifts `Gamma_GaN` (`0.7349 -> 0.7384`) and `Q_sys_min` (`1,510 -> 1,525.7`), while positive core `dx` shifts (`e13p_15`, L148; `e14_pindx2_p20`, L157) lift `Q_rad` (`5,481 -> 7,961–8,374`).
-- **Highest-Leverage Fix (Strictly `in_domain`, `ood = 0.0`)**: Combine **(i) thicker, smaller-hole W1 core (`t = 173–176 nm`, `r0 = 32.5–33.2 nm`, `AR ~ 2.64`)** + **(ii) moderately pinched outer W1 (`w1_dy0 = -4 to -7 nm`) with a compact high-curvature core well (`mg_lx = 260–320 nm`, `mg_dy = +18 to +24 nm`)** + **(iii) per-hole `(dx, dy)` 2.5D adjoint shaping of `|n| = 1..3, |m| <= 5`** (`grad-probe`) to lift `Q_rad > 15k` without pulling `M1` down (`Q0/Q1_sys >= 5.5`) or violating `dVm_rel <= 0.18`.
+| Metric | Promoted Champion (`L110`) | `N_x=34` High-`Q_worst` (`L30`, `Call #9190`) | Low-`S_wall` (`L24`, `Call #9172`) | `N_x=34` `a0=132.85` (`L60`, `Call #9265`) | `N_x=33` `L9650` (`L56`, `Call #9260`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`SCORE` (v4.2)** | **`1.983745`** | `0.768412` | `1.730031` | `0.522808` | `1.471395` |
+| **`Q_worst`** | `12,679.2` | **`14,082.9`** (`+11.1%`) | `13,555.3` (`+6.9%`) | `13,908.9` | `12,584.1` |
+| **`Q_sys_min`** | `128,527.7` | **`229,166.4`** | `96,725.3` | `138,404.0` | `168,678.4` |
+| **`Q_ideal` (`Q_rad`/`Q_lat`)** | `249.6k` (`273.9k`/`2.82M`) | **`288.0k`** (`313.1k`/`3.59M`) | `206.2k` (`234.9k`/`1.69M`) | `234.2k` (`256.4k`/`2.70M`) | `247.4k` (`271.0k`/`2.85M`) |
+| **`S_wall` / `Gamma_GaN`** | `1.5224` / `0.8361` | `1.5284` / `0.8368` | **`1.4603`** / **`0.8406`** | `1.5256` / `0.8362` | `1.5881` / `0.8310` |
+| **`Q0/Q1` (nom / sys)** | **`100.0 / 100.0`** | `2.826 / 2.784` | **`100.0 / 100.0`** | `1.845 / 1.716` | **`100.0 / 100.0`** |
+| **`dl_nom / dl_sys_min`** | `6.872` / **`5.804 nm`** | `2.005` / `1.964 nm` | **`9.079`** / `3.460 nm` | `2.547` / `2.268 nm` | `6.769` / `2.407 nm` |
+| **`lambda0_nm` / `cm_drift`** | `444.208` / `0.0875` | **`441.179`** / `0.4676` | `444.328` / **`0.0799`** | `443.966` / `0.5489` | `443.095` / `0.2806` |
 
-#### Track 3 (`mpl_wgm_m17_n6_17_17_v1`, `SCORE = 0.764254`, `Gamma = 0.8588`, `S_wall = 0.9576`)
-- **Quantified Gaps**: `Vm = 6.0171` (`> 5.0` FAIL), `dl_sys_min = 2.544 nm` (`< 3.0 nm` FAIL), `Q_rad = 1,837.5` (`98.6%` of ideal loss vs `Q_lat = 134,085`).
-- **Empirical Evidence & Root Causes**:
-  1. Shrinking `M0` (`17 -> 15` in `fr7/fr8`, `17 -> 14` in `s1`, L78/145–146) lowers `Vm` (`6.02 -> 5.41–5.52`) but fails to break `5.0` while crashing `Q_rad` (`1,837 -> 382–903`) and `Q_lat` (`134k -> 13k–21k`).
-  2. Tightening the outer buffer (`w_edge: 177 -> 165–170.5 nm` in `opt_c_700_r36p5_010` L116 and `s9_c5_buf200` L85) lifts `dl_sys_min` above the gate (`2.544 -> 3.192–3.354 nm`) by repelling competing azimuthal/radial modes, proving `dl_sys >= 3.0 nm` is achievable, at a `-30%` `Q_rad` cost on the single-sided topology.
-  3. Because `R2 = 388` and `R3 = 484` both sit inside the WGM peak (`~570–600 nm`), $|E(R_2)| \ll |E(R_3)|$, preventing destructive out-of-plane interference.
-- **Highest-Leverage Fix**: Transition from single-sided rim-guiding to a **Double-Sided Azimuthal Waveguide Microdisk** (catalog `MPL-WGM` annular waveguide variant): place an **outer hole ring `R4` (`N4 = M0`, near `R_disk - r0 - 45 nm`)** and an **inner staggered hole ring `R2` (`N2 = M0`)** *straddling* an unetched annular GaN waveguide core (`R_wg ≈ 440–480 nm`, solid width `~150 nm`, with `R1` inside if `N >= 40`). Straddling equalizes $|E(R_2)| \approx |E(R_4)|$ to cancel vertical dipole radiation (`Q_rad: 1.8k -> >5k`), pulls `R_wg` inward by `~20%` to compress `Vm` from `6.02` into `[3.8, 4.9]` without curvature-radiation collapse, and suppresses higher-order radial modes (`dl_sys_min >= 3.2 nm`).
+**Quantitative Physical Separation**:
+1. **Why `N_x = 34` (`L30`) gains `+1,403.7` `Q_worst` yet collapses `Q0/Q1` and `dl`**: Comparing `L60` (`N_x=34`, `a0=132.85`, `lam=443.966 nm`) against `N_x=32` baselines isolates `N_x: 32 -> 34` at fixed `L_beam=9600 nm`: adding 2 mirror periods per side shrinks the outer unetched end-stubs (`~670 -> ~400 nm`), boosting Bragg reflectivity (`Q_sys_min -> 229k`) and core delocalization (`+1.4k Q_worst`), but pulls a higher-order longitudinal/cladding mode into the cavity band (`Q0/Q1: 100.0 -> 1.845/1.716`, `dl: 7.05 -> 2.55/2.27 nm`, `cm_drift: 0.085 -> 0.549`). In `L30`, blue-shifting `lambda0 = 441.179 nm` additionally triggers the `< 442.8 nm` competing-mode intrusion (`443.8–446.5 nm` band). Notably, **`N_x = 33, L_beam = 9650 nm` (`L56`) preserves `Q0/Q1 = 100.0 / 100.0`** and `Q_sys_min = 168.7k` even without `Hermite-Y` or `end-tap`, proving `N_x = 33` avoids the `N_x = 34` competing-mode binding.
+2. **Why the Low-`S_wall` Variant (`L24`) drops `-5.619 nm` across systematic corners (`9.079 -> 3.460 nm`)**: Comparing `L24` (`W=543, y0=101, cx2=+0.012`), `L26` (`W=540, y0=102, cx2=+0.012, lam=443.624 nm`: `dl_nom=8.314 -> dl_sys=3.462 nm`), and `L48` (`W=543, y0=101.5, cx2=0, lam=445.18 nm`: `dl_nom=8.129 -> dl_sys=3.288 nm`) separates two causes: (i) `cx2 > 0` (`+0.004..+0.015`) flattens the inner cavity potential well, softening `M1` separation by `-4.5 to -5.7 nm` at systematic corners even when `lambda0 = 443.6 nm`, and (ii) widening `W_beam >= 540.2` / narrowing `y0 <= 101.9` red-shifts the `+5 nm t / -3 nm r0` corner across the `lambda0 >= 444.25 nm` `dl_sys` cliff (already `-0.170 nm` for just `+0.5 nm` `t` in `L103`).
+3. **Can smooth envelopes + co-scaled `(r0, t, W_beam, y0)` bridge both basins?**
+   - **No** via `cx2 > 0` or `N_x = 34` at `L_beam = 9600 nm`.
+   - **Partially Yes (testable bridge)**: Because `e5_W5402` (`L90`) and `e6_aud_y0_m01` (`L106`) were tested *without* downward `(t, a0)` compensation (so `lambda0` drifted into `444.24–444.30 nm`), pairing gentle `(W_beam = 540.3–541.2 nm, y0 = 101.6–101.9 nm)` with downward `(r0, t)` (`30.9–31.2 nm, 168.5–170.2 nm`, holding `lambda0 in [443.7, 444.10] nm`), asymmetric `Hermite-Y + dy4` (`dy_m = -2.1..-2.3, dy2 = +1.9..+2.1`), `2-stage erf`, and stronger `end-tap` (`end_dx ~ -4.5..-5.5`) can pull `Q_worst` toward `12,800–13,200` and `S_wall` toward `1.49–1.51` while keeping `dl_sys >= 5.75 nm`. Testing `N_x = 33` (`L_beam = 9600–9750 nm`) with the Champion's `2-erf + Hermite-Y + end-tap` is an untested bridge to `13,000+` `Q_worst`.
 
-#### Proposed `HYPOTHESES.jsonl` Records (for Supervisor / Phase 2 Lander to Append)
-```json
-{"id": "H-t2-dl-dominance-v42", "claim": "In Evaluator v4.2 around Track 2 DFM-1D, delta_lambda_sys_min has ~+0.09 to +0.29 SCORE/nm marginal slope in [1.84, 5.56] nm while Q_worst elasticity is ~+0.45-0.50, causing low-S_wall/higher-Q_worst variants (r6_um05, c4, c6) to lose SCORE whenever dl_sys narrows.", "status": "confirmed", "evidence": "refine_t2_log.jsonl L6-L7; Track2 probe_log.jsonl L70,L82,L102,L104,L149,L156-L180", "eval_epoch": 8, "iter": 24, "role": "MultiTrack_Bottleneck_Challenger", "revisit_if": "SCORE weights or Tier-2 dl_sys threshold change in Evaluator v4.3+"}
-{"id": "H-t2-11param-pareto-cap", "claim": "Track 2's 11-parameter uniform-y0 erf + single-Gaussian ansatz couples M0 and M1 via shared (y0, dy_m, W_beam), capping Q_robust_sigma3 <= ~13.2k (94.2% disorder-limited via S_wall=1.5332) and preventing simultaneous Q_worst>=15k, dl_sys>=6.0nm, and lambda0<=442.5nm.", "status": "confirmed", "evidence": "eat/candidate/cavity_design.py; Track2 probe_log.jsonl L102,L104,L177 (all 184 probes all_6_targets_met=false)", "eval_epoch": 8, "iter": 24, "role": "MultiTrack_Bottleneck_Challenger", "revisit_if": "Per-hole local core flaring (|n|=1..8) breaks the S_wall vs dl_sys Pareto frontier"}
-{"id": "H-t1-w1-global-decay-falsified", "claim": "Tightening Track 1's global mg_ny_decay alone fixes cm_drift_over_a <= 0.50 without breaking dVm_rel_sigma3nm <= 0.20.", "status": "falsified", "evidence": "Track1 probe_log.jsonl L198-L200,L208 (e16_ny165/150 cut cm_drift to 0.264/0.271 but spiked dVm_rel to 0.251/0.296)", "eval_epoch": 8, "iter": 24, "role": "MultiTrack_Bottleneck_Challenger", "revisit_if": "Combined with thicker slab (t>=173nm) and local |n|=1..3 (dx,dy) shaping"}
-{"id": "H-t3-single-sided-vm-falsified", "claim": "Reducing azimuthal order M0 (17->14-15) and disk radius in a single-sided inner-hole MPL-WGM disk can bring Vm <= 5.0 while keeping Q_worst >= 1,000.", "status": "falsified", "evidence": "Track3 probe_history_i23.jsonl L78,L145-L146 (Vm only dropped to 5.41-5.52 while Q_rad collapsed to 382-903 and Q_worst to 283-644)", "eval_epoch": 8, "iter": 24, "role": "MultiTrack_Bottleneck_Challenger", "revisit_if": "Double-sided annular waveguide straddling (inner R2 + outer R4) replaces rim-guiding"}
-```
+---
+
+### 3. Track 1 `in_domain` `Gamma_GaN` vs. `Q0/Q1_sys_min` Trade-Off Audit
+
+Across all `56` Iteration 24 Track 1 probes (`50` in `Track1_Track3_Speciation_Architect/probe_log.jsonl`, `6` in `Synthesis_And_Promotion_Lander/probe_log.jsonl`):
+- **Single-mode floor**: `best_track1.py` (`w1_dy0=+0.65, t=166.8, r0=34.25, a=143.6, mg_dy=12.4, mg_lx=430, mg_ny=1.85`) achieves `Q0/Q1_sys_min = 6.093 >= 5.0` and `dVm_rel = 0.0654`, `Q_worst = 1,510.0`, `SCORE = 0.660059`, but fails `Gamma_GaN = 0.7349 < 0.75` and `cm_drift = 0.5597 > 0.50`. `t1e5_pindxm04_t168_a1434` lifts `Q_worst` to `1,649.5` (`Q_rob = 2,004.9`), still at `Gamma_GaN = 0.7362`.
+- **Empirical `Gamma_GaN >= 0.75` wall**: Every global attempt to raise `Gamma_GaN` above `0.742` (`t >= 171`, `w1_dy0 >= 1.1`, or `w1_dy0 <= 0` with `mg_dy = 14–21, mg_lx = 300–350` such as `t1_r2_pinch2_lx320_mg18_t173` reaching `Gamma_GaN = 0.7512, cm_drift = 0.3245, Q_rad = 8,998.7`) pulled a competing W1 guided mode into the bandgap, dropping `Q0/Q1_sys_min` to **`0.28–3.92`** (`SCORE = 0.001–0.441`).
+- **Why multi-scale alternating transverse + axial `erf` shaping has NOT been tested on Track 1**: In `best_track1.py`, `row_decay_y = exp(-((|n|-1)/1.85)^2)` shifts rows `|n| = 2` (`+8.6 nm`) and `|n| = 3` (`+3.8 nm`) **outward**, creating a wide 3-row waveguide pocket that supports the competing `M1` mode as soon as `t >= 170` or `mg_dy >= 14`. Replacing monotonic `row_decay_y` with a **Track-2-inspired `Hermite-Y` transverse barrier** (strong positive `|n|=1` core `dy_1 ~ +14–18 nm` over compact `L_x1 ~ 240–290 nm`, **inward negative `|n|=2..3` shoulder pinch** `dy_sh ~ -3 to -7 nm` over `L_x2 ~ 450–650 nm`, and `w1_dy0 ~ -1.0 to 0.0 nm` at `t = 170–172 nm, a = 141.5–142.8 nm`) plus **multi-hole axial `erf` compression (`dx_m` on `|n|=1..2`)** directly targets `Gamma_GaN >= 0.752` and `cm_drift <= 0.45` while squeezing `M1` out of the mode-gap (`Q0/Q1_sys_min >= 5.0`). However, Track 1's `S_wall ~ 2.8–2.9` keeps its parametric ceiling around `Q_worst ~ 2,000–3,500`, well below Track 2 unless full-coordinate `adjoint_25d` reshapes inner holes.
 
 ---
 
 ## Falsified Assumptions
 
-1. **FALSIFIED — "Maximizing `Q_worst` and minimizing `S_wall` monotonically increases Evaluator v4.2 `SCORE`."**
-   - *Evidence & Mechanism*: In `refine_t2_log.jsonl` (`r6_um05`: `Q_worst = 12,524.9` vs `12,385.9`, `S_wall = 1.5285` vs `1.5332`, `SCORE = 1.870173 < 1.946303`) and `Track2/probe_log.jsonl` (`c4`: `Q_worst = 12,884.4`, `S_wall = 1.4797`, `SCORE = 1.804719`; `c6`: `Q_worst = 13,135.6`, `S_wall = 1.4201`, `SCORE = 1.665633`; Track 3 `opt_nm_s3_2_023`: `Q_worst = 1,613.3 > 1,515.3`, `S_wall = 0.9459`, `SCORE = 0.763550 < 0.764254`), `SCORE` declined in every case because `delta_lambda_sys_min` narrowed (`-0.914 to -2.343 nm` in Track 2; `-0.120 nm` in Track 3), where `d(SCORE)/d(dl_sys)` (`+0.09 to +0.29/nm`) outweighs `Q_worst` elasticity (`~0.45–0.50`) and direct `S_wall` weight.
-2. **FALSIFIED — "Track 2's `lambda0_nm = 444.183 nm` proximity to `445 nm` is an inescapable physical limit of `DFM-1D`."**
-   - *Evidence & Mechanism*: `opt_t_nm_-1.00` (Track 2 L78, `t = 170.5 nm`, `a0 = 132.85`) shifted `lambda0_nm` down `-0.645 nm` (`444.214 -> 443.569 nm`) while *improving* `dl_sys_min` (`5.555 -> 5.563 nm`) and holding `Q_worst = 12,353.1` (`SCORE = 1.944241`, `-0.0012`). `Exp 6` failed to center `lambda0` at `441–442 nm` only because it simultaneously varied `a0, y0, dy_m, W_beam`, destabilizing `M1`, while greedy polish preferred `t = 171.5 nm` for a `+8` `Q_worst` / `-0.0022` `S_wall` micro-gain.
-3. **FALSIFIED — "Track 1's `cm_drift_over_a > 0.50` can be solved by tuning the global transverse decay `mg_ny_decay` alone, and `Q_rad` can be fixed by a single global `dx_amp`."**
-   - *Evidence & Mechanism*: `e16_ny165` / `e16_ny150` (Track 1 L199–200) lowered `cm_drift` (`0.5597 -> 0.2638 / 0.2713`), but under fixed `mg_lx = 430` and unshaped `|n|=1` holes, `dVm_rel_sigma3nm` surged from `0.0654 -> 0.2513 / 0.2958` (`> 0.20` gate failure). Similarly, global `dx_amp > 0` (`e13p_15` L148, `e14_dxp18` L155) boosted `Q_rad` (`5,481 -> 7,961`), but crashed `Q_sys_min` (`1,510 -> 304–695`).
-4. **FALSIFIED — "Single-sided rim-guided `MPL-WGM` disks (`Track 3`) can reach `Vm <= 5.0` by lowering `M0` (`17 -> 14–15`) and `R_disk` (`696 -> 600–630 nm`)."**
-   - *Evidence & Mechanism*: Probes `fr7_m15` (L145), `fr8_m15` (L146), and `s1_r600_n14_t179` (L78) still failed `Vm <= 5.0` (`5.4118–5.5239`) while vertical/lateral radiation destroyed `Q_ideal` (`1,813 -> 358–866`) and `Q_worst` (`1,515 -> 283–644`).
+1. **FALSIFIED — "On the promoted `DFM-1D` manifold, `r0 = 31.24 nm, t = 170.6 nm` and `end_dx = -4.3, end_dy = +1.6 nm` have already reached zero marginal slope."**
+   - *Evidence & Mechanism*: `e7_r3122_t1705_hy204` (`L112`) lifted `Q_worst` to `12,681.976` and cut `S_wall` to `1.5221` (and `Q_sys_min` to `128,799.3`), trailing `L110` on `SCORE` only because its `Hermite-Y` was stepped back (`-2.04/1.94` vs `-2.05/1.95`); meanwhile `end_tap` climbed monotonically across `(-4.0, 1.5) -> (-4.3, 1.6)` (`L91 -> L96`) with no overshoot tested up to `-5.5 / +1.7`.
+2. **FALSIFIED — "`W_beam = 543 nm, y0 = 101 nm, cx2 = +0.012` (`S_wall = 1.4603`) only lost `dl_sys_min` because of `lambda0 = 444.328 nm` red detuning, and can be bridged directly by blue-shifting `a0` or adding `2-erf + end-tap`."**
+   - *Evidence & Mechanism*: `e2_w540_y102_a1322_cx012_dy2+25` (`L26` in Track2_Env) already sits at `lambda0 = 443.624 nm` and `W=540, y0=102`, yet `cx2 = +0.012` still collapsed `dl_sys_min` to `3.462 nm` (from `8.314 nm` nominal). Even `cx2 = +0.004` (`L64`) dropped `dl_sys_min` to `3.064 nm`. Positive `cx2` intrinsically weakens systematic-corner `M1` suppression.
+3. **FALSIFIED — "`N_x = 34, L_beam = 9600 nm` only failed `Q0/Q1 >= 5.0` in `e2_nx34` (`lam = 441.18 nm`) due to blue-shifted `< 442.8 nm` competing-mode intrusion."**
+   - *Evidence & Mechanism*: `e4_nx34_L9600_leader` (`L60` in Track2_Env) sits at `lambda0 = 443.966 nm` (`a0=132.85`, identical parameters to `N_x=32` except `N_x=34`) and still collapsed to `Q0/Q1 = 1.845 / 1.716`, `dl = 2.547 / 2.268 nm`, and `cm_drift = 0.5489`. Truncating 34 periods inside `9600 nm` structurally binds a competing mode, whereas `N_x = 33, L_beam = 9650 nm` (`L56`) preserves `Q0/Q1 = 100.0 / 100.0`.
+4. **FALSIFIED — "Pure monotonic Track 1 `W1` widening (`w1_dy0 >= 1.1`), outer pinching (`w1_dy0 <= 0` with outward `|n|=2,3` `mg_ny_decay`), or slab thickening (`t >= 171 nm`) can jointly clear `Gamma_GaN >= 0.75` and `Q0/Q1_sys_min >= 5.0`."**
+   - *Evidence & Mechanism*: Across 56 Track 1 probes in Iter 24, every monotonic/outward-shoulder perturbation reaching `Gamma_GaN >= 0.742` (`t1_r2_pinch2`: `0.7512`, `t1_w4`: `0.8125`) bound a second W1 mode (`Q0/Q1_sys_min = 0.28–3.92`).
 
 ---
 
 ## Next Steps
 
-Below are **three ranked, concrete, falsifiable prescriptions** for Phase 2 (`Synthesis_And_Promotion_Lander`), ordered by expected `SCORE` and Tier-2 impact:
+Below are **three ranked, concrete, falsifiable prescriptions** for Iteration 25 Phase 2 (`Final_Synthesis_And_Verification_Lander`), ordered by expected `SCORE` and verification impact (note: `eat_ctl.py grad-probe` is not implemented, so execute via `eat_ctl.py probe` / `eat_ctl.py eval` alongside `FR-CAL-04` 3D FDTD):
 
-### Rank 1 (Highest Leverage — Track 2 Stretch Unlock): Decoupled Local-Flared Core + Thinned-Slab `DFM-1D` (`|n| = 1..10` Per-Hole `(x_n, y_n)` via `grad-probe`)
-- **Actionable Design**: Initialize from `eat/candidate/cavity_design.py` (`N_x = 32` or test `N_x = 28–30` since `Q_lat = 2.44M` is 10x over-confined), set `t_nm in [167.5, 170.0] nm` (`lambda0 -> 441.5–443.0 nm`, `AR <= 2.71`), and break the 11-parameter lock by introducing **local core-only transverse widening** `dy_core(n)` (`|n| = 1..6` pushed outward `+2.0 to +5.0 nm`, decoupling core `M0` from `|n|=1..6` hole walls) while keeping mirror rows `|n| = 8..24` at `y_abs ~ 100–102 nm` (preserving `M1` cutoff), plus per-hole `dx_n` (`|n| = 1..10`) optimized directly with `eat_ctl.py grad-probe` (objective: maximize `Q_worst` subject to `dl_sys_min >= 5.6–6.0 nm`, `detuning <= 3.0 nm`, `Gamma_GaN >= 0.85`).
-- **Expected Gain Mechanisms**: Decoupling core `|n| <= 6` from the mirror `|n| >= 8` breaks the `S_wall` vs `dl_sys_min` Pareto trade-off: pulling only `|n| = 1..6` outward lowers `S_wall` from `1.533 -> <= 1.33`, boosting disorder-limited $Q_{\text{dis}}$ by `~+20%` (`13.15k -> >= 16k`) so `Q_worst >= 15,000` while maintaining `dl_sys_min >= 5.8–6.0 nm`, `Gamma_GaN >= 0.85`, and `lambda0 <= 443.0 nm` (`all_6_targets_met -> true`, `SCORE >= 2.10`).
-- **Kill Criteria (Falsification)**: Kill if after `<= 30` `grad-probe` / black-box evaluations no candidate achieves BOTH `S_wall <= 1.40` (`Q_worst >= 14,500`) AND `dl_sys_min >= 5.50 nm` simultaneously (or if `SCORE <= 1.9463` across all `t <= 170.5 nm` trajectories). (Also export `best_ansatz.py` and `c6` for mandatory `FR-CAL-04` 3D FDTD grounding in parallel.)
+### Rank 1 (Highest Leverage — Exploit Unexhausted Slopes on Track 2 `N_x = 32` Champion): Co-Scaled `(r0, t)` Downward + Asymmetric `Hermite-Y`/`dy4` + Extended `2-Stage Erf` + `End-Tap`
+- **Actionable Design**: Seed from `eat/candidate/cavity_design.py` (`dfm1d_nx32_2erf_hermite_y_endtap_v1`) and jointly sweep the four unexhausted smooth axes while explicitly pinning `lambda0 in [443.85, 444.18] nm` (below the `444.25 nm` red-side `dl_sys` cliff):
+  1. Co-scale `(r0, t)` downward to `r0 in [30.80, 31.22] nm`, `t in [168.8, 170.5] nm` (`AR <= 2.74`, `2r0 >= 61.6 nm`);
+  2. Strengthen asymmetric `Hermite-Y` at fixed `L_y in [600, 615] nm`: `dy_m in [-2.08, -2.28] nm`, `dy2 in [1.95, 2.08] nm` (plus optional small `dy4 in [-0.25, +0.25] nm`);
+  3. Extend quadratic outer end-tap (`n_tap_start in {27, 28}`, `end_dx in [-4.5, -5.6] nm`, `end_dy in [1.55, 1.75] nm`, `end_p in [1.5, 2.5]`) and nudge `2-stage erf` (`delta_c in [0.0852, 0.0860]`, `delta_c2 in [0.0052, 0.0058]`, `L_m in [655, 665] nm`, `L_m2 in [1130, 1165] nm`);
+  4. Test gentle `(W_beam = 540.3–541.0 nm, y0 = 101.7–101.95 nm)` ONLY when `t <= 169.8 nm` and `a0 <= 132.80 nm` keep `lambda0 <= 444.10 nm`.
+- **Expected Gain**: Push `SCORE` from `1.983745 -> >= 1.990–2.015`, `Q_worst` from `12,679 -> >= 12,800–13,100`, `S_wall` from `1.5224 -> <= 1.505`, and `dl_sys_min >= 5.82 nm` across a verified 8+ point local neighborhood plateau (`min SCORE >= 1.97`).
+- **Kill Criteria (Falsification)**: Kill any branch that drops `dl_sys_min < 5.75 nm` or violates `lambda0 <= 444.22 nm` or fails `>= 1.983745` across an 8-point `(a0 +- 0.02, r0 +- 0.02, t +- 0.5, y0 +- 0.1)` stability audit within `<= 35` probes.
 
-### Rank 2 (Track 1 `in_domain` Defect Repair): Thickened-Slab Pinched-Mirror W1 + Local `|n| = 1..3` Coordinate Shaping
-- **Actionable Design**: Keep `track1_2d_topo` (`infinite_slab`, `R_max = 2114.1111 nm`, `N = 728`, `ood_distance = 0.0`) and modify `eat/candidates/Track1_2D_Topo_Architect/best_ansatz.py` by: (a) raising `t_nm` to `173.0–176.0 nm` and lowering `r0_nm` to `32.5–33.3 nm` (`a_nm ~ 143.5–145.5 nm` to hold `lambda0 ~ 440–442 nm`, `AR <= 2.71`), (b) setting slightly pinched outer W1 `w1_dy0_nm in [-5.0, -2.0] nm` with tighter, deeper mode-gap `mg_lx_nm in [280, 350] nm`, `mg_dy_nm in [16.0, 22.0] nm`, and (c) freeing individual `(dx, dy)` on `|n| = 1, 2, 3, |m| <= 5` (`grad-probe` + coordinate polish) constrained by `cm_drift <= 0.45`, `dVm_rel <= 0.16`, `Q0/Q1_sys >= 5.5`.
-- **Expected Gain Mechanisms**: Thicker GaN slab + negative `w1_dy0` raises dielectric filling fraction (`Gamma_GaN: 0.7349 -> >= 0.77`) and cuts `S_wall` (`2.92 -> <= 2.50`); tighter `mg_lx` with local `|n|=1..3` shaping suppresses `cm_drift_over_a` (`0.560 -> <= 0.40`) without triggering the `M1` / `dVm_rel` collapse seen in global `mg_ny_decay = 1.50`, while gentle `dx` Fourier apodization lifts `Q_rad` from `5,481 -> >= 15,000` (`Q_worst: 1,510 -> >= 3,500`).
-- **Kill Criteria (Falsification)**: Kill if after `<= 35` evaluations no `in_domain` (`ood_distance == 0.0`) variant clears ALL THREE of `cm_drift_over_a <= 0.48`, `Gamma_GaN >= 0.755`, and `Q0/Q1_sys >= 5.0` with `Q_worst >= 2,200` and `SCORE >= 1.00`.
+### Rank 2 (Bridge `N_x = 33` High-`Q_worst` + Mandatory `FR-CAL-04` 3D FDTD Circuit Breaker): Test `N_x = 33` Multi-Basis Bridge & Package 3D FDTD Grounding Batch
+- **Actionable Design**:
+  1. Test `N_x = 33` (`L_beam in [9620, 9760] nm`, `a0 in [132.55, 132.85] nm`, `r0 in [31.15, 31.35] nm`, `t in [169.5, 170.8] nm`) equipped with `2-stage erf + Hermite-Y + end-tap` (which was never tested on `N_x = 33`, where `L56` already held `Q0/Q1 = 100.0/100.0` and `Q_sys_min = 168.7k`);
+  2. Export the Rank 1 Champion (`dfm1d_nx32_...`), `e2_nx34_L9600_a1318_t170_dc100_Lm640`, `e2_w543_y101_t1695_a1322_cx012`, `Track2_Topology_And_Shielding_Explorer/best_ansatz.py`, `a11_ssh_wall_u3_dc09`, `best_track1.py` / `t1e5_pindxm04`, `best_track3.py`, `Track4/best_ansatz.py`, and frozen `baseline_l3_iter22.py` into a deterministic `FR-CAL-04` 3D FDTD grounding manifest (nominal + systematic corners + MC) to test whether the `lam < 442.8 nm` competing mode and `lam >= 444.25 nm` `dl_sys` cliff are physical in 3D Maxwell.
+- **Expected Gain**: Either `N_x = 33` with `Hermite-Y + end-tap` breaks `Q_worst >= 13,200` alongside `dl_sys >= 5.5 nm` (`SCORE >= 1.985`), OR `FR-CAL-04` 3D FDTD resolves whether Track 2's `441.2 nm` / `S_wall = 1.46` Pareto variants are actually single-mode in true 3D Maxwell before Epoch 9 recalibration.
+- **Kill Criteria (Falsification)**: Kill the `N_x = 33` bridge if after `<= 15` probes no `N_x = 33` variant clears BOTH `Q0/Q1_sys_min >= 50` and `dl_sys_min >= 5.20 nm` with `SCORE >= 1.95` (while still retaining `e2_nx34` and `e2_w543` in the mandatory `FR-CAL-04` 3D FDTD batch).
 
-### Rank 3 (Track 3 `MPL-WGM` Architecture Shift): Double-Sided Concentric Annular Waveguide Microdisk (`R2` + `R4` Straddling `R_wg`)
-- **Actionable Design**: Replace the single-sided inner-hole `mpl_wgm_m17_n6_17_17_v1` with a double-sided annular waveguide microdisk (`slab_shape = "disk"`, `R_disk in [650, 740] nm`, `t = 179.5 nm`, `r0 in [32.0, 35.0] nm`): place an **outer hole ring `R4` (`N4 = M0`, `M0 in {14, 15, 16}`)** near `R_disk - r0 - 45 nm` (`w_edge >= 45 nm`) and an **inner staggered hole ring `R2` (`N2 = M0`, `pi/M0` stagger)** separated by an unetched solid annular core (`R4 - R2 - 2*r0 ~ 140–170 nm` centered at `R_wg ~ 430–490 nm`), plus inner ring `R1` (`N1 >= 8–10`) so `N_holes >= 40` and `w_min >= 45 nm`. Optionally add a gentle `M0`-matched azimuthal chirp (`dphi` or `dR` on 2 opposite nodes) if `M0 ± 1` splitting needs widening.
-- **Expected Gain Mechanisms**: Equalizing $|E(R_2)| \approx |E(R_4)|$ across the staggered ring pair restores anti-phase vertical dipole radiation cancellation (`Q_rad: 1,837 -> >= 5,000`), annular confinement at `R_wg ~ 430–490 nm` shrinks modal circumference to pull `Vm` from `6.02` into `[3.5, 4.9]` (`<= 5.0` Tier-1 pass) while `R4` preserves radial TIR/Bragg shielding (`Q_lat >= 40k`), and radial core squeeze raises `dl_sys_min` from `2.54 -> >= 3.2 nm` while maintaining Track 3's hallmark `S_wall <= 1.05`, `Gamma_GaN >= 0.84`, and `dVm_sys <= 0.03`.
-- **Kill Criteria (Falsification)**: Kill if across `M0 in {14, 15, 16}` and `<= 35` evaluations no fabricable double-sided disk achieves BOTH `Vm <= 5.0` and `dl_sys_min >= 3.0 nm` with `Q_worst >= 2,500` and `SCORE >= 1.10` (deferring further Track 3 optimization to Regime B `t <= 200 nm` sapphire/$\text{SiO}_2$).
+### Rank 3 (Track 1 `in_domain` Gate Closure): Alternating-Sign `Hermite-Y` Transverse Shoulder Pinch + Multi-Hole Axial `erf` on `W1`
+- **Actionable Design**: Seed from `eat/candidates/Track1_Track3_Speciation_Architect/best_track1.py` (`infinite_slab`, `N = 728`, `ood_distance = 0.0`), set `t in [170.5, 172.5] nm`, `r0 in [33.8, 34.15] nm`, `a in [141.5, 143.0] nm`, and replace monotonic `row_decay_y` with an **alternating-sign transverse profile** (`w1_dy0 in [-1.5, 0.0] nm` outer W1, strong compact `|n|=1` core `dy1 in [13.5, 17.5] nm` over `L_x1 in [240, 300] nm`, and **inward shoulder pinch on `|n|=2..3`** `dy_sh in [-2.5, -6.5] nm` over `L_x2 in [450, 650] nm`) combined with **smooth axial `erf` compression on `|n|=1..2`** (`dc_ax in [0.005, 0.020]`, `L_ax in [280, 420] nm`).
+- **Expected Gain**: Pull `M0` into the central GaN core (`Gamma_GaN: 0.7349 -> >= 0.752`) and lock centroid (`cm_drift_over_a: 0.560 -> <= 0.44`) while pinching `|n|=2..3` expels the competing `M1` mode (`Q0/Q1_sys_min >= 5.2`), lifting `Q_worst` from `1,510 -> >= 2,200` and `SCORE` from `0.660 -> >= 0.90` strictly `in_domain`.
+- **Kill Criteria (Falsification)**: Kill Track 1 parametric envelope tuning if after `<= 25` `in_domain` (`ood_distance == 0.0`) probes no candidate clears ALL FOUR of `Gamma_GaN >= 0.750`, `cm_drift_over_a <= 0.48`, `dVm_rel_sigma3nm <= 0.18`, and `Q0/Q1_sys_min >= 5.0` with `Q_worst >= 1,800` (escalating Track 1 directly to full-coordinate 2.5D/3D adjoint optimization `adjoint_25d` after `FR-CAL-04`).
 
-## Agent: Track2_Envelope_And_Detuning_Optimizer
-Cost: $0.0344 | Duration: 3858s | Steps: 105 | Tool Calls: 51 | Est Tokens: 34389
+## Agent: Track2_SmoothBasis_Deep_Optimizer
+Cost: $0.0365 | Duration: 5394s | Steps: 128 | Tool Calls: 57 | Est Tokens: 36527
 
-SCORE=1.970684, Q_worst=12618.979, Q_ideal=251214.3, dl_sys_min=5.640, S_wall=1.5268, lam=444.249 (dfm1d_nx32_hermite_y_endtap_v1).
+Nx=32 smooth-basis polish (dfm1d_nx32_smoothbasis_v1) reached SCORE=1.986893, Q_worst=12695.663, Q_ideal=251220.1, dl_sys=5.831nm, S_wall=1.5210, 8/8 neighborhood audit clean.
 
-# Iteration 24 Report — Track2_Envelope_And_Detuning_Optimizer (`DFM-1D` Multi-Basis Envelope & Co-Scaling)
+# EAT Iteration 25 Report — `Track2_SmoothBasis_Deep_Optimizer` (`DFM-1D` Smooth Multi-Basis Deep Optimization)
 
-**Evaluator**: v4.2 (`backend=v4.2, ng=201, regime=A_airbridge`), `eval_epoch: 8`  
-**Starting Baseline**: `eat/candidate/cavity_design.py` (`dfm1d_nx32_solid_core_w540_t1715_v1`, Official Probe `Call #9100`: `SCORE = 1.946303`, `Q_worst = 12,385.894`, `Q_ideal = 213,095.304`, `Q_sys_min = 137,295.742`, `delta_lambda_sys_min = 5.560 nm`, `lambda0_nm = 444.183 nm`, `S_wall = 1.5332`, `Gamma_GaN = 0.8361`)  
-**Final Exported Candidate**: `eat/candidates/Track2_Envelope_And_Detuning_Optimizer/best_ansatz.py` (`dfm1d_nx32_hermite_y_endtap_v1`, Official Probe `Call #9305`: **`SCORE = 1.970684`**)
+- **Role**: `Track2_SmoothBasis_Deep_Optimizer`
+- **Eval Epoch / Evaluator**: Epoch 8 / Evaluator v4.2 (`backend=v4.2, ng=201, regime=A_airbridge`)
+- **Starting Baseline**: Iter 24 Promoted Champion `eat/candidate/cavity_design.py` (`dfm1d_nx32_2erf_hermite_y_endtap_v1`, `SCORE = 1.983745`, `Q_worst = 12,679.228`, `Q_ideal = 249,569.779`, `delta_lambda_sys_min = 5.804 nm`, `S_wall = 1.5224`, `lambda0_nm = 444.208 nm`)
+- **Final Exported Candidate**: `eat/candidates/Track2_SmoothBasis_Deep_Optimizer/best_ansatz.py` (`dfm1d_nx32_smoothbasis_v1`, Official Probe `Call #10030`: **`SCORE = 1.986893`**, **`Q_worst = 12,695.663`**)
 
 ---
 
 ## Hypothesis
 
-1. **Wavelength Detuning Re-Centering via Co-Scaling**: Proportionally scaling `DFM-1D` planar and vertical dimensions (`a0, r0, t, W_beam, L_beam, y0, L_m, L_y`) or co-scaling `(a0, t, r0, delta_c, L_m)` downward can pull `lambda0_nm` from `444.183 nm` toward `440.0–442.5 nm` while testing whether systematic-corner single-mode separation (`Q0/Q1 >= 5.0`, `delta_lambda_sys_min >= 3.0 nm`) survives blue-shifting.
-2. **Higher-Order Multi-Basis Coordinate Envelopes (`cx2`, `cx4`, `dy2`, `dy4`, Chebyshev, Outer Mirror Taper)**: Extending the single `erf` + Gaussian envelope of Iteration 23 with:
-   - Longitudinal Hermite-Gaussian pitch shaping (`cx2 * L_m * u * exp(-u^2)` and `cx4 * L_m * u^3 * exp(-u^2)`) to flatten the cavity core and steepen the transition shoulder;
-   - Transverse Gaussian-Hermite mode-gap shaping (`(dy_m + dy2 * u_y^2) * exp(-0.5 * u_y^2)` with tuned `L_y`) to deepen the transverse mode-gap barrier while drawing field out of the etched sidewalls (`S_wall` reduction, `Q_worst` increase);
-   - Smooth quadratic outer-mirror adiabatic termination over `|n| = 28..32` (`end_dx`, `end_dy`) to reduce end-reflection impedance mismatch and widen `delta_lambda_sys_min`.
-3. **Mirror Period Scaling (`N_x = 30–36`)**: Increasing `N_x` to `34` with compact beam length (`L_beam = 9600 nm`) or matched end-stubs can lift `Q_worst` toward `14,000+` if single-mode separation (`Q0/Q1`, `delta_lambda_sys_min`) can be preserved across systematic corners.
+1. **Higher-Order & Decoupled Smooth Multi-Basis Extensions**: Decoupling the Gaussian-Hermite transverse decay lengths (`L_y_nm` for core pinch `dy_m` vs `L_y2_nm` for shoulder flare `dy2`), testing higher smooth even transverse modes (`dy4_nm * u_y4^4 * exp(-0.5 * u_y4^2)`), adding a 3rd smooth `erf` axial compression stage (`delta_c3, L_m3_nm`) or weak axial Hermite pitch (`cx2`), and refining the outer-mirror adiabatic termination (`n_tap_start`, `end_dx_nm`, `end_dy_nm`, `end_p`) will further suppress radiative/sidewall scattering and widen `delta_lambda_sys_min` without introducing Bloch-matching cliffs.
+2. **Constant-$\lambda_0$ Minimax Ridge Co-Optimization**: Because `delta_lambda_sys_min` is governed by the balance across $\pm\Delta r_{\text{global}}, \pm\Delta t$ systematic corners around $\lambda_0 \approx 444.20\text{–}444.24\text{ nm}$ (while `beam_length_nm` controls the unpatterned end-stub reflection phase around `9600 nm`), multi-stage derivative-free optimization (coordinate-pattern search + tight-simplex bounded Nelder-Mead aligned to the constant-$\lambda_0$ ridge) can jointly optimize `(r0, t, a0, beam_length_nm, L_m2, delta_c2, dy_m, L_y, dy2, L_y2, end_dx, end_dy, end_p)` to raise `SCORE`, `Q_worst`, and `delta_lambda_sys_min` while lowering `S_wall`.
 
 ---
 
 ## Experiments
 
-80 automated black-box probes (`Exp 1`–`Exp 6`) were executed via `eat_ctl.py probe` using the shared multi-basis `C2v`-symmetric generator `dfm1d_basis.py` and logged in `eat/candidates/Track2_Envelope_And_Detuning_Optimizer/probe_log.jsonl`:
+All experiments were executed strictly inside `eat/candidates/Track2_SmoothBasis_Deep_Optimizer/` using local fabrication pre-checks (`ansatz_gen.py`) and black-box `eat_ctl.py probe` calls (`probe_runner.py` -> `probe_log.jsonl`, 232 logged probes spanning `Calls #9465–#10029`, plus `test_r3123.py` `Call #9462` and final `best_ansatz.py` confirmation `Call #10030`):
 
-- **Baseline Verification (`Call #9099`, `Call #9100`)**: Confirmed `eat/candidate/cavity_design.py` (`SCORE = 1.946303`).
-- **Exp 1 (`exp1_coscale_and_basis.py`, 18 probes, `Calls #9105–9154`)**: Tested exact Maxwell proportional scaling to `440.0 nm` (`s = 0.990583`) and `441.5 nm` (`s = 0.993960`), AR-lowering co-scaling (`t = 166–168 nm, r0 = 31.8–32.0 nm`), longitudinal `cx2` (`±0.015, +0.030`), `cx4` (`+0.015`), dual-`erf` (`delta_c2 = ±0.015`), transverse `dy_m > 0` and `dy2`, outer mirror taper (`|n| = 27..32`), and `N_x = 34, 36`.
-- **Exp 2 (`exp2_multi_basis_explore.py`, 20 probes, `Calls #9159–9214`)**: Tested co-scaled `a0 = 131.0–132.8 nm` with deeper chirps (`delta_c = 0.095–0.110, L_m = 600–670 nm`) and `cx2 > 0`, widened `W_beam = 543–544 nm` with `dy2 > 0`, `N_x = 34/36` at `L_beam = 9600–9960 nm`, smooth paired inner-hole shifts (`|n| = 1..4`), and Chebyshev `cheb_x`/`cheb_y` modulations.
-- **Exp 3 (`exp3_bridge_detuning_and_qw.py`, 18 probes, `Calls #9220–9260`)**: Bridged `N_x = 34, L_beam = 9600–9700 nm` (`delta_c = 0.100–0.108`), isolated individual `cx2`, `dy2`, `L_y`, `W_beam`, and upward-`t` (`173–175 nm`) co-scaling, and tested `N_x = 33`, discovering `e3_dy2_+15_dym-18_t1715` (`Call #9243`, `SCORE = 1.947235`, `Q_worst = 12,622.5`).
-- **Exp 4 (`exp4_nx_endstub_and_paired_basis.py`, 10 probes, `Calls #9263–9272`)**: Tested `N_x = 30, 31, 34` with matched `~670 nm` end-stubs (`L_beam = 9070, 9335, 10000 nm`), AR-reducing `(r0, t, a0)` co-scaling preserving `lambda0 ~ 444 nm`, and perturbations around `e3_dy2_+15_dym-18_t1715`.
-- **Exp 5 (`exp5_final_polish.py`, 10 probes, `Calls #9275–9293`)**: Polished `(dy_m, dy2, L_y, cheb_y, a0, cx2, t, r0, end_tap)` around the Exp 3 leader, discovering `e5_dym-18_dy2+15_Ly650` (`SCORE = 1.952574`) and `e5_dym-18_dy2+15_endtap` (`SCORE = 1.961785`).
-- **Exp 6 (`exp6_combine_winner.py`, 4 probes, `Calls #9295–9301`) & Final Export (`Call #9305`)**: Combined `L_y = 620–650 nm` with quadratic outer-mirror end-taper (`n_tap_start = 28`, `end_dx = -4.0 nm`, `end_dy = +1.5 nm`), exported `best_ansatz.py` (`dfm1d_nx32_hermite_y_endtap_v1`), and verified determinism, $C_{2v}$ symmetry, and final `eat_ctl.py probe` score (`Call #9305`).
+1. **Exp 1 — Smooth Multi-Basis Exploratory Screening (`exp1_basis_scout.py`, 26 probes)**:
+   - Tested decoupled `L_y_nm` vs `L_y2_nm` (`500–720 nm`), `dy4_nm = ±0.5 nm` (`L_y4 = 650, 850 nm`), stronger `Hermite-Y` (`dy_m = -2.20..-2.40`, `dy2 = 2.15..2.40`), 3rd `erf` stage (`delta_c3 = ±0.003, L_m3 = 2000 nm`), weak `cx2 = ±0.002`, outer end-tap variants (`n_tap_start = 27–29`, `end_p = 1.5, 2.8`), and global steps in `(r0, t, W_beam, y0, a0, beam_length_nm)`.
+2. **Exp 2 — End-Tap, `beam_length_nm` Phase, `erf` & Core Sensitivity Probes (`exp2_dl_and_endtap_probe.py`, 21 probes)**:
+   - Quantified `end_tap` contribution (`tap_off` vs `end_p = 3.5, 4.5`, `n_tap_start = 30`), fine `beam_length_nm` phase sweep (`9560, 9580, 9620, 9640 nm`), primary/secondary `erf` derivatives (`dc1, Lm1, dc2, Lm2`), and `(y0, W_beam, a0, t)` sensitivities.
+3. **Exp 3 — Fine End-Tap / `L_beam` Refinement + Initial 8D Nelder-Mead (`exp3_dfo_stage1.py`, 38 probes)**:
+   - Scanned `beam_length_nm = 9596–9608 nm` and `n_tap_start = 31, 32`, discovering `s3a_tap31_dx43_dy16_p20` (`SCORE = 1.985092`, `Q_worst = 12,682.9`, `dl_sys = 5.819 nm`), followed by a 30-evaluation 8D Nelder-Mead run (`s3b_nm_01..30`).
+4. **Exp 4 — Multi-Pass Coordinate & Coupled-Pattern Search (`exp4_pattern_search.py`, 52 probes)**:
+   - Evaluated 50 single-axis and constant-$\lambda_0$-coupled directions (`r0+t`, `dy_m+dy2`, `dc1+Lm1`, `y0+W_beam`, small `dy4 = ±0.08 nm`, `dc3 = ±0.0004`, fine `L_beam ± 1, 3 nm`, and end-tap parameters) plus Pass 2 extrapolation/half-step polish, lifting `SCORE` to **`1.985555`** (`s4p1_06_end_p_m06`: `n_tap_start = 31, end_p = 1.4`).
+5. **Exp 5 — Fine Ridge Combinations + Tight-Simplex 6D Nelder-Mead (`exp5_fine_ridge_nm.py`, 39 probes)**:
+   - Tested 14 ridge-aligned multi-parameter combinations (reaching `1.986245` via `s5a_r3122_t17052_Lm1175`), followed by a 25-evaluation tight-simplex 6D Nelder-Mead over `(r0_nm, t_nm, L_m2_nm, dy_m_nm, dy2_nm, beam_length_nm)`, reaching **`1.986418`** (`s5b_nm_17`).
+6. **Exp 6 — Two-Stage Complementary Tight-Simplex 6D Nelder-Mead Polish (`exp6_final_nm.py`, 44 probes)**:
+   - Stage 6A (22 evals) optimized `(L_y_nm, L_y2_nm, delta_c2, end_dx_nm, end_dy_nm, end_p)` to **`1.986810`** (`s6a_20`).
+   - Stage 6B (22 evals) co-optimized `(r0_nm, t_nm, a0_nm, L_m2_nm, dy_m_nm, dy2_nm)` to **`1.986893`** (`s6b_20`, `Call #10011`).
+7. **Exp 7 — Remaining-Axes Micro-Check, 8-Point Stability Audit & Export (`exp7_audit_and_export.py`, 16 probes + final `best_ansatz.py` `Call #10030`)**:
+   - Verified optimality over `(delta_c, L_m_nm, y0_nm, beam_width_nm)` (`s7_*`: `1.981558–1.985265`), audited an 8-point neighborhood (`a0 ± 0.02 nm`, `r0 ± 0.02 nm`, `t ± 0.50 nm`, `y0 ± 0.10 nm`), exported `eat/candidates/Track2_SmoothBasis_Deep_Optimizer/best_ansatz.py`, and confirmed `SCORE = 1.986893` via `Call #10030`.
 
 ---
 
 ## Results
 
-### Baseline vs. Iteration 24 Track 2 Champion (`eat_ctl.py probe`, Evaluator v4.2, Regime A)
+### Iter 24 Champion vs. Iter 25 Smooth Multi-Basis Champion (`eat_ctl.py probe`, Evaluator v4.2, Regime A)
 
-| Metric | Iter 23 Promoted Champion (`eat/candidate/cavity_design.py`, `Call #9100`) | Iter 24 Track 2 Champion (`eat/candidates/Track2_Envelope_And_Detuning_Optimizer/best_ansatz.py`, `Call #9305`) | Delta / Change |
-| :--- | :---: | :---: | :---: |
-| **`SCORE`** | `1.946303` | **`1.970684`** | **`+0.024381` (`+1.25%`)** |
-| **`Q_worst`** (`Q_robust_sigma3`) | `12,385.894` | **`12,618.979`** | **`+233.085` (`+1.88%`)** |
-| **`Q_sys_min`** | `137,295.742` | **`141,701.477`** | **`+4,405.735` (`+3.21%`)** |
-| **`Q_ideal`** (`Q_rad` / `Q_lat`) | `213,095.304` (`233.6k` / `2,436.6k`) | **`251,214.252`** (`274.1k` / `3,018.0k`) | **`+17.89%`** |
-| **`Vm / (lambda0/n)^3`** | `3.1207` | **`3.1341`** | Inside Tier-2 `[2.0, 3.5]` |
-| **`dVm_rel_sigma3nm` / `dVm_sys_max`** | `0.0368` / `0.0747` | **`0.0352`** / `0.0761` | Both `<= 0.10` (Tier-2) |
-| **`cm_drift_over_a`** | `0.0839` | `0.0904` | `<= 0.50` |
-| **`Q0_over_Q1` (nom / sys_min)** | `100.0` / `100.0` | **`100.0` / `100.0`** | Tier-2 `>= 10` |
-| **`delta_lambda_nm` (nom / sys_min)** | `7.166` / `5.560` | `7.002` / **`5.640`** | **`+0.080 nm` sys_min** |
-| **`lambda0_nm` (`detuning_nm`)** | `444.183` (`4.183`) | `444.249` (`4.249`) | Inside `[435, 445]` nm |
-| **`Gamma_GaN` / `S_wall`** | `0.8361` / `1.5332` | **`0.8364` / `1.5268`** | **`-0.0064` `S_wall`** |
-| **Fabrication Gates** | `N=128`, `2r0=62.80 nm`, `AR=2.7309`, `w_min=58.129 nm`, `w_edge=136.60 nm` | `N=128`, `2r0=62.80 nm`, `AR=2.7309`, `w_min=58.129 nm`, `w_edge=135.10 nm` | **100% PASS** |
-| **Trust Region (`ood_distance`)** | `ood` (`0.4397`) | `ood` (`0.4397`) | Needs 3D FDTD check |
+| Metric | Frozen L3 (`baseline_l3_iter22.py`) | Iter 24 Champion (`eat/candidate/cavity_design.py`) | **Iter 25 Best (`eat/candidates/Track2_SmoothBasis_Deep_Optimizer/best_ansatz.py`, `Call #10030`)** | Delta vs Iter 24 |
+| :--- | :---: | :---: | :---: | :---: |
+| **`SCORE` (v4.2)** | `0.095727` | `1.983745` | **`1.986893` (`20.76x` L3)** | **`+0.003148`** |
+| **`Q_worst`** (`Q_robust_sigma3`) | `286.575` (`Q_sys_min`) | `12,679.228` | **`12,695.663` (`44.30x` L3)** | **`+16.435`** |
+| **`Q_sys_min`** | `286.575` | `128,527.711` | `127,709.869` (`445.6x` L3) | `-817.842` |
+| **`Q_ideal` (`Q_rad` / `Q_lat`)** | `10,495.4` | `249,569.8` (`273.9k` / `2,822.1k`) | **`251,220.142` (`275.9k` / `2,812.1k`)** | **`+1,650.3`** |
+| **`Vm / (lambda0/n)^3`** | `2.1032` | `3.1372` | `3.1394` (Tier-2 `[2.0, 3.5]`) | `+0.0022` |
+| **`dVm_rel` / `dVm_sys_max`** | `0.1050` / `1.0167` | `0.0350` / `0.0792` | `0.0351` / `0.0798` (both `<= 0.10`) | Stable |
+| **`cm_drift_over_a`** | `0.1981` | `0.0875` | **`0.0852`** (`<= 0.50`) | **`-0.0023`** |
+| **`Q0/Q1` (nom / sys_min)** | `16.749` / `5.505` | `100.0` / `100.0` | **`100.0` / `100.0`** (Tier-2 `>= 10`) | Preserved |
+| **`delta_lambda_nm` (nom / sys_min)** | `12.732` / `9.093` | `6.872` / `5.804` | **`6.883` / `5.831`** | **`+0.011 / +0.027 nm`** |
+| **`lambda0_nm` (`detuning_nm`)** | `442.599` (`2.599`) | `444.208` (`4.208`) | `444.238` (`4.238`, `[435, 445]`) | `+0.030 nm` |
+| **`Gamma_GaN` / `S_wall`** | `0.8066` / `2.1177` | `0.8361` / `1.5224` | **`0.8363` / `1.5210` (`-28.2%` vs L3)** | **`+0.0002 / -0.0014`** |
+| **Fabrication Gates** | `N=790, AR=2.3877` | `N=128, AR=2.7305, w_min=58.32nm` | **`N=128, 2r0=62.415nm, t=170.592nm, AR=2.7332, w_min=58.385nm, w_edge=135.258nm`** | **100% PASS** |
+| **Trust Region (`ood`)** | `in_domain` (`0.0`) | `ood` (`0.4451`) | `ood` (`0.4462`) | Needs 3D FDTD |
 
-### Key Pareto Variants Observed
-- **Highest `Q_worst` (`N_x = 34`, compact `L_beam = 9600 nm`)**: `e2_nx34_L9600_a1318_t170_dc100_Lm640` (`Call #9190`) reached **`Q_worst = 14,082.9`**, `Q_sys_min = 229,166.4`, `Q_ideal = 287,956.5`, `lambda0_nm = 441.179 nm`, `S_wall = 1.5284`, `Gamma_GaN = 0.8368`, at `SCORE = 0.768412` (`Q0/Q1 = 2.826/2.784`, `dl = 2.005/1.964 nm`).
-- **Lowest `S_wall` + High `Q_worst` (`N_x = 32, W_beam = 543 nm, cx2 = +0.012`)**: `e2_w543_y101_t1695_a1322_cx012` (`Call #9172`) reached **`Q_worst = 13,555.3`**, **`S_wall = 1.4603`**, `Gamma_GaN = 0.8406`, `Q0/Q1 = 100.0/100.0`, `dl_nom = 9.079 nm`, at `SCORE = 1.730031` (`dl_sys_min = 3.460 nm`).
-- **Best Multi-Basis Balanced Champion**: `best_ansatz.py` (`e6_Ly620_endtap_4_15`, `Call #9305`) raised `SCORE` to **`1.970684`**, `Q_worst` to **`12,619.0`**, `Q_sys_min` to **`141,701.5`**, `Q_ideal` to **`251,214.3`**, `dl_sys_min` to **`5.640 nm`**, and reduced `S_wall` to **`1.5268`**.
+- **8-Point Neighborhood Stability Audit around `dfm1d_nx32_smoothbasis_v1` (`Calls #10022–#10029`)**:
+  - `a0 ± 0.02 nm`: `SCORE = 1.986015 / 1.981428`, `Q_worst = 12,687.6 / 12,699.4`, `dl_sys = 5.816 / 5.762 nm`
+  - `r0 ± 0.02 nm`: `SCORE = 1.986525 / 1.986198`, `Q_worst = 12,700.2 / 12,690.6`, `dl_sys = 5.825 / 5.824 nm`
+  - `t ± 0.50 nm`: `SCORE = 1.986083 / 1.979237`, `Q_worst = 12,695.2 / 12,696.0`, `dl_sys = 5.825 / 5.715 nm`
+  - `y0 ± 0.10 nm`: `SCORE = 1.967996 / 1.975633`, `Q_worst = 12,723.1 / 12,662.4`, `dl_sys = 5.558 / 5.692 nm`
+  - All 8 neighbors maintained `Q0/Q1_sys_min = 100.0` and smooth basin behavior (`SCORE in [1.9680, 1.9865]`).
+- **Key Physical Mechanisms Confirmed**:
+  1. Concentrating the outer-mirror adiabatic termination onto the final two mirror holes (`n_tap_start = 31`, `end_dx = -4.2015 nm`, `end_dy = +1.5343 nm`, `end_p = 1.5598`) while leaving `|n| = 28..30` unperturbed improved `SCORE` (`+0.0013` over `n_tap_start = 28`) and widened `dl_sys_min` vs `tap_off` (`5.704 -> 5.831 nm`).
+  2. Decoupling transverse Gaussian-Hermite decay lengths (`L_y1 = 602.01 nm`, `L_y2 = 595.45 nm`), extending the secondary `erf` shoulder (`L_m2 = 1192.14 nm`, `delta_c2 = 0.00601`), and co-tuning `(r0 = 31.2075 nm, t = 170.592 nm, a0 = 132.852 nm, beam_length_nm = 9600.16 nm)` jointly lowered `S_wall` (`1.5224 -> 1.5210`), raised `Q_worst` (`12,679.2 -> 12,695.7`) and `Q_ideal` (`249.6k -> 251.2k`), and widened `dl_sys_min` (`5.804 -> 5.831 nm`).
 
 ---
 
 ## Falsified Assumptions
 
-1. **FALSIFIED — "Uniform proportional geometric scaling (`s = 0.9906–0.9940`) preserves `DFM-1D`'s `Q0/Q1 = 100.0` and `dl_sys_min >= 5.5 nm` while re-centering `lambda0_nm` to `440–441.5 nm`."**
-   - In Exp 1 (`e1_scale440_full`, `Call #9105`, `lam = 439.505 nm`; `e1_scale4415_full`, `Call #9109`, `lam = 441.189 nm`), exact proportional scaling of all dimensions kept `Q_worst = 11,347–13,128` and `Vm = 3.14–3.15`, yet collapsed `Q0/Q1` (`3.26–3.35` nom, `2.25–2.39` sys_min) and `delta_lambda` (`2.52–2.57` nom, `2.32–2.35 nm` sys_min), cutting `SCORE` to `0.679–0.694`.
-   - **Physical Cause**: Blue-shifting `lambda0` below `~442.8 nm` brings an upper-wavelength competing mode (`~443.8–446.5 nm` scaled) inside the evaluator's fixed-wavelength band around `440 nm`, and also narrows the margin at the `-5 nm t / +3 nm r0` blue-shifted systematic corner.
-2. **FALSIFIED — "Adding positive longitudinal `cx2 >= 0.006` (`u*exp(-u^2)`), `cx4 > 0`, or dual-`erf` (`delta_c2 != 0`) directly improves `SCORE` on `W = 540–544 nm`."**
-   - `e1_cx2_+015` (`Call #9118`) raised `Q_worst` to `13,179` (`S_wall = 1.5063`), and `e2_w543_y101_t1695_a1322_cx012` (`Call #9172`) reached `Q_worst = 13,555` (`S_wall = 1.4603`), but flattening the core pitch (`cx2 > 0`) softened the fundamental mode confinement at the systematic corner (`dl_sys_min = 3.46–3.66 nm`) and red-shifted `lambda0` (`444.3–445.9 nm`), reducing `SCORE` (`1.720–1.731`). Compensating by lowering `a0` to `132.0–132.3 nm` (`e3_cx2_+006_dc094_a1323`, `SCORE = 1.236`) triggered the `<442.8 nm` corner `dl_sys_min` drop (`1.619 nm`).
-3. **FALSIFIED — "Extending `N_x` to `30, 31, 33, 34, 36` on the promoted `W = 540 nm` manifold beats `N_x = 32` in `SCORE`."**
-   - In Exp 2–4, `N_x = 30` (`SCORE = 0.266`), `N_x = 31` (`1.392`), `N_x = 33` (`1.471`), `N_x = 34` (`0.301–0.768`), and `N_x = 36` (`0.247–1.285`) all scored below `N_x = 32` (`1.971`) due to either higher competing-mode `Q1` (`Q0/Q1 = 1.0–2.8` at `N_x = 34`) or narrower `dl_sys_min` (`0.71–2.50 nm`).
-4. **FALSIFIED — "All 6 targets (`Q_worst >= 15,000`, `dl_sys_min >= 6.0 nm`, centered `detuning <= 2.5 nm`) can be simultaneously closed via low-dimensional analytical envelope tuning alone under `backend=v4.2`."**
-   - Across 80 probes, `all_6_targets_met` remained `false`, revealing a strict surrogate trade-off on `N_x = 32` between `Q_worst >= 13.5k` (`S_wall <= 1.46`) vs. `dl_sys_min >= 5.5 nm` and `lambda0 <= 442.5 nm` vs. `Q0/Q1_sys_min >= 5.0`.
+1. **FALSIFIED — "Adding a quartic transverse Gaussian-Hermite mode (`dy4 != 0`), a 3rd axial `erf` stage (`delta_c3 != 0`), or weak axial Hermite pitch (`cx2 != 0`) around the converged 2-erf + Hermite-Y basin improves `SCORE` or pushes `delta_lambda_sys_min >= 6.0 nm`."**
+   - *Evidence & Mechanism*: Both moderate (`dy4 = ±0.5 nm`: `SCORE = 1.9216–1.9513`, `dl_sys = 5.060–5.305 nm`; `delta_c3 = ±0.003`: `SCORE = 1.3302–1.8208`, `dl_sys = 1.856–4.141 nm`; `cx2 = ±0.002`: `SCORE = 1.8045–1.9409`, `dl_sys = 3.987–5.319 nm`) and tiny (`dy4 = ±0.08 nm`: `SCORE = 1.9789–1.9803`, `dl_sys = 5.737–5.750 nm`; `delta_c3 = ±0.0004`: `SCORE = 1.9487–1.9771`, `dl_sys = 5.324–5.693 nm`) perturbations degraded `dl_sys_min` and `SCORE`. Around the converged minimax basin, extra axial/transverse polynomial lobes detune `lambda0` away from `~444.2 nm` and soften the systematic-corner bandgap margin.
+2. **FALSIFIED — "Large `beam_length_nm` shifts (`±20–200 nm`) or coarse-stepped 8D Nelder-Mead (`maxfev = 30`) can climb across the `DFM-1D` minimax ridge."**
+   - *Evidence & Mechanism*: Shifting `beam_length_nm` to `9560 / 9580 / 9620 / 9640 / 9800 nm` caused oscillatory Fabry-Perot end-stub mode interactions (`dl_sys = 2.746 / 2.096 / 4.908 / 1.456 / 0.554 nm`, crashing to `SCORE = 0.000627` at `9800 nm`). Likewise, coarse 8D Nelder-Mead (`s3b_nm_01..30`) stepped off the `~0.05 nm`-wide `lambda0` minimax ridge and spent its budget contracting back (`max SCORE = 1.983016 < 1.985092`). Only tight-simplex Nelder-Mead (`dr0 ~ 0.010–0.015 nm`, `dt ~ 0.04–0.06 nm`) stayed inside the ridge and converged cleanly (`1.986893`).
+3. **FALSIFIED — "Low-dimensional smooth basis tuning alone can push `delta_lambda_sys_min >= 6.0 nm` and `Q_worst >= 15,000` simultaneously under Evaluator v4.2."**
+   - *Evidence & Mechanism*: Across 232 probes spanning all smooth basis extensions (`2-erf`, `3-erf`, `cx2`, decoupled `Hermite-Y`, `dy4`, outer end-tap, and global `(r0, t, a0, W_beam, y0, L_beam)`), `s5b_nm` and `s6a/s6b` tightly saturated at `SCORE = 1.986893` (`dl_sys_min = 5.831 nm`, `Q_worst = 12,695.7`). Higher-`Q_worst` / lower-`S_wall` points (e.g., `s2_dc2_002`: `Q_worst = 12,981.1`; `s1_r305_t1675`: `Q_worst = 12,875.7, S_wall = 1.5080`; `s1_W542_y1022`: `Q_worst = 12,915.0`; `s2_L9560`: `Q_worst = 13,331.7`) universally traded off `dl_sys_min` (`2.75–5.48 nm`).
+
+---
+
+## Next Steps
+
+1. **Mandatory 3D FDTD Grounding (`FR-CAL-04`)**: Because `dfm1d_nx32_smoothbasis_v1` has `ood_distance = 0.4462` (`ood`) and `beam_length_nm` exhibits sharp end-stub sensitivity around `9600 nm`, run Colab GPU / HP Z840 PyMeep 3D FDTD validation (nominal + systematic corners + $\sigma = 3\text{ nm}$ MC) on `eat/candidates/Track2_SmoothBasis_Deep_Optimizer/best_ansatz.py` alongside Iter 24's champion to verify whether the `dl_sys_min = 5.831 nm` ceiling and end-stub phase sensitivity are physical in 3D Maxwell.
+2. **All-Hole 2.5D/3D Adjoint Optimization (`adjoint_25d`)**: Seed per-hole coordinate optimization from `best_ansatz.py` (`SCORE = 1.986893`) with explicit systematic-corner `delta_lambda_sys_min >= 6.0 nm` and `S_wall` minimax objectives to break past the low-dimensional envelope saturation (`5.831 nm` / `12.7k`).
+3. **Regime B (`SiO2` / Sapphire) Evaluation**: Benchmark `dfm1d_nx32_smoothbasis_v1` and thicker-slab (`t <= 200 nm`) co-scaled variants under Regime B substrate conditions.
+
+## Agent: Track2_HighQworst_Nx34_Synthesis_Explorer
+Cost: $0.0457 | Duration: 4669s | Steps: 137 | Tool Calls: 62 | Est Tokens: 45689
+
+Breakthrough: dfm1d_nx34_L9624_w5436_2erf_hy290_endtap_v1 reached SCORE=2.567919 (+29.45%), all_6_targets_met=true, Q_worst=15747.077, Q_sys_min=247316.1, Q_ideal=334831.0, S_wall=1.4457, dl_sys=5.463nm.
+
+# Iteration 25 Report — Track2_HighQworst_Nx34_Synthesis_Explorer (`N_x = 34` + Low-`S_wall` Cross-Synthesis)
+
+**Evaluator**: v4.2 (`backend=v4.2, ng=201, regime=A_airbridge`), `eval_epoch: 8`  
+**Starting Baseline**: Iter 24 Promoted Champion (`eat/candidate/cavity_design.py`, `dfm1d_nx32_2erf_hermite_y_endtap_v1`, Official Probe `Call #9470`: `SCORE = 1.983745`, `Q_worst = 12,679.228`, `Q_ideal = 249,569.8`, `Q_sys_min = 128,527.7`, `delta_lambda_sys_min = 5.804 nm`, `S_wall = 1.5224`, `Gamma_GaN = 0.8361`, `all_6_targets_met = false`)  
+**Frozen Comparison Baseline**: `eat/archive/baseline_l3_iter22.py` (`SCORE = 0.095727`, `Q_worst = 286.575`, `S_wall = 2.1177`)  
+**Final Exported Candidate**: `eat/candidates/Track2_HighQworst_Nx34_Synthesis_Explorer/best_ansatz.py` (`dfm1d_nx34_L9624_w5436_2erf_hy290_endtap_v1`, Official Probe `Call #9963`: **`SCORE = 2.567919`**, **`Q_worst = 15,747.077`**, **`all_6_targets_met = true`**)
+
+---
+
+## Hypothesis
+
+1. **Higher-Period & Low-`S_wall` Cross-Synthesis (`N_x >= 33` + `W_beam > 540 nm` + Phase 2 Envelopes)**: The Iter 24 Phase 1 Pareto outliers (`e2_nx34_L9600_a1318_t170_dc100_Lm640`: `Q_worst = 14,082.9, Q0/Q1 = 2.8/2.8`; and `e2_w543_y101_t1695_a1322_cx012`: `Q_worst = 13,555.3, S_wall = 1.4603, dl_sys_min = 3.460 nm`) failed `SCORE` because they lacked Phase 2's softened two-stage `erf`, Gaussian-Hermite transverse shaping (`Hermite-Y`), and quadratic outer-mirror adiabatic termination (`end_tap`) and operated at suboptimal `(lambda0, W_beam, L_beam)` corners.
+2. **Unlocking Tier-2 `Q_worst >= 15,000` & `all_6_targets_met = true`**: Combining `N_x = 34` (`N = 136`) with a slightly widened low-`S_wall` solid-core ridge (`W_beam = 543–543.8 nm, y0 = 101.5–102.0 nm`), softened two-stage `erf` compression (`delta_c ~ 0.074, L_m ~ 710 nm; delta_c2 ~ 0.012, L_m2 ~ 1210 nm`), strengthened `Hermite-Y` (`dy_m ~ -2.9 nm, dy2 ~ +2.8 nm, L_y ~ 560 nm`), quadratic `end_tap`, and tuned `(a0, t, L_beam)` will simultaneously suppress `M1` (`Q0/Q1 = 100.0/100.0`), lower `S_wall < 1.45`, widen `delta_lambda_sys_min > 5.4 nm`, and lift `Q_worst > 15,500`, unlocking `all_6_targets_met = true`.
+3. **Cliff-Free Manufacturing Plateau**: Auditing the local neighborhood (`L_beam ± 1 nm`, `a0 ± 0.04 nm`, `t ± 0.3 nm`, `r0 ± 0.03 nm`, `y0 ± 0.1 nm`, `W_beam ± 0.2 nm`) will identify a smooth, cliff-free interior plateau away from the `L_beam >= 9626 nm` and `W_beam >= 544 nm` mode boundaries.
+
+---
+
+## Experiments
+
+162 automated black-box `eat_ctl.py probe` evaluations (`Exp 1`–`Exp 10`, `Calls #9470–#9958`) plus 1 final clean confirmation probe (`Call #9963`) on `best_ansatz.py` were executed inside `eat/candidates/Track2_HighQworst_Nx34_Synthesis_Explorer/` using `dfm1d_synth_basis.py` and logged in `eat/candidates/Track2_HighQworst_Nx34_Synthesis_Explorer/probe_log.jsonl`:
+
+- **Exp 1 (`exp1_diagnostic_transplant.py`, 18 probes, `Calls #9470–#9521`)**: Verified Iter 24 champion (`ref_iter24_champ`, `Call #9470`) and `e2_nx34` baseline (`nx34_e2_repro`, `Call #9473`), transplanted Phase 2 (`2-stage erf + Hermite-Y + end-tap`) across `N_x = 33, 34, 35, 36` (`L_beam = 9600–10000 nm`) and wider beams (`W_beam = 543–546 nm`), discovering `nx34_w543_y101_p2_a1326` (`Call #9518`, `Q_worst = 14,677.4, Q0/Q1 = 100/100, S_wall = 1.4754`) and `nx36_L9600_p2` (`Call #9499`, `SCORE = 1.724745`).
+- **Exp 2 (`exp2_pareto_bridge.py`, 18 probes, `Calls #9527–#9579`)**: Isolated `(W_beam, y0, delta_c, L_m, t, a0)` on `N_x = 34` (`L = 9600`), `N_x = 36` (`L = 9600–9700`), and `N_x = 32` (`W = 540–543`), discovering `nx34_w543_y1015_a1324` (`Call #9534`, `SCORE = 1.797917, Q_worst = 14,706.0, dl_sys = 3.569 nm`), `nx34_w543_y101_dc075_Lm700` (`Call #9539`, `Q_worst = 15,565.8, S_wall = 1.4493`), and `nx36_L9700_p2` (`Call #9546`, `SCORE = 1.851980, Q_worst = 13,109.1, dl_sys = 4.505 nm`).
+- **Exp 3 (`exp3_nx34_nx36_unlock.py`, 18 probes, `Calls #9581–#9631`)**: Re-centered `lambda0` on `nx34_dc075`, unlocking `all_6_targets_met = true` at **`nx34_dc075_a1324_y1015` (`Call #9581`, `SCORE = 2.210431, Q_worst = 15,411.2`)**, and discovered `L_beam = 9640` widening `dl_sys_min` (`4.231 nm`).
+- **Exp 4 (`exp4_nx34_dc075_climb.py`, 18 probes, `Calls #9634–#9681`)**: Tuned `a0`, `t`, `y0`, `Hermite-Y`, `L_beam = 9620` on `N_x = 34`, and tested `dc = 0.075` on `N_x = 32, 36`; **`nx34_dc075_L9620_a1322` (`Call #9671`) jumped to `SCORE = 2.490356` (`Q_worst = 15,440.6, dl_sys = 4.905 nm, met = True`)**.
+- **Exp 5 (`exp5_nx34_L9620_opt.py`, 18 probes, `Calls #9685–#9733`)**: Mapped `L_beam = 9610–9635` (`L9625` `Call #9693`: **`SCORE = 2.525469, Q_worst = 15,471.1, dl_sys = 5.174 nm`**; `L9630` cliff `Q_worst = 13,547.1`), `(W_beam, y0)` (`L9620_y1018_w543`: `2.510050`; `W=544` cliff), `2-stage erf`, `Hermite-Y`, and `end-tap`.
+- **Exp 6 (`exp6_joint_climb.py`, 18 probes, `Calls #9736–#9796`)**: Finely scanned `L_beam = 9623–9628` (pinpointing `L = 9626` `Q_worst` step) and combined `W_beam = 543.5, y0 = 101.7` (`L9625_w5435_y1017`, `Call #9772`: **`SCORE = 2.551638, Q_worst = 15,476.7, dl_sys = 5.361 nm`**).
+- **Exp 7 (`exp7_polish_and_audit.py`, 18 probes, `Calls #9799–#9851`)**: Polished `L_beam`, `(W_beam, y0)`, `Hermite-Y` (`w5435_y1017_hy26_Ly570`, `Call #9827`: `Q_worst = 15,609.6, S_wall = 1.4502`), `2-stage erf` (`w5435_dc074_dc2_0125`, `Call #9813`: `SCORE = 2.554793`), and `y0 = 101.8` (`w5435_y1018`, `Call #9811`: `SCORE = 2.554958`).
+- **Exp 8 (`exp8_final_synthesis_and_audit.py`, 18 probes, `Calls #9856–#9904`)**: Combined all winning axes at `L = 9625` (`s_L9625_dc0745_y10185_a13212`, `Call #9865`: `SCORE = 2.564056`) and `L = 9624` (`s_L96240_w5436_y1018_hy245`, `Call #9871`: `SCORE = 2.551003`), plus a 10-point neighborhood audit around `L = 9624` (`SCORE = 2.532105–2.559636`, 10/10 `met = True`).
+- **Exp 9 (`exp9_final_polish.py`, 10 probes, `Calls #9908–#9935`) & Exp 10 (`exp10_peak_and_audit.py`, 8 probes, `Calls #9939–#9958`)**: Jointly polished `y0 = 101.85, a0 = 132.10, W_beam = 543.6, L_beam = 9624.0` with `Hermite-Y` up to `dy_m = -3.20, dy2 = +3.10, L_y = 550` (`hy320_Ly550`, `Call #9942`: `Q_worst = 15,810.2, S_wall = 1.4414, SCORE = 2.565166`), audited `L ± 1 nm`, `a0 ± 0.04 nm`, `t ± 0.3 nm` around `hy290` (`6/6` `met = True`, `SCORE = 2.547908–2.567919`), and exported `best_ansatz.py` (`Call #9963`, **`SCORE = 2.567919`**).
+
+---
+
+## Results
+
+### Promoted Iter 24 Champion vs. Iteration 25 `Nx=34` Exported Champion (`eat_ctl.py probe`, Evaluator v4.2, Regime A)
+
+| Metric / Gate | Frozen L3 Baseline (`eat/archive/baseline_l3_iter22.py`) | Iter 24 Champion (`eat/candidate/cavity_design.py`, `Call #9470`) | **Iter 25 `Nx=34` Champion (`eat/candidates/Track2_HighQworst_Nx34_Synthesis_Explorer/best_ansatz.py`, `Call #9963`)** | Change vs. Iter 24 Champion |
+| :--- | :---: | :---: | :---: | :---: |
+| **Design** | `baseline_l3_iter22` (`N=790`) | `dfm1d_nx32_2erf_hermite_y_endtap_v1` (`N=128`) | **`dfm1d_nx34_L9624_w5436_2erf_hy290_endtap_v1` (`N=136`)** | `N_x: 32 -> 34` |
+| **`SCORE` (v4.2)** | `0.095727` | `1.983745` (`20.72x` L3) | **`2.567919` (`26.82x` vs L3)** | **`+0.584174` (`+29.45%`)** |
+| **`all_6_targets_met`** | `false` | `false` | **`true`** | **Unlocked** |
+| **`Q_worst`** (`Q_robust_sigma3`) | `286.575` (`Q_sys_min`) | `12,679.228` | **`15,747.077` (`54.95x` vs L3)** | **`+3,067.849` (`+24.20%`)** |
+| **`Q_sys_min`** | `286.575` | `128,527.711` | **`247,316.107` (`863.0x` vs L3)** | **`+118,788.396` (`1.92x`)** |
+| **`Q_ideal`** (`Q_rad`/`Q_lat`) | `10,495.4` | `249,569.779` (`273.9k`/`2,822.1k`) | **`334,830.989` (`367.8k`/`3,749.2k`)** | **`+85,261.2` (`+34.16%`)** |
+| **`Vm / (lambda0/n)^3`** | `2.1032` | `3.1372` | **`3.1873`** | Tier-2 `[2.0, 3.5]` |
+| **`dVm_rel_sigma3nm` / `dVm_sys_max`** | `0.1050` / `1.0167` | `0.0350` / `0.0792` | **`0.0114` / `0.0739`** | **`-67.4%` random `dVm`**, both `<= 0.10` |
+| **`cm_drift_over_a`** | `0.1981` | `0.0875` | `0.1330` | `<= 0.50` |
+| **`Q0/Q1` (nom / sys_min)** | `16.749` / `5.505` | `100.0` / `100.0` | **`100.0` / `100.0`** | Tier-2 `>= 10` |
+| **`delta_lambda_nm` (nom / sys_min)** | `12.732` / `9.093` | `6.872` / `5.804` | **`9.010` / `5.463`** | **`+2.138 nm` nom**, `-0.341 nm` sys |
+| **`lambda0_nm` (`detuning_nm`)** | `442.599` (`2.599`) | `444.208` (`4.208`) | **`444.106` (`4.106`)** | `-0.102 nm` closer to `440 nm` |
+| **`Gamma_GaN` / `S_wall`** | `0.8066` / `2.1177` | `0.8361` / `1.5224` | **`0.8424` / `1.4457` (`-31.7%` vs L3)** | **`+0.0063` `Gamma`**, **`-5.04%` `S_wall`** |
+| **Fabrication Gates** | `N=790, AR=2.3877, w=48.66` | `N=128, AR=2.7305, w=58.32, w_edge=135.16` | **`N=136, 2r0=62.50nm, t=170.3nm, AR=2.7248, w_min=58.230nm, w_edge=137.100nm`** | **100% PASS, lower `AR`** |
+| **Trust Region (`ood`)** | `in_domain` (`0.0`) | `ood` (`0.4451`) | `ood` (`0.4168`) | Slightly lower `ood`, needs 3D FDTD |
+
+### Key Verified Findings & Peak Pareto Variants
+1. **Why the Cross-Synthesis Unlocked `all_6_targets_met = true` and `SCORE = 2.567919`**:
+   - **Softened Two-Stage `erf` (`delta_c = 0.0743, L_m = 710 nm; delta_c2 = 0.0120, L_m2 = 1210 nm`)**: Lowering `delta_c` (`0.085 -> 0.0743`) with stronger outer-wing grading (`delta_c2: 0.006 -> 0.0120`) on `N_x = 34` pushed `Q_ideal` above `334k` and `Q_worst` past `15,400`, lifting `SCORE` from `1.7979` (`Call #9534`) to `2.2104` (`Call #9581`) once `lambda0` was centered cleanly.
+   - **Slightly Wider Solid-Core Ridge (`W_beam = 543.6 nm, y0 = 101.85 nm`) + Stronger `Hermite-Y` (`dy_m = -2.90 nm, dy2 = +2.80 nm, L_y = 560 nm`)**: Cut `S_wall` from `1.5224 -> 1.4457` (and down to `1.4414` at `Q_worst = 15,810.2` in `hy320_Ly550`, `Call #9942`), raising `Q_worst` to `15,747.1` and `Gamma_GaN` to `0.8424` while holding `dl_nom = 9.010 nm` and `Q0/Q1_sys_min = 100.0`.
+   - **Precision `L_beam = 9624.0 nm` Tuning**: Extending `L_beam` from `9600 -> 9624 nm` widened `delta_lambda_sys_min` from `3.590 nm` (`Call #9634`) to `5.463 nm` (`Call #9963`) while keeping `L_beam` `2.0 nm` safely inside the `L_beam <= 9625 nm` plateau.
+2. **Smooth Neighborhood Plateau Verification (`Exp 10`, `Calls #9944–#9958`)**:
+   - All 6 perturbations around `hy290` (`L = 9623, 9625 nm`, `a0 = 132.06, 132.14 nm`, `t = 169.7, 170.3 nm`) remained strictly `all_6_targets_met = true` with `SCORE = 2.547908–2.567919`, `Q_worst = 15,725.8–15,747.1`, `S_wall = 1.4455–1.4465`, `dl_sys_min = 5.311–5.463 nm`, and `Q0/Q1_sys_min = 100.0`. (Earlier `Exp 8`, `Calls #9873–#9904`, similarly verified 10/10 smooth neighbors around `s_L96240_w5436_y1018_hy245` with `SCORE = 2.532105–2.559636`.)
+3. **Highest-`Q_worst` / Lowest-`S_wall` Pareto Variant**: `hy320_Ly550` (`Call #9942`, `eat/candidates/Track2_HighQworst_Nx34_Synthesis_Explorer/exp10_peak_and_audit.py`) reached **`Q_worst = 15,810.180`**, **`S_wall = 1.4414`**, **`Gamma_GaN = 0.8424`**, `SCORE = 2.565166`, `dl_sys_min = 5.425 nm`, `met = True`.
+
+---
+
+## Falsified Assumptions
+
+1. **FALSIFIED — "Increasing `N_x` to `34` or widening `W_beam >= 543 nm` inherently cannot achieve `Q0/Q1_sys_min = 100.0` and `delta_lambda_sys_min > 5.4 nm` alongside `Q_worst >= 15,000`."**
+   - *Evidence & Mechanism*: In Iter 24, `N_x = 34` failed `Q0/Q1` (`1.7–2.8`) because `a0 = 131.8` (`lam = 441.18`) triggered the `<443.4 nm` competing mode, or `W = 540` with stiff `delta_c = 0.09–0.10` and `L_beam = 9600` destabilized `M1`. Pairing `N_x = 34` with `W_beam = 543.6 nm, y0 = 101.85 nm`, softened two-stage `erf` (`delta_c = 0.0743`), `lambda0 ~ 444.0 nm`, and `L_beam = 9624 nm` held `Q0/Q1_sys_min = 100.0`, `dl_sys_min = 5.463 nm`, and `Q_worst = 15,747.1` (`SCORE = 2.567919`).
+2. **FALSIFIED — "Extending `L_beam` cleanly above `9625 nm` (to `9626–9635 nm` or `9750–10000 nm`) monotonically improves `N_x = 34` performance, or widening `W_beam >= 544 nm` stays cliff-free."**
+   - *Evidence & Mechanism*: Across both `W = 543.0` (`Exp 5–6`) and `W = 543.5` (`Exp 7`), `L_beam >= 9626 nm` suffered a sharp `Q_robust_sigma3` step drop (`15,478 -> 13,569` at `w5435_L9626`, `Call #9805`, `met = False`), while `L = 9750–10000 nm` inflated `S_wall` (`1.680–1.977`). Similarly, `W_beam = 544.0 nm` (`L9620_y1018_w544`, `Call #9707`, `SCORE = 1.9395, met = False`; `L9620_y1015_w544`, `Call #9703`, `Q0/Q1 = 3.7/3.3`) hit the transverse `M1` mode-crossing boundary. Keeping `L_beam = 9624.0 nm` and `W_beam = 543.6 nm` remains strictly inside the smooth basin.
+3. **FALSIFIED — "Pushing `delta_c` down to `0.070–0.073` on `N_x = 34` safely increases `Q_worst` without systematic-corner mode delocalization."**
+   - *Evidence & Mechanism*: `nx34_dc070_dc2_015_a1321` (`Call #9648`, `SCORE = 0.036553`, `Q0/Q1_sys = 0.3`) and `L9625_dc073_a1320` (`Call #9765`, `SCORE = 1.337348`, `dVm_sys_max = 0.3369 > 0.20`) failed systematic corners despite `Q_worst = 15,652–15,760`. Staying at `delta_c = 0.0743` preserves `dVm_sys_max = 0.0739 <= 0.10`.
 
 ---
 
 ## Next Steps
 
 1. **Mandatory 3D FDTD Grounding (`FR-CAL-04`, Colab GPU / HP Z840 PyMeep)**:
-   - Validate `eat/candidates/Track2_Envelope_And_Detuning_Optimizer/best_ansatz.py` (`SCORE = 1.970684`, `ood_distance = 0.4397`), `e2_nx34_L9600_a1318_t170_dc100_Lm640` (`Q_worst = 14,083`, `lambda0 = 441.18 nm`), and `e2_w543_y101_t1695_a1322_cx012` (`Q_worst = 13,555`, `S_wall = 1.4603`) in full 3D FDTD (nominal + systematic corners + $\sigma = 3\text{ nm}$ MC). In particular, verify in 3D FDTD whether the `~443.8–446.5 nm` competing mode observed in v4.2 when `lambda0 < 442.8 nm` is a real physical nanobeam mode or a surrogate window artifact.
-2. **Full-Coordinate 2.5D Adjoint Optimization (`adjoint_25d`)**:
-   - Initialize `adjoint_25d` from `best_ansatz.py` (`SCORE = 1.970684`) with explicit minimax constraints on `delta_lambda_sys_min >= 5.6 nm` and `S_wall` minimization across all 128 hole coordinates $(x_i, y_i)$ to break the `Q_worst = 12.6k -> 15k+` barrier.
-3. **Regime B (`SiO2` / Sapphire) Check**:
-   - Evaluate `best_ansatz.py` and thicker-slab (`t = 180–195 nm`, `r0 = 33–35 nm`, `AR <= 2.80`) variants under Regime B substrate boundary conditions.
+   - Include `eat/candidates/Track2_HighQworst_Nx34_Synthesis_Explorer/best_ansatz.py` (`dfm1d_nx34_L9624_w5436_2erf_hy290_endtap_v1`, `SCORE = 2.567919`, `Q_worst = 15,747.1`, `ood_distance = 0.4168`) in the mandatory `FR-CAL-04` 3D FDTD batch validation (nominal + systematic corners + $\sigma = 3\text{ nm}$ MC) alongside Iter 24's `N_x = 32` design (`1.983745`) to confirm whether the `N_x = 34` `Q_worst` gain, `L = 9625->9626` boundary, and `lambda0 ~ 443.4 nm` competing-mode threshold hold in full 3D Maxwell.
+2. **All-Hole 2.5D/3D Adjoint Optimization (`adjoint_25d`) Seeded from `best_ansatz.py`**:
+   - Use `best_ansatz.py` as the starting seed for all-hole continuous coordinate adjoint optimization to push `S_wall < 1.40`, `Q_worst > 16,500`, `dl_sys_min >= 6.0 nm`, `Gamma_GaN >= 0.85`, and center `lambda0` toward `440–442 nm` while maintaining `Q0/Q1_sys >= 10` and `dVm_sys_max <= 0.08`.
+3. **Regime B (`SiO2` / Sapphire Substrate) Check**:
+   - Benchmark `dfm1d_nx34_L9624_w5436_2erf_hy290_endtap_v1` and thicker-slab (`t = 180–195 nm`, `AR <= 2.80`) `N_x = 34` variants under Regime B substrate conditions.
 
-## Agent: Track2_Topology_And_Shielding_Explorer
-Cost: $0.0242 | Duration: 3723s | Steps: 79 | Tool Calls: 34 | Est Tokens: 24236
+## Agent: Track1_Smooth_W1_InDomain_Optimizer
+Cost: $0.0563 | Duration: 4953s | Steps: 155 | Tool Calls: 76 | Est Tokens: 56320
 
-SCORE=1.768410, Q_worst=11254.449, dl_sys_min=4.510, S_wall=1.5744, lam=443.516 (t2_dualzone_2stage_endflare_w544_t1695_v1).
+Track 1 smooth Gaussian-Hermite transverse barrier (smooth_hermite_w1_modegap_c2v_t1_v1) lifted SCORE=0.702295 (+6.40%), Q_worst=1675.663 (+10.97%), Gamma_GaN=0.7394, in_domain (ood=0.0).
 
-# Iteration 24 Report — Track2_Topology_And_Shielding_Explorer (Orthogonal Track 2 Nanobeam Topologies)
+# EAT Iteration 25 — Track 1 Smooth-Envelope `in_domain` Cavity Optimizer Report
 
-**Evaluator**: v4.2 (`backend=v4.2, ng=201, regime=A_airbridge`), `eval_epoch: 8`  
-**Final Exported Candidate**: `eat/candidates/Track2_Topology_And_Shielding_Explorer/best_ansatz.py` (`t2_dualzone_2stage_endflare_w544_t1695_v1`, Official Probe `Call #9291`)  
-**Comparison Baselines**:
-- Frozen L3 Baseline (`eat/archive/baseline_l3_iter22.py`, `Call #9085`): `SCORE = 0.095727`, `Q_worst = 286.575`, `S_wall = 2.1177`
-- Iter 23 Track 2 `DFM-1D` Champion (`eat/candidate/cavity_design.py`, `Call #9087`): `SCORE = 1.946303`, `Q_worst = 12,385.894`, `S_wall = 1.5332`, `lambda0 = 444.183 nm`, `delta_lambda_sys_min = 5.560 nm`
-
----
-
-## Hypothesis
-
-1. **Glide-Symmetric / Half-Pitch Staggered Flanking Rows (`glide_staggered`)**: Offsetting upper and lower hole rows along the beam axis by a half-pitch (`phi_x = 0.5`) or fractional phase (`phi_x in [0.02, 0.25]`) eliminates direct opposing hole pinches across the solid core, potentially reducing disorder sensitivity (`S_wall`) or mirror-edge scattering while testing narrower core widths (`y0 = 62–75 nm`).
-2. **Dual-Zone Core-Shielding & Outward-Flaring Ladders (`dual_zone_flare`)**: Decoupling a flared central dielectric pocket (`dy_core > 0` over `L_core = 220–450 nm`) from tighter outer Bragg mirror rows (`y_mir = 96–101 nm`), combined with two-stage adiabatic `erf` grading (`delta_c1, L_m1; delta_c2, L_m2`) and outer mirror end-flare apodization (`dy_end > 0`), will pull electric-field energy away from etched central sidewalls (`S_wall`) and reduce `lambda0` detuning while maintaining wide systematic single-mode margins (`Q0/Q1_sys_min`, `delta_lambda_sys_min`).
-3. **Alternative Solid-Core Couplings (`alt_solid_core`)**: Exploring qualitatively distinct Track 2 couplings—single-row zigzag (`y_n = (-1)^n y_zig`), Vernier beat moire (`a_top != a_bot`), golden-conjugate bichromatic moire, SSH domain-wall dimerized flanking rows (`u_ssh * (-1)^|n| * tanh(x0/L_ssh)`), 3-row core-shielded waveguides, and parity-broken offset cores—will identify whether non-monotonic or topological 1D couplings can outperform or diversify the symmetric `erf` ladder.
-
----
-
-## Experiments
-
-All experiments were executed strictly inside `eat/candidates/Track2_Topology_And_Shielding_Explorer/` as black-box `eat_ctl.py probe` evaluations (55 logged probes in `eat/candidates/Track2_Topology_And_Shielding_Explorer/probe_log.jsonl`, plus 1 final confirmation probe on `best_ansatz.py`, `Call #9291`):
-
-- **Exp 1 (`exp1_family_scout.py`, 20 probes; 19 evaluated + 1 `QUOTA.json` lock collision retried in Exp 2)**: Broad cross-family survey across `glide_staggered` (`g1–g7`: `phi_x in {0.12, 0.25, 0.5}`, `y0 in {75, 90, 102}`, spatially graded `phi(x)`), `dual_zone_flare` (`f1–f7`: outward flares `dy_core = +4..+20 nm`, pinched mirror rings, upper-band `delta_c = -0.09`, super-Gaussian `p = 4`, and two-stage end-flared `f5_2stage_endflare`), and `alt_solid_core` (`a1–a6`: zigzag, Vernier moire, golden bichromatic moire, 3-row `W=650` shield, asymmetric `y_top != -y_bot`).
-- **Exp 2 (`exp2_glide_and_alt.py`, 16 probes)**: Deep sweep of `glide_staggered` around the `g2` pocket (`y0 = 62–75 nm, W = 450–480 nm, a0 = 126–136 nm`, flared glide `g12`, and weak stagger `phi_x in {0.02, 0.05, 0.12}`), plus `alt_solid_core` refinements (`N_half = 64` zigzag, tight Vernier `eps_m = 0.002–0.004`, golden bichromatic `u_m = 3 nm`, SSH domain-wall `a11_ssh_wall_u3_dc09` & Gaussian dimer `a12`, and tight-width 3-row `W = 555 nm` `a13`).
-- **Exp 3 (`exp3_dual_zone_shielding.py`, 14 probes)**: Parametric sweep of `dual_zone_flare` (`dz1–dz14`): compact outward core pockets (`L_core = 220–320 nm, dy_core = +2..+10 nm`), `|n|=1`-only outward flare (`dz4–dz5`), core flare + mirror pinch (`dz6–dz7`), core flare + end-flare/end-pinch (`dz8–dz9`), co-scaled `t = 166–168 nm, W = 546–550 nm` (`dz10–dz11`), `p=4` super-Gaussian (`dz12`), and refined two-stage grading (`dz13–dz14`).
-- **Exp 4 (`exp4_final_polish.py`, 5 probes) & Export**: Focused polish (`p1–p5`) on apodized/inverted SSH domain-wall ladders (`p1–p3`) and tightened two-stage end-flared dual-zone ladders (`p4–p5`, `L_m2 = 950 nm`), followed by self-check and final `eat_ctl.py probe` confirmation of `best_ansatz.py` (`Call #9291`).
-
----
-
-## Results
-
-### Cross-Family Champion Comparison (`eat_ctl.py probe`, Evaluator v4.2, Regime A)
-
-| Metric | Frozen L3 (`eat/archive/baseline_l3_iter22.py`) | Iter 23 `DFM-1D` (`eat/candidate/cavity_design.py`) | **Iter 24 Dual-Zone 2-Stage (`best_ansatz.py`, `Call #9291`)** | Iter 24 SSH Domain-Wall (`a11_ssh_wall_u3_dc09`, `Call #9194`) | Iter 24 Glide Staggered (`g15_phi002_a133_y102`, `Call #9176`) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Family** | L3 (`infinite_slab`) | `DFM-1D` (`nanobeam`) | **`dual_zone_flare` (`nanobeam`)** | **`alt_solid_core` (`nanobeam`)** | `glide_staggered` (`nanobeam`) |
-| **`SCORE`** | `0.095727` | `1.946303` | **`1.768410` (`18.47x` vs L3)** | `1.598380` (`16.70x` vs L3) | `0.291707` |
-| **`Q_worst`** | `286.575` | `12,385.894` | **`11,254.449` (`39.27x` vs L3)** | `9,750.3` (`34.02x` vs L3) | `869.4` |
-| **`Q_robust_sigma3`** | `4,483.209` | `12,385.894` | **`11,254.449`** | `9,750.3` | `4,116.0` |
-| **`Q_sys_min`** | `286.575` | `137,295.742` | **`84,026.566`** | `25,122.3` | `869.4` |
-| **`Q_ideal` (`Q_rad`/`Q_lat`)** | `10,495.4` | `213,095.3` | **`111,057.1` (`126.6k`/`907.2k`)** | `38,843.7` | `5,973.6` |
-| **`V_m / (lambda/n)^3`** | `2.1032` | `3.1207` | **`3.0101`** | `3.11` | `3.17` |
-| **`dVm_rel` / `dVm_sys_max`** | `0.105` / `1.0167` | `0.0368` / `0.0747` | **`0.0512` / `0.0682`** | `0.077` (`dVm_sys`) | `0.0635` / `0.301` |
-| **`cm_drift_over_a`** | `0.1981` | `0.0839` | **`0.1319`** | `0.101` | `0.173` |
-| **`Q0/Q1` (nom / sys_min)** | `16.75` / `5.51` | `100.0` / `100.0` | **`100.0` / `100.0`** | `37.5` / `23.8` | `6.0` / `1.6` |
-| **`dl_nm` (nom / sys_min)** | `12.73` / `9.09` | `7.166` / `5.560` | **`7.625` / `4.510`** | `6.67` / `3.99` | `7.19` / `5.38` |
-| **`lambda0_nm` (`detuning`)** | `442.60` (`2.60`) | `444.18` (`4.18`) | **`443.52` (`3.52`)** | `443.89` (`3.89`) | `444.18` (`4.18`) |
-| **`Gamma_GaN` / `S_wall`** | `0.8066` / `2.1177` | `0.8361` / `1.5332` | **`0.8317` / `1.5744`** | `0.833` / `1.568` | `0.829` / `1.530` |
-| **Fab Gates** | `w=48.66`, `AR=2.39` | `w=58.13`, `AR=2.7309` | **`N=128, 2r0=63.20nm, w=56.50nm, w_edge=133.90nm, AR=2.6820`** | `N=128, 2r0=62.80nm, AR=2.7309` | `N=128, AR=2.7309` |
-
-### Key Findings
-1. **Dual-Zone Core-Flared + Two-Stage End-Apodized Ladder (`eat/candidates/Track2_Topology_And_Shielding_Explorer/best_ansatz.py`, `Call #9291`)**: Combines a `+2.5 nm` outward-flared central core (`L_core = 350 nm, y_mir = 100.5 nm`), two-stage `erf` compression (`dc1 = 0.070, L_m1 = 500 nm; dc2 = 0.025, L_m2 = 950 nm`), and outer-end linear flare (`dy_end = +6.0 nm` over `|n| = 27..32`) at `W_beam = 544 nm, t = 169.5 nm, r0 = 31.6 nm, AR = 2.6820`. It passes all Tier-1 fabrication, mode-volume (`3.0101`), stability (`dVm_sys_max = 0.0682`, `cm_drift = 0.1319`), single-mode (`Q0/Q1 = 100.0/100.0`, `dl_sys_min = 4.510 nm`), and confinement (`Gamma_GaN = 0.8317`) gates, achieving `SCORE = 1.768410` (`18.47x` vs L3) and `Q_worst = 11,254.449` (`39.27x` vs L3) with improved centering (`lambda0 = 443.516 nm`, `AR = 2.6820 < 2.7309`) and lower `dVm_sys_max` (`0.0682` vs `0.0747`).
-2. **SSH Domain-Wall Hybrid (`a11_ssh_wall_u3_dc09`, `Call #9194`, `SCORE = 1.598380`) & Apodized SSH (`p1_ssh_apod_u35`, `Call #9273`, `SCORE = 1.587991`)**: Dimerized SSH flanking rows (`u_ssh = 3.0–3.5 nm`) establish a viable third topological Track 2 family clearing every Tier-1 gate (`Q_worst = 9,750.3`, `Q0/Q1_sys = 23.8–67.3`, `dl_sys = 3.99–4.11 nm`, `S_wall = 1.552–1.568`), though `u_ssh` dimerization reduces `Q_ideal` (`21.8k–38.8k`) via period-doubled light-cone folding.
-3. **Low-`S_wall` Sidewall-Shielding Outliers**: 3-row tight-width shielding (`a13_3row_tight_w555`, `Call #9200`) achieved `S_wall = 1.298` and `Gamma_GaN = 0.850` (`Q_robust = 8,013.5`), and core-flared pinched mirror (`dz7_flare8_pinch4_w548`, `Call #9218`) achieved `S_wall = 1.452` (`Q_robust = 10,429.7`, `dVsys = 0.009`), both currently gated by `Q0/Q1` competition (`1.3–1.4`).
-
----
-
-## Falsified Assumptions
-
-1. **FALSIFIED — "Half-pitch glide symmetry (`phi_x = 0.5`) or weak axial row stagger (`phi_x = 0.02–0.25`) suppresses mirror scattering while preserving single-mode operation in Track 2 nanobeams."**
-   - Under `phi_x = 0.5`, wide cores (`y0 = 90–102 nm`, `g1, g3`) lose Bragg confinement (`Q_ideal = 206–273`), while narrower cores (`y0 = 62–75 nm`, `g2, g8, g9, g11`) restore `Q_ideal = 2.2k–20.5k` (`Q_robust = 1.9k–8.1k`) but suffer glide-symmetry zone-boundary near-degeneracy (`Q0/Q1 = 1.2–2.9`, `dl = 0.008–0.046 nm`, `Q_sys_min = 83.7–1,145.0`). Even tiny broken-glide staggers (`phi_x = 0.02`, `g15`) couple the even-`E_y` mode into vertical radiation (`Q_ideal: 213k -> 5,974`, `Q_sys_min = 869.4`, `SCORE = 0.291707`).
-2. **FALSIFIED — "Large outward core flares (`dy_core >= +6 nm` with `L_core >= 220 nm`) or `|n|=1`-only outward flares cleanly cut `S_wall` below `1.45` without degrading `Vm` or `Q0/Q1`."**
-   - `f1–f3`, `dz2–dz5`, and `dz7` (`dy_core = +6..+20 nm`) raised `Vm` to `5.28–14.39` (`> 5.0`) or compressed `dl_sys` / `Q0/Q1_sys` (`0.3–1.8`), because pulling the central dielectric holes outward raises local `n_eff` toward the higher-order band edge and weakens the Bragg barrier unless `dy_core` is kept gentle (`<= +2.5 nm`) as in `best_ansatz.py`.
-3. **FALSIFIED — "Single-row zigzag (`a1, a2, a7`), Vernier beat moire (`a3, a8, a9`), or parity-broken offset cores (`a6`) outperform `C2v`-symmetric two-row ladders."**
-   - Zigzag (`a1, a2, a7`) scored `0.0004–0.0026` (`Q0/Q1 <= 1.6`, `Gamma <= 0.739`); Vernier moire (`a8, a9`) reached `Q_ideal = 72k–189k` and `Q_robust = 11.4k–12.0k` at `eps_m = 0.002–0.004` (`S_wall = 1.560–1.569`) but collapsed at systematic corners (`Q_sys_min = 108.9–1,059.4`, `dVsys = 5.42` for `a9`) due to broken-mirror mode swapping; asymmetric `y_top != -y_bot` (`a6`) collapsed to `SCORE = 0.000250` (`Q_ideal = 538.7`).
-
----
-
-## Next Steps
-
-1. **All-Hole 2.5D Adjoint Optimization (`adjoint_25d`) on `best_ansatz.py` & `a13_3row_tight_w555`**: Continuous per-hole coordinate shaping from `t2_dualzone_2stage_endflare_w544_t1695_v1` (to push `Q_worst > 15,000` and `lambda0 -> 440–442 nm`) and on the `S_wall = 1.298` 3-row shield (`a13`) to lift `Q0/Q1_sys >= 5.0` while keeping `S_wall < 1.35`.
-2. **Mandatory 3D FDTD Grounding (`FR-CAL-04`)**: Include `eat/candidates/Track2_Topology_And_Shielding_Explorer/best_ansatz.py` (`ood_distance = 0.4368`, `SCORE = 1.768410`) and `a11_ssh_wall_u3_dc09` (`SCORE = 1.598380`) alongside Iter 23 `DFM-1D` in Colab GPU / Z840 PyMeep 3D FDTD benchmarking (nominal + systematic corners + $\sigma = 3\text{ nm}$ MC) to verify whether two-stage end-flare and SSH dimerization exhibit superior 3D sidewall shielding.
-
-## Agent: Track1_Track3_Speciation_Architect
-Cost: $0.0491 | Duration: 4119s | Steps: 141 | Tool Calls: 64 | Est Tokens: 49103
-
-Mapped Track 1 (best SCORE=0.660059, Q_worst up to 1649.5, falsified wide-channel W4) and Track 3 (best SCORE=0.764254, S_wall=0.9576, falsified double-sided radial waveguides/Bragg disks in finite disk).
-
-# EAT Iteration 24 — Track 1 & Track 3 Speciation Architect Report
-
-- **Role**: `Track1_Track3_Speciation_Architect`
+- **Role**: `Track1_Smooth_W1_InDomain_Optimizer`
 - **Eval Epoch / Evaluator**: Epoch 8 / Evaluator v4.2 (`backend=v4.2, ng=201, regime=A_airbridge`)
-- **Exported Track 1 Champion**: `eat/candidates/Track1_Track3_Speciation_Architect/best_track1.py` (`pinned_w1_modegap_hetero_c2v_t1_v1`, Call #9320 -> `SCORE = 0.660059`, `Q_worst = 1,509.998`)
-- **Exported Track 3 Champion**: `eat/candidates/Track1_Track3_Speciation_Architect/best_track3.py` (`mpl_wgm_m17_n6_17_17_v1`, Call #9321 -> `SCORE = 0.764254`, `Q_worst = 1,515.269`)
-- **Exported Role Overall Champion**: `eat/candidates/Track1_Track3_Speciation_Architect/best_ansatz.py` (`mpl_wgm_m17_n6_17_17_v1`, Call #9322 -> `SCORE = 0.764254`, `Q_worst = 1,515.269`)
+- **Exported Track 1 Champion**: `eat/candidates/Track1_Smooth_W1_InDomain_Optimizer/best_ansatz.py` (`smooth_hermite_w1_modegap_c2v_t1_v1`, Call #9995 -> `SCORE = 0.702295`, `Q_worst = 1,675.663`, `in_domain`)
 
 ---
 
 ## Hypothesis
 
-1. **H-t1i24-wide-channel-gamma-vs-singlemode (Track 1 W1 Channel Widening & Slab Thickening)**: Widening the baseline W1 solid waveguide channel (`w1_dy0_nm` from `0.65 nm` to `1.4–8.0 nm`), thickening the slab (`t_nm` from `166.8 nm` to `168–179 nm`, `AR <= 2.80`), and compensating pitch `a_nm` downward (`143.6 -> 135.0–142.8 nm`) to center `lambda0` near `442 nm` will pull modal energy out of `|n|=1` etched sidewalls, lifting `Gamma_GaN >= 0.75`, reducing `S_wall`, and pushing `pi/a` further outside the air light cone to raise `Q_rad`.
-2. **H-t1i24-inner-row-dx-pinning (Track 1 Symmetric Inner-Row Tailoring & `mg_ny_decay`)**: Tightening transverse envelope decay (`mg_ny_decay = 1.50–1.75`) and applying inward longitudinal `|n|=1` hole shifts (`pin_dx1 < 0`) plus multi-shell `|n|=2,3` grading will close `cm_drift_over_a <= 0.50` and raise `Q_rad` and `Q_worst` without sacrificing `Q0/Q1_sys_min >= 5.0` or `dVm_rel_sigma3nm <= 0.20`.
-3. **H-t3i24-double-sided-and-bragg-disk (Track 3 Double-Sided Radial Waveguide & Concentric Bragg Disks)**: Trapping the WGM inside an annular GaN channel bounded on both sides by staggered `M0` hole rings (with dense outer Bragg cladding `N_out ~ 2*pi*R/135 nm`) or inside a multi-ring concentric Bragg disk (`r_first = 115–172 nm`) will compress `Vm` from `6.02` into `[1.5, 5.0]`, widen `delta_lambda_sys_min >= 3.0 nm`, and balance scattering amplitudes across inner/outer staggered rings to raise `Q_rad`.
-4. **H-t3i24-compact-buffer-and-thin-slab (Track 3 Compact Outer Buffer / Thin-`t` `M0=15..17`)**: Shrinking outer dielectric buffer `w_edge` (`177 -> 114–141 nm`) or thinning the slab (`t = 179.5 -> 143–155 nm`) on `M0 = 15–17` `MPL-WGM` disks will compress `Vm <= 5.0` while preserving `Gamma_GaN >= 0.75` and `Q_rad >= 1,500`.
+1. **H-t1i25-smooth-hermite-w1-transfer**: Replacing the discrete `|n|==2` row hack (`dy2_loc_nm = -1.7`) in `pinned_w1_modegap_hetero_c2v_t1_v1` (`SCORE = 0.660059`, `Q_worst = 1,510.0`) with a $C^\infty$-smooth Gaussian-Hermite transverse barrier shaping across inner cladding rows (`dy_bar * vb^2 * exp(1 - vb^2) * exp(-0.5*(x0/L_bar)^2)` plus `(1 + hy_n2 * v^2) * exp(-v^2)`), co-optimized with `(a_nm, r0_nm, t_nm, mg_dy_nm, mg_lx_nm)` via automated Nelder-Mead, will keep `trust_region_status = "in_domain"`, lift `Q_worst`, `Q_rad`, `Gamma_GaN`, and `SCORE`, and preserve clean systematic-corner single-mode margins (`Q0/Q1_sys_min >= 5.0`, `delta_lambda_sys_min >= 3.0 nm`).
+2. **H-t1i25-axial-erf-expansion-in-w1**: Applying smooth axial `erf` expansion (`dx1_c < 0`, local core pitch stretching $a_x(0) > a$) along the W1 waveguide will lower the waveguide mode-gap edge, boosting `Q_rad`, `Q_lat`, `Gamma_GaN`, and cutting `S_wall` compared to zero axial modulation or axial compression (`dx1_c > 0`).
+3. **H-t1i25-joint-gamma-cm-singlemode-closure**: Balancing moderate slab thickening (`t = 171-176 nm`), smooth Gaussian-Hermite transverse barrier compression (`dy_bar < 0`), and gentle axial `erf`/Hermite modulation (`dx1_c < 0`, `hy_x2 > 0`) on the `N = 728` W1 manifold can simultaneously satisfy `Gamma_GaN >= 0.750`, `cm_drift_over_a <= 0.50`, and `Q0/Q1_sys_min >= 5.0` inside `in_domain`.
 
 ---
 
 ## Experiments
 
-All 83 black-box probes (`50` Track 1, `33` Track 3) were pre-validated against strict fabrication gates (`2r0 >= 60 nm`, `w_min >= 40 nm`, `w_edge >= 40 nm` for `disk`, `AR <= 2.80`, `140 <= t <= 180 nm`, `40 <= N <= 900`, `max_r <= 2500 nm`) via `eat/candidates/Track1_Track3_Speciation_Architect/harness.py` and logged to `eat/candidates/Track1_Track3_Speciation_Architect/probe_log.jsonl`.
+All `172` exploration/optimization probes (`Exp 1`–`Exp 10`) and `1` final `best_ansatz.py` verification (`Call #9995`) were pre-validated against strict fabrication gates (`40 <= N <= 900`, `2r0 >= 60 nm`, `w_min >= 40 nm`, `AR <= 2.80`, `140 <= t <= 180 nm`, `max_r <= 2500 nm`, exact `C2v` symmetry, `infinite_slab`, strictly non-L3) via `eat/candidates/Track1_Smooth_W1_InDomain_Optimizer/harness.py` and logged to `eat/candidates/Track1_Smooth_W1_InDomain_Optimizer/probe_log.jsonl`.
 
-1. **Track 1 Exp 1 (`t1_exp1_wide_channel.py`, 12 probes)**: Swept `w1_dy0 = 0.65..10.0 nm`, `t = 166.8..179.0 nm`, `a = 135.0..143.6 nm`, `r0 = 34.25..35.5 nm`, `dx_amp = 3.0 nm`, and `pin_dx1 = +/-2.0 nm` (`N = 720–728`).
-2. **Track 1 Exp 2 (`t1_exp2_sweetspot.py`, 12 probes)**: Probed the intermediate regime (`w1_dy0 = 0.65..3.5 nm`, `t = 168–172 nm`, `r0 = 33.5–34.25 nm`, `mg_dy = 9.5–12.4 nm`, `mg_ny_decay = 1.55–1.58`, `pin_dy1 = +1.5`, `pin_dx1 = +/-2.0`, `dy3_loc = -2.0`).
-3. **Track 1 Exp 3 (`t1_exp3_centered_442nm.py`, 12 probes)**: Anchored on `e16_ny150` (`cm_drift = 0.271`), sweeping `(w1_dy0, t, r0, a)` to hold `lambda0` near `440.5–443.0 nm`, plus shallow-well wide-channel (`w1_dy0 = 4.0, mg_dy = 6–8 nm`).
-4. **Track 1 Exp 4 & Exp 5 (`t1_exp4_final_push.py`, `t1_exp5_polish.py`; 14 probes)**: Fine Pareto mapping around `pinned_w1_modegap_hetero_c2v_t1_v1` (`mg_ny_decay = 1.65–1.85`, `mg_lx = 400–430 nm`, `t = 166.8–171.0 nm`, `r0 = 33.7–34.25 nm`, `pin_dx1 = -0.4..-0.8 nm`, `dy3_loc = -0.6..-1.0 nm`).
-5. **Track 3 Exp 1 (`t3_exp1_architectures.py`, 10 evaluated / 5 skipped)**: Tested tightened outer buffers (`w_edge = 114–141 nm`) on `M0 = 15, 16, 17`, preliminary double-sided `M0 = 15` (`N = 53`), and hex-lattice PhC core disks (`a = 155 nm`, `N = 120–144`).
-6. **Track 3 Exp 2 (`t3_exp2_double_sided_and_bragg.py`, 12 evaluated / 1 skipped)**: Tested staggered double-sided radial waveguides (`M0 = 12, 14`), 7-ring concentric radial Bragg disks (`r_first = 115–160 nm`, `R_disk = 940–1020 nm`, `N = 161–174`), `M0 = 17` radial squeeze (`R2 = 405 nm`, 4-ring `[6,12,17,17]`), `t = 155 nm`, and `p_moire = 2, dr = 4 nm`.
-7. **Track 3 Exp 4 & Exp 5 (`t3_exp4_final_push.py`, `t3_exp5_polish.py`; 13 probes)**: Tested dense-Bragg double-sided waveguides (`N = [7,14,14,28,34,40]` / `[7,15,15,30,35,40]`), 10-ring golden-twist Bragg disks (`R_disk = 1550 nm`, `N = 336–342`), thin-`t` `M0 = 17` (`t = 143 nm`), coprime `M0 = 16` (`N = [9,16,16]`), `t = 180.0 nm`, and `M0 = 17` `dl_sys >= 3.0 nm` / `Q_worst` polishing.
-8. **Final Verification (`Calls #9320–#9322`)**: Exported `best_track1.py`, `best_track3.py`, and `best_ansatz.py` inside `eat/candidates/Track1_Track3_Speciation_Architect/` and confirmed all three with `eat_ctl.py probe`.
+1. **Exp 1 (`exp1_diagnostic_mechanisms.py`, 14 probes)**: Diagnosed smooth `dy_bar` vs discrete `dy2_loc`, `hy_n2`, axial `erf` compression (`dx1_c = +0.015, +0.030`) vs expansion (`dx1_c = -0.015..-0.030`, uniform and row-localized), axial Hermite `hy_x2 = +-0.30`, and `(r0=33.6-33.8, t=170-172)` shifts.
+2. **Exp 2 & Exp 3 (`exp2_erf_exp_balance.py`, `exp3_centered_smooth_w1.py`; 27 probes)**: Traded `mg_dy` (`0.0–12.4 nm`) against axial `erf` expansion (`dx1_c = -0.006..-0.045`), two-stage `erf` (same-sign and opposing core/shoulder), and `a_nm = 141.4–143.4 nm` to keep `lambda0` near `440–444 nm`.
+3. **Exp 4 & Exp 5 (`exp4_core_focus_and_gamma.py`, `exp5_1d_sensitivity.py`; 30 probes)**: Evaluated core-focused narrow wells (`mg_lx = 280–340 nm, w1_dy0 = 0.2–0.4`), strong barriers (`dy_bar = -2.6..-5.2`), low-fill `a = 144.2–144.8 nm`, and isolated 1-at-a-time partial sensitivities (`dx1_c = +-0.003`, two-scale `mg_lx + mg_lx2`, `hy_x2 = +-0.12`, `hy_n2`, `dy_bar = -2.6`, `t = 170.0`, `r0 = 33.8`, `w1_dy0 = 0.20, 1.00`).
+4. **Exp 6 & Exp 7 (`exp6_zero_outer_shift_and_t_r0.py`, `exp7_zero_net_2erf_and_sweep.py`; 24 probes)**: Tested zero-outer-shift localized axial modulation (`-dx_loc_c * x0 * exp(-0.5*(x0/Lx_loc)^2)`), zero-net-shift two-stage `erf` (`dx1_c * Lx1 + dx2_c * Lx2 = 0`), thicker slabs (`t = 172–178 nm`), and `dy_bar`/`hy_n2` centering.
+5. **Exp 8a & Exp 8b (`exp8a_bridge_search.py`, `exp8b_automated_polish.py`; 52 probes)**: Bridged winning smooth levers (`e8a_cm_bar22_ny122_t171` reached `SCORE = 0.686693`), followed by a 10-probe pattern scan and 26-evaluation 7D Nelder-Mead optimization over `(a_nm, r0_nm, t_nm, mg_dy_nm, mg_lx_nm, dy_bar_nm, ny_bar)` reaching `SCORE = 0.692382` (`e8b_nm_08`) and `Q_worst = 1,670.6` (`e8b_nm_18`).
+6. **Exp 9 & Exp 10 (`exp9_final_polish_and_audit.py`, `exp10_plateau_center.py`; 25 probes) + Final Export (`Call #9995`)**: Polished `ny_bar`, `dy_bar`, `hy_n2`, `t_nm`, and `a_nm`, ran a 6-point neighborhood stability audit (`a +- 0.03`, `r0 +- 0.03`, `t +- 0.5`), and exported `best_ansatz.py` (`e10_a14345_r3425_t1720_hyn02_ny136`).
 
 ---
 
 ## Results
 
-### Track 1 (`track1_2d_topo`, `infinite_slab`, `in_domain`)
-
-| Candidate (`eat/candidates/Track1_Track3_Speciation_Architect/...`) | `SCORE` | `Q_worst` (`Q_rob` / `Q_sys`) | `Q_ideal` (`Q_rad` / `Q_lat`) | `Vm` | `dVm_r` / `dVm_s` | `cm_drift` | `Q0/Q1` (`nom`/`sys`) | `dl` (`nom`/`sys`) | `Gamma_GaN` / `S_wall` | Gate Status |
+| Candidate (`eat/candidates/Track1_Smooth_W1_InDomain_Optimizer/...`) | `SCORE` | `Q_worst` (`Q_rob` / `Q_sys`) | `Q_ideal` (`Q_rad` / `Q_lat`) | `Vm` | `dVm_r` / `dVm_s` | `cm_drift` | `Q0/Q1` (`nom`/`sys`) | `dl` (`nom`/`sys`) | `Gamma_GaN` / `S_wall` | Gate Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`best_track1.py`** (`pinned_w1_modegap_hetero_c2v_t1_v1`, Call #9320) | **`0.660059`** | `1,510.0` (`1,852.1`/`1,510.0`) | `4,173.0` (`5,481.0`/`17,486.8`) | `4.013` | `0.065`/`0.192` | `0.560` | `6.66`/`6.09` | `6.25`/`6.16` | `0.7349` / `2.9192` | `FAIL(cm, Gam)` |
-| `generated/t1e5_dy3m06_t168_ny182.py` | `0.653110` | `1,506.2` (`1,867.8`/`1,506.2`) | `4,221.8` (`5,543.0`/`17,712.9`) | `4.035` | `—`/`0.201` | `0.569` | `6.37`/`6.01` | `6.27`/`6.18` | `0.7361` / `2.9134` | `FAIL(dVm_s, cm, Gam)` |
-| `generated/t1e5_pindxm04_t168_a1434.py` | `0.634461` | **`1,649.5`** (**`2,004.9`**/`1,649.5`) | `4,297.3` (`5,660.6`/`17,843.6`) | `4.110` | `<=0.20`/`0.162` | `0.593` | `6.03`/`5.70` | `6.29`/`6.20` | `0.7362` / `2.9129` | `FAIL(cm, Gam)` |
-| `generated/t1e4_pindx_m08_dy3_m10.py` | `0.596566` | `1,434.0` (**`2,028.9`**/`1,434.0`) | **`4,429.3`** (**`5,991.3`**/`16,989.4`) | `4.154` | `<=0.20`/`0.178` | `0.592` | `5.62`/`5.31` | `6.15`/`6.06` | `0.7363` / `2.9102` | `FAIL(cm, Gam)` |
-| `generated/t1e5_e16_lx430_dy2m19.py` | `0.575865` | `1,485.4` (`1,853.9`/`1,485.4`) | `4,150.9` (`5,483.3`/`17,083.2`) | `4.077` | `0.291`/`0.203` | **`0.244`** | `7.57`/`5.95` | `6.28`/`6.04` | `0.7355` / `2.9144` | `FAIL(dVm_r, dVm_s, Gam)` |
-| `generated/t1_w4_t176_a1390.py` | `0.028950` | `321.4` (`3,362.2`/`321.4`) | `6,980.4` (**`11,472.5`**/`17,827.5`) | `3.951` | `0.243`/`0.186` | `0.937` | `2.84`/`0.28` | `3.49`/`1.83` | **`0.8125`** / **`2.0501`** | `FAIL(lam, dVm_r, cm, Q01, dls)` |
+| **Frozen L3 Baseline** (`eat/archive/baseline_l3_iter22.py`) | `0.095727` | `286.6` (`4,483.2`/`286.6`) | `10,495.4` (`33.7k`/`15.2k`) | `2.103` | `0.105`/`1.017` | `0.198` | `16.75`/`5.51` | `12.73`/`9.09` | `0.8066` / `2.1177` | `FAIL(dVm_s)` |
+| **Iter 24 Track 1 Ref** (`generated/e1_ref_best_track1.py`) | `0.660059` | `1,510.0` (`1,852.1`/`1,510.0`) | `4,173.0` (`5,481.0`/`17,486.8`) | `4.013` | `0.065`/`0.192` | `0.560` | `6.66`/`6.09` | `6.25`/`6.16` | `0.7349` / `2.9192` | `FAIL(cm, Gam)` |
+| **`best_ansatz.py`** (`smooth_hermite_w1_modegap_c2v_t1_v1`, Call #9995) | **`0.702295`** | **`1,675.7`** (`1,907.3`/`1,675.7`) | **`4,352.6`** (`5,667.7`/`18,759.3`) | `4.105` | `0.171`/`0.187` | `0.543` | **`6.69`/`6.36`** | **`6.39`/`6.30`** | `0.7394` / `2.8984` | `FAIL(cm, Gam)` (`in_domain`) |
+| `generated/aud_a_m003.py` (max `SCORE` probe) | **`0.703689`** | `1,664.6` (`1,897.1`/`1,664.6`) | `4,313.9` (`5,626.5`/`18,492.9`) | `4.095` | `0.191`/`0.194` | `0.540` | `6.82`/`6.44` | `6.38`/`6.29` | `0.7387` / `2.9014` | `FAIL(cm, Gam)` (`in_domain`) |
+| `generated/e9_t1720_a14345_ny135.py` | `0.699642` | `1,666.9` (`1,907.0`/`1,666.9`) | `4,352.5` (`5,666.2`/`18,773.0`) | `4.103` | `0.172`/`0.186` | `0.544` | `6.65`/`6.32` | `6.39`/`6.30` | `0.7394` / `2.8987` | `FAIL(cm, Gam)` (`in_domain`) |
+| `generated/e8b_nm_25.py` (max `Q_rob` smooth plateau) | `0.682031` | `1,536.8` (**`2,123.3`**/`1,536.8`) | `4,356.0` (`5,717.3`/`18,294.7`) | `4.085` | `0.178`/`0.198` | `0.535` | `7.07`/`6.14` | `6.30`/`6.22` | `0.7387` / `2.9023` | `FAIL(cm, Gam)` (`in_domain`) |
+| `generated/e5_bar_m26_ny13.py` (`cm_drift <= 0.50` pocket) | `0.632776` | `1,469.3` (`1,853.9`/`1,469.3`) | `4,164.4` (`5,483.0`/`17,316.3`) | `4.042` | `0.253`/`0.207` | **`0.312`** | `6.51`/`5.92` | `6.26`/`6.17` | `0.7352` / `2.9162` | `FAIL(dVm, Gam)` (`in_domain`) |
+| `generated/e1_erf_exp_m020_loc.py` (strong `erf` expansion) | `0.013411` | `432.6` (`2,215.8`/`432.6`) | `7,697.4` (**`10,245.9`**/`30,947.1`) | `3.198` | `0.094`/`1.209` | `0.643` | `4.22`/`0.55` | `8.42`/`2.89` | `0.7475` / `2.8217` | `FAIL(lam, dVm_s, cm, Q01, dls, Gam)` |
+| `generated/e6_t175_r344_a1428_mg150.py` (`Gamma >= 0.75`) | `0.003661` | `304.4` (`2,151.4`/`304.4`) | `5,184.8` (`6,205.0`/`31,537.2`) | `3.826` | `0.172`/`2.082` | `1.037` | `5.15`/`0.44` | `7.85`/`4.56` | **`0.7536`** / **`2.7760`** | `FAIL(dVm_s, cm, Q01s)` |
 
-### Track 3 (`track3_wgm_disk`, `disk`)
-
-| Candidate (`eat/candidates/Track1_Track3_Speciation_Architect/...`) | `SCORE` | `Q_worst` (`Q_rob` / `Q_sys`) | `Q_ideal` (`Q_rad` / `Q_lat`) | `Vm` | `dVm_s` / `cm` | `Q0/Q1` (`nom`/`sys`) | `dl` (`nom`/`sys`) | `Gamma_GaN` / `S_wall` | Gate Status |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`best_track3.py` / `best_ansatz.py`** (`mpl_wgm_m17_n6_17_17_v1`, Calls #9321/#9322) | **`0.764254`** | **`1,515.3`** (`1,692.2`/`1,515.3`) | **`1,812.6`** (`1,837.5`/`134,084.9`) | `6.017` | `0.013`/`0.007` | `47.28`/`34.53` | `2.68`/`2.54` | **`0.8588`** / **`0.9576`** | `FAIL(Vm, dl, dls)` |
-| `generated/t3e4_m17_dl3_r697_r357.py` | `0.754068` | `1,190.1` (`1,377.9`/`1,190.1`) | `1,467.4` (`1,488.1`/`105,222.9`) | `6.061` | `0.016`/`0.009` | `41.54`/`30.41` | `3.10`/`2.97` | `0.8496` / `1.0163` | `FAIL(Vm, dls)` |
-| `generated/t3e5_opt_c_bridge.py` | `0.740748` | `1,141.3` (`1,203.2`/`1,141.3`) | `1,271.5` (`1,298.0`/`62,230.0`) | `6.151` | `0.019`/`0.011` | `37.79`/`30.20` | **`3.12`** / **`3.02`** | `0.8461` / `1.0104` | `FAIL(Vm)` |
-| `generated/t3e2_m17_t155_r335.py` | `0.703662` | `1,401.2` (`1,504.5`/`1,401.2`) | `1,588.8` (`1,641.9`/`49,144.2`) | `5.771` | `0.018`/`0.008` | `29.74`/`23.53` | `2.34`/`2.24` | `0.8479` / `0.9115` | `FAIL(Vm, dl, dls)` |
-| `generated/t3e4_m17_t143_r33.py` | `0.659596` | `1,275.8` (`1,275.8`/`1,283.7`) | `1,338.9` (`1,413.3`/`25,439.5`) | **`5.608`** | `0.013`/`0.007` | `21.01`/`18.63` | `2.30`/`2.12` | `0.8351` / `0.8985` | `FAIL(Vm, dl, dls)` |
-| `generated/t3e2_bragg_rf135_ar122_r35.py` | `0.005298` | `24.1` (`56.0`/`24.1`) | `56.6` (`63.9`/`497.0`) | **`2.396`** | `0.461`/`0.395` | `2.86`/`1.37` | `10.82`/`5.37` | `0.4230` / `2.6008` | `FAIL(lam, dVm, Q01, Gam)` |
+### Key Verified Advances in `best_ansatz.py` (`smooth_hermite_w1_modegap_c2v_t1_v1`)
+- **Geometry & Fabrication Gates (100% PASS)**: `slab_shape = "infinite_slab"`, `track = "track1_2d_topo"`, `N = 728`, `a_nm = 143.45`, `r0_nm = 34.25` (`2r0 = 68.50 nm >= 60 nm`), `t_nm = 172.0` (`AR = 2.5109 <= 2.80`), `w_min = 70.406 nm >= 40.0 nm`, `max_r = 2103.740 nm <= 2500.0 nm`, exact `C2v` symmetry, deterministic, `trust_region_status = "in_domain"` (`ood_distance = 0.0`).
+- **Performance vs Iter 24 Track 1 & Frozen L3 Baseline**:
+  - `SCORE`: `0.660059 -> 0.702295` (`+6.40%` over Iter 24 Track 1; **`7.34x`** frozen L3 `0.095727`).
+  - `Q_worst`: `1,510.0 -> 1,675.7` (`+10.97%` over `best_track1.py`, beating `t1e5_pindxm04` `1,649.5` as well; **`5.85x`** frozen L3 `286.6`).
+  - `Q_robust_sigma3`: `1,852.1 -> 1,907.3` (and `2,123.3` at neighbor `e8b_nm_25`).
+  - `Q_ideal`: `4,173.0 -> 4,352.6` (`Q_rad: 5,481.0 -> 5,667.7`, `Q_lat: 17,486.8 -> 18,759.3`).
+  - Systematic-corner single-mode & volume margins: `Q0/Q1_sys_min: 6.093 -> 6.363`, `dl_sys_min: 6.158 -> 6.305 nm`, `dVm_sys_max: 0.1915 -> 0.1873`, `cm_drift: 0.5597 -> 0.5427`, `Gamma_GaN: 0.7349 -> 0.7394`, `S_wall: 2.9192 -> 2.8984`.
+  - Smooth neighborhood plateau confirmed (`e9_hyn2_m05_ny135` +/- `0.03 nm` in `a/r0` and +/- `0.5 nm` in `t`: `SCORE = 0.6739–0.7037`, `Q0/Q1_sys_min = 6.07–6.51`, `dl_sys_min = 6.22–6.30 nm`).
 
 ---
 
 ## Falsified Assumptions
 
-1. **FALSIFIED (Track 1) — "Widening the W1 waveguide channel (`w1_dy0 >= +1.4 nm`) with thicker slab (`t >= 171 nm`) and blue-shifted `a_nm` closes `Gamma_GaN >= 0.75` while preserving single-mode corner margins (`Q0/Q1_sys >= 5.0`)."**
-   - *Why*: In `t1_exp1`–`t1_exp4`, widening `w1_dy0` to `4.0–10.0 nm` (`t = 176–179 nm, a = 135–139 nm`) did boost `Gamma_GaN` to `0.8120–0.8164`, slash `S_wall` to `2.015–2.050`, and raise `Q_rad` to `7.5k–13.6k` (`t1_w4_t176_a1390`, `t1_w6_t178_a1375`). However, even gentle widening (`w1_dy0 >= 1.1–1.4 nm` at `t >= 170 nm`) pulls a competing second W1 band/mode into the gap (`Q0/Q1` drops from `6.66/6.09` to `1.56–3.95` nominally and `0.17–2.50` at systematic corners) and raises `dVm_rel_sigma3nm` (`0.26–0.34 > 0.20`).
-2. **FALSIFIED (Track 1) — "Moderately tightening `mg_ny_decay` (`1.65–1.72`) and `mg_lx` (`400–415 nm`) around `best_track1.py` fixes `cm_drift <= 0.50` without losing `Q0/Q1` or `dVm_rel`."**
-   - *Why*: In `t1_exp4` (`t1e4_ny172_lx415`, `t1e4_ny165_lx415`), `cm_drift` stayed `0.577–0.631` while `Q0/Q1` dropped below `5.0` (`4.38–4.66`) and `dVm_rel` rose to `0.205–0.240`. The `cm_drift <= 0.50` pocket at `mg_ny_decay = 1.50` (`e16_ny150`: `cm = 0.271`, `t1e5_e16_lx430_dy2m19`: `cm = 0.244`) still suffers `dVm_rel = 0.291–0.296 > 0.20` and `Gamma_GaN = 0.7355 < 0.75`.
-3. **FALSIFIED (Track 3) — "Double-sided radial waveguide disks (`N = [7, M0, M0, 2M0, ...]` or `[7, M0, M0, M0]`) or finite-disk concentric radial Bragg mirrors (`r_first = 115–172 nm`) achieve `Q_lat >= 10,000` and `Gamma_GaN >= 0.75` alongside `Vm <= 5.0`."**
-   - *Why*: Unlike an `infinite_slab`, placing outer concentric hole rings inside a finite `disk` (`w_edge = 75–219 nm`) disrupts outer-rim azimuthal TIR without forming a full 2D radial bandgap at `440 nm` in `n = 2.40` GaN. Across `t3e2_ds_*`, `t3e4_dsd_*`, `t3e2_bragg_*`, and `t3e4_cbragg_*`, lateral and vertical leakage dominated (`Q_lat = 377–2,087`, `Q_rad = 43.9–171.3`, `Gamma_GaN = 0.307–0.682`), even when `t3e2_bragg_rf135_ar122_r35` reached `Vm = 2.396` and `dl_sys = 5.37 nm`.
-4. **FALSIFIED (Track 3) — "Compacting the outer buffer (`w_edge <= 141 nm`) or thinning the slab (`t = 143–155 nm`) on `M0 = 15–17` `MPL-WGM` disks simultaneously clears `Vm <= 5.0` and `dl_sys >= 3.0 nm`."**
-   - *Why*: Reducing `w_edge` from `177 nm` to `114–141 nm` (`t3_a1`, `t3_a2`, `t3_a3`, `t3_a5`) drops `Gamma_GaN` to `0.403–0.765` and collapses `Q_rad` (`31.3–529.5`). Thinning `t` from `179.5 nm` to `143.0 nm` (`t3e4_m17_t143_r33`) compresses `Vm` from `6.017` down to `5.608`, still above `5.0`, while lowering `dl_sys` (`2.544 -> 2.120 nm`) and `Q_worst` (`1,515.3 -> 1,275.8`). Coprime `M0 = 16` (`N = [9,16,16]`, `t3e5_m16_n9_41`) still suffers a systematic-corner mode crossing (`Q0/Q1_sys_min = 0.176`).
+1. **FALSIFIED — "Smooth axial `erf` pitch modulation (`dx1_c != 0`) or zero-outer-shift localized axial modulation (`dx_loc_c != 0`) transfers monotonically to Track 1 W1 without degrading `Q0/Q1_sys_min`."**
+   - *Why*: Unlike 1D `DFM-1D` nanobeams (which have a wide `Q0/Q1 = 100.0` single-mode gap), the 2D `N = 728` W1 slab operates in a narrow single-mode spectral window (`dl ~ 6.3 nm`, `Q0/Q1 ~ 6.4`). Axial `erf` compression (`dx1_c > 0`, e.g. `e1_erf_comp_015_uni`: `Q_rad = 4,507`, `Q_lat = 9,432`, `Q0/Q1_sys = 0.26`) weakens confinement, while axial `erf` expansion (`dx1_c = -0.020`, `e1_erf_exp_m020_loc`) strongly boosts `Q_rad = 10,245.9`, `Q_lat = 30,947.1`, `Q_rob = 2,215.8`, and `Gamma_GaN = 0.7475` (`S_wall = 2.8217`) but pulls a competing second mode into the gap (`Q0/Q1_sys = 0.547`, `dVm_s = 1.209`), and even ultra-gentle `dx1_c = -0.0004..-0.003` or `dx_loc_c = -0.0025..-0.008` reduces `Q0/Q1_sys_min` (`2.45–4.80 < 5.0`) or raises `cm_drift` (`0.58–1.25`).
+2. **FALSIFIED — "Replacing `mg_dy = 12.4 nm` with pure or dominant axial `erf` expansion + blue-shifted pitch `a <= 142.8 nm` preserves `Q0/Q1_sys_min >= 5.0`."**
+   - *Why*: Dropping `a <= 142.8 nm` and `mg_dy <= 11.0 nm` (`e2_pure_erf_m045` through `e3_2erf_m008_m003_a1427`) blue-shifts `lambda0` toward `436–441 nm` near the upper W1 waveguide band edge, dropping `Gamma_GaN` (`0.701–0.739`) and causing systematic-corner delocalization (`dVm_sys_max = 0.53–3.50`, `Q0/Q1_sys_min = 0.14–1.99`).
+3. **FALSIFIED — "Low-dimensional smooth W1 envelope tuning alone (`dy_bar`, `hy_n2`, `hy_x2`, `t <= 178 nm`, `r0`, `a`) closes `Gamma_GaN >= 0.750` and `cm_drift <= 0.50` simultaneously while maintaining `Q0/Q1_sys_min >= 5.0`."**
+   - *Why*: Strengthening `dy_bar` to `-2.6 nm` (`e5_bar_m26_ny13`) fixes `cm_drift = 0.312 <= 0.50` with `Q0/Q1_sys = 5.92`, yet triggers disorder volume fluctuation (`dVm_rel = 0.253 > 0.20`) and stays at `Gamma_GaN = 0.7352`. Raising `t` to `172.0 nm` (`best_ansatz.py`) lifts `Gamma_GaN` to `0.7394` safely, whereas pushing `t = 175 nm, mg_dy = 15.0 nm` (`e6_t175_r344_a1428_mg150`) achieves `Gamma_GaN = 0.7536 >= 0.750` (`S_wall = 2.7760`) only by triggering a systematic-corner competing mode (`Q0/Q1_sys = 0.438`, `dVm_s = 2.082`).
 
 ---
 
 ## Next Steps
 
-1. **Mandatory 3D FDTD Grounding (`FR-CAL-04`)**: Validate `best_track1.py` (`SCORE = 0.660059`, `in_domain`), `t1e5_pindxm04_t168_a1434.py` (`Q_worst = 1,649.5`), `best_track3.py` (`SCORE = 0.764254`, `ood_distance = 0.2673`), and `t3e5_opt_c_bridge.py` (`dl_sys = 3.02 nm`) in full 3D FDTD (Colab GPU / Z840 PyMeep) to verify whether Track 1's `w1_dy0 = 1.4–4.0 nm` competing mode and Track 3's `Vm ~ 6.0` / `Q_rad ~ 1.8k` hold in true 3D Maxwell.
-2. **Track 3 Regime B (`SiO2` / Sapphire, `t <= 200 nm`) & Asymmetric/2D-Core Disks**: Under Regime A, perimeter-annulus `M0 = 17` WGM (`Gamma = 0.859, S_wall = 0.958`) hits a physical circumferential `Vm ~ 5.6–6.0` floor. Next-iteration Track 3 should evaluate `MPL-WGM` in Regime B (`t <= 200 nm` on sapphire/SiO2 where high `n_eff` shines) and test an asymmetric elliptical/2D-PhC core inside a disk (`a ~ 140 nm`) if `Vm <= 5.0` is required in Regime A.
-3. **Track 1 Multi-Hole Adjoint Shaping**: Use all-hole coordinate optimization (`adjoint_25d` / CMA-ES over symmetric `|n|=1..4` `(dx, dy)` orbits) seeded from `t1e5_pindxm04_t168_a1434.py` and `t1e5_e16_lx430_dy2m19.py` to decouple `Gamma_GaN >= 0.75` and `cm_drift <= 0.50` from the `Q0/Q1` competing band.
+1. **All-Hole Continuous Coordinate Adjoint / Gradient Optimization (`adjoint_25d` / `grad_probe.py`)**: Seeded directly from `eat/candidates/Track1_Smooth_W1_InDomain_Optimizer/best_ansatz.py` (`SCORE = 0.702295`, `Q_worst = 1,675.7`, `in_domain`), optimize individual symmetric `|n|=1..4` hole orbits `(dx, dy)` with explicit penalty constraints on `Gamma_GaN >= 0.750`, `cm_drift <= 0.50`, and `Q0/Q1_sys_min >= 5.0` to decouple the competing mode from core confinement (and transfer `e1_erf_exp_m020_loc`'s `Q_rad > 10k` physics).
+2. **3D FDTD Grounding (`FR-CAL-04`)**: Include `eat/candidates/Track1_Smooth_W1_InDomain_Optimizer/best_ansatz.py` in the upcoming Colab GPU / HP Z840 PyMeep 3D FDTD verification batch alongside `t1e5_pindxm04_t168_a1434.py` and `best_track1.py` to test whether the `Gamma_GaN ~ 0.74` / `Q0/Q1` competing-band boundary holds in full 3D Maxwell.
 
-## Agent: Synthesis_And_Promotion_Lander
-Cost: $0.0417 | Duration: 1770s | Steps: 118 | Tool Calls: 61 | Est Tokens: 41737
+## Agent: Final_Synthesis_And_Verification_Lander
+Cost: $0.0570 | Duration: 1786s | Steps: 181 | Tool Calls: 95 | Est Tokens: 57008
 
-Audited Phase 1, synthesized 2-stage erf + Hermite-y + quadratic end-tap DFM-1D (dfm1d_nx32_2erf_hermite_y_endtap_v1), promoted to cavity_design.py with SCORE=1.983745, Q_worst=12679.228, dl_sys_min=5.804nm, S_wall=1.5224; curated SYNTHESIS/LEARNINGS/HYPOTHESES.
 
-# EAT Iteration 24 Phase 2 Report — `Synthesis_And_Promotion_Lander`
-
-- **Role**: `Synthesis_And_Promotion_Lander` (Phase 2 Cross-Stream Synthesizer, Auditor, Promoter, and Knowledge Curator)
+- **Role**: `Final_Synthesis_And_Verification_Lander` (Phase 2 Cross-Stream Synthesizer, Stress Auditor, Promoter, and Knowledge Curator)
 - **Eval Epoch / Evaluator**: Epoch 8 / Evaluator v4.2 (`backend=v4.2, ng=201, regime=A_airbridge`)
-- **Iter 23 Promoted Baseline (`eat/candidate/cavity_design.py`, `Call #9087`)**: `dfm1d_nx32_solid_core_w540_t1715_v1` (`SCORE = 1.946303`, `Q_worst = 12,385.894`)
-- **Iter 24 Phase 2 Promoted Champion (`eat/candidate/cavity_design.py` & `eat/candidates/Synthesis_And_Promotion_Lander/best_ansatz.py`, `Call #9460` & `eat_ctl.py eval`)**: **`dfm1d_nx32_2erf_hermite_y_endtap_v1` (`SCORE = 1.983745`, `Q_worst = 12,679.228`)**
+- **Iter 24 Promoted Baseline (`eat/candidate/cavity_design.py`, `e8_i24_2b7b1428`)**: `dfm1d_nx32_2erf_hermite_y_endtap_v1` (`SCORE = 1.983745`, `Q_worst = 12,679.228`, `all_6_targets_met = false`)
+- **Iter 25 Phase 2 Promoted Champion (`eat/candidate/cavity_design.py` & `eat/candidates/Final_Synthesis_And_Verification_Lander/best_ansatz.py`, `eat_ctl.py eval` & `Call #10151`)**: **`dfm1d_nx34_cross_synth_decoupled_v1` (`SCORE = 2.583487`, `Q_worst = 15,844.248`, `all_6_targets_met = true`)**
+- **Frozen Epoch 7 Reference (`eat/archive/baseline_l3_iter22.py`, `Call #10031`)**: `synthesized_c2_axial_pocket_outer_c2v_n7_l3_v1` (`SCORE = 0.095727`, `Q_worst = 286.575`)
 
 ---
 
 ## Hypothesis
 
-1. **Cross-Stream Track 2 Synthesis (`2-Stage Erf` + `Hermite-Y` + `Quadratic End-Tap` + `(r0, t)` Co-Tuning)**: Combining `Track2_Topology_And_Shielding_Explorer`'s two-stage multi-scale `erf` lattice compression (`delta_c1, L_m1 + delta_c2, L_m2`) with `Track2_Envelope_And_Detuning_Optimizer`'s Gaussian-Hermite transverse mode-gap shaping (`dy_m, dy2, L_y`) and quadratic outer-mirror adiabatic termination (`n_tap_start=28, end_dx, end_dy`) will decouple outer mirror pitch grading from core confinement, simultaneously widening `delta_lambda_sys_min`, lowering `S_wall`, and lifting `Q_worst` and `SCORE` past `1.970684` while remaining on a cliff-free plateau.
-2. **Challenger Rank 1 (Local Core Flare & Per-Orbit `(dx, dy)` Decoupling)**: Testing whether outward core flaring (`dy_core > 0` with `dy_m < 0`) or discontinuous 1–2 orbit `(dx, dy)` core shifts can break the `S_wall` vs `dl_sys_min` Pareto wall without invoking full-coordinate `adjoint_25d` (note `grad-probe` is not implemented in `eat_ctl.py`).
-3. **Challenger Rank 2 (Track 1 `W1` Pinched Outer + Compact Well) & Rank 3 (Track 3 `Disk` with `w_edge >= 165 nm` Buffer)**: Testing whether the remaining untested corners of Track 1 (`w1_dy0 < 0, mg_lx = 300–350 nm, t = 171–174 nm`) and Track 3 (`M0 = 15–17` with preserved `w_edge >= 165 nm` TIR buffer) can close their respective Tier-1 gate gaps (`Gamma_GaN >= 0.75` + `cm_drift <= 0.50` for Track 1; `Vm <= 5.0` + `dl_sys >= 3.0 nm` for Track 3).
+1. **Cross-Stream Track 2 Synthesis (`Nx=34` + `Decoupled Hermite-Y` + `End-Tap` + Challenger Rank 1)**: Transplanting `Track2_SmoothBasis_Deep_Optimizer`'s decoupled transverse Gaussian-Hermite decay lengths (`L_y1 != L_y2`), outer-mirror end-taper power/start optimization (`n_tap_start`, `end_p`, `end_dx`, `end_dy`), and tight-simplex Nelder-Mead ridge optimization onto `Track2_HighQworst_Nx34_Synthesis_Explorer`'s `N_x = 34` (`N = 136`, `W_beam = 543.6 nm`, `L_beam = 9624.0 nm`) `all_6_targets_met = true` basin—paired with Challenger Rank 1's downward `(r0, t)` co-scaling and asymmetric `Hermite-Y` strengthening—will lift `SCORE` past `2.567919`, `Q_worst` past `15,800`, and `delta_lambda_sys_min` past `5.50 nm` while reducing `S_wall` and remaining strictly inside a cliff-free multi-axis manufacturing plateau.
+2. **Challenger Rank 2 (`N_x = 33` Bridge) & Track 1 Cross-Synthesis (`Smooth Hermite + Pinning`)**:
+   - Testing `N_x = 33` equipped with `2-stage erf + Hermite-Y + end-tap` at centered `lambda0 ~ 444.0–444.4 nm` will determine whether `N_x = 33` bridges `N_x = 32` (`1.986893`) and `N_x = 34` (`2.567919`).
+   - Combining `Track1_Smooth_W1_InDomain_Optimizer`'s $C^\infty$ Gaussian-Hermite cladding barrier (`dy_bar = -2.2 nm, ny_bar = 1.36`) with `t1e5_pindxm04`'s `|n|=1` longitudinal pinning (`pin_dx1 = -0.4 nm`) will raise Track 1 `in_domain` `SCORE` and `Q_worst` above `0.702295` / `1,675.7`.
 
 ---
 
 ## Experiments
 
-All experiments were executed in `eat/candidates/Synthesis_And_Promotion_Lander/` using pre-screened strict fabrication-gate verification (`synth_harness.py`) and black-box `eat_ctl.py probe` / `eat_ctl.py eval` calls (zero access to `eat/eval.py` or `eat/evaluators/**`):
+All experiments were run strictly inside `eat/candidates/Final_Synthesis_And_Verification_Lander/` using independent local geometric/gate checks and black-box `eat_ctl.py probe` / `eat_ctl.py eval` calls (zero access to `eat/eval.py` or `eat/evaluators/**`), totaling `112` probes (`Calls #10031–#10151`, excluding 1 novelty-matched reference):
 
-1. **Phase 1 Independent Gate & Probe Audit (`audit_phase1.py` -> `phase1_audit.json`, `Calls #9324–#9329`)**:
-   - Verified determinism, non-L3 architecture, uniform circular hole diameter `>= 60 nm`, `w_min >= 40 nm`, `w_edge >= 40 nm`, `AR <= 2.80`, slab thickness, footprint/hole-count caps, and black-box Evaluator v4.2 metrics for `cavity_design.py` (Iter 23), `Track2_Envelope_And_Detuning_Optimizer/best_ansatz.py`, `Track2_Topology_And_Shielding_Explorer/best_ansatz.py`, `Track1_Track3_Speciation_Architect/best_track1.py` & `best_track3.py`, and `Track4_Aperiodic_BIC_Architect/best_ansatz.py`.
-2. **Track 2 Cross-Synthesis & Challenger Rank 1 Scout (`exp1_t2_cross_synth.py`, 18 valid probes)**:
-   - Tested outer end-tap variations (`n_tap_start in {26..29}`), stronger Hermite-Y + `dy4`, outward core flare (`dy_core = +2..+3 nm`), two-stage `erf` cross-pollination, reduced `t = 170.0–170.5 nm`, and local orbit `(dx, dy)` shifts on `|n|=1,2` and `|n|=4..6`.
-3. **Track 2 Two-Stage `erf` + Hermite-Y Cross-Synthesis (`exp2_t2_2erf_hermite.py`, 20 probes)**:
-   - Explored `(delta_c, L_m, delta_c2, L_m2)`, Hermite-Y strength `(dy_m, dy2, L_y)`, end-tap synergy, and `(a0, y0, W_beam, r0, t)` around `s1_2erf_dc085_006` (`SCORE = 1.974443`).
-4. **Challenger Rank 2 & Rank 3 Verification (`exp3_t1_t3_challenger.py`, 10 valid probes / 2 prefilter skips)**:
-   - Tested 6 Track 1 `W1` pinched-outer/compact-well variants (`w1_dy0 = -4.0..+0.65 nm, t = 168.5–174.0 nm`) and 4 valid Track 3 `M0 = 15, 16, 17` disks with `w_edge >= 165 nm`.
-5. **Axis Scan, Joint Polish, Stability Audit & Promotion (`exp4_t2_axis_scan.py` 22 probes, `exp5_t2_joint_polish.py` 20 probes, `exp6_t2_final_and_audit.py` 16 probes, `exp7_final_peak.py` 6 probes, plus `Call #9460` & `eat_ctl.py eval`)**:
-   - Systematically climbed from `1.974443` (`s1_2erf_dc085_006`) -> `1.976864` (`e2_r3135_t1710`) -> `1.978607` (`e4_dym19_dy2_17`) -> `1.981261` (`e5_hy_dym200_dy2_190_Ly600`) -> `1.982854` (`e6_aud_r0_m02`) -> **`1.983745`** (`e7_r3124_t1706_hy205` -> `best_ansatz.py` -> promoted `eat/candidate/cavity_design.py`).
-   - Audited an 8-point local neighborhood (`a0 +- 0.02 nm`, `r0 +- 0.02 nm`, `t +- 0.5 nm`, `y0 +- 0.1 nm`) around `e6_hy202_192` to verify cliff-free interior stability.
+1. **Phase 1 & Multi-Track Independent Audit (`audit_phase1.py` -> `phase1_audit.json`, `Calls #10031–#10039`)**:
+   - Independently verified determinism (`build_cavity() == build_cavity()`), non-L3 architecture, uniform circular hole diameter `>= 60 nm`, `w_min >= 40 nm`, `w_edge >= 40 nm`, `AR <= 2.80`, slab thickness `[140, 180] nm`, footprint/`N` caps, `C_2v` symmetry, and Evaluator v4.2 scores for `baseline_l3_iter22.py`, `cavity_design.py` (Iter 24), `Track2_HighQworst_Nx34_Synthesis_Explorer/best_ansatz.py`, `Track2_SmoothBasis_Deep_Optimizer/best_ansatz.py`, `Track1_Smooth_W1_InDomain_Optimizer/best_ansatz.py`, `best_track1.py`, `best_track3.py`, `Track4_Aperiodic_BIC_Architect/best_ansatz.py`, and `Track2_Topology_And_Shielding_Explorer/best_ansatz.py`.
+2. **Exp 1 & Exp 1b — Track 2 Cross-Synthesis & `Nx=33` Bridge (`exp1_cross_synth.py` 28 probes, `exp1b_combine.py` 12 probes; `Calls #10040–#10079`)**:
+   - Tested decoupled `L_y1` vs `L_y2` (`500–580` vs `530–620 nm`), end-tap concentration (`n_tap_start in {28..33}`, `end_p in {1.2, 1.4, 1.5, 1.6, 2.0, 2.5}`, `end_dx`, `end_dy`), downward co-scaled `(r0, t)`, `2-stage erf` rebalancing, `(L_beam, W_beam, y0)` local curvature, 5 centered `N_x = 33` bridge trials, and joint combinations (`e1b_comb_hy305_295` reached `SCORE = 2.575029`, `Q_worst = 15,842.8`).
+3. **Exp 2, 2c, 2d — Two-Stage Tight-Simplex Nelder-Mead & Synergy Polish (`exp2_ridge_opt.py` 34 new probes, `exp2c_final_polish.py` 12 probes, `exp2d_synergy.py` 8 probes; `Calls #10080–#10133`)**:
+   - Stage 2A optimized `(L_y_nm, L_y2_nm, delta_c2, L_m2_nm, end_dx_nm, end_p)` to `2.579889` (`e2a_12`); Stage 2B co-optimized `(r0_nm, t_nm, a0_nm, dy_m_nm, dy2_nm, end_dy_nm)` inside the cliff-safe interior (`W_beam = 543.6 nm, L_beam = 9624.0 nm`) to `2.582165` (`e2b_06`); Exp 2c/2d converged to **`2.583487`** at **`e2c_dy2_318`** (`Call #10115`).
+4. **Exp 3 — Comprehensive 14-Point Multi-Axis Stress Audit (`exp3_stress_audit.py` -> `stress_audit.json`, `Calls #10134–#10147`)**:
+   - Audited `a0 ± 0.03 nm`, `r0 ± 0.03 nm`, `t ± 0.50 nm`, `y0 ± 0.10 nm`, `W_beam ± 0.20 nm`, `L_beam ± 1.00 nm`, and opposing corners `(r0 ± 0.02, t ∓ 0.30)` around `e2c_dy2_318`.
+5. **Exp 4 — Track 1 Challenger Rank 3 Cross-Check (`exp4_t1_pin_check.py` -> `t1_check.json`, `Calls #10148–#10150`)**:
+   - Cross-synthesized `Track1_Smooth_W1_InDomain_Optimizer/best_ansatz.py` with `pin_dx1 = -0.4 nm` (`best_track1_cross_synth.py`).
+6. **Promotion, Official `eval`, Handoff Manifest & Knowledge Curation**:
+   - Exported `eat/candidates/Final_Synthesis_And_Verification_Lander/best_ansatz.py`, promoted it to `eat/candidate/cavity_design.py`, verified via `eat_ctl.py --repo "." probe` (`Call #10151`) and `eat_ctl.py --repo "." eval`, generated `fr_cal_04_handoff_manifest.json`, curated `SYNTHESIS.md` / `LEARNINGS.md` / `HYPOTHESES.jsonl`, and verified `eat_ctl.py --repo "." knowledge-lint` (`issues: []`).
 
 ---
 
 ## Results
 
-### 1. Phase 1 Audit Summary (`phase1_audit.json`, `Calls #9324–#9329`)
+### 1. Promoted Champion Progression (`eat/candidate/cavity_design.py`, Evaluator v4.2, Regime A)
 
-- All four Phase 1 exported candidates (`Track2_Envelope_And_Detuning_Optimizer/best_ansatz.py`, `Track2_Topology_And_Shielding_Explorer/best_ansatz.py`, `Track1_Track3_Speciation_Architect/best_track1.py`, `best_track3.py`) and `Track4_Aperiodic_BIC_Architect/best_ansatz.py` passed determinism, non-L3 architecture, uniform circular hole diameter `>= 60 nm`, `w_min >= 40 nm`, `AR <= 2.80`, `t in [140, 180] nm`, and footprint/hole-count gates:
-  - `Track2_Envelope_And_Detuning_Optimizer/best_ansatz.py` (`Call #9325`): `SCORE = 1.970684`, `Q_worst = 12,618.979`, `Q_sys_min = 141,701.477`, `dl_sys_min = 5.640 nm`, `S_wall = 1.5268`, `AR = 2.7309`, `w_min = 58.129 nm`, `w_edge = 135.10 nm`.
-  - `Track2_Topology_And_Shielding_Explorer/best_ansatz.py` (`Call #9326`): `SCORE = 1.768410`, `Q_worst = 11,254.449`, `Q_sys_min = 84,026.566`, `dl_sys_min = 4.510 nm`, `S_wall = 1.5744`, `AR = 2.6820`, `w_min = 56.500 nm`, `w_edge = 133.90 nm`.
-  - `Track1_Track3_Speciation_Architect/best_track1.py` (`Call #9327`): `SCORE = 0.660059`, `Q_worst = 1,509.998`, `in_domain`, `AR = 2.4350`, `w_min = 70.757 nm`.
-  - `Track1_Track3_Speciation_Architect/best_track3.py` (`Call #9328`): `SCORE = 0.764254`, `Q_worst = 1,515.269`, `Gamma_GaN = 0.8588`, `S_wall = 0.9576`, `AR = 2.5643`, `w_min = 54.944 nm`, `w_edge = 177.00 nm`.
-
-### 2. Promoted Iteration 24 Champion (`eat/candidate/cavity_design.py`, `dfm1d_nx32_2erf_hermite_y_endtap_v1`)
-
-| Metric | Frozen L3 Baseline (`baseline_l3_iter22.py`) | Iter 23 Champion (`dfm1d_nx32_solid_core`) | Phase 1 Track 2 (`dfm1d_nx32_hermite_y_endtap`) | **Iter 24 Promoted (`eat/candidate/cavity_design.py`, `eval` / `Call #9460`)** | Delta vs Iter 23 |
+| Metric / Gate | Frozen L3 Baseline (`baseline_l3_iter22.py`, `#10031`) | Iter 24 Promoted (`dfm1d_nx32_2erf...`) | Iter 25 P1 `Nx34` (`Track2_HighQworst_Nx34`, `#10033`) | **Iter 25 P2 Final Promoted (`dfm1d_nx34_cross_synth_decoupled_v1`, `eval` / `#10151`)** | Gain vs Iter 24 / Iter 25 P1 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`SCORE` (v4.2)** | `0.095727` | `1.946303` | `1.970684` | **`1.983745` (`20.72x` L3)** | **`+0.037442`** |
-| **`Q_worst`** | `286.575` | `12,385.894` | `12,618.979` | **`12,679.228` (`44.24x` L3)** | **`+293.334`** |
-| **`Q_sys_min`** | `286.575` | `137,295.742` | `141,701.477` | **`128,527.711` (`448.5x` L3)** | `-8,768.031` |
-| **`Q_ideal` (`Q_rad`/`Q_lat`)** | `10,495.4` | `213,095.3` | `251,214.3` | **`249,569.8` (`273.9k`/`2,822.1k`)** | **`+36,474.5`** |
-| **`Vm / (lambda0/n)^3`** | `2.1032` | `3.1207` | `3.1341` | **`3.1372`** | `+0.0165` |
-| **`dVm_rel` / `dVm_sys_max`** | `0.1050` / `1.0167` | `0.0368` / `0.0747` | `0.0352` / `0.0761` | **`0.0350` / `0.0792`** | Both `<= 0.10` |
-| **`cm_drift_over_a`** | `0.1981` | `0.0839` | `0.0904` | **`0.0875`** | `<= 0.50` |
+| **`SCORE` (v4.2)** | `0.095727` | `1.983745` (`20.72x` L3) | `2.567919` (`26.82x` L3) | **`2.583487` (`26.99x` vs L3)** | **`+0.599742` (`+30.23%`)** / `+0.015568` |
+| **`all_6_targets_met`** | `false` | `false` | `true` | **`true`** | **Tier-1 6/6 Met** |
+| **`Q_worst`** (`Q_robust_sigma3`) | `286.575` (`Q_sys`) | `12,679.228` | `15,747.077` | **`15,844.248` (`55.29x` vs L3)** | **`+3,165.02` (`+24.96%`)** / `+97.17` |
+| **`Q_sys_min`** | `286.575` | `128,527.711` | `247,316.107` | **`255,135.857` (`890.3x` vs L3)** | **`+126,608.1` (`1.99x`)** / `+7,819.8` |
+| **`Q_ideal`** (`Q_rad`/`Q_lat`) | `10,495.4` | `249,569.8` | `334,831.0` | **`358,936.0` (`394.5k`/`3,992.6k`)** | **`+109,366.2` (`+43.8%`)** / `+24,105.0` |
+| **`Vm / (lambda0/n)^3`** | `2.1032` | `3.1372` | `3.1873` | **`3.1955`** | Tier-2 `[2.0, 3.5]` |
+| **`dVm_rel` / `dVm_sys_max`** | `0.1050` / `1.0167` | `0.0350` / `0.0792` | `0.0114` / `0.0739` | **`0.0118` / `0.0743`** | Both Tier-2 `<= 0.10` |
+| **`cm_drift_over_a`** | `0.1981` | `0.0875` | `0.1330` | **`0.1351`** | `<= 0.50` |
 | **`Q0/Q1` (nom / sys_min)** | `16.749` / `5.505` | `100.0` / `100.0` | `100.0` / `100.0` | **`100.0` / `100.0`** | Tier-2 `>= 10` |
-| **`dl_nm` (nom / sys_min)** | `12.732` / `9.093` | `7.166` / `5.560` | `7.002` / `5.640` | `6.872` / **`5.804`** | **`+0.244 nm` sys** |
-| **`lambda0_nm` (`detuning`)** | `442.599` (`2.599`) | `444.183` (`4.183`) | `444.249` (`4.249`) | **`444.208` (`4.208`)** | Inside `[435, 445]` |
-| **`Gamma_GaN` / `S_wall`** | `0.8066` / `2.1177` | `0.8361` / `1.5332` | `0.8364` / `1.5268` | **`0.8361` / `1.5224` (`-28.1%`)** | **`-0.0108` `S_wall`** |
-| **Fab Gates** | `N=790, AR=2.388` | `N=128, AR=2.7309` | `N=128, AR=2.7309` | **`N=128, 2r0=62.48nm, t=170.6nm, AR=2.7305, w_min=58.320nm, w_edge=135.160nm`** | **100% PASS** |
+| **`dl_nm` (nom / sys_min)** | `12.732` / `9.093` | `6.872` / `5.804` | `9.010` / `5.463` | **`8.937` / `5.537`** | `+2.065` nom / `+0.074` sys vs P1 |
+| **`lambda0_nm` (`detuning`)** | `442.599` (`2.599`) | `444.208` (`4.208`) | `444.106` (`4.106`) | **`444.180` (`4.180`)** | Inside `[435, 445]` nm |
+| **`Gamma_GaN` / `S_wall`** | `0.8066` / `2.1177` | `0.8361` / `1.5224` | `0.8424` / `1.4457` | **`0.8425` / `1.4425` (`-31.9%` vs L3)** | **`-0.0799` vs Iter 24**, `-0.0032` vs P1 |
+| **Fab Gates** | `N=790, AR=2.3877` | `N=128, AR=2.7305` | `N=136, AR=2.7248` | **`N=136, 2r0=62.40, t=170.20, AR=2.7276, w_min=58.347, w_edge=137.150`** | **100% PASS** |
+| **Trust Region (`ood`)** | `in_domain` (`0.0`) | `ood` (`0.4451`) | `ood` (`0.4168`) | `ood` (`0.4186`) | **FR-CAL-04 3D FDTD** |
 
-- **Neighborhood Audit (`exp6_t2_final_and_audit.py`)**: All 8 perturbations (`a0 +- 0.02`, `r0 +- 0.02`, `t +- 0.5`, `y0 +- 0.1`) remained smooth and single-mode (`SCORE = 1.959385–1.982854`, `Q_worst = 12,622.9–12,690.2`, `Q0/Q1_sys_min = 100.0`, `dl_sys_min = 5.465–5.803 nm`).
-- **Challenger Rank 2 & Rank 3 Results (`exp3_t1_t3_challenger.py`)**:
-  - Track 1 `t1_r2_pinch2_lx320_mg18_t173` reached `Gamma_GaN = 0.7512`, `cm_drift = 0.3245`, `Q_rad = 8,998.7`, `dVm_rel = 0.0878`, but failed `Q0/Q1_sys_min = 0.863` (`SCORE = 0.012866`).
-  - Track 3 `t3_r3_m15_strad_buf175` (`SCORE = 0.037538`, `Vm = 6.7563`, `Q_rad = 401.3`), `t3_r3_m16_t178_buf168` (`SCORE = 0.074226`, `Vm = 5.8781`, `Q0/Q1_sys = 0.306`), and `t3_r3_m17_t168_r365_buf165` (`SCORE = 0.723846`, `Vm = 6.0735`, `dl_sys = 3.594`) all trailed `best_track3.py` (`SCORE = 0.764254`).
+### 2. 14-Point Multi-Axis Stress Verification (`stress_audit.json`, `Calls #10134–#10147`)
+- **`14/14` points strictly `all_6_targets_met = true`**, `Q0/Q1_sys_min = 100.0`, **`SCORE in [2.566311, 2.583855]`**, **`Q_worst in [15,797.6, 15,884.0]`**, **`min delta_lambda_sys_min = 5.380 nm`**:
+  - `a0 ± 0.03 nm`: `SCORE = 2.566311 / 2.574612`, `Q_worst = 15,844.8 / 15,822.9`, `dl_sys = 5.380 / 5.466 nm`
+  - `r0 ± 0.03 nm`: `SCORE = 2.581149 / 2.581791`, `Q_worst = 15,853.3 / 15,833.5`, `dl_sys = 5.514 / 5.522 nm`
+  - `t ± 0.50 nm`: `SCORE = 2.581531 / 2.583855`, `Q_worst = 15,834.6 / 15,854.0`, `dl_sys = 5.523 / 5.536 nm`
+  - `y0 ± 0.10 nm`: `SCORE = 2.575352 / 2.567602`, `Q_worst = 15,884.0 / 15,797.6`, `dl_sys = 5.454 / 5.395 nm`
+  - `W_beam ± 0.20 nm`: `SCORE = 2.571595 / 2.580437`, `Q_worst = 15,824.2 / 15,863.9`, `dl_sys = 5.430 / 5.498 nm`
+  - `L_beam ± 1.00 nm`: `SCORE = 2.578103 / 2.577080`, `Q_worst = 15,836.5 / 15,849.4`, `dl_sys = 5.487 / 5.473 nm`
+  - Opposing corners `(r0+0.02, t-0.30)` & `(r0-0.02, t+0.30)`: `SCORE = 2.581239 / 2.582052`, `Q_worst = 15,831.7 / 15,856.0`, `dl_sys = 5.518 / 5.521 nm`
+
+### 3. Track 1 Cross-Synthesis (`eat/candidates/Final_Synthesis_And_Verification_Lander/best_track1_cross_synth.py`, `Call #10148`)
+- `t1_smooth_pindxm04` (`smooth_hermite_pinned_w1_c2v_t1_v1`) lifted Track 1 `in_domain` (`ood_distance = 0.0`, `N = 728`) from `0.702295` (`Q_worst = 1,675.7`) to **`SCORE = 0.711221`** (**`7.43x`** frozen L3), **`Q_worst = 1,725.364`** (**`6.02x`** L3), **`Q_robust = 2,064.355`**, `Q_ideal = 4,506.461` (`Q_rad = 5,954.5, Q_lat = 18,531.1`), `Q0/Q1_sys = 6.780`, `dl_sys = 6.185 nm`, `Gamma_GaN = 0.7401`, `cm_drift = 0.5578`, `w_min = 70.516 nm`, `AR = 2.5109`.
 
 ---
 
 ## Falsified Assumptions
 
-1. **FALSIFIED — "Outward central core flaring (`dy_core >= +2 nm`) or discontinuous 1–2 orbit `(dx, dy)` core shifts break Track 2's `S_wall` vs `dl_sys` Pareto ceiling under `DFM-1D`."**
-   - *Evidence & Mechanism*: `s1_hy_core_flare_p2/p3` (`dy_core = +2.0/+3.0 nm`, `dy_m = -3.5/-4.2 nm`) dropped `Q_ideal` (`251k -> 159k–184k`), `Q_worst` (`12,320–12,482`), and `SCORE` (`1.9056–1.9289`); `s1_orb_dy12_p15` *increased* `S_wall` (`1.5268 -> 1.5497`) and dropped `Q_ideal` (`106k`, `SCORE = 1.8442`); and `s1_orb_dx12_p15/m15` crashed `Q_ideal` to `36.3k–37.6k` (`SCORE = 1.6711–1.7384`). Abrupt 1–2 hole steps break adiabatic Bloch matching, whereas smooth negative-core / positive-shoulder `Hermite-Y` (`dy_m = -2.05, dy2 = +1.95, L_y = 600`) lowers `S_wall` (`1.5224`) while preserving `Q_ideal = 249.6k`.
-2. **FALSIFIED — "Track 1 parametric outer pinching (`w1_dy0 <= 0`) + compact well (`mg_lx = 300–350 nm`) + thicker slab (`t = 171–174 nm`) simultaneously clears `Gamma_GaN >= 0.75`, `cm_drift <= 0.50`, and `Q0/Q1_sys >= 5.0`."**
-   - *Evidence & Mechanism*: Pushing `w1_dy0` to `-4.0..-1.5 nm` and `t` to `172–174 nm` fixed `cm_drift` (`0.3245–0.3791`) and `Gamma_GaN` (`0.7512` at `pinch2`), but bound/crossed a competing W1 mode (`Q0/Q1_sys = 0.863–1.111`, `SCORE = 0.0011–0.0160`).
-3. **FALSIFIED — "Regime A `M0 = 15–17` `MPL-WGM` disks with `w_edge >= 165 nm` TIR buffers clear `Vm <= 5.0` and `dl_sys >= 3.0 nm` via inner-ring straddling or slab thinning (`t = 168–175 nm`)."**
-   - *Evidence & Mechanism*: `t3_r3_m15_strad_buf175` (`Vm = 6.7563`), `t3_r3_m16_t178_buf168` (`Vm = 5.8781`, `Q0/Q1_sys = 0.306`), and `t3_r3_m17_t168_r365_buf165` (`Vm = 6.0735`) all failed `Vm <= 5.0` (`SCORE = 0.0375–0.7238 < 0.7643`).
+1. **FALSIFIED — "`N_x = 33` (`L_beam = 9600–9650 nm`) with `2-stage erf + Hermite-Y + end-tap` bridges between `N_x = 32` (`1.9869`) and `N_x = 34` (`2.5835`) with `Q_worst >= 15,000`."**
+   - *Evidence*: Across 5 probes (`e1_nx33_*` and wavelength-centered `e1b_nx33_*`, `Calls #10065–#10067, #10078–#10079`), `N_x = 33` saturated at `SCORE = 1.684–1.854`, `Q_worst = 13,882–13,909`, `dl_sys = 3.15–4.00 nm`, `all_6_targets_met = false` (and `L=9650` collapsed to `Q0/Q1_sys = 0.7`, `SCORE = 0.0016`).
+2. **FALSIFIED — "Concentrating `end_tap` onto the outermost 2 pairs (`n_tap_start = N_x - 1`) improves `N_x = 34` the same way `n_tap_start = 31` improved `N_x = 32`."**
+   - *Evidence*: On `N_x = 34`, pushing `n_tap_start` from `30 -> 31 -> 32 -> 33` (`Calls #10045–#10047`) monotonically lowered `dl_sys_min` (`5.463 -> 5.431 -> 5.381 -> 5.350 nm`) and `SCORE` (`2.5679 -> 2.5571`), whereas broadening and softening (`n_tap_start = 29, end_p = 1.6481`) raised `dl_sys_min` and `SCORE`.
+3. **FALSIFIED — "Adding `pin_dx1 = -0.4 nm` onto `Track1_Smooth_W1_InDomain_Optimizer`'s $C^\infty$ Gaussian-Hermite `W1` cavity closes `Gamma_GaN >= 0.750` and `cm_drift <= 0.50` parametrically."**
+   - *Evidence*: `t1_smooth_pindxm04` (`#10148`) raised `SCORE` (`0.7023 -> 0.7112`) and `Q_worst` (`1,675.7 -> 1,725.4`), and `t1_smooth_pindxm04_t173` (`#10149`) lifted `Q_worst` to `1,756.5`, yet both remained at `Gamma_GaN = 0.7401–0.7406 < 0.75` and `cm_drift = 0.5578–0.5703 > 0.50`.
 
 ---
 
 ## Next Steps
 
-1. **Mandatory 3D FDTD Circuit Breaker (`FR-CAL-04`, Colab GPU / HP Z840 PyMeep — BEFORE Iter 25)**:
-   - Run full 3D FDTD validation (nominal + systematic corners + $\sigma = 3\text{ nm}$ MC) on `eat/candidate/cavity_design.py` (`dfm1d_nx32_2erf_hermite_y_endtap_v1`, `ood_distance = 0.4451`), `Track2_Envelope_And_Detuning_Optimizer` Pareto variants (`e2_nx34` at `lam = 441.18 nm`, `e2_w543` at `S_wall = 1.4603`), `Track2_Topology_And_Shielding_Explorer/best_ansatz.py` & `a11_ssh_wall_u3_dc09`, `best_track1.py` / `t1e5_pindxm04`, `best_track3.py`, `Track4/best_ansatz.py`, and frozen `baseline_l3_iter22.py`. Re-calibrate Evaluator (`rebase-eval`) if 3D rank correlation shifts.
-2. **All-Hole 2.5D/3D Adjoint Optimization (`adjoint_25d`)**:
-   - Seed continuous all-hole coordinate adjoint optimization from `eat/candidate/cavity_design.py` (Track 2) and `t1e5_pindxm04_t168_a1434.py` (Track 1) to break the `S_wall <= 1.40` vs `dl_sys >= 5.8 nm` and `Gamma_GaN >= 0.75` vs `Q0/Q1_sys >= 5.0` parametric ceilings.
-3. **Regime B (`SiO2` / Sapphire Substrate, `t <= 200 nm`) Evaluation**:
-   - Benchmark Track 2 (`DFM-1D`), Track 3 (`MPL-WGM`), and Track 4 (`CPC-SHU` / `Stampfli-QC12`) under Regime B substrate conditions.
+1. **Execute Mandatory `FR-CAL-04` 3D FDTD Grounding Batch (`fr_cal_04_handoff_manifest.json`)**:
+   - Run Colab GPU JAX 3D FDTD and HP Z840 PyMeep MPI (`48` & `64 px/um` convergence, nominal + $\Delta r_{\text{global}} = \pm 3\text{ nm}$, $\Delta t = \pm 5\text{ nm}$, $2^\circ$–$5^\circ$ sidewall taper, $\sigma = 3\text{–}5\text{ nm}$ MC) on all 9 prioritized candidates in `eat/candidates/Final_Synthesis_And_Verification_Lander/fr_cal_04_handoff_manifest.json` (`eat/candidate/cavity_design.py`, `Track2_HighQworst_Nx34`, `Track2_SmoothBasis`, `Track2_DualZone`, `best_track1_cross_synth.py`, `Track1_Smooth_W1`, `best_track3.py`, `Track4/best_ansatz.py`, and frozen `baseline_l3_iter22.py`). Recalibrate Evaluator (`rebase-eval`) if 3D rank order shifts.
+2. **All-Hole Continuous Adjoint Optimization (`adjoint_25d`) & Regime B Evaluation**:
+   - After 3D grounding, seed all-hole continuous coordinate adjoint optimization from `dfm1d_nx34_cross_synth_decoupled_v1` (targeting `S_wall < 1.40`, `dl_sys >= 6.0 nm`, `lambda0 -> 440–442 nm`) and `smooth_hermite_pinned_w1_c2v_t1_v1` (to close Track 1 `Gamma_GaN >= 0.75` and `cm_drift <= 0.50`), and evaluate Track 2 (`DFM-1D`), Track 3 (`MPL-WGM`), and Track 4 (`CPC-SHU`) under Regime B (`SiO2` / sapphire, `t <= 200 nm`).
 
 ## Score History (official eval after each team; current epoch = 8)
 - iteration 1 [epoch 1]: score = 0.075697 (cumulative $0.0000)
@@ -513,3 +522,4 @@ All experiments were executed in `eat/candidates/Synthesis_And_Promotion_Lander/
 - iteration 22 [epoch 7]: score = 1.632149 (cumulative $6.4484)
 - iteration 23 [epoch 8]: score = 1.946303 (cumulative $6.7273)
 - iteration 24 [epoch 8]: score = 1.983745 (cumulative $6.9379)
+- iteration 25 [epoch 8]: score = 2.583487 (cumulative $7.1648)

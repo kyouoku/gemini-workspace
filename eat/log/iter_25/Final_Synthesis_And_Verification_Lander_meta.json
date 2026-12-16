@@ -1,0 +1,17 @@
+{
+  "name": "Final_Synthesis_And_Verification_Lander",
+  "role_title": "Final Synthesis And Verification",
+  "subagent_type": "eat-iter25_final_synthesis_and_verification_lander",
+  "timeout_minutes": 45,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "enable_mcp_tools": false,
+  "colab_role": "none",
+  "base_commit": "head",
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}
