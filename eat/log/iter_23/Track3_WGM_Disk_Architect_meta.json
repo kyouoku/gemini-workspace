@@ -1,0 +1,17 @@
+{
+  "name": "Track3_WGM_Disk_Architect",
+  "role_title": "Track3 Wgm Disk Architect",
+  "subagent_type": "eat-iter23_track3_wgm_disk_architect",
+  "timeout_minutes": 45,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "enable_mcp_tools": false,
+  "colab_role": "none",
+  "base_commit": "head",
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}

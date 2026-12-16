@@ -1,0 +1,17 @@
+{
+  "name": "Cross_Track_Auditor_Lander",
+  "role_title": "Cross Track Auditor Lander",
+  "subagent_type": "eat-iter23_cross_track_auditor_lander",
+  "timeout_minutes": 45,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "enable_mcp_tools": false,
+  "colab_role": "none",
+  "base_commit": "head",
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "",
+  "base_commit_label": "HEAD"
+}

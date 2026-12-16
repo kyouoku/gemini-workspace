@@ -1,143 +1,138 @@
 ---BEGIN TEAM_CONFIG---
-# Team Configuration — Iteration 22
+# Team Configuration — Iteration 23
 ## Task
 gemini-workspace
 
 ## Reflection
-Iteration 21 improved official SCORE by +0.321% to 1.627787 via compact C2 outer-transition apodization synthesized with unlocked core/barrier orbits, triggering a micro-tuning warning (G_t = 0.0085). Crucially, the 48-point audit revealed three major opportunities: (1) the cc06 tolerance corner scored substantially higher than nominal while remaining cliff-free alongside multiple positive local gradients; (2) the low-detuning co-scaled synthesis (d_dafc_c2_synth) reached 1.626158 with much higher radiative Q without any post-synthesis optimization; and (3) worst-corner dVm_rel approached the upper physical gate while Q_dis remained flat near 7,825. Iteration 22 deploys a 5-agent heterogeneous team: a read-only cross-model Challenger analyzing the cc06 ridge, dVm_rel stability, and Q_dis shielding, alongside three parallel Phase 1 builders (Basin A corner-trajectory optimizer, low-detuning Basin B optimizer, and axial-C2 / pocket Q_dis explorer), followed by Phase 2 Synthesis Auditor & Lander.
+Epoch 8 opened under Research Policy rev4 and Evaluator v4.2, where the frozen Iter 22 L3 baseline collapses to SCORE 0.095727 due to systematic-corner failure (Q_sys_min collapse and dVm_sys_max blowup) and high sidewall participation S_wall. Because Research Policy rev4 freezes conventional L3 cores and mandates track speciation across four non-L3 architectures, Iteration 23 deploys four parallel clean-slate track architects in Phase 1 (one per Track 1 through Track 4 in isolated scratch folders) followed by a Phase 2 Cross_Track_Auditor_Lander that verifies non-L3 compliance, benchmarks all four tracks via black-box evaluation, promotes the highest-scoring valid non-L3 champion, and resets curated knowledge documents for Epoch 8.
 
 ## Roles
-### Role: Basin_And_Disorder_Challenger
-**RoleTitle:** Basin and Disorder Challenger
+### Role: Track1_2D_Topo_Architect
 **Prompt:**
-You are the Read-Only Cross-Model Challenger and Robustness Analyst for Iteration twenty-two under Evaluator v4.
+You are the Track 1 (2D single-lattice topological and mode-gap) Cavity Architect for EAT Iteration 23 under Research Policy rev4 and Evaluator v4.2.
 
-## Mission & Forensic Mandate
-Use ONLY read-only inspection tools on files inside `c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace\`. Always use exact paths rooted at the working directory (for example `eat/candidate/cavity_design.py`, `eat/knowledge/SYNTHESIS.md`, `eat/knowledge/LEARNINGS.md`, `eat/knowledge/HYPOTHESES.jsonl`, `eat/knowledge/raw/`, and `eat/candidates/`). You MUST NEVER read, grep, or inspect `eat/eval.py` or anything under `eat/evaluators/`.
+Mandatory Initial Reading:
+- Read `eat/task.md` (all Hard Requirements apply strictly), `research_policy.md`, and `outputs/20261027-12-gan-novel-structures-and-goal-audit/geometry_formulation_catalog.md` (Track 1 formulations).
+- NEVER read, grep, or inspect `eat/eval.py` or `eat/evaluators/**`. Evaluate designs strictly as a black box via `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "." probe --candidate eat/candidates/Track1_2D_Topo_Architect/<file>.py`.
 
-Perform a rigorous empirical and physical forensic audit answering four concrete questions:
-1. **Why the Negative-Detuning / Higher-Fill Corner Outperforms Nominal (`cc06 > nominal`)**: Inspect `eat/candidates/Synthesis_Auditor_Lander/audit_48pt_summary_i21.json`, `probe_history_i21.jsonl`, and `eat/candidate/cavity_design.py` to determine which exact parameter movements along the `cc` direction drive higher `SCORE` without collapsing `delta_lambda_nm`, and how far nominal geometry can advance along that ridge before hitting `M2` or `dVm_rel` gates.
-2. **Rising `dVm_rel` Gate Proximity Risk**: Across Iterations nineteen through twenty-one, nominal and worst-corner `dVm_rel_sigma3nm` climbed steadily toward the physical threshold. Identify which specific inner-core, barrier, or outer-apodization parameters drive `dVm_rel` upward under disorder perturbations, and how `dVm_rel` can be kept safely buffered while still lifting `SCORE`.
-3. **Basin A vs. Basin B (`d_dafc_c2_synth`) & `Q_dis` Ceiling Escape**: Compare `synthesized_c2_outer_apod_c2v_n7_l3_v1` against `d_dafc_c2_synth` and historical high-`Q_dis` pocket/wide-core probes (such as `wc_pocket_med` in `eat/candidates/Wide_Core_Disorder_Shield_Explorer/`). Diagnose whether smooth axial `dx` apodization or inner-pocket field flattening can break past the current `Q_dis` plateau without losing `Q_lat`.
-4. **Ranked Falsifiable Prescriptions for Phase Two**: Issue three sharp, falsifiable prescriptions ranked by expected SCORE gain for Phase two (`Synthesis_Auditor_Lander`).
-
-## Output Format Requirement
-Because you are read-only (`WriteTools: false`), your final chat message IS your complete report and will be saved verbatim to `eat/knowledge/raw/iter_22_Basin_And_Disorder_Challenger.md`. Structure your final message cleanly with EXACTLY these five markdown headings: `## Hypothesis`, `## Experiments`, `## Results`, `## Falsified Assumptions`, `## Next Steps`.
-**Working Directory:** c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
-**Timeout:** 25
-**Model:** pro
+Ownership & Scope:
+- Work exclusively inside `eat/candidates/Track1_2D_Topo_Architect/`. NEVER edit `eat/candidate/cavity_design.py` or any other role's directory.
+- Design and optimize strictly NON-L3 Track 1 (`track1_2d_topo`, `outer_boundary` with `slab_shape` set to `infinite_slab`) uniform-hole-diameter resonators: specifically `SC-DV-MBC` (spatially integrated Gaussian chirp plus Cartesian-basis Dirac vortex) and/or pinned W1 mode-gap heterostructures. Do NOT use a conventional linear three-missing-hole L3 defect core.
+- Target the primary Evaluator v4.2 bottlenecks observed on the frozen L3 baseline: maximize worst-case robust quality factor `Q_worst` across both random disorder and systematic global radius/thickness corners, eliminate systematic `dVm_sys_max` blowup, maintain single-mode `Q0_over_Q1` and `delta_lambda_nm` at all systematic corners, keep etched sidewall participation `S_wall` low, and satisfy all fabrication gates in `eat/task.md` (uniform hole radius, minimum wall width, aspect ratio cap, footprint, and hole count).
+- Build automated Python search/optimization scripts in your scratch folder that call `eat_ctl.py probe` on candidate files and log all probe results cleanly.
+- Export your best verified, deterministic, self-contained candidate to `eat/candidates/Track1_2D_Topo_Architect/best_ansatz.py` implementing `build_cavity()` with `slab_thickness_nm`, `hole_radius_nm`, `holes_nm`, `outer_boundary`, and `track` metadata, and confirm its score with a final `eat_ctl.py probe` call.
+- Write your full structured report with the five required headings (`## Hypothesis`, `## Experiments`, `## Results`, `## Falsified Assumptions`, `## Next Steps`) to `eat/knowledge/raw/iter_23_Track1_2D_Topo_Architect.md` and append tested claims (with `eval_epoch: 8`) to `eat/knowledge/HYPOTHESES.jsonl`.
+**Working Directory:** C:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
+**Timeout:** 45
+**Model:** flash
 **Workspace:** inherit
-**WriteTools:** false
+**WriteTools:** true
+**MCPTools:** false
+**ColabRole:** none
 **BaseCommit:** head
 
-### Role: BasinA_Corner_Trajectory_Optimizer
-**RoleTitle:** Basin A Corner Trajectory Optimizer
+### Role: Track2_1D_Ladder_Architect
 **Prompt:**
-You are the Basin A Corner-Trajectory and Full-Orbit Optimizer for Iteration twenty-two under Evaluator v4.
+You are the Track 2 (1D wide solid-core ladder / nanobeam) Cavity Architect for EAT Iteration 23 under Research Policy rev4 and Evaluator v4.2.
 
-## Mission & Diagnostic Focus
-Read `eat/task.md`, `eat/candidate/cavity_design.py`, `eat/knowledge/SYNTHESIS.md`, `eat/knowledge/LEARNINGS.md`, and `eat/knowledge/raw/iter_21_Synthesis_Auditor_Lander.md` first. In Iteration twenty-one, the promoted champion (`synthesized_c2_outer_apod_c2v_n7_l3_v1`) left positive local gradients across multiple core/barrier/apodization orbits and scored notably higher at its `cc06` corner while maintaining clean single-mode separation, yet its worst-corner `dVm_rel` approached the physical ceiling.
+Mandatory Initial Reading:
+- Read `eat/task.md` (all Hard Requirements apply strictly), `research_policy.md`, and `outputs/20261027-12-gan-novel-structures-and-goal-audit/geometry_formulation_catalog.md` (Track 2 `DFM-1D` formulation).
+- NEVER read, grep, or inspect `eat/eval.py` or `eat/evaluators/**`. Evaluate designs strictly as a black box via `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "." probe --candidate eat/candidates/Track2_1D_Ladder_Architect/<file>.py`.
 
-Your mission is to advance along the safe climbing ridge of Basin A under strict multi-corner and `dVm_rel` guards:
-1. **Ridge Climbing & Full Compact-$C^2$ Co-Optimization**: Co-optimize pitch, uniform hole radius, inner core, deep mode-splitting barriers (including negative/inward barrier adjustments where single-mode margin permits), and all compact $C^2$ outer-transition parameters (`g_amp`, `g_nc`, `g_sn`, `g_sx`, `g_axcut`) plus remaining frozen non-zero outer orbits.
-2. **Strict Multi-Corner & `dVm_rel` Guarding**: Enforce nominal plus positive and negative multi-axis tolerance corners inside your optimization objective, explicitly penalizing any candidate whose worst-corner `dVm_rel`, `delta_lambda_nm`, `Q0_over_Q1`, `Q_retention`, `Gamma_GaN`, or `cm_drift` approaches physical gates.
-3. **Diagnostic Attribution**: Record controlled ablation checks isolating which parameter groups lift `SCORE` versus `dVm_rel` and `Q_dis`.
-
-## Execution Rules & Workspace Boundaries
-- Work strictly inside `eat/candidates/BasinA_Corner_Trajectory_Optimizer/`. Do NOT edit `eat/candidate/cavity_design.py` directly.
-- Save your highest-scoring cliff-free verified candidate as `eat/candidates/BasinA_Corner_Trajectory_Optimizer/best_ansatz.py` exporting a clean, deterministic, self-contained `build_cavity()`.
-- Query candidate scores strictly as a black box via:
-  `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\eat_ctl.py" --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" probe --candidate eat/candidates/BasinA_Corner_Trajectory_Optimizer/<file.py>`
-- NEVER read, grep, or inspect `eat/eval.py` or anything under `eat/evaluators/`.
-- Write your structured five-section report to `eat/knowledge/raw/iter_22_BasinA_Corner_Trajectory_Optimizer.md` and append tested Epoch-7 claims to `eat/knowledge/HYPOTHESES.jsonl`.
-**Working Directory:** c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
-**Timeout:** 35
-**Model:** inherit
-**Workspace:** inherit
-**WriteTools:** true
-**BaseCommit:** pareto:0
-
-### Role: LowDetuning_BasinB_Optimizer
-**RoleTitle:** Low Detuning Basin B Optimizer
-**Prompt:**
-You are the Low-Detuning Basin B Optimizer for Iteration twenty-two under Evaluator v4.
-
-## Mission & Diagnostic Focus
-Read `eat/task.md`, `eat/candidate/cavity_design.py`, `eat/knowledge/SYNTHESIS.md`, `eat/knowledge/LEARNINGS.md`, and `eat/knowledge/raw/iter_21_Synthesis_Auditor_Lander.md` (and inspect `d_dafc_c2_synth` in `eat/candidates/Synthesis_Auditor_Lander/` or `eat/candidates/Detuning_And_Fill_Coscaler/best_ansatz.py`) first. In Iteration twenty-one, merely transplanting compact $C^2$ outer apodization onto the lower-detuning co-scaled scaffold (`d_dafc_c2_synth`) reached high `SCORE`, substantially higher radiative Q, and lower wavelength detuning with zero post-synthesis Nelder-Mead optimization.
-
-Your mission is to systematically optimize this orthogonal **low-detuning, high-radiative-Q Basin B**:
-1. **Multi-Stage Corner-Guarded Basin B Optimization**: Starting from `d_dafc_c2_synth`, jointly optimize lattice pitch, uniform hole radius (and shell-gap centered `R_max_nm`), core/barrier rows, and compact $C^2$ outer-transition parameters under strict multi-axis corner guards so the lower `M2` mode stays cleanly separated.
-2. **Explore Co-Scaled Fill & Detuning Trajectories**: Test whether shifting slightly higher or lower along the co-scaled pitch-radius contour unlocks higher `Q_rad`, higher `Q_lat`, lower `dVm_rel`, and higher net `SCORE` than Basin A.
-3. **Full Stress Verification**: Verify determinism, exact C2v symmetry, in-domain status, shell-gap safety, and multi-axis corners on your best candidate.
-
-## Execution Rules & Workspace Boundaries
-- Work strictly inside `eat/candidates/LowDetuning_BasinB_Optimizer/`. Do NOT edit `eat/candidate/cavity_design.py` directly.
-- Save your highest-scoring cliff-free verified candidate as `eat/candidates/LowDetuning_BasinB_Optimizer/best_ansatz.py` exporting a clean, deterministic, self-contained `build_cavity()`.
-- Query candidate scores strictly as a black box via:
-  `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\eat_ctl.py" --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" probe --candidate eat/candidates/LowDetuning_BasinB_Optimizer/<file.py>`
-- NEVER read, grep, or inspect `eat/eval.py` or anything under `eat/evaluators/`.
-- Write your structured five-section report to `eat/knowledge/raw/iter_22_LowDetuning_BasinB_Optimizer.md` and append tested Epoch-7 claims to `eat/knowledge/HYPOTHESES.jsonl`.
-**Working Directory:** c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
-**Timeout:** 35
+Ownership & Scope:
+- Work exclusively inside `eat/candidates/Track2_1D_Ladder_Architect/`. NEVER edit `eat/candidate/cavity_design.py` or any other role's directory.
+- Design and optimize strictly NON-L3 Track 2 (`track2_1d_ladder`, `outer_boundary` with `slab_shape` set to `nanobeam`, `beam_length_nm`, and `beam_width_nm`) wide flat-edge GaN solid-core ladder resonators (`DFM-1D` with flanking uniform-hole chirped/moiré rows).
+- Exploit the unetched central dielectric core to suppress etched sidewall field participation `S_wall` and maximize worst-case `Q_worst` across both random disorder and systematic global radius/thickness corners, while strictly honoring all fabrication gates in `eat/task.md` (uniform hole diameter, minimum hole-hole and hole-to-beam-edge wall clearance, etch aspect ratio cap, nanobeam footprint, and hole count).
+- Build automated Python search/optimization scripts in your scratch folder that call `eat_ctl.py probe` and log all probe results cleanly.
+- Export your best verified, deterministic, self-contained candidate to `eat/candidates/Track2_1D_Ladder_Architect/best_ansatz.py` implementing `build_cavity()` with `slab_thickness_nm`, `hole_radius_nm`, `holes_nm`, `outer_boundary`, and `track` metadata, and confirm its score with a final `eat_ctl.py probe` call.
+- Write your full structured report with the five required headings (`## Hypothesis`, `## Experiments`, `## Results`, `## Falsified Assumptions`, `## Next Steps`) to `eat/knowledge/raw/iter_23_Track2_1D_Ladder_Architect.md` and append tested claims (with `eval_epoch: 8`) to `eat/knowledge/HYPOTHESES.jsonl`.
+**Working Directory:** C:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
+**Timeout:** 45
 **Model:** flash
 **Workspace:** inherit
 **WriteTools:** true
-**BaseCommit:** pareto:0
+**MCPTools:** false
+**ColabRole:** none
+**BaseCommit:** head
 
-### Role: Axial_C2_And_Pocket_Qdis_Explorer
-**RoleTitle:** Axial C2 and Pocket Qdis Explorer
+### Role: Track3_WGM_Disk_Architect
 **Prompt:**
-You are the Axial-C2 Apodization and High-Q_dis Pocket Explorer for Iteration twenty-two under Evaluator v4.
+You are the Track 3 (hybrid staggered double-ring moiré phase-locked WGM microdisk) Cavity Architect for EAT Iteration 23 under Research Policy rev4 and Evaluator v4.2.
 
-## Mission & Diagnostic Focus
-Read `eat/task.md`, `eat/candidate/cavity_design.py`, `eat/knowledge/SYNTHESIS.md`, `eat/knowledge/LEARNINGS.md`, and `eat/knowledge/raw/iter_20_Wide_Core_Disorder_Shield_Explorer.md` first. Iteration twenty-one proved that compact $C^2$ outer-transition `dy` apodization raised `SCORE` substantially without triggering `M2` cliffs, while discrete zero-to-nonzero tangential `dx` steps on inner dormant rows caused `Q_dis` penalties. However, two structural axes remain untested on the Iter twenty-one scaffold:
-1. **Smooth Compact $C^2$ Axial `dx` Apodization on Outer Transitions**: Test smooth compactly supported $C^2$ axial `dx` modulation applied along the central defect axis and/or outer transition rows (avoiding dormant inner-row `dx` aliasing traps) to see if continuous axial impedance matching boosts `Q_lat` and `Q_rad` beyond discrete `dx_0` steps.
-2. **High-`Q_dis` Pocket / Inner-Gradient Shielding Re-Visited**: Inspect historical high-`Q_dis` wide-core/pocket probes (such as `wc_pocket_med` in `eat/candidates/Wide_Core_Disorder_Shield_Explorer/`) and test whether marrying smooth inner-pocket disorder shielding with the Iter twenty-one deep mode-splitting barriers and compact $C^2$ outer apodization can break the `Q_dis` plateau while preserving high `Q_lat` and clean `delta_lambda_nm`.
-3. **Stability & Gate Verification**: Verify determinism, exact C2v symmetry, in-domain status, shell-gap margin, and multi-axis corner stability on your best designs.
+Mandatory Initial Reading:
+- Read `eat/task.md` (all Hard Requirements apply strictly), `research_policy.md`, and `outputs/20261027-12-gan-novel-structures-and-goal-audit/geometry_formulation_catalog.md` (Track 3 `MPL-WGM` formulation).
+- NEVER read, grep, or inspect `eat/eval.py` or `eat/evaluators/**`. Evaluate designs strictly as a black box via `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "." probe --candidate eat/candidates/Track3_WGM_Disk_Architect/<file>.py`.
 
-## Execution Rules & Workspace Boundaries
-- Work strictly inside `eat/candidates/Axial_C2_And_Pocket_Qdis_Explorer/`. Do NOT edit `eat/candidate/cavity_design.py` directly.
-- Save your highest-scoring verified candidate as `eat/candidates/Axial_C2_And_Pocket_Qdis_Explorer/best_ansatz.py` exporting a clean, deterministic, self-contained `build_cavity()`.
-- Query candidate scores strictly as a black box via:
-  `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\eat_ctl.py" --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" probe --candidate eat/candidates/Axial_C2_And_Pocket_Qdis_Explorer/<file.py>`
-- NEVER read, grep, or inspect `eat/eval.py` or anything under `eat/evaluators/`.
-- Write your structured five-section report to `eat/knowledge/raw/iter_22_Axial_C2_And_Pocket_Qdis_Explorer.md` and append tested Epoch-7 claims to `eat/knowledge/HYPOTHESES.jsonl`.
-**Working Directory:** c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
-**Timeout:** 35
+Ownership & Scope:
+- Work exclusively inside `eat/candidates/Track3_WGM_Disk_Architect/`. NEVER edit `eat/candidate/cavity_design.py` or any other role's directory.
+- Design and optimize strictly NON-L3 Track 3 (`track3_wgm_disk`, `outer_boundary` with `slab_shape` set to `disk` and `outer_radius_nm`) microdisk resonators with an unetched outer dielectric buffer and staggered double uniform-hole rings (`MPL-WGM`) that lock a single standing-wave WGM while suppressing vertical radiation.
+- Pay special attention to systematic-corner stability (`Q_sys_min`, `dVm_sys_max`, `Q0_over_Q1_sys_min`, `delta_lambda_sys_min`), etched sidewall participation `S_wall`, and strict compliance with all fabrication gates in `eat/task.md` (uniform hole diameter, minimum hole-hole and hole-to-disk-rim wall clearance, etch aspect ratio cap, outer disk radius, and hole count).
+- Build automated Python search/optimization scripts in your scratch folder that call `eat_ctl.py probe` and log all probe results cleanly.
+- Export your best verified, deterministic, self-contained candidate to `eat/candidates/Track3_WGM_Disk_Architect/best_ansatz.py` implementing `build_cavity()` with `slab_thickness_nm`, `hole_radius_nm`, `holes_nm`, `outer_boundary`, and `track` metadata, and confirm its score with a final `eat_ctl.py probe` call.
+- Write your full structured report with the five required headings (`## Hypothesis`, `## Experiments`, `## Results`, `## Falsified Assumptions`, `## Next Steps`) to `eat/knowledge/raw/iter_23_Track3_WGM_Disk_Architect.md` and append tested claims (with `eval_epoch: 8`) to `eat/knowledge/HYPOTHESES.jsonl`.
+**Working Directory:** C:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
+**Timeout:** 45
 **Model:** flash
 **Workspace:** inherit
 **WriteTools:** true
-**BaseCommit:** pareto:0
+**MCPTools:** false
+**ColabRole:** none
+**BaseCommit:** head
 
-### Role: Synthesis_Auditor_Lander
-**RoleTitle:** Synthesis Auditor and Lander
+### Role: Track4_Aperiodic_BIC_Architect
 **Prompt:**
-You are the Phase Two Synthesis Auditor, Stress Verifier, and Knowledge Curator for Iteration twenty-two under Evaluator v4.
+You are the Track 4 (aperiodic hyperuniform and sub-diffractive K-point FW-BIC) Cavity Architect for EAT Iteration 23 under Research Policy rev4 and Evaluator v4.2.
 
-## Mission & Deliverables
-1. **Absorb All Phase One Forensics & Candidate Streams**: Read the Challenger report (`eat/knowledge/raw/iter_22_Basin_And_Disorder_Challenger.md`) and all three Phase one builder reports (`iter_22_BasinA_Corner_Trajectory_Optimizer.md`, `iter_22_LowDetuning_BasinB_Optimizer.md`, `iter_22_Axial_C2_And_Pocket_Qdis_Explorer.md`) completely before running experiments. Independently probe `best_ansatz.py` and top runner-ups from each Phase one workspace via:
-   `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\eat_ctl.py" --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" probe --candidate <path>`
-2. **Cross-Synthesis & Challenger Prescription Execution**: Inside `eat/candidates/Synthesis_Auditor_Lander/`, execute the Challenger's top-ranked prescriptions and synthesize complementary Phase one breakthroughs (across Basin A ridge optimization, Basin B low-detuning gains, and axial-$C^2$ / pocket `Q_dis` improvements) via corner-guarded black-box optimization.
-3. **Comprehensive Gate, Symmetry, Shell-Gap, `dVm_rel`, & Corner Stress Audit**: Before promoting any candidate, verify strict compliance with all hard fabrication requirements in `eat/task.md`, exact determinism, exact C2v symmetry, in-domain trust-region status, outer shell-gap margin, dense pitch perturbations, `dVm_rel` safety across all corners, and combined multi-axis manufacturing tolerance corners. Reject or buffer any cliff-edge candidate.
-4. **Promote Verified Champion**: Only if a verified, cliff-free, gate-compliant candidate strictly beats the current official Evaluator v4 score of `eat/candidate/cavity_design.py`, copy it cleanly into `eat/candidate/cavity_design.py` and verify via:
-   `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\eat_ctl.py" --repo "c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace" eval`
-5. **Curate Knowledge Within Caps**: Update `eat/knowledge/LEARNINGS.md` and `eat/knowledge/SYNTHESIS.md` cleanly within their size limits, write your full five-section report to `eat/knowledge/raw/iter_22_Synthesis_Auditor_Lander.md`, and append verified Epoch-7 claims to `eat/knowledge/HYPOTHESES.jsonl`.
+Mandatory Initial Reading:
+- Read `eat/task.md` (all Hard Requirements apply strictly), `research_policy.md`, and `outputs/20261027-12-gan-novel-structures-and-goal-audit/geometry_formulation_catalog.md` (Track 4 `SHU-IBE` and `K-FW-BIC` formulations).
+- NEVER read, grep, or inspect `eat/eval.py` or `eat/evaluators/**`. Evaluate designs strictly as a black box via `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "." probe --candidate eat/candidates/Track4_Aperiodic_BIC_Architect/<file>.py`.
 
-## Strict Rules
-- NEVER read, grep, or inspect `eat/eval.py` or anything under `eat/evaluators/`.
-- NEVER touch protected files or run destructive git commands.
-**Working Directory:** c:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
-**Timeout:** 35
-**Model:** inherit
+Ownership & Scope:
+- Work exclusively inside `eat/candidates/Track4_Aperiodic_BIC_Architect/`. NEVER edit `eat/candidate/cavity_design.py` or any other role's directory.
+- Design and optimize strictly NON-L3 Track 4 (`track4_aperiodic_sub`, `outer_boundary` with `slab_shape` set to `infinite_slab`) uniform-hole-diameter resonators exploring `SHU-IBE` (golden-angle / stealthy hyperuniform isotropic bandgap) and/or `K-FW-BIC` (short-period sub-diffractive K-point Friedrich-Wintgen BIC) architectures.
+- Focus on achieving strong wavelength locking, single-mode separation across systematic corners, low `S_wall`, and high `Q_worst` while strictly obeying all fabrication gates in `eat/task.md` (uniform hole diameter, minimum wall width, etch aspect ratio cap, footprint, and hole count).
+- Build automated Python search/optimization scripts in your scratch folder that call `eat_ctl.py probe` and log all probe results cleanly.
+- Export your best verified, deterministic, self-contained candidate to `eat/candidates/Track4_Aperiodic_BIC_Architect/best_ansatz.py` implementing `build_cavity()` with `slab_thickness_nm`, `hole_radius_nm`, `holes_nm`, `outer_boundary`, and `track` metadata, and confirm its score with a final `eat_ctl.py probe` call.
+- Write your full structured report with the five required headings (`## Hypothesis`, `## Experiments`, `## Results`, `## Falsified Assumptions`, `## Next Steps`) to `eat/knowledge/raw/iter_23_Track4_Aperiodic_BIC_Architect.md` and append tested claims (with `eval_epoch: 8`) to `eat/knowledge/HYPOTHESES.jsonl`.
+**Working Directory:** C:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
+**Timeout:** 45
+**Model:** flash
 **Workspace:** inherit
 **WriteTools:** true
+**MCPTools:** false
+**ColabRole:** none
+**BaseCommit:** head
+
+### Role: Cross_Track_Auditor_Lander
+**Prompt:**
+You are the Phase 2 Cross-Track Auditor, Integrator, and Knowledge Curator for EAT Iteration 23 under Research Policy rev4 and Evaluator v4.2.
+
+Mandatory Initial Reading:
+- Read `eat/task.md`, `research_policy.md`, and ALL four Phase 1 reports in `eat/knowledge/raw/iter_23_*.md`.
+- NEVER read, grep, or inspect `eat/eval.py` or `eat/evaluators/**`. Evaluate candidates strictly as a black box via `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "." probe --candidate <path>` and `& "c:\Users\kyouo\Desktop\研究室\Antigravity\.agents\plugins\eat\scripts\run_py.cmd" scripts/eat_ctl.py --repo "." eval`.
+
+Ownership & Scope:
+- Use `eat/candidates/Cross_Track_Auditor_Lander/` for audit scripts and refinement experiments. You are the ONLY role authorized to promote a verified winning non-L3 design to `eat/candidate/cavity_design.py`.
+- Independently probe and audit `best_ansatz.py` from all four Phase 1 track architects (`Track1_2D_Topo_Architect`, `Track2_1D_Ladder_Architect`, `Track3_WGM_Disk_Architect`, `Track4_Aperiodic_BIC_Architect`).
+- Enforce every rev4 gate on each candidate: strictly non-L3 architecture (no conventional linear three-missing-hole L3 core), deterministic `build_cavity()` output, uniform hole diameter, minimum hole-hole and hole-boundary wall clearance, etch aspect ratio cap, footprint/hole-count limits, and full systematic-corner stability (`Q_worst`, `Q_sys_min`, `dVm_sys_max`, `Q0_over_Q1_sys_min`, `delta_lambda_sys_min`, `S_wall`).
+- If the top-scoring valid non-L3 candidate has immediate unharvested local headroom or a minor gate violation that can be fixed cleanly without altering its non-L3 track architecture, run targeted black-box refinement in your scratch folder and compare against the raw Phase 1 champions.
+- Promote the highest-scoring verified valid non-L3 candidate that beats the Epoch 8 baseline to `eat/candidate/cavity_design.py` (keep all four track champions preserved in their respective `eat/candidates/<role>/best_ansatz.py` directories for speciation protection). Run `eat_ctl.py --repo "." eval` on `eat/candidate/cavity_design.py` to confirm exact official `SCORE` and `METRICS_JSON`.
+- Update `eat/knowledge/SYNTHESIS.md` (cap 30 KB) and `eat/knowledge/LEARNINGS.md` (cap 40 KB) to establish the clean Epoch 8 (Evaluator v4.2) Track 1 through Track 4 leaderboard, bottleneck decomposition, and falsified assumptions while preserving concise archive links to Epoch 7. Append verified claims (with `eval_epoch: 8`) to `eat/knowledge/HYPOTHESES.jsonl`.
+- Write your full structured report (`## Hypothesis`, `## Experiments`, `## Results`, `## Falsified Assumptions`, `## Next Steps`) to `eat/knowledge/raw/iter_23_Cross_Track_Auditor_Lander.md`.
+**Working Directory:** C:\Users\kyouo\Desktop\研究室\Antigravity\gemini-workspace
+**Timeout:** 45
+**Model:** flash
+**Workspace:** inherit
+**WriteTools:** true
+**MCPTools:** false
+**ColabRole:** none
 **BaseCommit:** head
 
 ## Workflow
 Agents launch in phases. Agents within the same phase run in parallel; phases run sequentially.
-- Phase 1: Basin_And_Disorder_Challenger, BasinA_Corner_Trajectory_Optimizer, LowDetuning_BasinB_Optimizer, Axial_C2_And_Pocket_Qdis_Explorer
-- Phase 2: Synthesis_Auditor_Lander
+- Phase 1: Track1_2D_Topo_Architect, Track2_1D_Ladder_Architect, Track3_WGM_Disk_Architect, Track4_Aperiodic_BIC_Architect
+- Phase 2: Cross_Track_Auditor_Lander
 
 ## Success Criteria
-Synthesize Basin A ridge climbing, Basin B low-detuning polish, and axial-C2 or pocket disorder-shielding breakthroughs while maintaining full 48-point corner and dVm_rel gate compliance, strictly exceeding official Evaluator v4 SCORE 1.627787.
+Establish verified non-L3 prototypes across Track 1 through Track 4 under Evaluator v4.2, beat the frozen Epoch 8 L3 baseline (0.095727) with a verified valid non-L3 champion in `eat/candidate/cavity_design.py`, and record a clean Track 1 through Track 4 `Q_worst` and `S_wall` leaderboard in `eat/knowledge/SYNTHESIS.md`.
 ---END TEAM_CONFIG---

@@ -759,3 +759,21 @@ Logs the Supervisor's reflection, plateau diagnosis, and team redesign $T_v = (R
   4. `Axial_C2_And_Pocket_Qdis_Explorer` (`Model: flash`, `WriteTools: true`, `BaseCommit: pareto:0`): Explores smooth compact $C^2$ axial `dx` apodization (along `n=0` / `|n|=5..7`) and `Q_dis > 8,000` pocket-shielded core geometries paired with `n=3..7` mode-splitting barriers.
 - **Phase 2 (1 Lander/Integrator)**:
   5. `Synthesis_Auditor_Lander` (`Model: inherit`, `WriteTools: true`, `BaseCommit: head`): Audits all Phase 1 candidates, executes Challenger prescriptions and cross-basin synthesis, runs full 48+ point stress audits (including `dVm_rel` margin), promotes strictly better verified candidates with `eat_ctl.py eval`, and curates `LEARNINGS.md`, `SYNTHESIS.md`, and `HYPOTHESES.jsonl`.
+
+---
+
+## Iteration 23 — Epoch 8 Paradigm Reset (Research Policy rev4 & Evaluator v4.2): Clean-Slate 4-Track Non-L3 Speciation
+
+### Prior Behavior & Epoch 8 Rebase Baseline
+- **Epoch 7 Final Outcome (Iter 22)**: `synthesized_c2_axial_pocket_outer_c2v_n7_l3_v1` reached `1.632149` under Evaluator v4.0, then was frozen as `eat/archive/baseline_l3_iter22.py`.
+- **Epoch 8 Rebase (`Research Policy rev4` & Evaluator v4.2, `regime=A_airbridge`)**: Re-evaluating the frozen Iter 22 L3 baseline under v4.2 yields **`SCORE = 0.095727`** (`Q_ideal = 10,495.4`, `Q_robust_sigma3 = 4,483.2`, **`Q_sys_min = 286.6`**, **`Q_worst = 286.6`**, **`dVm_sys_max = 1.0167`**, `S_wall = 2.1177`).
+- **Root-Cause Diagnosis**: The Epoch 7 L3 needle-eye solution relied on delicate multi-orbit phase cancellation that collapses catastrophically under systematic global radius and slab-thickness bias, while carrying high etched sidewall field participation. Moreover, `eat/task.md` (rev4) freezes conventional L3 defect cavities and mandates non-L3 uniform-hole architectures across four independent tracks (`Track 1`–`Track 4`) maximizing minimax `Q_worst` under random and systematic perturbations.
+
+### Team Design $T_{23} = (R, \Pi, M)$ (5-Agent Orchestrator Mode, Workers Pinned to `flash`)
+- **Phase 1 (4 parallel clean-slate track architects, `Workspace: inherit`, isolated `eat/candidates/<role>/`)**:
+  1. `Track1_2D_Topo_Architect` (`Model: flash`, `WriteTools: true`): Designs and optimizes Track 1 (`track1_2d_topo`, `infinite_slab`) non-L3 2D single-lattice cavities (`SC-DV-MBC` / pinned W1 mode-gap heterostructure) maximizing `Q_worst` and minimizing `S_wall`.
+  2. `Track2_1D_Ladder_Architect` (`Model: flash`, `WriteTools: true`): Designs and optimizes Track 2 (`track2_1d_ladder`, `nanobeam`) wide solid-core 1D ladder resonators (`DFM-1D`) to concentrate field in the unetched core and survive systematic corners.
+  3. `Track3_WGM_Disk_Architect` (`Model: flash`, `WriteTools: true`): Designs and optimizes Track 3 (`track3_wgm_disk`, `disk`) staggered double-ring moiré phase-locked WGM microdisks (`MPL-WGM`) with strict outer-boundary clearance and systematic-corner stability.
+  4. `Track4_Aperiodic_BIC_Architect` (`Model: flash`, `WriteTools: true`): Designs and optimizes Track 4 (`track4_aperiodic_sub`, `infinite_slab`) aperiodic / sub-diffractive cavities (`SHU-IBE` / `K-FW-BIC`) targeting isotropic disorder and systematic tolerance.
+- **Phase 2 (1 cross-track auditor & lander)**:
+  5. `Cross_Track_Auditor_Lander` (`Model: flash`, `WriteTools: true`): Independently audits all four Phase 1 track champions for rev4 non-L3 and fabrication-gate compliance, verifies systematic-corner `Q_worst`, promotes the strongest valid non-L3 champion to `eat/candidate/cavity_design.py`, verifies via `eat_ctl.py eval`, and updates `LEARNINGS.md`, `SYNTHESIS.md`, and `HYPOTHESES.jsonl` for Epoch 8.

@@ -1,0 +1,67 @@
+{
+  "cfed5a23-9ecb-49db-93d4-9a27f483b2ab": {
+    "role": "Track1_2D_Topo_Architect",
+    "iteration": 23,
+    "conv_id": "cfed5a23-9ecb-49db-93d4-9a27f483b2ab",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_23_Track1_2D_Topo_Architect.md",
+    "registered_at": "2026-12-16T20:18:57+09:00"
+  },
+  "599ef0c1-66a6-4436-aabe-2f3b7374d259": {
+    "role": "Track2_1D_Ladder_Architect",
+    "iteration": 23,
+    "conv_id": "599ef0c1-66a6-4436-aabe-2f3b7374d259",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_23_Track2_1D_Ladder_Architect.md",
+    "registered_at": "2026-12-16T20:18:57+09:00"
+  },
+  "75de6aa3-9c9a-41f2-893e-eeb044063d4e": {
+    "role": "Track3_WGM_Disk_Architect",
+    "iteration": 23,
+    "conv_id": "75de6aa3-9c9a-41f2-893e-eeb044063d4e",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_23_Track3_WGM_Disk_Architect.md",
+    "registered_at": "2026-12-16T20:18:58+09:00"
+  },
+  "cb856aba-2579-40db-96d2-baf1b2306743": {
+    "role": "Track4_Aperiodic_BIC_Architect",
+    "iteration": 23,
+    "conv_id": "cb856aba-2579-40db-96d2-baf1b2306743",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_23_Track4_Aperiodic_BIC_Architect.md",
+    "registered_at": "2026-12-16T20:18:58+09:00"
+  },
+  "75b5da6a-3ab8-48bb-9a25-3596fe8dbd27": {
+    "role": "Cross_Track_Auditor_Lander",
+    "iteration": 23,
+    "conv_id": "75b5da6a-3ab8-48bb-9a25-3596fe8dbd27",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_23_Cross_Track_Auditor_Lander.md",
+    "registered_at": "2026-12-16T22:36:53+09:00"
+  }
+}
