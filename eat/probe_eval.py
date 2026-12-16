@@ -23,17 +23,27 @@ METRICS_JSON_KEYS = (
     "Q_ideal",
     "Q_rad",
     "Q_lat",
+    "Q_sub",
     "Q_robust_sigma3",
+    "Q_sys_min",
+    "Q_worst",
     "Q_retention",
     "Vm_over_lambda_n_cubed",
     "dVm_rel_sigma3nm",
+    "dVm_sys_max",
     "cm_drift_over_a",
     "Q0_over_Q1",
+    "Q0_over_Q1_sys_min",
     "delta_lambda_nm",
+    "delta_lambda_sys_min",
     "lambda0_nm",
     "detuning_nm",
     "Gamma_GaN",
+    "S_wall",
     "w_min_nm",
+    "aspect_ratio",
+    "slab_shape",
+    "regime",
     "all_6_targets_met",
     "trust_region_status",
     "ood_distance",
@@ -74,15 +84,19 @@ def main() -> int:
 
         design = _load_candidate(repo)
         seed_offset = int(os.environ.get("EAT_EVAL_SEED_OFFSET", "0"))
+        regime = os.environ.get("EAT_REGIME", "A_airbridge")
+        run_sys = os.environ.get("EAT_PROBE_RUN_SYSTEMATIC", "0").strip().lower() in ("1", "true", "yes")
         res = evaluate_cavity_v4(
             design,
             ng=161,
             n_mc=8,
             n_direct_mc=0,
+            run_systematic=run_sys,
             k_eigs=12,
             tol=3.0e-4,
-            max_eval_modes=10,
+            max_eval_modes=8,
             seed_offset=seed_offset,
+            regime=regime,
         )
         compact = _compact_metrics(res)
         score = float(res.get("SCORE", 0.0))

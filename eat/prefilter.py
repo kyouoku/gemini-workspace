@@ -46,7 +46,8 @@ def main() -> int:
             print(f"PREFILTER: FAIL: {msg} (elapsed={dt:.4f}s)")
             return 1
         print(
-            f"PREFILTER: PASS (holes={meta['n_holes']}, w_min={meta['w_min_nm']:.2f}nm, "
+            f"PREFILTER: PASS (shape={meta['slab_shape']}, holes={int(meta['n_holes'])}, "
+            f"w_min={meta['w_min_nm']:.2f}nm, AR={meta['aspect_ratio']:.2f}, "
             f"margin_3sig={meta['yield_margin_3sigma_nm']:.2f}nm, elapsed={dt:.4f}s)"
         )
         return 0

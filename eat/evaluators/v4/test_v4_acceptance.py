@@ -247,7 +247,7 @@ def test_ac02_physics_symmetry_sanity(designs: dict[str, dict[str, Any]], failur
     # 1. Euclidean symmetry on BOTH l3_defect_a172_r48 and cand_v2_best
     for did, sh in [("l3_defect_a172_r48", (440.0,)), ("cand_v2_best", (440.0,))]:
         base = designs[did]["cavity"]
-        r_base = evaluate_cavity_v4(base, ng=161, n_mc=8, n_direct_mc=0, k_eigs=8, tol=3e-4, shifts_nm=sh)
+        r_base = evaluate_cavity_v4(base, ng=161, n_mc=8, n_direct_mc=0, run_systematic=False, k_eigs=8, tol=3e-4, shifts_nm=sh)
         transforms = [
             ("rot5", 5.0, (0.0, 0.0), False, 0.05),
             ("rot15", 15.0, (0.0, 0.0), False, 0.05),
@@ -267,7 +267,7 @@ def test_ac02_physics_symmetry_sanity(designs: dict[str, dict[str, Any]], failur
                 ny = (hx * s + hy * c) * (-1.0 if mir_y else 1.0) + dy
                 new_h.append([nx, ny, h[2]] if len(h) >= 3 else [nx, ny])
             d["holes_nm"] = new_h
-            r_tr = evaluate_cavity_v4(d, ng=161, n_mc=8, n_direct_mc=0, k_eigs=8, tol=3e-4, shifts_nm=sh)
+            r_tr = evaluate_cavity_v4(d, ng=161, n_mc=8, n_direct_mc=0, run_systematic=False, k_eigs=8, tol=3e-4, shifts_nm=sh)
             errs = {
                 k: abs(r_tr[k] - r_base[k]) / max(abs(r_base[k]), 1e-6)
                 for k in ("SCORE", "Q_ideal", "Vm_over_lambda_n_cubed", "lambda0_nm", "Gamma_GaN")
@@ -287,6 +287,7 @@ def test_ac02_physics_symmetry_sanity(designs: dict[str, dict[str, Any]], failur
             ng=161,
             n_mc=8,
             n_direct_mc=0,
+            run_systematic=False,
             k_eigs=12,
             tol=3e-4,
             max_eval_modes=10,
@@ -441,8 +442,8 @@ def test_ac05_blackbox_failclosed_correlation(designs: dict[str, dict[str, Any]]
     d1["lattice_constant_nm"] = 999.0
     d1["params"] = {"p": 999.0, "a": 100.0, "tail_ratio": 0.99}
     d1["envelope_params"] = {"fake": True}
-    r0 = evaluate_cavity_v4(d0, ng=161, n_mc=8, n_direct_mc=0, k_eigs=8, tol=3e-4)
-    r1 = evaluate_cavity_v4(d1, ng=161, n_mc=8, n_direct_mc=0, k_eigs=8, tol=3e-4)
+    r0 = evaluate_cavity_v4(d0, ng=161, n_mc=8, n_direct_mc=0, run_systematic=False, k_eigs=8, tol=3e-4)
+    r1 = evaluate_cavity_v4(d1, ng=161, n_mc=8, n_direct_mc=0, run_systematic=False, k_eigs=8, tol=3e-4)
     meta_diff = max(abs(r0[k] - r1[k]) for k in ("SCORE", "Q_ideal", "Vm_over_lambda_n_cubed", "lambda0_nm", "Gamma_GaN"))
     print(f"  Metadata invariance max diff = {meta_diff:.2e}", flush=True)
     if meta_diff != 0.0:
@@ -479,8 +480,8 @@ def test_ac05_blackbox_failclosed_correlation(designs: dict[str, dict[str, Any]]
     ]
     sp_p, sp_e, qp_l, qe_l = [], [], [], []
     for label, dc in eval_set:
-        rp = evaluate_cavity_v4(dc, ng=161, n_mc=8, n_direct_mc=0, k_eigs=12, tol=3e-4, max_eval_modes=10)
-        re_ = evaluate_cavity_v4(dc, ng=201, n_mc=16, n_direct_mc=2)
+        rp = evaluate_cavity_v4(dc, ng=161, n_mc=8, n_direct_mc=0, run_systematic=False, k_eigs=12, tol=3e-4, max_eval_modes=10)
+        re_ = evaluate_cavity_v4(dc, ng=201, n_mc=16, n_direct_mc=2, run_systematic=False)
         sp_p.append(rp["SCORE"])
         sp_e.append(re_["SCORE"])
         qp_l.append(rp["Q_ideal"])
@@ -496,6 +497,183 @@ def test_ac05_blackbox_failclosed_correlation(designs: dict[str, dict[str, Any]]
         failures.append(f"AC-05 probe_eval vs eval SCORE Spearman {rho_score:+.4f} < 0.95")
 
 
+def _make_mpl_wgm_disk() -> dict[str, Any]:
+    """Track 3 MPL-WGM staggered bipartite moire microdisk (catalog sec 3)."""
+    r0 = 34.0
+    r_disk = 1750.0
+    holes = []
+    ring_specs = [(1, 16, 955.0), (2, 16, 1100.0), (3, 20, 1245.0), (4, 20, 1390.0)]
+    for j, n_j, r_j0 in ring_specs:
+        for k in range(n_j):
+            phi0 = 2.0 * math.pi * k / n_j + (math.pi / n_j) * (j % 2)
+            phi = phi0 + 0.015 * math.sin(2.0 * phi0)
+            rad = r_j0 - 10.0 * math.cos(2.0 * phi0)
+            holes.append([rad * math.cos(phi), rad * math.sin(phi), r0])
+    return {
+        "slab_thickness_nm": 155.0,
+        "hole_radius_nm": r0,
+        "holes_nm": holes,
+        "outer_boundary": {"slab_shape": "disk", "outer_radius_nm": r_disk},
+    }
+
+
+def _make_dfm_1d_nanobeam() -> dict[str, Any]:
+    """Track 2 DFM-1D dual-row solid-core fishbone moire 1D ladder (catalog sec 4)."""
+    r0 = 34.0
+    a0 = 162.0
+    y0 = 90.0
+    lm = 1200.0
+    dc = 0.055
+    um = 4.5
+    lam_m = 12.0 * a0
+    dym = 6.0
+    holes = []
+    for n in range(-26, 27):
+        if n == 0:
+            continue
+        sgn = 1.0 if n > 0 else -1.0
+        x0 = (n - 0.5 * sgn) * a0
+        x = x0 - dc * (0.5 * math.sqrt(math.pi)) * lm * math.erf(x0 / lm) + um * math.sin(2.0 * math.pi * x0 / lam_m) * math.exp(-0.5 * (x0 / lm) ** 2)
+        yy = y0 + dym * math.exp(-0.5 * (x0 / lm) ** 2)
+        holes.append([x, yy, r0])
+        holes.append([x, -yy, r0])
+    return {
+        "slab_thickness_nm": 150.0,
+        "hole_radius_nm": r0,
+        "holes_nm": holes,
+        "outer_boundary": {"slab_shape": "nanobeam", "beam_length_nm": 9000.0, "beam_width_nm": 450.0},
+    }
+
+
+def test_ac06_rev4_multitopology_and_adjoint(designs: dict[str, dict[str, Any]], failures: list[str]) -> None:
+    print("\n=== [AC-06] rev4 Process Firewall, Multi-Topology SDF, Regimes, Systematic Corners & Adjoint ===", flush=True)
+    from eat.evaluators.v4 import compute_hole_gradients_v4
+
+    # 1. Aspect ratio cap enforcement (t=180, r0=30 => AR=3.0 > 2.80 must FAIL; t=168, r0=30 => AR=2.80 PASS)
+    d_bad_ar = copy.deepcopy(designs["h1_defect_a172_r48"]["cavity"])
+    d_bad_ar["slab_thickness_nm"] = 180.0
+    d_bad_ar["hole_radius_nm"] = 30.0
+    d_bad_ar["holes_nm"] = [[h[0], h[1], 30.0] for h in d_bad_ar["holes_nm"]]
+    ok_ar, msg_ar, _ = check_fabrication_gates(d_bad_ar)
+    print(f"  Aspect-ratio cap AR=3.0: ok={ok_ar} ({msg_ar})", flush=True)
+    if ok_ar:
+        failures.append("AC-06 failed to reject aspect_ratio=3.0 > 2.80")
+
+    # 2. Geometric L3 ban detector (L3 rejected under ban_l3_core=True, H1 allowed)
+    ok_l3_ban, msg_l3_ban, _ = check_fabrication_gates(designs["l3_defect_a172_r48"]["cavity"], ban_l3_core=True)
+    ok_h1_ban, msg_h1_ban, _ = check_fabrication_gates(designs["h1_defect_a172_r48"]["cavity"], ban_l3_core=True)
+    print(f"  L3 ban detector: L3_ok={ok_l3_ban} ({msg_l3_ban}), H1_ok={ok_h1_ban}", flush=True)
+    if ok_l3_ban or not ok_h1_ban:
+        failures.append(f"AC-06 L3 ban detector mismatch: L3_ok={ok_l3_ban}, H1_ok={ok_h1_ban}")
+
+    # 3. Track 3 MPL-WGM finite disk evaluation + outer wall clearance enforcement
+    d_disk = _make_mpl_wgm_disk()
+    r_disk = evaluate_cavity_v4(d_disk, ng=161, n_mc=8, n_direct_mc=0, run_systematic=True, k_eigs=12, tol=3e-4)
+    print(
+        f"  Track 3 MPL-WGM disk: gate={r_disk['gate_ok']}, conv={r_disk['solver_converged']}, "
+        f"lam={r_disk['lambda0_nm']:.2f}nm, Q_ideal={r_disk['Q_ideal']:.1f}, Q_worst={r_disk['Q_worst']:.1f}, "
+        f"Vm={r_disk['Vm_over_lambda_n_cubed']:.2f}, S_wall={r_disk['S_wall']:.3f}, SCORE={r_disk['SCORE']:.4f}",
+        flush=True,
+    )
+    if not (r_disk["gate_ok"] and r_disk["solver_converged"] and r_disk["S_wall"] > 0.0 and r_disk["Q_ideal"] > 50.0):
+        failures.append(f"AC-06 MPL-WGM disk failed: {r_disk}")
+
+    d_disk_bad_edge = copy.deepcopy(d_disk)
+    d_disk_bad_edge["outer_boundary"]["outer_radius_nm"] = 1440.0  # w_edge < 40 nm
+    ok_de, msg_de, _ = check_fabrication_gates(d_disk_bad_edge)
+    if ok_de:
+        failures.append("AC-06 failed to reject disk with w_edge < 40 nm")
+
+    # 4. Track 2 DFM-1D nanobeam evaluation (rectangular grid) + Regime B sapphire check
+    d_beam = _make_dfm_1d_nanobeam()
+    r_beam = evaluate_cavity_v4(d_beam, ng=161, n_mc=8, n_direct_mc=0, run_systematic=True, k_eigs=10, tol=3e-4)
+    print(
+        f"  Track 2 DFM-1D nanobeam: gate={r_beam['gate_ok']}, conv={r_beam['solver_converged']}, "
+        f"grid=({r_beam['diagnostics']['ngx']}x{r_beam['diagnostics']['ngy']}), lam={r_beam['lambda0_nm']:.2f}nm, "
+        f"Q_ideal={r_beam['Q_ideal']:.1f}, Q_worst={r_beam['Q_worst']:.1f}, S_wall={r_beam['S_wall']:.3f}, SCORE={r_beam['SCORE']:.4f}",
+        flush=True,
+    )
+    if not (r_beam["gate_ok"] and r_beam["solver_converged"] and r_beam["S_wall"] > 0.0):
+        failures.append(f"AC-06 DFM-1D nanobeam failed: {r_beam}")
+
+    # 5. Regime B Sapphire & Sac_t=350 checks
+    r_sap = evaluate_cavity_v4(d_disk, ng=161, n_mc=8, n_direct_mc=0, run_systematic=False, regime="B_sapphire", k_eigs=10, tol=3e-4)
+    r_sac = evaluate_cavity_v4(d_disk, ng=161, n_mc=8, n_direct_mc=0, run_systematic=False, regime="A_sac300", k_eigs=10, tol=3e-4)
+    print(
+        f"  Regime check (MPL-WGM): B_sapphire Q_ideal={r_sap['Q_ideal']:.1f} (lam={r_sap['lambda0_nm']:.2f}nm), "
+        f"A_sac300 Q_sub={r_sac['Q_sub']:.1f}",
+        flush=True,
+    )
+    if not (r_sap["solver_converged"] and r_sac["solver_converged"] and r_sac["Q_sub"] < 1.0e9):
+        failures.append(f"AC-06 regime check failed: sap={r_sap}, sac={r_sac}")
+
+    # 6. No Q_retention inversion: raising Q_ideal at fixed Q_robust MUST strictly raise SCORE
+    base_m = {
+        "Q_ideal": 10000.0,
+        "Q_robust_sigma3": 4500.0,
+        "Q_sys_min": 4500.0,
+        "Q_retention": 0.45,
+        "Vm_over_lambda_n_cubed": 2.5,
+        "dVm_rel_sigma3nm": 0.08,
+        "cm_drift_over_a": 0.15,
+        "Q0_over_Q1": 12.0,
+        "delta_lambda_nm": 8.0,
+        "Gamma_GaN": 0.82,
+        "S_wall": 1.0,
+        "lambda0_nm": 440.0,
+    }
+    hi_m = dict(base_m, Q_ideal=25000.0, Q_retention=0.18)
+    s_lo, _ = compute_v4_score(base_m)
+    s_hi, _ = compute_v4_score(hi_m)
+    print(f"  No retention-inversion: Q_ideal=10k S={s_lo:.5f} < Q_ideal=25k (same Q_rob) S={s_hi:.5f}", flush=True)
+    if not (s_hi > s_lo):
+        failures.append(f"AC-06 retention inversion still present: {s_lo} vs {s_hi}")
+
+    # 7. Exact local-stencil Adjoint Gradient verification against finite differences
+    d_adj = _make_w1_row1(138.0, 33.0, 0.16, t_nm=160.0, max_r=1500.0)
+    g_res = compute_hole_gradients_v4(d_adj, ng=121, step_nm=0.5)
+    if not g_res.get("ok"):
+        failures.append(f"AC-06 adjoint failed: {g_res}")
+        return
+    dlam_adj = np.asarray(g_res["d_lambda_dxy"], dtype=np.float64)
+    # Pick the hole with largest |d_lambda/dx| + |d_lambda/dy| for finite-difference cross-check
+    mags = np.linalg.norm(dlam_adj, axis=1)
+    top_idx = int(np.argmax(mags))
+    axis = 0 if abs(dlam_adj[top_idx, 0]) >= abs(dlam_adj[top_idx, 1]) else 1
+    fd_step = 1.0
+    d_p = copy.deepcopy(d_adj)
+    d_m = copy.deepcopy(d_adj)
+    d_p["holes_nm"][top_idx][axis] += fd_step
+    d_m["holes_nm"][top_idx][axis] -= fd_step
+    # Evaluate raw unaligned eigensolve on same grid to match adjoint frame
+    from eat.evaluators.v4.grid_eps import build_grid_material
+    from eat.evaluators.v4.maxwell25d import PML_THICKNESS_UM, assemble_maxwell_operator, solve_raw_eigenpairs
+    from eat.evaluators.v4.rad3d import build_cavity_modes, select_modes
+    from eat.evaluators.v4.slab3d import LAMBDA_REF_NM, UM_SCALE, estimate_pitch_and_fill, solve_slab3d
+
+    cal_p = load_calibration()["params"]
+    def _raw_lam(des: dict[str, Any]) -> float:
+        hxy = np.asarray([(h[0], h[1]) for h in des["holes_nm"]], dtype=np.float64)
+        hr = np.asarray([h[2] for h in des["holes_nm"]], dtype=np.float64)
+        _, fa = estimate_pitch_and_fill(hxy, 33.0)
+        sl = solve_slab3d(160.0, fa, LAMBDA_REF_NM, c_eps_eff=float(cal_p.get("c_eps_eff", 1.0)))
+        cx0, cy0 = float(np.mean(hxy[:, 0])), float(np.mean(hxy[:, 1]))
+        mr = float(np.max(np.hypot(hxy[:, 0] - cx0, hxy[:, 1] - cy0) + hr)) / UM_SCALE
+        lu = 2.0 * (max(mr, 1.90) + 0.45 + PML_THICKNESS_UM)
+        mt = build_grid_material(hxy, hr, sl, ng=121, L_um=lu)
+        Lo, pm = assemble_maxwell_operator(mt, sl)
+        rm = solve_raw_eigenpairs(Lo, pm, mt, k_eigs=10, tol=3e-4)
+        ms = build_cavity_modes(rm, mt, sl, pm, cal_p)
+        return select_modes(ms)["primary"].lambda_nm
+
+    fd_val = (_raw_lam(d_p) - _raw_lam(d_m)) / (2.0 * fd_step)
+    adj_val = float(dlam_adj[top_idx, axis])
+    rel_err = abs(adj_val - fd_val) / max(abs(fd_val), 1.0e-5)
+    print(f"  Adjoint d(lam)/dx check (hole #{top_idx}, axis={axis}): adj={adj_val:+.5f}, FD={fd_val:+.5f}, rel_err={rel_err:.3f}", flush=True)
+    if rel_err > 0.15 or (adj_val * fd_val <= 0.0 and abs(fd_val) > 1.0e-4):
+        failures.append(f"AC-06 adjoint vs FD mismatch: adj={adj_val}, fd={fd_val}, rel_err={rel_err}")
+
+
 def main() -> int:
     t0 = time.perf_counter()
     designs = _load_designs()
@@ -505,6 +683,7 @@ def main() -> int:
     test_ac02_physics_symmetry_sanity(designs, failures)
     test_ac03_calibration_antigoodhart(failures)
     test_ac05_blackbox_failclosed_correlation(designs, failures)
+    test_ac06_rev4_multitopology_and_adjoint(designs, failures)
 
     dt = time.perf_counter() - t0
     print(f"\n=== Acceptance Suite Finished in {dt:.1f}s (failures={len(failures)}) ===", flush=True)
@@ -512,7 +691,7 @@ def main() -> int:
         for f in failures:
             print("FAIL:", f, flush=True)
         return 1
-    print("ALL AC-01, AC-02, AC-03(Audit), AC-05 CHECKS PASSED.", flush=True)
+    print("ALL AC-01, AC-02, AC-03(Audit), AC-05, AC-06(rev4) CHECKS PASSED.", flush=True)
     return 0
 
 

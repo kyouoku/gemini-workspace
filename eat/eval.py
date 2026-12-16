@@ -500,17 +500,27 @@ METRICS_JSON_KEYS_V4 = (
     "Q_ideal",
     "Q_rad",
     "Q_lat",
+    "Q_sub",
     "Q_robust_sigma3",
+    "Q_sys_min",
+    "Q_worst",
     "Q_retention",
     "Vm_over_lambda_n_cubed",
     "dVm_rel_sigma3nm",
+    "dVm_sys_max",
     "cm_drift_over_a",
     "Q0_over_Q1",
+    "Q0_over_Q1_sys_min",
     "delta_lambda_nm",
+    "delta_lambda_sys_min",
     "lambda0_nm",
     "detuning_nm",
     "Gamma_GaN",
+    "S_wall",
     "w_min_nm",
+    "aspect_ratio",
+    "slab_shape",
+    "regime",
     "all_6_targets_met",
     "trust_region_status",
     "ood_distance",
@@ -539,12 +549,16 @@ def main() -> int:
 
             ng = int(os.environ.get("EAT_EVAL_V4_NG", "201"))
             seed_offset = int(os.environ.get("EAT_EVAL_SEED_OFFSET", "0"))
+            regime = os.environ.get("EAT_REGIME", "A_airbridge")
+            run_sys = os.environ.get("EAT_EVAL_RUN_SYSTEMATIC", "1").strip().lower() not in ("0", "false", "no")
             res = evaluate_cavity_v4(
                 design,
                 ng=ng,
                 n_mc=16,
                 n_direct_mc=2,
+                run_systematic=run_sys,
                 seed_offset=seed_offset,
+                regime=regime,
             )
             compact = {k: res[k] for k in METRICS_JSON_KEYS_V4 if k in res}
             if not res.get("gate_ok", True):
@@ -555,11 +569,11 @@ def main() -> int:
             if res.get("trust_region_status") == "ood":
                 print(
                     f"[eval] WARN: Candidate entered OOD region (ood_distance={res.get('ood_distance')}); "
-                    "HP Z840 3D FDTD checkpoint validation recommended (FR-CAL-04).",
+                    "Colab GPU / HP Z840 3D FDTD checkpoint validation recommended (FR-CAL-04).",
                     file=sys.stderr,
                 )
             score = float(res.get("SCORE", 0.0))
-            print(f"=== GaN 440nm Uniform-Hole Micro-Oscillator Official Eval (backend=v4, ng={ng}) ===")
+            print(f"=== GaN 440nm Uniform-Hole Micro-Oscillator Official Eval (backend=v4.2, ng={ng}, regime={res.get('regime')}) ===")
             print("METRICS_JSON: " + json.dumps(compact, separators=(",", ":")))
             print(json.dumps(compact, indent=2))
             print(f"SCORE: {score:.6f}")
