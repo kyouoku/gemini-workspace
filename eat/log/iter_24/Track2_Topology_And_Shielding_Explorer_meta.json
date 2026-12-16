@@ -1,0 +1,17 @@
+{
+  "name": "Track2_Topology_And_Shielding_Explorer",
+  "role_title": "Track2 Topology And Shielding",
+  "subagent_type": "eat-iter24_track2_topology_and_shielding_explorer",
+  "timeout_minutes": 45,
+  "model": "flash",
+  "raw_model": "flash",
+  "workspace": "inherit",
+  "enable_write_tools": true,
+  "enable_mcp_tools": false,
+  "colab_role": "none",
+  "base_commit": "pareto:0",
+  "working_directory": "C:\\Users\\kyouo\\Desktop\\研究室\\Antigravity\\gemini-workspace",
+  "hint_flags": [],
+  "base_commit_sha": "78c8b2ec358720f66b5203f94dfc0335c1956da3",
+  "base_commit_label": "pareto:0 (e8_i23_a0e4ca15)"
+}

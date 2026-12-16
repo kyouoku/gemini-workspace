@@ -1,0 +1,67 @@
+{
+  "2a5ef10c-80fc-4ebc-92f2-b5305fe1df98": {
+    "role": "MultiTrack_Bottleneck_Challenger",
+    "iteration": 24,
+    "conv_id": "2a5ef10c-80fc-4ebc-92f2-b5305fe1df98",
+    "enable_write_tools": false,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_24_MultiTrack_Bottleneck_Challenger.md",
+    "registered_at": "2026-12-16T22:47:06+09:00"
+  },
+  "3fc3e3a1-daa2-49a3-a675-d1657910e6f1": {
+    "role": "Track2_Envelope_And_Detuning_Optimizer",
+    "iteration": 24,
+    "conv_id": "3fc3e3a1-daa2-49a3-a675-d1657910e6f1",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "78c8b2ec358720f66b5203f94dfc0335c1956da3",
+    "expected_raw_report": "eat/knowledge/raw/iter_24_Track2_Envelope_And_Detuning_Optimizer.md",
+    "registered_at": "2026-12-16T22:47:06+09:00"
+  },
+  "c174149b-541c-4959-a8cb-141e5a890773": {
+    "role": "Track2_Topology_And_Shielding_Explorer",
+    "iteration": 24,
+    "conv_id": "c174149b-541c-4959-a8cb-141e5a890773",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "78c8b2ec358720f66b5203f94dfc0335c1956da3",
+    "expected_raw_report": "eat/knowledge/raw/iter_24_Track2_Topology_And_Shielding_Explorer.md",
+    "registered_at": "2026-12-16T22:47:07+09:00"
+  },
+  "56478c3d-1a7d-497b-930a-d2ba24a26e66": {
+    "role": "Track1_Track3_Speciation_Architect",
+    "iteration": 24,
+    "conv_id": "56478c3d-1a7d-497b-930a-d2ba24a26e66",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_24_Track1_Track3_Speciation_Architect.md",
+    "registered_at": "2026-12-16T22:47:07+09:00"
+  },
+  "c8b7a076-1821-4fe7-adbf-447a85a3c2da": {
+    "role": "Synthesis_And_Promotion_Lander",
+    "iteration": 24,
+    "conv_id": "c8b7a076-1821-4fe7-adbf-447a85a3c2da",
+    "enable_write_tools": true,
+    "enable_mcp_tools": false,
+    "colab_role": "none",
+    "model": "flash",
+    "workspace": "inherit",
+    "base_commit_sha": "",
+    "expected_raw_report": "eat/knowledge/raw/iter_24_Synthesis_And_Promotion_Lander.md",
+    "registered_at": "2026-12-16T23:56:09+09:00"
+  }
+}
